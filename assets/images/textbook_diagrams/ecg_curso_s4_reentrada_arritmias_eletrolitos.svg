@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-labelledby="t-curso-ecg-módulo-iv--mec">
+  <title id="t-curso-ecg-módulo-iv--mec">Curso ECG Módulo IV: Mecanismos de Arritmia, Eletrólitos e Laudo Sistemático</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="860" height="460" fill="#ffffff" rx="12" />
+  <text x="430" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">Curso ECG Módulo IV: Mecanismos de Arritmia, Eletrólitos e Laudo Sistemático</text>
+  <rect x="24" y="48" width="412" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="230" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Mecanismos Eletrofisiológicos das Arritmias</text>
+  <rect x="40" y="82" width="380" height="114" rx="8" fill="#ede9fe" stroke="#6366f1" stroke-width="1.4" />
+  <text x="50" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#3730a3">Três Mecanismos Celulares Fundamentais</text>
+  <text x="50" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.01" fill="#312e81">1. Automaticidade Anormal: aceleração da fase 4 em células não marca-passo</text>
+  <text x="50" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.66" fill="#312e81">   (isquemia, catecolaminas, hipocalemia) → taquicardia atrial / RIVA</text>
+  <text x="50" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.66" fill="#312e81">2. Atividade Deflagrada: pós-potenciais precoces (EAD na fase 2/3 se QT longo</text>
+  <text x="50" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.23" fill="#312e81">   → Torsades) ou tardios (DAD na fase 4 por sobrecarga Ca²⁺ → intox. digitálica)</text>
+  <text x="50" y="182" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.95" fill="#312e81">3. REENTRADA (#1): 2 vias + bloqueio unidirecional + condução lenta</text>
+  <rect x="40" y="206" width="184" height="106" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="50" y="227" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.88" font-weight="700" fill="#0c4a6e">Taqui Supra (QRS estreito)</text>
+  <text x="50" y="246" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#1e3a8a">• FA: sem P, ondas f,</text>
+  <text x="50" y="260" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#1e3a8a">  RR totalmente irregular</text>
+  <text x="50" y="274" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#1e3a8a">• Flutter: ondas F &#x27;serra&#x27;</text>
+  <text x="50" y="288" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#1e3a8a">• TRN: pseudo-r&#x27; V1 / S II</text>
+  <text x="50" y="302" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#1e3a8a">• WPW: PR &lt; 120 ms + onda δ</text>
+  <rect x="236" y="206" width="184" height="106" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="246" y="227" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.75" font-weight="700" fill="#991b1b">Taqui Ventricular (QRS largo)</text>
+  <text x="246" y="246" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#7f1d1d">• Critérios Brugada/Vereckei</text>
+  <text x="246" y="260" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#7f1d1d">• Dissociação AV</text>
+  <text x="246" y="274" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#7f1d1d">• Batimentos de fusão</text>
+  <text x="246" y="288" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#7f1d1d">  e captura confirmam TV</text>
+  <text x="246" y="302" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#7f1d1d">• Torsades: QT longo prévio</text>
+  <rect x="40" y="322" width="380" height="78" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.4" />
+  <text x="50" y="343" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#064e3b">Integração na Insuficiência Cardíaca (Semana 4)</text>
+  <text x="50" y="362" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.39" fill="#065f46">• BRE (QRS ≥ 150 ms) + FEVE ≤ 35% + NYHA II–IV → Ressincronização (TRC)</text>
+  <text x="50" y="377" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="7.84" fill="#065f46">• FA na IC: piora enchimento ventricular → anticoagular (CHA₂DS₂-VASc) + controlar FC</text>
+  <rect x="450" y="48" width="386" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="643" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">Eletrólitos no ECG &amp; Método Sistemático em 10 Passos</text>
+  <rect x="466" y="82" width="354" height="118" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="476" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#92400e">Assinatura Eletrocardiográfica dos Eletrólitos</text>
+  <text x="476" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.96" fill="#78350f">• Hipercalemia: T apiculada &#x27;em tenda&#x27; → ↓ P / PR longo → QRS largo →</text>
+  <text x="476" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.47" fill="#78350f">  padrão sinusoidal → FV/assistolia (1º passo: Gluconato Ca²⁺ estabiliza)</text>
+  <text x="476" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.36" fill="#78350f">• Hipocalemia: achatamento de T + depressão ST + onda U proeminente + ↑ QT</text>
+  <text x="476" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.84" fill="#78350f">• Cálcio: HiperCa²⁺ ENCURTA segmento ST/QTc · HipoCa²⁺ PROLONGA ST/QTc</text>
+  <text x="476" y="182" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.03" fill="#78350f">• Digoxina: infra em &#x27;colher de pedreiro&#x27; (ação) vs bigeminismo (intoxicação)</text>
+  <rect x="466" y="210" width="354" height="190" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="476" y="231" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.87" font-weight="700" fill="#0f172a">Checklist de Laudo ECG em 10 Passos (ECG Fácil / SBC)</text>
+  <text x="476" y="248" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.98" fill="#334155">1. Identificação, velocidade (25 mm/s) e calibração (10 mm/mV)</text>
+  <text x="476" y="262" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.71" fill="#334155">2. Ritmo (sinusal? P (+) em DI/DII/aVF e (-) em aVR antes de cada QRS?)</text>
+  <text x="476" y="276" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.1" fill="#334155">3. Frequência cardíaca atrial e ventricular</text>
+  <text x="476" y="290" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.84" fill="#334155">4. Onda P (morfologia, duração &lt; 120 ms, amplitude &lt; 2,5 mm — SAD/SAE)</text>
+  <text x="476" y="304" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.96" fill="#334155">5. Intervalo PR (120–200 ms; fixo ou variável — BAVs / pré-excitação)</text>
+  <text x="476" y="318" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.1" fill="#334155">6. Eixo elétrico do QRS (-30° a +90° pelo Sistema Hexaxial)</text>
+  <text x="476" y="332" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.37" fill="#334155">7. Morfologia/duração do QRS (&lt; 120 ms; BRD/BRE/HVE/onda Q patol.)</text>
+  <text x="476" y="346" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.52" fill="#334155">8. Segmento ST (supra/infra em ≥ 2 derivações contíguas; espelho)</text>
+  <text x="476" y="360" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.1" fill="#334155">9. Onda T (polaridade, simetria) e onda U</text>
+  <text x="476" y="374" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.1" fill="#334155">10. Intervalo QTc (Bazett) e síntese clínica integrada</text>
+
+  <rect x="24" y="426" width="812" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="442" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155">Fontes: Braunwald 13ª ed. (2025/2026) · Guyton &amp; Hall 15ª ed. (2025) · Riella 7ª ed. (2024) · Harrison 22ª ed. (2025)</text>
+</svg>

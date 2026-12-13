@@ -1,0 +1,1788 @@
+/**
+ * engine.js — Core Study Roadmap UI Engine (CLOSED for modification, OPEN via StudyRoadmap)
+ * Focused, low-clutter UX with progressive disclosure, accordion sidebar, and week sub-tabs.
+ */
+(function (global) {
+  "use strict";
+
+  const mainEl = () => document.getElementById("app-main");
+  const navEl = () => document.getElementById("app-nav");
+  const sidebarEl = () => document.getElementById("app-sidebar");
+  const toolsMenuEl = () => document.getElementById("tools-menu");
+
+  let currentView = "plugin:resumos_diarios"; // plugin:resumos_diarios | roadmap | area | week | flashcards | quizzes | simulados | sources | extend | plugin:<id>
+  let currentAreaId = "cardiologia";
+  let currentWeekNum = 1;
+  let weekSubTab = "topics"; // topics | daily | atlas | notes
+  let expandedTopics = new Set(); // tracks open accordion topic IDs
+  let expandAllTopics = false;
+  let openSidebarAreaId = "cardiologia";
+  let sidebarCollapsed = false;
+  let mobileDrawerOpen = false;
+  let resizeTimer = null;
+  let roadmapGrouping = "blocks"; // "blocks" | "week_matrix"
+  let searchQuery = "";
+  let searchTimer = null;
+  let notesTimer = null;
+  let flushPendingNotes = null;
+  let _searchIndex = [];
+  let lastFocusedBeforeLightbox = null;
+
+  function announceStatus(msg) {
+    const el = document.getElementById("app-live-status");
+    if (!el) return;
+    el.textContent = "";
+    setTimeout(function () {
+      el.textContent = String(msg || "");
+    }, 20);
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById("img-lightbox");
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    const prev = lastFocusedBeforeLightbox;
+    lastFocusedBeforeLightbox = null;
+    if (prev && typeof prev.focus === "function" && prev.isConnected !== false) {
+      try {
+        prev.focus();
+      } catch (_e) {}
+    }
+  }
+
+  function closeMobileDrawer(returnFocus) {
+    mobileDrawerOpen = false;
+    renderSidebar();
+    if (returnFocus) {
+      const sbToggle = document.getElementById("sidebar-toggle");
+      if (sbToggle && typeof sbToggle.focus === "function") {
+        try {
+          sbToggle.focus();
+        } catch (_e) {}
+      }
+    }
+  }
+
+  const isAppleOS = typeof navigator !== "undefined" && /(Mac|iPhone|iPad|iPod)/i.test(navigator.platform || navigator.userAgent || "");
+
+  function isMobileViewport() {
+    return typeof window !== "undefined" && window.innerWidth > 0 && window.innerWidth <= 960;
+  }
+
+  function normalizeText(str) {
+    var safe = str === undefined || str === null ? "" : String(str);
+    var low = safe.toLowerCase();
+    if (typeof low.normalize === "function") {
+      return low.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    return low;
+  }
+
+  function rebuildSearchIndex() {
+    _searchIndex = [];
+    global.StudyRoadmap.getAllWeeks().forEach(function (w) {
+      var pearlsText = (w.clinicalPearls || []).join(" ");
+      (w.topics || []).forEach(function (t) {
+        var raw = w.title + " " + t.title + " " + (t.summary || "") + " " + (t.bullets || []).join(" ") + " " + pearlsText;
+        _searchIndex.push({
+          areaId: w.areaId,
+          weekNumber: w.weekNumber,
+          weekTitle: w.title,
+          topic: t,
+          haystack: normalizeText(raw),
+        });
+      });
+    });
+  }
+
+  function esc(str) {
+    var safe = str === undefined || str === null ? "" : str;
+    return String(safe)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatReferenceHtml(refStr) {
+    var safe = esc(refStr);
+    safe = safe.replace(
+      /PMID:\s*(\d+)/g,
+      '<a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/$1/" target="_blank" rel="noopener noreferrer">PMID: $1 ↗</a>'
+    );
+    safe = safe.replace(
+      /NBK(\d+)/g,
+      '<a class="ref-link" href="https://www.ncbi.nlm.nih.gov/books/NBK$1/" target="_blank" rel="noopener noreferrer">NBK$1 ↗</a>'
+    );
+    var raw = String(refStr || "");
+    if (/^UpToDate\b/i.test(raw)) {
+      safe += ' <a class="ref-link" href="https://www.uptodate.com/contents/search" target="_blank" rel="noopener noreferrer">UpToDate ↗</a>';
+    } else if (/^DATASUS\b/i.test(raw)) {
+      safe += ' <a class="ref-link" href="https://datasus.saude.gov.br/informacoes-de-saude-tabnet/" target="_blank" rel="noopener noreferrer">DATASUS TABNET ↗</a>';
+    }
+    return safe;
+  }
+
+  function on(el, ev, fn) {
+    if (el) el.addEventListener(ev, fn);
+  }
+
+  function cleanupQuizSession() {
+    if (global.QuizEngine && typeof global.QuizEngine.cleanupActiveSession === "function") {
+      global.QuizEngine.cleanupActiveSession();
+    }
+  }
+
+  function flattenDailyTasks(plan) {
+    return (plan || []).reduce(function (acc, d) {
+      return acc.concat(d && Array.isArray(d.tasks) ? d.tasks : []);
+    }, []);
+  }
+
+  function readFileAsText(file, callback) {
+    if (typeof FileReader !== "undefined") {
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        callback(ev.target.result);
+      };
+      reader.readAsText(file, "utf-8");
+    } else if (file && typeof file.text === "function") {
+      file.text().then(callback);
+    }
+  }
+
+  function calcAreaProgress(areaId) {
+    const weeks = global.StudyRoadmap.getWeeksForArea(areaId);
+    let totalTopics = 0;
+    let doneTopics = 0;
+    weeks.forEach((w) => {
+      (w.topics || []).forEach((t) => {
+        totalTopics++;
+        if (global.StudyState.isTopicDone(t.id)) doneTopics++;
+      });
+    });
+    const pct = totalTopics ? Math.round((doneTopics / totalTopics) * 100) : 0;
+    return { totalTopics, doneTopics, pct };
+  }
+
+  function calcGlobalProgress() {
+    const areas = global.StudyRoadmap.getAreas();
+    let total = 0;
+    let done = 0;
+    areas.forEach((a) => {
+      const p = calcAreaProgress(a.id);
+      total += p.totalTopics;
+      done += p.doneTopics;
+    });
+    return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+  }
+
+  function openWeek(areaId, weekNum) {
+    cleanupQuizSession();
+    if (isMobileViewport()) {
+      mobileDrawerOpen = false;
+    }
+    currentAreaId = areaId;
+    openSidebarAreaId = areaId;
+    currentWeekNum = Number(weekNum);
+    currentView = "week";
+    weekSubTab = "topics";
+    expandAllTopics = false;
+    expandedTopics.clear();
+    const wk = global.StudyRoadmap.getWeek(areaId, currentWeekNum);
+    if (wk && wk.topics && wk.topics[0]) {
+      expandedTopics.add(wk.topics[0].id);
+    }
+    renderAll();
+    if (typeof window.scrollTo === "function") {
+      try {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (_e) {
+        window.scrollTo(0, 0);
+      }
+    }
+  }
+
+  function getDefaultLandingView() {
+    const plugins = global.StudyRoadmap.getTabPlugins();
+    if (plugins.some((p) => p.id === "painel_semanal")) return "plugin:painel_semanal";
+    if (plugins.some((p) => p.id === "resumos_diarios")) return "plugin:resumos_diarios";
+    return "roadmap";
+  }
+
+  function openResumos(weekNum, dayId, areaFilter) {
+    cleanupQuizSession();
+    if (isMobileViewport()) mobileDrawerOpen = false;
+    try {
+      const raw = global.localStorage && global.localStorage.getItem("clinmed_resumos_ui_v1");
+      const prev = raw ? JSON.parse(raw) : {};
+      const next = {
+        w: weekNum ? Number(weekNum) : (prev.w || 1),
+        d: dayId || prev.d || "d1",
+        f: areaFilter || "all",
+        dp: prev.dp === "rapido" ? "rapido" : "completo",
+      };
+      if (global.localStorage) {
+        global.localStorage.setItem("clinmed_resumos_ui_v1", JSON.stringify(next));
+      }
+    } catch (_e) {}
+    currentView = "plugin:resumos_diarios";
+    renderAll();
+  }
+
+  function openFlashcards(areaId, weekNum, dayId) {
+    if (typeof flushPendingNotes === "function") {
+      flushPendingNotes();
+      flushPendingNotes = null;
+    }
+    cleanupQuizSession();
+    if (isMobileViewport()) mobileDrawerOpen = false;
+    currentView = "flashcards";
+    renderNav();
+    renderSidebar();
+    global.QuizEngine.renderFlashcardsView(mainEl(), areaId || "", weekNum || "", dayId || "");
+  }
+
+  function openSimulados() {
+    cleanupQuizSession();
+    if (isMobileViewport()) mobileDrawerOpen = false;
+    currentView = "simulados";
+    renderAll();
+  }
+
+  /* ======================= TOPBAR NAV & TOOLS DROPDOWN ======================= */
+  function renderNav() {
+    const plugins = global.StudyRoadmap.getTabPlugins();
+    const primaryPluginTabs = plugins
+      .filter((p) => p.primary === true)
+      .sort((a, b) => (a.order || 50) - (b.order || 50))
+      .map((p) => ({ id: `plugin:${p.id}`, label: p.label }));
+    const secondaryPlugins = plugins.filter((p) => p.primary !== true);
+
+    const primaryTabs = [
+      ...primaryPluginTabs,
+      { id: "roadmap", label: "Roadmap" },
+      { id: "flashcards", label: "Flashcards" },
+      { id: "quizzes", label: "Quizzes" },
+      { id: "simulados", label: "Simulados" },
+    ];
+
+    navEl().innerHTML = primaryTabs
+      .map((t) => {
+        const active =
+          currentView === t.id ||
+          (t.id === "roadmap" && (currentView === "area" || currentView === "week"));
+        return `<button type="button" class="nav-tab ${active ? "is-active" : ""}" data-nav="${esc(t.id)}"${active ? ' aria-current="page"' : ""}>${esc(t.label)}</button>`;
+      })
+      .join("");
+
+    navEl().querySelectorAll("[data-nav]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (isMobileViewport()) mobileDrawerOpen = false;
+        currentView = btn.dataset.nav;
+        renderAll();
+      });
+    });
+
+    // Secondary tools & OCP plugins go cleanly into the "Ferramentas" dropdown
+    const toolItems = [
+      ...secondaryPlugins.map((p) => ({ id: `plugin:${p.id}`, label: p.label })),
+      { id: "sources", label: "Fontes & Extrações" },
+      { id: "extend", label: "+ Expandir Roadmap (OCP)" },
+    ];
+
+    const menu = toolsMenuEl();
+    if (menu) {
+      menu.innerHTML = toolItems
+        .map(
+          (item) =>
+            `<button type="button" role="menuitem" class="dropdown-item ${currentView === item.id ? "is-active" : ""}" data-tool-nav="${esc(item.id)}"${currentView === item.id ? ' aria-current="page"' : ""}>${esc(item.label)}</button>`
+        )
+        .join("");
+
+      menu.querySelectorAll("[data-tool-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentView = btn.dataset.toolNav;
+          menu.hidden = true;
+          const toggle = document.getElementById("tools-toggle");
+          if (toggle) toggle.setAttribute("aria-expanded", "false");
+          renderAll();
+        });
+      });
+    }
+  }
+
+  /* ======================= ACCORDION SIDEBAR ======================= */
+  function renderSidebar() {
+    const mobile = isMobileViewport();
+    const layout = document.getElementById("app-layout");
+    const backdrop = document.getElementById("sidebar-backdrop");
+    const sbToggle = document.getElementById("sidebar-toggle");
+    if (mobile) {
+      if (layout) {
+        layout.classList.toggle("is-collapsed", !mobileDrawerOpen);
+        layout.classList.toggle("is-mobile-open", mobileDrawerOpen);
+      }
+      if (backdrop) backdrop.hidden = !mobileDrawerOpen;
+      if (document.body) document.body.classList.toggle("has-drawer-open", mobileDrawerOpen);
+      if (sbToggle) {
+        sbToggle.setAttribute("aria-expanded", String(mobileDrawerOpen));
+        sbToggle.textContent = mobileDrawerOpen ? "✕" : "☰";
+      }
+    } else {
+      mobileDrawerOpen = false;
+      if (layout) {
+        layout.classList.toggle("is-collapsed", sidebarCollapsed);
+        layout.classList.remove("is-mobile-open");
+      }
+      if (backdrop) backdrop.hidden = true;
+      if (document.body) document.body.classList.remove("has-drawer-open");
+      if (sbToggle) {
+        sbToggle.setAttribute("aria-expanded", String(!sidebarCollapsed));
+        sbToggle.textContent = "☰";
+      }
+    }
+
+    const plugins = global.StudyRoadmap.getTabPlugins();
+    const primaryPluginTabs = plugins
+      .filter((p) => p.primary === true)
+      .sort((a, b) => (a.order || 50) - (b.order || 50))
+      .map((p) => ({ id: `plugin:${p.id}`, label: p.label }));
+    const mobileNavTabs = [
+      ...primaryPluginTabs,
+      { id: "roadmap", label: "Roadmap" },
+      { id: "flashcards", label: "Flashcards" },
+      { id: "quizzes", label: "Quizzes" },
+      { id: "simulados", label: "Simulados" },
+    ];
+
+    const blocks = global.StudyRoadmap.getBlocks();
+    const areas = global.StudyRoadmap.getAreas();
+    const g = calcGlobalProgress();
+    const areaMap = new Map(areas.map((a) => [a.id, a]));
+    const groupedIds = new Set();
+    blocks.forEach((b) => (b.areaIds || []).forEach((id) => groupedIds.add(id)));
+    const ungrouped = areas.filter((a) => !groupedIds.has(a.id));
+
+    function areaBlockHtml(area) {
+      if (!area) return "";
+      const weeks = global.StudyRoadmap.getWeeksForArea(area.id);
+      const prog = calcAreaProgress(area.id);
+      const isOpen = openSidebarAreaId === area.id;
+      return `
+        <div class="sb-area ${isOpen ? "is-open" : ""}">
+          <button type="button" class="sb-area-btn ${currentAreaId === area.id && (currentView === "area" || currentView === "week") ? "is-active" : ""}" data-toggle-area="${esc(area.id)}" aria-expanded="${isOpen ? "true" : "false"}">
+            <span class="dot" style="background:${area.color}"></span>
+            <span class="sb-area-name">${esc(area.name)}</span>
+            <span class="sb-pct">${prog.pct}%</span>
+            <span class="sb-chevron">▸</span>
+          </button>
+          <div class="sb-weeks">
+            ${weeks
+              .map((w) => {
+                const isCur = currentView === "week" && currentAreaId === area.id && currentWeekNum === w.weekNumber;
+                const done = global.StudyState.isWeekDone(w.key);
+                return `<button type="button" class="sb-week-btn ${isCur ? "is-active" : ""} ${done ? "is-done" : ""}" data-open-week="${esc(area.id)}::${w.weekNumber}"${isCur ? ' aria-current="page"' : ""}>
+                  <span>S${w.weekNumber} · ${esc(w.title)}</span>
+                  ${done ? "<span>✓</span>" : ""}
+                </button>`;
+              })
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    sidebarEl().innerHTML = `
+      <div class="sb-mobile-head">
+        <strong>Menu · Clínica Médica</strong>
+        <button type="button" class="icon-btn" id="sidebar-close-mobile" aria-label="Fechar menu">✕</button>
+      </div>
+      <div class="sb-mobile-nav" role="navigation" aria-label="Navegação mobile">
+        ${mobileNavTabs
+          .map((t) => {
+            const active =
+              currentView === t.id ||
+              (t.id === "roadmap" && (currentView === "area" || currentView === "week"));
+            return `<button type="button" class="sb-mobile-nav-btn ${active ? "is-active" : ""}" data-sb-nav="${esc(t.id)}">${esc(t.label)}</button>`;
+          })
+          .join("")}
+      </div>
+      <div class="sb-progress-box">
+        <div class="sb-progress-head">
+          <span>Progresso Geral</span>
+          <strong>${g.done}/${g.total} (${g.pct}%)</strong>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${g.pct}%"></div></div>
+      </div>
+
+      ${blocks
+        .map(
+          (b) => `
+          <div class="sb-group">
+            <div class="sb-group-title">${esc(b.title)}</div>
+            ${(b.areaIds || []).map((id) => areaBlockHtml(areaMap.get(id))).join("")}
+          </div>
+        `
+        )
+        .join("")}
+
+      ${
+        ungrouped.length
+          ? `<div class="sb-group">
+               <div class="sb-group-title">Módulos Estendidos</div>
+               ${ungrouped.map(areaBlockHtml).join("")}
+             </div>`
+          : ""
+      }
+    `;
+
+    const closeMobileBtn = document.getElementById("sidebar-close-mobile");
+    if (closeMobileBtn) {
+      closeMobileBtn.addEventListener("click", () => closeMobileDrawer(true));
+    }
+
+    sidebarEl().querySelectorAll("[data-sb-nav]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mobileDrawerOpen = false;
+        currentView = btn.dataset.sbNav;
+        renderAll();
+      });
+    });
+
+    sidebarEl().querySelectorAll("[data-toggle-area]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const aId = btn.dataset.toggleArea;
+        openSidebarAreaId = openSidebarAreaId === aId ? null : aId;
+        renderSidebar();
+      });
+    });
+
+    sidebarEl().querySelectorAll("[data-open-week]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [aId, wNum] = btn.dataset.openWeek.split("::");
+        openWeek(aId, Number(wNum));
+      });
+    });
+  }
+
+  /* ======================= ROADMAP HOME ======================= */
+  function renderRoadmapHome() {
+    const blocks = global.StudyRoadmap.getBlocks();
+    const areas = global.StudyRoadmap.getAreas();
+    const areaMap = new Map(areas.map((a) => [a.id, a]));
+    const totalFc = global.StudyRoadmap.getFlashcards().length;
+    const totalQ = global.StudyRoadmap.getQuizQuestions().length + global.StudyRoadmap.getExamQuestions().length;
+    const g = calcGlobalProgress();
+    const hasResumos = global.StudyRoadmap.getTabPlugins().some((p) => p.id === "resumos_diarios");
+
+    mainEl().innerHTML = `
+      <div class="home-header">
+        <div>
+          <h1>Seu Plano de Estudos</h1>
+          <p class="muted" style="margin:0">Escolha uma semana para estudar, acompanhe o plano diário ou revise nos simulados.</p>
+        </div>
+        <div class="home-stats">
+          <span class="stat-pill"><strong>${g.done}/${g.total}</strong> tópicos</span>
+          <span class="stat-pill"><strong>${totalFc}</strong> flashcards</span>
+          <span class="stat-pill"><strong>${totalQ}</strong> questões</span>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="toolbar-left-group">
+          <div class="seg-control">
+            <button type="button" class="seg-btn ${roadmapGrouping === "blocks" ? "is-active" : ""}" data-grp="blocks">Por Blocos</button>
+            <button type="button" class="seg-btn ${roadmapGrouping === "week_matrix" ? "is-active" : ""}" data-grp="week_matrix">Semana 1 → 4</button>
+          </div>
+          ${hasResumos ? `<button type="button" class="btn btn-ghost btn-sm" id="home-open-resumos">Abrir Resumos (Seg–Sáb)</button>` : ""}
+        </div>
+        <input type="search" id="global-search" class="input search-input" placeholder="Buscar assunto, fármaco ou diretriz... (${isAppleOS ? "⌘K" : "Ctrl+K"})" value="${esc(searchQuery)}" />
+      </div>
+
+      <div id="search-results-slot">${searchQuery.trim() ? renderSearchResults(searchQuery.trim()) : ""}</div>
+
+      ${
+        roadmapGrouping === "blocks"
+          ? blocks
+              .map((b) => {
+                const blockAreas = (b.areaIds || []).map((id) => areaMap.get(id)).filter(Boolean);
+                return `
+                  <section class="block-section">
+                    <div class="block-header">
+                      <h2>${esc(b.title)}</h2>
+                      <span class="muted small-txt">${esc(b.subtitle || "")}</span>
+                    </div>
+                    <div class="grid-2">
+                      ${blockAreas.map((a) => renderAreaCardHtml(a)).join("")}
+                    </div>
+                  </section>
+                `;
+              })
+              .join("")
+          : renderWeekMatrixHtml(areas)
+      }
+    `;
+
+    mainEl().querySelectorAll("[data-grp]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        roadmapGrouping = btn.dataset.grp;
+        global.StudyState.setPreference("roadmapGrouping", roadmapGrouping);
+        renderRoadmapHome();
+      });
+    });
+
+    on(mainEl().querySelector("#global-search"), "input", (e) => {
+      searchQuery = e.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        const slot = mainEl().querySelector("#search-results-slot");
+        if (!slot) return;
+        const trimmed = searchQuery.trim();
+        slot.innerHTML = trimmed ? renderSearchResults(trimmed) : "";
+        bindRoadmapCardListeners(slot);
+      }, 120);
+    });
+
+    on(mainEl().querySelector("#home-open-resumos"), "click", () => {
+      currentView = "plugin:resumos_diarios";
+      renderAll();
+    });
+
+    bindRoadmapCardListeners(mainEl());
+  }
+
+  function renderAreaCardHtml(area) {
+    const weeks = global.StudyRoadmap.getWeeksForArea(area.id);
+    const prog = calcAreaProgress(area.id);
+    return `
+      <div class="area-card">
+        <div class="area-card-head">
+          <div class="area-title-wrap">
+            <span class="dot" style="background:${area.color};width:10px;height:10px"></span>
+            <h3>${esc(area.name)}</h3>
+          </div>
+          <span class="badge">${prog.pct}%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${prog.pct}%;background:${area.color}"></div></div>
+        <div class="week-list">
+          ${weeks
+            .map((w) => {
+              const doneCount = (w.topics || []).filter((t) => global.StudyState.isTopicDone(t.id)).length;
+              const tot = (w.topics || []).length;
+              const weekDone = global.StudyState.isWeekDone(w.key);
+              return `
+                <button type="button" class="week-row-btn" data-jump-week="${esc(area.id)}::${w.weekNumber}">
+                  <span class="week-row-title">
+                    <span class="week-num-chip">S${w.weekNumber}</span>
+                    <span class="week-row-name">${esc(w.title)}</span>
+                  </span>
+                  <span class="badge ${weekDone || (doneCount === tot && tot > 0) ? "badge-ok" : ""}">
+                    ${weekDone ? "✓" : `${doneCount}/${tot}`}
+                  </span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderWeekMatrixHtml(areas) {
+    return [1, 2, 3, 4]
+      .map(
+        (wn) => `
+          <section class="block-section">
+            <div class="block-header">
+              <h2>Semana ${wn}</h2>
+            </div>
+            <div class="grid-2">
+              ${areas
+                .map((a) => {
+                  const w = global.StudyRoadmap.getWeek(a.id, wn);
+                  if (!w) return "";
+                  const doneCount = (w.topics || []).filter((t) => global.StudyState.isTopicDone(t.id)).length;
+                  const tot = (w.topics || []).length;
+                  return `
+                    <button type="button" class="week-row-btn" data-jump-week="${esc(a.id)}::${wn}" style="padding:14px 16px;background:var(--surface);border:1px solid var(--border)">
+                      <span class="week-row-title">
+                        <span class="dot" style="background:${a.color}"></span>
+                        <span><strong>${esc(a.shortName || a.name)}</strong> · ${esc(w.title)}</span>
+                      </span>
+                      <span class="badge ${doneCount === tot && tot > 0 ? "badge-ok" : ""}">${doneCount}/${tot}</span>
+                    </button>
+                  `;
+                })
+                .join("")}
+            </div>
+          </section>
+        `
+      )
+      .join("");
+  }
+
+  function renderSearchResults(query) {
+    const q = normalizeText(query);
+    if (!q) return "";
+    if (!_searchIndex.length) rebuildSearchIndex();
+    const matches = _searchIndex.filter(function (entry) {
+      return entry.haystack.indexOf(q) !== -1;
+    });
+    return `
+      <div class="panel" style="margin-bottom:22px;padding:18px 20px">
+        <div class="topics-toolbar" style="margin-bottom:10px">
+          <strong>Resultados para "${esc(query)}" (${matches.length})</strong>
+        </div>
+        ${
+          matches.length === 0
+            ? `<p class="muted" style="margin:0">Nenhum tópico encontrado.</p>`
+            : `<div class="week-list" style="margin-top:0">
+                ${matches
+                  .slice(0, 10)
+                  .map(
+                    (m) => `<button type="button" class="week-row-btn" data-jump-week="${esc(m.areaId)}::${m.weekNumber}">
+                      <span class="week-row-title">
+                        <span class="week-num-chip">${esc(m.areaId.slice(0, 5).toUpperCase())} S${m.weekNumber}</span>
+                        <span class="week-row-name">${esc(m.topic.title)}</span>
+                      </span>
+                      <span class="muted small-txt">${esc(m.weekTitle)}</span>
+                    </button>`
+                  )
+                  .join("")}
+              </div>`
+        }
+      </div>
+    `;
+  }
+
+  function bindRoadmapCardListeners(root = mainEl()) {
+    root.querySelectorAll("[data-jump-week]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [aId, wNum] = btn.dataset.jumpWeek.split("::");
+        openWeek(aId, Number(wNum));
+      });
+    });
+  }
+
+  function renderAreaView(areaId) {
+    const area = global.StudyRoadmap.getArea(areaId);
+    if (!area) return renderRoadmapHome();
+    mainEl().innerHTML = `<div class="week-shell">${renderAreaCardHtml(area)}</div>`;
+    bindRoadmapCardListeners();
+  }
+
+  /* ======================= FOCUSED WEEK WORKSPACE ======================= */
+  function renderWeekView(areaId, weekNum) {
+    const area = global.StudyRoadmap.getArea(areaId);
+    const week = global.StudyRoadmap.getWeek(areaId, weekNum);
+    if (!area || !week) return renderRoadmapHome();
+
+    const weeksInArea = global.StudyRoadmap.getWeeksForArea(areaId);
+    const weekDone = global.StudyState.isWeekDone(week.key);
+    const fcCount = global.StudyRoadmap.getFlashcards(areaId, weekNum).length;
+    const qzCount = global.StudyRoadmap.getQuizQuestions(areaId, weekNum).length;
+    const doneTopics = (week.topics || []).filter((t) => global.StudyState.isTopicDone(t.id)).length;
+    const totalTopics = (week.topics || []).length;
+    const dailyPlan = getEffectiveDailyPlan(week);
+    const allDayTasks = flattenDailyTasks(dailyPlan);
+    const doneDayTasks = allDayTasks.filter((t) => global.StudyState.isDailyTaskDone(t.id)).length;
+
+    const subTabDefs = [
+      { id: "topics", label: `Resumo (${doneTopics}/${totalTopics})` },
+      { id: "daily", label: "Plano Diário" },
+      { id: "atlas", label: `Atlas (${(week.images || []).length})` },
+      { id: "notes", label: "Anotações" },
+    ];
+
+    mainEl().innerHTML = `
+      <div class="week-shell">
+        <div class="breadcrumb-bar">
+          <div class="breadcrumb">
+            <button type="button" class="crumb-link" id="bc-home">Roadmap</button>
+            <span>›</span>
+            <button type="button" class="crumb-link" id="bc-area" style="color:var(--area-${area.id}, ${area.color})">${esc(area.name)}</button>
+            <span>›</span>
+            <span>Semana ${week.weekNumber}</span>
+          </div>
+          <div class="week-stepper">
+            <button type="button" class="btn btn-ghost btn-sm" id="wk-prev" ${weekNum <= 1 ? "disabled" : ""}>← Semana ${weekNum - 1}</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="wk-next" ${weekNum >= weeksInArea.length ? "disabled" : ""}>Semana ${weekNum + 1} →</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="week-header">
+            <div class="fc-meta" style="margin-bottom:4px">
+              <span class="badge" style="background:${area.color}20;color:var(--area-${area.id}, ${area.color});border:1px solid ${area.color}38">${esc(area.name)} • Semana ${week.weekNumber}</span>
+              ${weekDone ? `<span class="badge badge-ok">✓ Concluída</span>` : ""}
+            </div>
+            <h1>${esc(week.title)}</h1>
+            <p class="muted" style="margin:0">${esc(week.subtitle || "")}</p>
+            <div class="week-actions-bar">
+              <button type="button" class="btn btn-primary btn-sm" id="wk-flashcards">Flashcards (${fcCount})</button>
+              <button type="button" class="btn btn-primary btn-sm" id="wk-quiz">Quiz (${qzCount})</button>
+              <button type="button" class="btn ${weekDone ? "btn-ok" : "btn-ghost"} btn-sm" id="wk-toggle-done">
+                ${weekDone ? "✓ Semana Concluída" : "Marcar como Concluída"}
+              </button>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            ${subTabDefs
+              .map(
+                (st) =>
+                  `<button type="button" class="subtab ${weekSubTab === st.id ? "is-active" : ""}" data-subtab="${st.id}">${esc(st.label)}</button>`
+              )
+              .join("")}
+          </div>
+
+          <div id="week-tab-body">
+            ${renderWeekTabBody(week)}
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Bind navigation & subtab listeners
+    on(mainEl().querySelector("#bc-home"), "click", () => {
+      currentView = "roadmap";
+      renderAll();
+    });
+    on(mainEl().querySelector("#bc-area"), "click", () => {
+      currentView = "area";
+      renderAll();
+    });
+    on(mainEl().querySelector("#wk-prev"), "click", () => openWeek(areaId, weekNum - 1));
+    on(mainEl().querySelector("#wk-next"), "click", () => openWeek(areaId, weekNum + 1));
+
+    on(mainEl().querySelector("#wk-toggle-done"), "click", () => {
+      global.StudyState.toggleWeekDone(week.key);
+      renderAll();
+    });
+    on(mainEl().querySelector("#wk-flashcards"), "click", () => {
+      if (typeof flushPendingNotes === "function") {
+        flushPendingNotes();
+        flushPendingNotes = null;
+      }
+      if (isMobileViewport()) sidebarCollapsed = true;
+      currentView = "flashcards";
+      renderNav();
+      renderSidebar();
+      global.QuizEngine.renderFlashcardsView(mainEl(), areaId, weekNum);
+    });
+    on(mainEl().querySelector("#wk-quiz"), "click", () => {
+      if (typeof flushPendingNotes === "function") {
+        flushPendingNotes();
+        flushPendingNotes = null;
+      }
+      if (isMobileViewport()) sidebarCollapsed = true;
+      currentView = "quizzes";
+      renderNav();
+      renderSidebar();
+      global.QuizEngine.renderQuizzesView(mainEl(), areaId, weekNum);
+    });
+
+    mainEl().querySelectorAll("[data-subtab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (typeof flushPendingNotes === "function") flushPendingNotes();
+        weekSubTab = btn.dataset.subtab;
+        renderWeekView(areaId, weekNum);
+      });
+    });
+
+    bindWeekBodyListeners(week);
+  }
+
+  function getEffectiveDailyPlan(week) {
+    if (Array.isArray(week.dailyPlan) && week.dailyPlan.length > 0) {
+      return week.dailyPlan;
+    }
+    const topics = week.topics || [];
+    const days = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira"];
+    const plan = days.map((dayLabel, idx) => {
+      const t = topics[idx % Math.max(1, topics.length)];
+      const baseId = `${week.areaId}_w${week.weekNumber}_d${idx + 1}`;
+      return {
+        dayId: `d${idx + 1}`,
+        dayLabel,
+        focus: t ? t.title : `Aprofundamento — ${week.title}`,
+        actionType: "daily10",
+        tasks: [
+          { id: `${baseId}_t1`, text: t ? `Estudar resumo e diretrizes: ${t.title}` : `Estudar ${week.title}` },
+          { id: `${baseId}_t2`, text: `Resolver 10 questões de revisão da área (${week.areaId.toUpperCase()})` },
+        ],
+      };
+    });
+    plan.push({
+      dayId: "sab",
+      dayLabel: "Sábado",
+      focus: "Revisão Ativa da Semana + Habilidade Prática",
+      actionType: "flashcards",
+      tasks: [
+        { id: `${week.areaId}_w${week.weekNumber}_sab_1`, text: "Revisar todos os Flashcards SRS da semana" },
+        { id: `${week.areaId}_w${week.weekNumber}_sab_2`, text: "Revisar Quadros-Resumo, Pérolas Clínicas e Caderno de Erros" },
+      ],
+    });
+    plan.push({
+      dayId: "dom",
+      dayLabel: "Domingo",
+      focus: "Simulado Semanal Completo (120 Questões)",
+      actionType: "simulado120",
+      tasks: [
+        { id: `${week.areaId}_w${week.weekNumber}_dom_1`, text: "Realizar Simulado cronometrado de 120 questões (2020+)" },
+        { id: `${week.areaId}_w${week.weekNumber}_dom_2`, text: "Corrigir erros e registrar pontos-chave nas anotações" },
+      ],
+    });
+    return plan;
+  }
+
+  const DIDACTIC_TOKEN_RE =
+    /\b(nunca|Nunca|NUNCA|proibido|Proibido|PROIBIDO|proibida|Proibida|PROIBIDA|contraindicado|Contraindicado|CONTRAINDICADO|contraindicada|Contraindicada|CONTRAINDICADA|imediata|Imediata|IMEDIATA|imediato|Imediato|IMEDIATO|emergência|Emergência|EMERGÊNCIA|1ª\s+(?:linha|medida|MEDIDA|escolha)|regra\s+de\s+ouro)\b|((?:(?:≥|≤|≈|~|&lt;|&gt;)\s*)?\d+(?:[.,–-]\d+)*(?:\s*(?:a|e|ou|x|×)\s*\d+(?:[.,]\d+)*)?\s*(?:mmHg|mg\/dL|mEq\/L|mOsm\/kg|mL\/min(?:\/1,73\s*m²)?|mL\/kg(?:\/h|\/dia)?|g\/dL|g\/dia|g\/g|UI\/L|UI\/kg(?:\/dia|\/h)?|mUI\/L|mcg\/kg\/dia|pg\/mL|ng\/mL|U\/L|irpm|bpm|ms|cm|kg\/m²|horas?|dias?|semanas?|meses?|%)\b|(?:≥|≤|&lt;|&gt;)\s*\d+(?:[.,–-]\d+)*(?:\s*[×x])?|\b(?:CURB-65|CHA2DS2-VASc|TI-RADS(?:\s*\d)?|KDIGO\s*[1-3]|GOLD\s*[1-4ABE]+|Bethesda\s*[I-VI]+|G[1-5]A[1-3]|HbA1c|FEVE|TFGe?|PaCO₂|PaO₂|SatO₂|HCO₃⁻|LDL-?c?|TSAT|FENa|FEUreia)\b)|\b(SBC\s*202[0-6]|SBD\s*202[0-6](?:–202[0-6])?|KDIGO(?:\s*2024|\s*AKI|\s*CKD)?|GINA(?:\s*202[4-5])?|GOLD(?:\s*202[4-5])?|SBPT(?:\s*202[0-5])?|SBEM|SBN(?:\s*202[0-6])?|ABESO|CONITEC|Braunwald|SOCESP|Hampton|Guyton(?:\s*&amp;\s*Hall)?|West|Murray\s*&amp;\s*Nadel|Lúcio\s*Vilar|Williams|Riella|Brenner\s*&amp;\s*Rector|Harrison|Goldman-Cecil|Porto\s*&amp;\s*Porto)\b/g;
+
+  const CLIN_TERM_RE =
+    /\b([A-ZÁÀÂÃÉÊÍÓÔÕÚÇ][a-záàâãéêíóôõúç]+(?:\s+(?:de|da|do|das|dos|e|em|com|por|para|[A-ZÁÀÂÃÉÊÍÓÔÕÚÇ][a-záàâãéêíóôõúç-]{2,})){1,5}\s*\([A-ZÁÀÂÃÉÊÍÓÔÕÚÇ]{2,8}(?:[0-9]{0,2}|\/[A-Z]{2,5}|[a-z]{0,2})\))/g;
+
+  function replaceOutsideTags(html, regex, replacer) {
+    return html
+      .split(/(<[^>]+>)/)
+      .map((part, idx) => (idx % 2 === 1 ? part : part.replace(regex, replacer)))
+      .join("");
+  }
+
+  function formatDidacticHtml(str) {
+    let out = esc(str);
+    out = out.replace(/\*\*([^*\n]{2,120})\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/__([^_\n]{2,120})__/g, '<u class="user-fmt-underline">$1</u>');
+    out = replaceOutsideTags(out, CLIN_TERM_RE, '<u class="clin-term">$1</u>');
+    out = replaceOutsideTags(out, DIDACTIC_TOKEN_RE, (match, warnGrp, valGrp, refGrp) => {
+      if (warnGrp) return `<strong class="clin-warn">${match}</strong>`;
+      if (valGrp) return `<strong class="clin-val">${match}</strong>`;
+      if (refGrp) return `<span class="clin-ref">${match}</span>`;
+      return match;
+    });
+    return out;
+  }
+
+  const ABBREV_END_RE = /\b(?:ex|etc|vs|ed|obs|cap|art|fig|tab|prof|dr|dra|sr|sra|vol|aprox|min|max|seg|ter|qua|qui|sex|sab|dom|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez|pp|no|nr|ref|pag)$/i;
+
+  function splitIntoSentences(text) {
+    const clean = String(text || "").trim();
+    if (!clean) return [];
+    const out = [];
+    let start = 0;
+    for (let i = 0; i < clean.length - 2; i++) {
+      const ch = clean[i];
+      if (ch !== "." && ch !== "!" && ch !== "?") continue;
+      if (clean[i + 1] !== " ") continue;
+      const nextChar = clean[i + 2];
+      if (!/[A-ZÁÀÂÃÉÊÍÓÔÕÚÇ0-9(]/.test(nextChar)) continue;
+      const before = clean.slice(start, i);
+      const lastWordMatch = /([A-Za-zÀ-ÖØ-öø-ÿ]+)$/.exec(before);
+      const lastWord = lastWordMatch ? lastWordMatch[1] : "";
+      if (ch === ".") {
+        if (lastWord.length <= 1 && !/^(?:I|V|X)$/.test(lastWord)) continue;
+        if (ABBREV_END_RE.test(lastWord)) continue;
+        if (i > 0 && /\d/.test(clean[i - 1]) && /\d/.test(nextChar)) continue;
+      }
+      out.push(clean.slice(start, i + 1).trim());
+      start = i + 2;
+    }
+    const tail = clean.slice(start).trim();
+    if (tail) out.push(tail);
+    return out;
+  }
+
+  function renderInlineListItemHtml(rawItem) {
+    let item = String(rawItem || "").replace(/^\(\d+\)\s+/, "").trim();
+    item = item.replace(/;\s*$/, ".");
+    const colonMatch = /^([^:]{2,70}):\s*([\s\S]+)$/.exec(item);
+    if (colonMatch) {
+      return `<li><strong>${formatDidacticHtml(colonMatch[1].trim())}:</strong> ${formatDidacticHtml(colonMatch[2].trim())}</li>`;
+    }
+    const dashMatch = /^([^—]{2,60})\s+—\s+([\s\S]+)$/.exec(item);
+    if (dashMatch) {
+      return `<li><strong>${formatDidacticHtml(dashMatch[1].trim())}</strong> — ${formatDidacticHtml(dashMatch[2].trim())}</li>`;
+    }
+    return `<li>${formatDidacticHtml(item)}</li>`;
+  }
+
+  function formatParagraphsHtml(rawStr, pClass = "") {
+    let txt = String(rawStr || "").trim();
+    if (!txt) return "";
+    const hasNumberedList = /\(1\)\s/.test(txt) && /\(2\)\s/.test(txt);
+    if (hasNumberedList) {
+      txt = txt.replace(/(?::|;|,)?\s*(?=\(\d+\)\s)/g, "\n");
+    }
+    const rawBlocks = txt.split(/\n+/).map((b) => b.trim()).filter(Boolean);
+    let outHtml = "";
+    let listBuffer = [];
+    const clsAttr = pClass ? ` class="${esc(pClass)}"` : "";
+
+    function flushList() {
+      if (!listBuffer.length) return;
+      outHtml += `<ul class="didactic-inline-list">${listBuffer.map(renderInlineListItemHtml).join("")}</ul>`;
+      listBuffer = [];
+    }
+
+    rawBlocks.forEach((blk) => {
+      if (/^\(\d+\)\s/.test(blk)) {
+        listBuffer.push(blk);
+        return;
+      }
+      flushList();
+      const sents = splitIntoSentences(blk);
+      if (sents.length <= 2) {
+        outHtml += `<p${clsAttr}>${formatDidacticHtml(blk)}</p>`;
+      } else {
+        for (let k = 0; k < sents.length; k += 2) {
+          outHtml += `<p${clsAttr}>${formatDidacticHtml(sents.slice(k, k + 2).join(" "))}</p>`;
+        }
+      }
+    });
+    flushList();
+    return outHtml;
+  }
+
+  function renderInlineFigureHtml(fig) {
+    if (!fig || !fig.src) return "";
+    return `
+      <figure class="resumo-inline-figure" tabindex="0" role="button" aria-label="${esc((fig.title || "Figura Integrada") + " — clique ou pressione Enter para ampliar")}" data-inline-fig-src="${esc(fig.src)}" data-inline-fig-title="${esc(fig.title || "Figura Integrada")}" data-inline-fig-caption="${esc(fig.caption || "")}" data-inline-fig-license="${esc(fig.license || "Open Access")}" title="Clique para ampliar">
+        <div class="resumo-inline-fig-head">Figura Integrada · Clique para ampliar</div>
+        <div class="resumo-inline-fig-frame"><img src="${esc(fig.src)}" alt="${esc(fig.title || "Figura")}" loading="lazy" decoding="async" /></div>
+        <figcaption>
+          <strong>${esc(fig.title || "Figura Clínica")}</strong>
+          ${fig.caption ? `<span>${esc(fig.caption)}</span>` : ""}
+          ${fig.license ? `<small>${esc(fig.license)}</small>` : ""}
+        </figcaption>
+      </figure>
+    `;
+  }
+
+  function renderClinicalCaseBody(rawExample) {
+    const txt = String(rawExample || "");
+    const splitMatch = /\s+(?=(?:Raciocínio:|Conduta\b|Diagnóstico:|Prescrição\b|Qual\s+(?:é|deve|a\s+)|Após\s+excluir|Calculando\b))/.exec(txt);
+    if (!splitMatch || splitMatch.index < 40 || txt.length - splitMatch.index < 30) {
+      return `<div class="didactic-case">${formatParagraphsHtml(txt)}</div>`;
+    }
+    const vignette = txt.slice(0, splitMatch.index).trim();
+    const answer = txt.slice(splitMatch.index).trim();
+    return `
+      <div class="didactic-case">
+        ${formatParagraphsHtml(vignette, "case-vignette")}
+        <details class="case-reveal">
+          <summary class="case-reveal-btn">Revelar Raciocínio &amp; Conduta</summary>
+          <div class="case-answer">${formatParagraphsHtml(answer)}</div>
+        </details>
+      </div>
+    `;
+  }
+
+  function renderTopicDidacticHtml(guide, fallbackImgs, seenFigSrcs) {
+    if (!guide) return "";
+    const figs = Array.isArray(guide.figures) && guide.figures.length
+      ? guide.figures
+      : (Array.isArray(fallbackImgs) && fallbackImgs.length ? [fallbackImgs[0]] : []);
+    const figAfterConcept = [];
+    const figAfterPhys = [];
+    const figAfterReason = [];
+    figs.forEach((fg) => {
+      if (!fg || !fg.src) return;
+      if (seenFigSrcs) {
+        if (seenFigSrcs[fg.src]) return;
+        seenFigSrcs[fg.src] = true;
+      }
+      if (fg.placement === "after_concept") figAfterConcept.push(fg);
+      else if (fg.placement === "after_reasoning") figAfterReason.push(fg);
+      else figAfterPhys.push(fg);
+    });
+
+    const stepsHtml =
+      Array.isArray(guide.clinicalReasoning) && guide.clinicalReasoning.length
+        ? `<div class="didactic-sec"><h5 class="didactic-sec-title">Como Diagnosticar e Tratar na Prática</h5><div class="didactic-timeline">${guide.clinicalReasoning
+            .map((s, idx) => {
+              const m = /^Passo\s+(\d+)\s*(?:[—–-]\s*([^:]+)|\(([^)]+)\)):\s*([\s\S]+)$/.exec(s);
+              const num = m ? m[1] : String(idx + 1);
+              const title = m ? (m[2] || m[3] || "").trim() : `Etapa ${idx + 1}`;
+              const body = m ? m[4].trim() : s;
+              return `<div class="didactic-step-item"><span class="didactic-step-num">${esc(num)}</span><div class="didactic-step-content"><strong class="didactic-step-title">${esc(title)}</strong>${formatParagraphsHtml(body)}</div></div>`;
+            })
+            .join("")}</div></div>`
+        : "";
+    const semiologyDrawer = guide.semiology
+      ? `<details class="didactic-drawer"><summary>Semiologia &amp; Beira do Leito</summary><div class="didactic-drawer-body">${formatParagraphsHtml(guide.semiology)}</div></details>`
+      : "";
+    const caseDrawer = guide.clinicalExample
+      ? `<details class="didactic-drawer"><summary>Mini-Caso Clínico Guiado (Prática Ativa)</summary><div class="didactic-drawer-body">${renderClinicalCaseBody(guide.clinicalExample)}</div></details>`
+      : "";
+    const glossaryDrawer =
+      Array.isArray(guide.glossary) && guide.glossary.length
+        ? `<details class="didactic-drawer"><summary>Glossário Rápido (${guide.glossary.length} termos)</summary><div class="didactic-drawer-body"><div class="didactic-glossary">${guide.glossary.map((g) => `<div class="didactic-glossary-item"><strong>${esc(g.term)}:</strong> <span>${formatDidacticHtml(g.def)}</span></div>`).join("")}</div></div></details>`
+        : "";
+
+    return `
+      <div class="didactic-guide">
+        ${guide.concept ? `<div class="didactic-sec"><h5 class="didactic-sec-title">Entendendo do Zero</h5>${formatParagraphsHtml(guide.concept)}</div>` : ""}
+        ${figAfterConcept.map(renderInlineFigureHtml).join("")}
+        ${guide.physiology ? `<div class="didactic-sec"><h5 class="didactic-sec-title">Fisiopatologia Passo a Passo</h5>${formatParagraphsHtml(guide.physiology)}</div>` : ""}
+        ${figAfterPhys.map(renderInlineFigureHtml).join("")}
+        ${stepsHtml}
+        ${figAfterReason.map(renderInlineFigureHtml).join("")}
+        ${semiologyDrawer}
+        ${caseDrawer}
+        ${glossaryDrawer}
+        ${guide.sources ? `<div class="didactic-sources"><strong>Referências bibliográficas base:</strong> ${esc(guide.sources)}</div>` : ""}
+      </div>
+    `;
+  }
+
+  function renderDayCardHtml(day) {
+    const isSat = day.dayId === "sab";
+    const isSun = day.dayId === "dom";
+    const tasks = day.tasks || [];
+    const doneCnt = tasks.filter((t) => global.StudyState.isDailyTaskDone(t.id)).length;
+    let btnHtml = `<button type="button" class="btn btn-ghost btn-sm" data-day-action="daily10">Treinar 10 Questões</button>`;
+    if (day.actionType === "flashcards" || isSat) {
+      btnHtml = `<button type="button" class="btn btn-ghost btn-sm" data-day-action="flashcards">Revisar Flashcards SRS</button>`;
+    } else if (day.actionType === "simulado120" || isSun) {
+      btnHtml = `<button type="button" class="btn btn-primary btn-sm" data-day-action="simulado120">Iniciar Simulado 120Q</button>`;
+    }
+    return `
+      <div class="day-card ${isSat ? "is-weekend" : ""} ${isSun ? "is-sunday" : ""}">
+        <div class="day-card-head">
+          <div class="day-title-row">
+            <span class="day-chip">${esc(day.dayLabel)}</span>
+            <strong>${esc(day.focus)}</strong>
+            <span class="badge ${doneCnt === tasks.length && tasks.length > 0 ? "badge-ok" : ""}">${doneCnt}/${tasks.length}</span>
+          </div>
+          ${btnHtml}
+        </div>
+        <div class="day-tasks">
+          ${tasks
+            .map((tk) => {
+              const checked = global.StudyState.isDailyTaskDone(tk.id);
+              return `
+                <label class="day-task-row ${checked ? "is-done" : ""}">
+                  <input type="checkbox" data-daily-task="${esc(tk.id)}" ${checked ? "checked" : ""} />
+                  <span>${esc(tk.text)}</span>
+                </label>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderWeekTabBody(week) {
+    if (weekSubTab === "daily") {
+      const plan = getEffectiveDailyPlan(week);
+      const allTasks = flattenDailyTasks(plan);
+      const doneTasks = allTasks.filter((t) => global.StudyState.isDailyTaskDone(t.id)).length;
+      const weekdays = plan.filter((d) => d.dayId !== "sab" && d.dayId !== "dom");
+      const weekend = plan.filter((d) => d.dayId === "sab" || d.dayId === "dom");
+      return `
+        <div class="topics-toolbar">
+          <span class="muted small-txt">Seg–Sex: estudo dirigido + 10 questões. Sábado: revisão ativa. Domingo: simulado 120Q.</span>
+          <span class="badge ${doneTasks === allTasks.length && allTasks.length > 0 ? "badge-ok" : ""}" data-daily-overall-badge="1">${doneTasks}/${allTasks.length} tarefas concluídas</span>
+        </div>
+        ${
+          weekdays.length
+            ? `<div class="daily-group-label">Segunda a Sexta · Estudo Dirigido + 10 Questões</div>
+               <div class="daily-grid">${weekdays.map(renderDayCardHtml).join("")}</div>`
+            : ""
+        }
+        ${
+          weekend.length
+            ? `<div class="daily-group-label">Fim de Semana · Revisão &amp; Simulado 120Q</div>
+               <div class="daily-grid">${weekend.map(renderDayCardHtml).join("")}</div>`
+            : ""
+        }
+      `;
+    }
+
+    if (weekSubTab === "topics") {
+      const topics = week.topics || [];
+      const seenWeekFigs = {};
+      const dayChipLabels = { d1: "Seg", d2: "Ter", d3: "Qua", d4: "Qui", d5: "Sex" };
+      const regularTopics = topics.filter((t) => t.courseTrack !== "ecg_fisiologia");
+      const courseTopics = topics.filter((t) => t.courseTrack === "ecg_fisiologia");
+
+      function renderTopicArticle(t) {
+        const checked = global.StudyState.isTopicDone(t.id);
+        const isOpen = expandedTopics.has(t.id);
+        const guide =
+          typeof global.StudyRoadmap.getTopicGuide === "function"
+            ? global.StudyRoadmap.getTopicGuide(t.id)
+            : null;
+        const hasBullets = Array.isArray(t.bullets) && t.bullets.length > 0;
+        const bulletsBlock = hasBullets
+          ? guide
+            ? `<details class="didactic-drawer"><summary>Pontos-Chave &amp; Diretrizes (${t.bullets.length} itens)</summary><div class="didactic-drawer-body"><ul class="topic-bullets">${t.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div></details>`
+            : `<ul class="topic-bullets">${t.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
+          : "";
+        return `
+          <article class="topic-item ${checked ? "is-checked" : ""} ${isOpen ? "is-open" : ""}">
+            <div class="topic-trigger" data-acc-topic="${esc(t.id)}">
+              <div class="topic-trigger-left">
+                <input type="checkbox" data-topic-toggle="${esc(t.id)}" ${checked ? "checked" : ""} title="Marcar tópico como estudado" />
+                <h3 class="topic-title">${esc(t.title)}</h3>
+              </div>
+              <div class="topic-trigger-right">
+                ${t.dayId && dayChipLabels[t.dayId] ? `<span class="course-ecg-pill">${esc(dayChipLabels[t.dayId])}</span>` : ""}
+                ${t.tag ? `<span class="badge">${esc(t.tag)}</span>` : ""}
+                <span class="topic-arrow">▾</span>
+              </div>
+            </div>
+            <div class="topic-body">
+              ${t.summary ? (guide ? `<div class="didactic-lead">${formatParagraphsHtml(t.summary)}</div>` : formatParagraphsHtml(t.summary, "topic-summary")) : ""}
+              ${guide ? renderTopicDidacticHtml(guide, null, seenWeekFigs) : ""}
+              ${bulletsBlock}
+              ${
+                t.alert
+                  ? `<div class="callout callout-warn"><strong>Armadilha de Prova:</strong> ${formatDidacticHtml(t.alert)}</div>`
+                  : ""
+              }
+            </div>
+          </article>
+        `;
+      }
+
+      return `
+        <div class="topics-toolbar">
+          <span class="muted small-txt">Clique em um tópico para abrir a explicação guiada; marque o checkbox ao concluir.</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="toggle-all-topics">
+            ${expandAllTopics ? "Recolher todos" : "Expandir todos"}
+          </button>
+        </div>
+
+        <div class="topics-stack">
+          ${regularTopics.map(renderTopicArticle).join("")}
+        </div>
+
+        ${
+          courseTopics.length
+            ? `<div class="course-track-section">
+                 <div class="course-track-head">
+                   <span class="course-ecg-pill">Curso Diário Progressivo</span>
+                   <strong>Fundamentos Fisiológicos do ECG (Seg → Sex)</strong>
+                 </div>
+                 <div class="topics-stack">${courseTopics.map(renderTopicArticle).join("")}</div>
+               </div>`
+            : ""
+        }
+
+        ${
+          (week.tables || []).length
+            ? `<div class="section-block resumo-inline-tables">
+                 <h3>Quadros-Resumo Comparativos da Semana</h3>
+                 ${week.tables
+                   .map(
+                     (tb) => `
+                   <div class="table-card">
+                     <h4>${esc(tb.title)}</h4>
+                     <div class="table-wrap">
+                       <table class="data-table">
+                         <thead><tr>${tb.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+                         <tbody>
+                           ${tb.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}
+                         </tbody>
+                       </table>
+                     </div>
+                   </div>`
+                   )
+                   .join("")}
+               </div>`
+            : ""
+        }
+
+        ${
+          week.practicalActivity
+            ? `<div class="callout callout-practice">
+                 <strong>Habilidade Prática &amp; Semiologia</strong>
+                 <div style="margin-top:8px">${formatParagraphsHtml(week.practicalActivity)}</div>
+               </div>`
+            : ""
+        }
+
+        ${
+          (week.clinicalPearls || []).length
+            ? `<div class="callout callout-pearl">
+                 <strong>Pérolas Clínicas &amp; Atualizações</strong>
+                 <ul>${week.clinicalPearls.map((p) => `<li>${formatDidacticHtml(p)}</li>`).join("")}</ul>
+               </div>`
+            : ""
+        }
+      `;
+    }
+
+    if (weekSubTab === "atlas") {
+      return `
+        ${
+          (week.images || []).length
+            ? `<div class="section-block" style="margin-top:0">
+                 <h3>Diagramas &amp; Figuras Extraídas (clique para ampliar)</h3>
+                 <div class="media-grid">
+                   ${week.images
+                     .map(
+                       (img, idx) => `
+                     <figure class="media-card" tabindex="0" role="button" aria-label="${esc(img.title + " — clique ou pressione Enter para ampliar")}" data-zoom-img="${idx}">
+                       <img src="${esc(img.src)}" alt="${esc(img.title)}" loading="lazy" decoding="async" />
+                       <figcaption>
+                         <strong>${esc(img.title)}</strong>
+                         <div class="muted small-txt">${esc(img.caption || "")}</div>
+                         <div class="muted small-txt" style="margin-top:4px">${esc(img.license || "Open Access")}</div>
+                       </figcaption>
+                     </figure>`
+                     )
+                     .join("")}
+                 </div>
+               </div>`
+            : `<p class="muted">Nenhuma figura vinculada a esta semana.</p>`
+        }
+
+        ${
+          (week.extractedExcerpts || []).length
+            ? `<div class="section-block">
+                 <h3>Trechos Extraídos de Diretrizes (PDF / HTML)</h3>
+                 ${week.extractedExcerpts
+                   .map(
+                     (ex) => `
+                   <details class="excerpt-box">
+                     <summary><strong>${esc(ex.sourceTitle)}</strong> · ${esc(ex.section || "Trecho")}</summary>
+                     <p>${esc(ex.text)}</p>
+                   </details>`
+                   )
+                   .join("")}
+               </div>`
+            : ""
+        }
+
+        <div class="section-block">
+          <h3>Referências Bibliográficas &amp; Bases Atualizadas</h3>
+          <ul class="refs-list">${(week.references || []).map((r) => `<li>${formatReferenceHtml(r)}</li>`).join("")}</ul>
+        </div>
+      `;
+    }
+
+    // Notes tab
+    const savedNote = global.StudyState.getNote(week.key);
+    return `
+      <div class="section-block" style="margin-top:0">
+        <h3>Anotações Pessoais da Semana</h3>
+        <textarea id="wk-notes" class="input notes-area" placeholder="Anote dúvidas de tutoria, casos clínicos, mnemônicos ou pontos de prova...">${esc(savedNote)}</textarea>
+        <div class="muted small-txt" id="wk-notes-status" style="margin-top:6px">Salvo automaticamente no navegador.</div>
+      </div>
+      <div id="week-decorators-slot" style="margin-top:18px"></div>
+    `;
+  }
+
+  function bindWeekBodyListeners(week) {
+    // Daily checklist checkboxes (atualização cirúrgica sem recriar o DOM inteiro)
+    mainEl().querySelectorAll("[data-daily-task]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const checked = global.StudyState.toggleDailyTask(cb.dataset.dailyTask);
+        const taskRow = cb.closest(".day-task-row");
+        if (taskRow) taskRow.classList.toggle("is-done", checked);
+
+        const dayCard = cb.closest(".day-card");
+        if (dayCard) {
+          const allInDay = dayCard.querySelectorAll("[data-daily-task]");
+          const doneInDay = dayCard.querySelectorAll("[data-daily-task]:checked").length;
+          const badge = dayCard.querySelector(".day-title-row .badge");
+          if (badge) {
+            badge.textContent = `${doneInDay}/${allInDay.length}`;
+            badge.classList.toggle("badge-ok", allInDay.length > 0 && doneInDay === allInDay.length);
+          }
+        }
+
+        const allDayTasks = flattenDailyTasks(getEffectiveDailyPlan(week));
+        const doneAll = allDayTasks.filter((t) => global.StudyState.isDailyTaskDone(t.id)).length;
+        const overallBadge = mainEl().querySelector("[data-daily-overall-badge]");
+        if (overallBadge) {
+          overallBadge.textContent = `${doneAll}/${allDayTasks.length} tarefas concluídas`;
+          overallBadge.classList.toggle("badge-ok", allDayTasks.length > 0 && doneAll === allDayTasks.length);
+        }
+      });
+    });
+
+    mainEl().querySelectorAll("[data-day-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (typeof flushPendingNotes === "function") {
+          flushPendingNotes();
+          flushPendingNotes = null;
+        }
+        if (isMobileViewport()) sidebarCollapsed = true;
+        const act = btn.dataset.dayAction;
+        if (act === "daily10") {
+          currentView = "quizzes";
+          renderNav();
+          renderSidebar();
+          global.QuizEngine.launchDaily10Quiz(mainEl(), week.areaId, week.weekNumber, () => {
+            currentView = "week";
+            renderAll();
+          });
+        } else if (act === "flashcards") {
+          currentView = "flashcards";
+          renderNav();
+          renderSidebar();
+          global.QuizEngine.renderFlashcardsView(mainEl(), week.areaId, week.weekNumber);
+        } else if (act === "simulado120") {
+          currentView = "simulados";
+          renderNav();
+          renderSidebar();
+          global.QuizEngine.launchSunday120Simulado(mainEl(), () => {
+            currentView = "week";
+            renderAll();
+          });
+        }
+      });
+    });
+
+    // Prevent checkbox click from toggling accordion
+    mainEl().querySelectorAll("[data-topic-toggle]").forEach((cb) => {
+      cb.addEventListener("click", (e) => e.stopPropagation());
+      cb.addEventListener("change", () => {
+        global.StudyState.toggleTopic(cb.dataset.topicToggle);
+        renderSidebar();
+        const item = cb.closest(".topic-item");
+        if (item) item.classList.toggle("is-checked", cb.checked);
+        const topics = week.topics || [];
+        const doneCount = topics.filter((t) => global.StudyState.isTopicDone(t.id)).length;
+        const subTabBtn = mainEl().querySelector('[data-subtab="topics"]');
+        if (subTabBtn) subTabBtn.textContent = `Resumo (${doneCount}/${topics.length})`;
+      });
+    });
+
+    mainEl().querySelectorAll("[data-acc-topic]").forEach((trig) => {
+      trig.addEventListener("click", () => {
+        const id = trig.dataset.accTopic;
+        const item = trig.closest(".topic-item");
+        if (expandedTopics.has(id)) {
+          expandedTopics.delete(id);
+          if (item) item.classList.remove("is-open");
+          expandAllTopics = false;
+          const toggleAllBtn = mainEl().querySelector("#toggle-all-topics");
+          if (toggleAllBtn) toggleAllBtn.textContent = "Expandir todos";
+        } else {
+          expandedTopics.add(id);
+          if (item) item.classList.add("is-open");
+        }
+      });
+    });
+
+    on(mainEl().querySelector("#toggle-all-topics"), "click", () => {
+      expandAllTopics = !expandAllTopics;
+      expandedTopics.clear();
+      if (expandAllTopics) {
+        (week.topics || []).forEach((t) => expandedTopics.add(t.id));
+      }
+      renderWeekView(week.areaId, week.weekNumber);
+    });
+
+    mainEl().querySelectorAll("[data-zoom-img]").forEach((fig) => {
+      const openZoom = () => {
+        const img = (week.images || [])[Number(fig.dataset.zoomImg)];
+        if (img) openLightbox(img);
+      };
+      fig.addEventListener("click", openZoom);
+      fig.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openZoom();
+        }
+      });
+    });
+
+    mainEl().querySelectorAll("[data-inline-fig-src]").forEach((fig) => {
+      const openInline = () => {
+        const img = {
+          src: fig.getAttribute("data-inline-fig-src") || "",
+          title: fig.getAttribute("data-inline-fig-title") || "Figura",
+          caption: fig.getAttribute("data-inline-fig-caption") || "",
+          license: fig.getAttribute("data-inline-fig-license") || "",
+        };
+        if (img.src) openLightbox(img);
+      };
+      fig.addEventListener("click", openInline);
+      fig.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openInline();
+        }
+      });
+    });
+
+    const notesInput = mainEl().querySelector("#wk-notes");
+    if (notesInput) {
+      const flushNotes = () => {
+        clearTimeout(notesTimer);
+        notesTimer = null;
+        global.StudyState.saveNote(week.key, notesInput.value);
+        const st = mainEl().querySelector("#wk-notes-status");
+        if (st) st.textContent = "Salvo às " + new Date().toLocaleTimeString("pt-BR");
+      };
+      flushPendingNotes = flushNotes;
+      notesInput.addEventListener("input", () => {
+        const st = mainEl().querySelector("#wk-notes-status");
+        if (st) st.textContent = "Salvando...";
+        clearTimeout(notesTimer);
+        notesTimer = setTimeout(flushNotes, 350);
+      });
+      notesInput.addEventListener("blur", flushNotes);
+    } else {
+      flushPendingNotes = null;
+    }
+
+    if (weekSubTab === "notes") {
+      const slot = mainEl().querySelector("#week-decorators-slot");
+      if (slot) {
+        global.StudyRoadmap.getWeekDecorators().forEach((fn) => {
+          try {
+            fn(week, slot, global.StudyRoadmap);
+          } catch (e) {
+            console.warn("Decorator error:", e);
+          }
+        });
+      }
+    }
+  }
+
+  function openLightbox(img) {
+    const lb = document.getElementById("img-lightbox");
+    if (!lb) return;
+    lastFocusedBeforeLightbox = document.activeElement;
+    document.getElementById("lightbox-title").textContent = img.title || "Figura";
+    document.getElementById("lightbox-img").src = img.src;
+    document.getElementById("lightbox-img").alt = img.title || "Figura médica ampliada";
+    document.getElementById("lightbox-caption").textContent = `${img.caption || ""} (${img.license || ""})`;
+    lb.hidden = false;
+    const closeBtn = document.getElementById("lightbox-close");
+    if (closeBtn && typeof closeBtn.focus === "function") {
+      closeBtn.focus();
+    }
+  }
+
+  /* ======================= SECONDARY VIEWS ======================= */
+  function renderSourcesView() {
+    const sources = global.StudyRoadmap.getSources();
+    mainEl().innerHTML = `
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Fontes Open-Source &amp; Documentos Extraídos</h2>
+            <p class="muted">Diretrizes oficiais, diagramas livres e cadernos de provas processados pelos scripts Python.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Área</th><th>Documento / Título</th><th>Status</th><th>Detalhes</th></tr></thead>
+            <tbody>
+              ${sources
+                .map(
+                  (s) => `<tr>
+                    <td><span class="badge">${esc(s.area || s.kind || "geral")}</span></td>
+                    <td><strong>${esc(s.title)}</strong>${s.url ? ` <a class="ref-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Acessar ↗</a>` : ""}</td>
+                    <td><span class="badge ${s.ok ? "badge-ok" : "badge-warn"}">${esc(s.status)}</span></td>
+                    <td><small class="muted">${esc(s.detail || "")}</small></td>
+                  </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderExtendOcpView() {
+    const customCount = global.StudyState.getCustomExtensions().length;
+    mainEl().innerHTML = `
+      <div class="panel">
+        <h2>Expandir Roadmap (Princípio SOLID Open-Closed)</h2>
+        <p class="muted">
+          Adicione novos tópicos, semanas, flashcards ou questões sem modificar o núcleo do aplicativo.
+        </p>
+
+        <div class="grid-3" style="margin:18px 0">
+          <div class="mini-card">
+            <h4>1. Extensão JSON aqui</h4>
+            <p class="muted small-txt">Cole JSON abaixo para injetar tópicos ou flashcards salvos localmente.</p>
+          </div>
+          <div class="mini-card">
+            <h4>2. Módulos JS em <code>data/modules/</code></h4>
+            <p class="muted small-txt">Crie um módulo chamando <code>StudyRoadmap.registerWeek(...)</code> e rode o build.</p>
+          </div>
+          <div class="mini-card">
+            <h4>3. Plugins em <code>assets/js/plugins/</code></h4>
+            <p class="muted small-txt">Registre novas abas em <strong>Ferramentas</strong> com <code>registerTabPlugin()</code>.</p>
+          </div>
+        </div>
+
+        <p class="muted small-txt">Extensões aplicadas no navegador: <strong>${customCount}</strong></p>
+        <textarea id="ocp-json-input" class="input notes-area" style="font-family:monospace">${esc(
+          JSON.stringify(
+            {
+              flashcards: [
+                {
+                  areaId: "nefrologia",
+                  week: 1,
+                  front: "Exemplo OCP: Qual a fórmula da osmolalidade plasmática efetiva?",
+                  back: "2 × Na⁺ + Glicose / 18.",
+                  tag: "Extensão",
+                },
+              ],
+            },
+            null,
+            2
+          )
+        )}</textarea>
+        <div class="sim-actions" style="margin-top:12px">
+          <button type="button" class="btn btn-primary" id="ocp-apply">Aplicar Extensão JSON</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost btn-sm" id="ocp-export-state">Exportar Backup</button>
+            <label class="btn btn-ghost btn-sm">
+              Importar Backup
+              <input type="file" id="ocp-import-file" accept=".json" hidden />
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" id="ocp-reset">Resetar Progresso</button>
+          </div>
+        </div>
+        <div id="ocp-msg" class="muted" style="margin-top:10px"></div>
+      </div>
+    `;
+
+    on(mainEl().querySelector("#ocp-apply"), "click", () => {
+      const msg = mainEl().querySelector("#ocp-msg");
+      try {
+        const parsed = JSON.parse(mainEl().querySelector("#ocp-json-input").value);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          msg.textContent = "Erro no JSON: informe um objeto de extensão válido.";
+          return;
+        }
+        const ok = global.StudyRoadmap.applyExtensionBundle(parsed);
+        if (!ok) {
+          msg.textContent = "Erro ao aplicar extensão JSON.";
+          return;
+        }
+        global.StudyState.addCustomExtension(parsed);
+        rebuildSearchIndex();
+        renderSidebar();
+        msg.textContent = "✓ Extensão aplicada e salva!";
+      } catch (e) {
+        msg.textContent = "Erro no JSON: " + e.message;
+      }
+    });
+
+    on(mainEl().querySelector("#ocp-export-state"), "click", () => {
+      const blob = new Blob([global.StudyState.exportAll()], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `roadmap_clinmed_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    on(mainEl().querySelector("#ocp-import-file"), "change", (e) => {
+      const files = e.target && e.target.files;
+      const f = files && files[0];
+      if (!f) return;
+      const msg = mainEl().querySelector("#ocp-msg");
+      readFileAsText(f, (txt) => {
+        try {
+          global.StudyState.importAll(txt);
+          (global.StudyState.getCustomExtensions() || []).forEach((b) => global.StudyRoadmap.applyExtensionBundle(b));
+          rebuildSearchIndex();
+          renderAll();
+        } catch (err) {
+          if (msg) msg.textContent = "Erro ao importar backup JSON: " + (err && err.message ? err.message : "arquivo inválido");
+        }
+      });
+    });
+
+    on(mainEl().querySelector("#ocp-reset"), "click", () => {
+      if (confirm("Deseja zerar o checklist de tópicos, histórico de quizzes e SRS?")) {
+        global.StudyState.resetProgress();
+        renderAll();
+      }
+    });
+  }
+
+  function openPlugin(pluginId) {
+    cleanupQuizSession();
+    if (isMobileViewport()) mobileDrawerOpen = false;
+    currentView = "plugin:" + String(pluginId || "");
+    renderAll();
+  }
+
+  function renderAll() {
+    if (searchTimer) {
+      clearTimeout(searchTimer);
+      searchTimer = null;
+    }
+    if (typeof flushPendingNotes === "function") {
+      flushPendingNotes();
+      flushPendingNotes = null;
+    }
+    cleanupQuizSession();
+    renderNav();
+    renderSidebar();
+
+    if (currentView === "roadmap") renderRoadmapHome();
+    else if (currentView === "area") renderAreaView(currentAreaId);
+    else if (currentView === "week") renderWeekView(currentAreaId, currentWeekNum);
+    else if (currentView === "flashcards") global.QuizEngine.renderFlashcardsView(mainEl());
+    else if (currentView === "quizzes") global.QuizEngine.renderQuizzesView(mainEl());
+    else if (currentView === "simulados") global.QuizEngine.renderSimuladosView(mainEl());
+    else if (currentView === "sources") renderSourcesView();
+    else if (currentView === "extend") renderExtendOcpView();
+    else if (currentView.startsWith("plugin:")) {
+      const pid = currentView.slice(7);
+      const plugin = global.StudyRoadmap.getTabPlugins().find((p) => p.id === pid);
+      if (plugin) plugin.render(mainEl(), global.StudyRoadmap);
+      else renderRoadmapHome();
+    }
+  }
+
+  function boot() {
+    const theme = global.StudyState.get().theme || "dark";
+    global.StudyState.setTheme(theme);
+    sidebarCollapsed = !!global.StudyState.getPreference("sidebarCollapsed", isMobileViewport());
+    roadmapGrouping = global.StudyState.getPreference("roadmapGrouping", "blocks");
+
+    (global.StudyState.getCustomExtensions() || []).forEach((b) => {
+      global.StudyRoadmap.applyExtensionBundle(b);
+    });
+    rebuildSearchIndex();
+    currentView = getDefaultLandingView();
+
+    on(document.getElementById("theme-toggle"), "click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = cur === "dark" ? "light" : "dark";
+      global.StudyState.setTheme(next);
+      announceStatus("Tema alterado para " + (next === "dark" ? "escuro" : "claro") + ".");
+    });
+
+    on(document.getElementById("sidebar-toggle"), "click", () => {
+      if (isMobileViewport()) {
+        mobileDrawerOpen = !mobileDrawerOpen;
+        renderSidebar();
+      } else {
+        sidebarCollapsed = !sidebarCollapsed;
+        global.StudyState.setPreference("sidebarCollapsed", sidebarCollapsed);
+        renderSidebar();
+      }
+    });
+
+    on(document.getElementById("sidebar-backdrop"), "click", () => {
+      closeMobileDrawer(false);
+    });
+
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("resize", () => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (!isMobileViewport() && mobileDrawerOpen) {
+            mobileDrawerOpen = false;
+          }
+          renderSidebar();
+        }, 140);
+      });
+    }
+
+    const toolsToggle = document.getElementById("tools-toggle");
+    const toolsMenu = document.getElementById("tools-menu");
+    on(toolsToggle, "click", (e) => {
+      e.stopPropagation();
+      if (!toolsMenu) return;
+      toolsMenu.hidden = !toolsMenu.hidden;
+      toolsToggle.setAttribute("aria-expanded", String(!toolsMenu.hidden));
+    });
+    document.addEventListener("click", () => {
+      if (toolsMenu && !toolsMenu.hidden) {
+        toolsMenu.hidden = true;
+        if (toolsToggle) toolsToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const lb = document.getElementById("img-lightbox");
+      if (lb && !lb.hidden && e.key === "Tab") {
+        const closeBtn = document.getElementById("lightbox-close");
+        if (closeBtn) {
+          e.preventDefault();
+          closeBtn.focus();
+        }
+        return;
+      }
+      if (e.key === "Escape") {
+        if (lb && !lb.hidden) {
+          closeLightbox();
+          return;
+        }
+        if (mobileDrawerOpen && isMobileViewport()) {
+          closeMobileDrawer(true);
+          return;
+        }
+        if (toolsMenu && !toolsMenu.hidden) {
+          toolsMenu.hidden = true;
+          if (toolsToggle) {
+            toolsToggle.setAttribute("aria-expanded", "false");
+            toolsToggle.focus();
+          }
+        }
+        return;
+      }
+      const isCtrlK = (e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === "k";
+      const activeEl = document.activeElement;
+      const tag = activeEl ? activeEl.tagName : "";
+      const isSlash = e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT";
+      if (isCtrlK || isSlash) {
+        e.preventDefault();
+        closeLightbox();
+        if (currentView !== "roadmap") {
+          currentView = "roadmap";
+          renderAll();
+        }
+        const searchInput = mainEl().querySelector("#global-search");
+        if (searchInput) {
+          searchInput.focus();
+          searchInput.select();
+        }
+      }
+    });
+
+    on(document.getElementById("lightbox-close"), "click", closeLightbox);
+    on(document.getElementById("lightbox-close-bg"), "click", closeLightbox);
+
+    const brandHome = document.getElementById("brand-home");
+    const goBrandHome = () => {
+      if (isMobileViewport()) mobileDrawerOpen = false;
+      currentView = getDefaultLandingView();
+      renderAll();
+    };
+    on(brandHome, "click", goBrandHome);
+    on(brandHome, "keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        goBrandHome();
+      }
+    });
+
+    renderAll();
+  }
+
+  global.StudyEngine = {
+    boot,
+    renderAll,
+    openWeek,
+    openResumos,
+    openFlashcards,
+    openSimulados,
+    openPlugin,
+    openImageLightbox: openLightbox,
+    announceStatus,
+    renderSidebar,
+  };
+})(window);

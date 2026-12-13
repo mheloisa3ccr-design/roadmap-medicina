@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-labelledby="t-doença-renal-crônica--dr">
+  <title id="t-doença-renal-crônica--dr">Doença Renal Crônica (DRC): Estadiamento CGA, Nefroproteção e Complicações</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="860" height="460" fill="#ffffff" rx="12" />
+  <text x="430" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">Doença Renal Crônica (DRC): Estadiamento CGA, Nefroproteção e Complicações</text>
+  <rect x="24" y="48" width="396" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="222" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.83" font-weight="700" fill="#0f172a">Classificação CGA (KDIGO 2024) &amp; Causas Principais</text>
+  <rect x="40" y="82" width="364" height="96" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="50" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0c4a6e">Critério Diagnóstico (Duração &gt; 3 meses)</text>
+  <text x="50" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">• TFGe (CKD-EPI 2021 sem raça) &lt; 60 mL/min/1,73 m²</text>
+  <text x="50" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">• OU Marcador de lesão renal (RAC ≥ 30 mg/g, hematúria,</text>
+  <text x="50" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">  anormalidade estrutural) — Causas #1: DM2 e HAS</text>
+  <rect x="40" y="188" width="176" height="114" rx="8" fill="#ede9fe" stroke="#6366f1" stroke-width="1.4" />
+  <text x="50" y="209" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#3730a3">Categorias de TFGe (G)</text>
+  <text x="50" y="228" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#312e81">• G1: ≥ 90 (Normal/alta)</text>
+  <text x="50" y="243" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#312e81">• G2: 60–89 (Lev. reduz.)</text>
+  <text x="50" y="258" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#312e81">• G3a: 45–59 · G3b: 30–44</text>
+  <text x="50" y="273" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#312e81">• G4: 15–29 (Preparo TRS)</text>
+  <text x="50" y="288" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#312e81">• G5: &lt; 15 (Falência renal)</text>
+  <rect x="224" y="188" width="180" height="114" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="234" y="209" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#92400e">Albuminúria (RAC mg/g)</text>
+  <text x="234" y="228" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#78350f">• A1: &lt; 30 (Normal)</text>
+  <text x="234" y="243" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#78350f">• A2: 30–300 (Mod. aum.)</text>
+  <text x="234" y="258" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#78350f">• A3: &gt; 300 (Acentuada)</text>
+  <text x="234" y="273" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#78350f">• Risco CV cresce já em G3</text>
+  <text x="234" y="288" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#78350f">  mesmo sem diálise!</text>
+  <rect x="40" y="312" width="364" height="88" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.4" />
+  <text x="50" y="333" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#064e3b">4 Pilares de Nefroproteção (KDIGO 2024 / SBN 2026)</text>
+  <text x="50" y="352" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.11" fill="#065f46">1. iECA ou BRA (dose máx. tolerada) · 2. iSGLT2 (até TFGe ≥ 20)</text>
+  <text x="50" y="367" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#065f46">3. Finerenona (ARM não esteroidal na DM2 c/ albuminúria)</text>
+  <text x="50" y="382" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#065f46">4. Agonista GLP-1 + controle PA + estatina + evitar AINEs</text>
+  <rect x="434" y="48" width="402" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="635" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.07" font-weight="700" fill="#0f172a">Complicações Sistêmicas da DRC (Anemia, DMO e Acidose)</text>
+  <rect x="450" y="82" width="370" height="108" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="460" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#991b1b">Anemia da DRC (Normocítica Normocrômica)</text>
+  <text x="460" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.53" fill="#7f1d1d">• Causa: ↓ Eritropoietina (EPO) + ↑ Hepcidina (ferropenia funcional)</text>
+  <text x="460" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.13" fill="#7f1d1d">• 1º Corrigir estoques de ferro (alvo Ferritina &gt; 100–200 e TSAT &gt; 20%)</text>
+  <text x="460" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.97" fill="#7f1d1d">• 2º Eritropoietina (AEE) se Hb &lt; 10 g/dL · Alvo Hb: 10–11,5 g/dL</text>
+  <text x="460" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#7f1d1d">  (NÃO normalizar &gt; 13 g/dL pelo risco de trombose/AVC/morte)</text>
+  <rect x="450" y="200" width="370" height="114" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="460" y="221" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#92400e">Distúrbio Mineral e Ósseo (DMO-DRC)</text>
+  <text x="460" y="240" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.39" fill="#78350f">• ↑ Fósforo + ↓ 1,25-(OH)₂-Vit D → ↓ Cálcio → Hiperparatireoidismo 2º</text>
+  <text x="460" y="255" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.82" fill="#78350f">• Conduta: dieta hipofosfatêmica + quelante de P (sevelâmer/CaCO₃)</text>
+  <text x="460" y="270" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.29" fill="#78350f">  + Vitamina D ativa (calcitriol) / calcimimético (cinacalcete)</text>
+  <text x="460" y="285" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.39" fill="#78350f">• Osteíte fibrosa cística (↑↑ PTH) vs Doença óssea adinâmica (↓↓ PTH)</text>
+  <rect x="450" y="324" width="370" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="460" y="345" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">Acidose Metabólica &amp; Preparo Dialítico</text>
+  <text x="460" y="364" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.13" fill="#334155">• Bicarbonato de sódio VO se HCO₃⁻ &lt; 18–22 mEq/L (protege osso/músculo)</text>
+  <text x="460" y="379" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.45" fill="#334155">• Encaminhar para confecção de FAV precoce quando TFGe &lt; 20–25</text>
+
+  <rect x="24" y="426" width="812" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="442" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155">Fontes: KDIGO CKD (2024) · Riella 7ª ed. (2024) · Brenner &amp; Rector 12ª ed. (2026) · Diretrizes SBN (2026)</text>
+</svg>

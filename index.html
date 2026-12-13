@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Clínica Médica" />
+  <meta name="theme-color" content="#131819" id="meta-theme-color" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Clínica Médica — Roadmap de Estudos (Nefro, Endo, Cardio &amp; Pneumo)</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+  <link rel="preload" href="assets/css/app.css" as="style" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Pular para o conteúdo principal</a>
+  <div id="app-live-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn" id="sidebar-toggle" title="Mostrar/ocultar menu lateral" aria-label="Alternar menu lateral" aria-controls="app-sidebar" aria-expanded="true">☰</button>
+      <div class="brand" id="brand-home" role="button" tabindex="0">
+        <div class="brand-logo">CM</div>
+        <div>
+          <div class="brand-title">Clínica Médica</div>
+          <div class="brand-sub">Projeto 1–12 • Preparação 5º Período · Residência</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="top-nav" id="app-nav" aria-label="Navegação principal"></nav>
+
+    <div class="top-actions">
+      <div class="dropdown" id="tools-dropdown">
+        <button type="button" class="btn btn-ghost btn-sm" id="tools-toggle" aria-haspopup="menu" aria-controls="tools-menu" aria-expanded="false">Ferramentas ▾</button>
+        <div class="dropdown-menu" id="tools-menu" role="menu" hidden></div>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" title="Alternar tema claro/escuro" aria-label="Alternar tema">◐</button>
+    </div>
+  </header>
+
+  <div class="layout" id="app-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden aria-hidden="true"></div>
+    <aside class="sidebar" id="app-sidebar" aria-label="Menu de especialidades e semanas"></aside>
+    <main class="main-content" id="app-main" tabindex="-1">
+      <div class="panel muted" style="text-align:center;padding:32px">Carregando módulos de estudo...</div>
+    </main>
+  </div>
+
+  <!-- Lightbox para diagramas e figuras médicas -->
+  <div class="lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" id="lightbox-close-bg"></div>
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <strong id="lightbox-title"></strong>
+        <button type="button" class="icon-btn" id="lightbox-close" aria-label="Fechar">✕</button>
+      </div>
+      <img id="lightbox-img" src="" alt="" decoding="async" />
+      <p class="muted small-txt" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- CLOSED CORE ENGINE -->
+  <script src="assets/js/core/registry.js"></script>
+  <script src="assets/js/core/state.js"></script>
+  <script src="assets/js/core/quiz_engine.js"></script>
+  <script src="assets/js/core/engine.js"></script>
+
+  <!-- OPEN EXTENSION MANIFEST -->
+  <script src="data/manifest.js"></script>
+  <script>
+    (function loadRegisteredScripts() {
+      const files = window.ROADMAP_MANIFEST || [];
+      if (files.length === 0) {
+        window.StudyEngine.boot();
+        return;
+      }
+      let settled = 0;
+      function onSettled() {
+        settled++;
+        if (settled >= files.length) {
+          window.StudyEngine.boot();
+        }
+      }
+      files.forEach((src) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = false; // Baixa em paralelo, executa estritamente em ordem do manifesto
+        s.onload = onSettled;
+        s.onerror = () => {
+          console.warn("Optional module failed to load:", src);
+          onSettled();
+        };
+        document.body.appendChild(s);
+      });
+    })();
+
+    (function registerOfflineServiceWorker() {
+      if (!("serviceWorker" in navigator)) return;
+      var host = location.hostname;
+      var secureContext =
+        location.protocol === "https:" || host === "localhost" || host === "127.0.0.1";
+      if (!secureContext) return;
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function (_e) {});
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-labelledby="t-curso-ecg-módulo-ii--gên">
+  <title id="t-curso-ecg-módulo-ii--gên">Curso ECG Módulo II: Gênese das Ondas, Sistema Hexaxial e Sobrecargas</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="860" height="460" fill="#ffffff" rx="12" />
+  <text x="430" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">Curso ECG Módulo II: Gênese das Ondas, Sistema Hexaxial e Sobrecargas</text>
+  <rect x="24" y="48" width="412" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="230" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Anatomia Fisiológica das Ondas e Segmentos</text>
+  <path d="M 48 168 L 76 168 Q 92 142 108 168 L 138 168 L 148 182 L 164 88 L 178 196 L 190 168 L 244 168 Q 276 126 308 168 L 396 168" fill="none" stroke="#0f172a" stroke-width="2.6" />
+  <text x="92" y="138" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0369a1">Onda P</text>
+  <text x="164" y="80" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#dc2626">QRS</text>
+  <text x="276" y="122" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#059669">Onda T</text>
+  <text x="216" y="188" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10" fill="#475569">Seg. ST</text>
+  <rect x="40" y="206" width="380" height="194" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="50" y="227" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.08" font-weight="700" fill="#0f172a">Correlação Fisiológica &amp; Valores Normais (SBC 2022/2025)</text>
+  <text x="50" y="244" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.55" fill="#334155">• Onda P: despol. atrial (AD 1º → AE depois) · &lt; 120 ms e &lt; 2,5 mm; (+) DI/DII</text>
+  <text x="50" y="259" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="7.94" fill="#334155">• Intervalo PR (120–200 ms): reflete retardo fisiológico no Nó AV (enchimento vent.)</text>
+  <text x="50" y="274" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#334155">• Complexo QRS (&lt; 120 ms): Vetor 1 (septo esq→dir: r V1 / q V6),</text>
+  <text x="50" y="289" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.77" fill="#334155">  Vetor 2 (paredes livres → S V1 / R V5–V6), Vetor 3 (base póstero-superior)</text>
+  <text x="50" y="304" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.13" fill="#334155">• Progressão de R em V1–V6: R cresce de V1→V5 com zona de transição V3–V4</text>
+  <text x="50" y="319" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.03" fill="#334155">• QT corrigido (Bazett = QT / √RR): reflete despol.+repol.; normal ≤450♂ / ≤470♀ ms</text>
+  <rect x="450" y="48" width="386" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="643" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.28" font-weight="700" fill="#0f172a">Sistema Hexaxial de Bailey (Eixo) &amp; Sobrecargas</text>
+  <rect x="466" y="82" width="354" height="104" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="476" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0c4a6e">Determinação Rápida do Eixo Elétrico (SÂQRS)</text>
+  <text x="476" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.71" fill="#1e3a8a">• Eixo normal em adultos: -30° a +90° (apontando para baixo e esquerda)</text>
+  <text x="476" y="136" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.1" fill="#1e3a8a">• Regra de DI e aVF: DI (+) e aVF (+) → quadrante normal (0° a +90°)</text>
+  <text x="476" y="150" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.66" fill="#1e3a8a">• Se DI (+) e aVF (-): olhar DII → DII (+) = normal (-30° a 0°);</text>
+  <text x="476" y="164" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.14" fill="#1e3a8a">  se DII (-) → Desvio Esquerdo (&lt; -30°: pensar em BDAS / HVE)</text>
+  <text x="476" y="178" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.59" fill="#1e3a8a">• DI (-) e aVF (+) → Desvio Direito (&gt; +90°: pensar em HVD / TEP / BDPI)</text>
+  <rect x="466" y="196" width="354" height="96" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="476" y="217" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#92400e">Sobrecargas Atriais (Onda P)</text>
+  <text x="476" y="236" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="7.93" fill="#78350f">• SAD (Sobrecarga Atrial Direita): P apiculada &gt; 2,5 mm em DII (&#x27;P pulmonale&#x27;)</text>
+  <text x="476" y="251" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.23" fill="#78350f">• SAE: P alargada ≥ 120 ms c/ entalhe DII (&#x27;P mitrale&#x27;) + Morris V1</text>
+  <text x="476" y="266" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.52" fill="#78350f">  (porção negativa terminal de P em V1 ≥ 1 mm prof. × 1 mm larg.)</text>
+  <rect x="466" y="302" width="354" height="98" rx="8" fill="#ede9fe" stroke="#6366f1" stroke-width="1.4" />
+  <text x="476" y="323" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#3730a3">Hipertrofia Ventricular &amp; Padrão Strain</text>
+  <text x="476" y="342" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#312e81">• HVE: Sokolow-Lyon (S V1 + R V5/V6 ≥ 35 mm) ou Cornell</text>
+  <text x="476" y="357" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#312e81">  (R aVL + S V3 &gt; 28 mm H / &gt; 20 mm M)</text>
+  <text x="476" y="372" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.59" fill="#312e81">• Strain: infra de ST assimétrico + T invertida assimétrica em V5–V6/aVL</text>
+
+  <rect x="24" y="426" width="812" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="442" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155">Fontes: ECG Fácil — John Hampton 10ª ed. (2025) · Guyton &amp; Hall 15ª ed. (2025) · Diretriz SBC de Laudos ECG (2022/2025)</text>
+</svg>

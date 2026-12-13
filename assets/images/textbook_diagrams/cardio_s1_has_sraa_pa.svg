@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-labelledby="t-has--regulação-pressóric">
+  <title id="t-has--regulação-pressóric">HAS: Regulação Pressórica (PA = DC × RVP), SRAA e Técnica de Aferição</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="860" height="460" fill="#ffffff" rx="12" />
+  <text x="430" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">HAS: Regulação Pressórica (PA = DC × RVP), SRAA e Técnica de Aferição</text>
+  <rect x="24" y="48" width="420" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="234" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Fisiopatologia Hemodinâmica &amp; SRAA</text>
+  <rect x="40" y="82" width="184" height="86" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="50" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.1" font-weight="700" fill="#0c4a6e">1. Rim / Ap. Justaglomerular</text>
+  <text x="50" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.12" fill="#1e3a8a">↓ Perfusão renal / ↑ Simpático</text>
+  <text x="50" y="138" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#1e3a8a">Secreção de Renina</text>
+  <text x="50" y="154" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#1e3a8a">Angiotensinogênio → Ang I</text>
+  <rect x="244" y="82" width="184" height="86" rx="8" fill="#ede9fe" stroke="#6366f1" stroke-width="1.4" />
+  <text x="254" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.47" font-weight="700" fill="#3730a3">2. Pulmão / Endotélio (ECA)</text>
+  <text x="254" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#312e81">Converte Ang I → Ang II</text>
+  <text x="254" y="138" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.49" fill="#312e81">Alvo: iECA (captopril/enalapril)</text>
+  <text x="254" y="154" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.12" fill="#312e81">ou BRA (bloqueia receptor AT1)</text>
+  <line x1="224" y1="125" x2="244" y2="125" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+  <line x1="336" y1="168" x2="336" y2="188" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+  <line x1="132" y1="168" x2="132" y2="188" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+  <rect x="40" y="188" width="184" height="92" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="50" y="209" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#92400e">Retenção Na⁺ e H₂O</text>
+  <text x="50" y="228" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.47" fill="#78350f">Aldosterona no túbulo coletor</text>
+  <text x="50" y="244" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#78350f">↑ Volemia e Retorno Venoso</text>
+  <text x="50" y="260" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#78350f">↑ Débito Cardíaco (DC)</text>
+  <rect x="244" y="188" width="184" height="92" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="254" y="209" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.31" font-weight="700" fill="#991b1b">Vasoconstrição Arteriolar</text>
+  <text x="254" y="228" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.47" fill="#7f1d1d">Contração de arteríolas (AT1)</text>
+  <text x="254" y="244" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.12" fill="#7f1d1d">Remodelamento vascular crônico</text>
+  <text x="254" y="260" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.12" fill="#7f1d1d">↑ Resistência Vasc. Periférica</text>
+  <line x1="180" y1="280" x2="200" y2="304" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+  <line x1="288" y1="280" x2="268" y2="304" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+  <rect x="44" y="306" width="380" height="92" rx="24" fill="#dcfce7" stroke="#059669" stroke-width="1.8" />
+  <text x="234" y="326" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.53" font-weight="700" fill="#064e3b">PA = DC × RVP · Meta DBHA SBC 2025: &lt; 130/80 mmHg</text>
+  <text x="234" y="344" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.55" fill="#065f46">Pré-HAS: 120–139 / 80–89 · HAS: ≥ 140/90 mmHg · Terapia dupla inicial</text>
+  <rect x="458" y="48" width="378" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="647" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Semiologia da PA &amp; Conduta Clínica</text>
+  <rect x="474" y="82" width="346" height="98" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="484" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">7 Passos Técnicos (Porto &amp; Porto)</text>
+  <text x="484" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#334155">• Repouso 5 min · bexiga vazia · sem café/fumo 30 min</text>
+  <text x="484" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#334155">• Costas e braço apoiados no nível do coração</text>
+  <text x="484" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#334155">• Manguito: largura = 40% e compr. ≥ 80% da circ.</text>
+  <text x="484" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#334155">• Palpar pulso radial antes para estimar PAS (Osler)</text>
+  <rect x="474" y="190" width="346" height="102" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="484" y="211" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">Estágios e Exames (DBHA SBC 2025)</text>
+  <text x="484" y="230" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#1e3a8a">• Normal &lt; 120/80 · Pré-HAS 120–139 / 80–89 mmHg</text>
+  <text x="484" y="245" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#1e3a8a">• Estágio 1: 140–159/90–99 · E2: 160–179 · E3: ≥180</text>
+  <text x="484" y="260" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#1e3a8a">• MAPA 24h HAS ≥ 130/80 · Vigília / MRPA ≥ 130/80</text>
+  <text x="484" y="275" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#1e3a8a">• Rotina LOA: ECG, Cr/TFGe, RAC, K⁺, glicemia, lípides</text>
+  <rect x="474" y="302" width="346" height="98" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="484" y="323" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#92400e">Associações e Regra de Ouro</text>
+  <text x="484" y="342" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.41" fill="#78350f">• Preferencial: iECA ou BRA + BCC (anlodipino) / tiazídico</text>
+  <text x="484" y="357" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#78350f">• Nunca associar iECA + BRA (risco renal/hiperK⁺)</text>
+  <text x="484" y="372" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.9" fill="#78350f">• Resistente (≥ 3 classes c/ tiazídico): 4º = Espironolactona</text>
+  <text x="484" y="387" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.59" fill="#78350f">• Pseudocrise/Osler: artéria enrijecida palpável no idoso</text>
+
+  <rect x="24" y="426" width="812" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="442" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155">Fontes: Braunwald 13ª ed. (2025/2026) · Guyton &amp; Hall 15ª ed. (2025) · Porto &amp; Porto 9ª ed. (2025) · Diretrizes SBC (2025)</text>
+</svg>

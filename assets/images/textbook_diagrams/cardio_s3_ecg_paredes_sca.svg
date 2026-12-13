@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-labelledby="t-doença-coronariana---ecg">
+  <title id="t-doença-coronariana---ecg">Doença Coronariana &amp; ECG: Topografia das Paredes e Fluxo na SCA</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="860" height="460" fill="#ffffff" rx="12" />
+  <text x="430" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">Doença Coronariana &amp; ECG: Topografia das Paredes e Fluxo na SCA</text>
+  <rect x="24" y="48" width="430" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="239" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Topografia ECG (12 Derivações) × Artéria Culpada</text>
+  <rect x="40" y="82" width="192" height="92" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="50" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#991b1b">Parede Septal / Anterior</text>
+  <text x="50" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.65" fill="#7f1d1d">V1–V2 (Septal) · V3–V4 (Anterior)</text>
+  <text x="50" y="136" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#7f1d1d">V1–V6 (Anterior Extensa)</text>
+  <text x="50" y="150" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.37" fill="#7f1d1d">Artéria: Descendente Anterior (DA)</text>
+  <text x="50" y="164" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#7f1d1d">Maior risco de choque e IC</text>
+  <rect x="246" y="82" width="192" height="92" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="256" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0c4a6e">Parede Lateral</text>
+  <text x="256" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#1e3a8a">DI, aVL (Lateral Alta)</text>
+  <text x="256" y="136" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#1e3a8a">V5, V6 (Lateral Baixa)</text>
+  <text x="256" y="150" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.65" fill="#1e3a8a">Artéria: Circunflexa (CX) / Diag.</text>
+  <text x="256" y="164" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#1e3a8a">Atenção ao espelho em DIII</text>
+  <rect x="40" y="186" width="192" height="98" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="50" y="207" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#92400e">Parede Inferior</text>
+  <text x="50" y="226" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#78350f">DII, DIII, aVF (Supra ST)</text>
+  <text x="50" y="241" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.95" fill="#78350f">Artéria: Coronária Direita (80%)</text>
+  <text x="50" y="256" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.27" fill="#78350f">Se supra DIII &gt; DII → sugere CD</text>
+  <text x="50" y="271" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.65" fill="#78350f">OBRIGATÓRIO fazer V3R, V4R, V7–V9</text>
+  <rect x="246" y="186" width="192" height="98" rx="8" fill="#ede9fe" stroke="#6366f1" stroke-width="1.4" />
+  <text x="256" y="207" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.89" font-weight="700" fill="#3730a3">Ventrículo Direito &amp; Posterior</text>
+  <text x="256" y="226" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#312e81">VD: supra em V3R, V4R e V1</text>
+  <text x="256" y="241" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.1" fill="#312e81">NÃO dar Nitratos/Morfina no IAM VD!</text>
+  <text x="256" y="256" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.62" fill="#312e81">Tratar com volume + reperfusão</text>
+  <text x="256" y="271" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.85" fill="#312e81">Posterior: infra V1–V3 / supra V7–V9</text>
+  <rect x="40" y="296" width="398" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="50" y="317" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">Critérios de Supra de ST Isquêmico (SBC / Hampton)</text>
+  <text x="50" y="336" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#334155">• Novo supra no ponto J em ≥ 2 derivações contíguas:</text>
+  <text x="50" y="351" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#334155">  V2–V3: ≥ 2,0 mm (H ≥ 40a), ≥ 2,5 mm (H &lt; 40a), ≥ 1,5 mm (M)</text>
+  <text x="50" y="366" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#334155">  Demais derivações: ≥ 1,0 mm · V3R/V4R e V7–V9: ≥ 0,5 mm</text>
+  <text x="50" y="381" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#334155">• Porta-ECG ≤ 10 min · Critérios de Sgarbossa no BRE</text>
+  <rect x="468" y="48" width="368" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="652" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Espectro da SCA &amp; Conduta Imediata</text>
+  <rect x="486" y="82" width="332" height="54" rx="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <text x="652" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#92400e">Dor Torácica → ECG em ≤ 10 min + Troponina hs</text>
+  <text x="652" y="120" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.15" fill="#78350f">MONABCH adaptado (O₂ só se SatO₂ &lt; 90% · Morfina só se dor refratária)</text>
+  <line x1="568" y1="136" x2="568" y2="158" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+  <line x1="734" y1="136" x2="734" y2="158" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+  <rect x="484" y="158" width="162" height="140" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="494" y="179" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#991b1b">IAMCSST</text>
+  <text x="494" y="196" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#7f1d1d">Oclusão transmural</text>
+  <text x="494" y="211" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#7f1d1d">Reperfusão IMEDIATA:</text>
+  <text x="494" y="226" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.11" fill="#7f1d1d">• ICP 1ª porta-balão ≤ 90&#x27;</text>
+  <text x="494" y="241" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#7f1d1d">• Ou Fibrinólise ≤ 30&#x27;</text>
+  <text x="494" y="256" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.11" fill="#7f1d1d">  (Tenecteplase/Alteplase)</text>
+  <text x="494" y="271" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#7f1d1d">  se transf. &gt; 120 min</text>
+  <text x="494" y="286" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#7f1d1d">• AAS + P2Y12 + Heparina</text>
+  <rect x="658" y="158" width="162" height="140" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="668" y="179" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.13" font-weight="700" fill="#0c4a6e">SCASSST (IAMSSST / AI)</text>
+  <text x="668" y="196" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">• IAMSSST: ↑ Troponina</text>
+  <text x="668" y="211" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">• AI: Troponina normal</text>
+  <text x="668" y="226" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">• Estratificar risco</text>
+  <text x="668" y="241" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">  (TIMI / GRACE)</text>
+  <text x="668" y="256" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">• Alto risco: CATE &lt; 24h</text>
+  <text x="668" y="271" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">• Muito alto risco: &lt; 2h</text>
+  <text x="668" y="286" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">• DAPT + Anticoagulação</text>
+  <rect x="484" y="310" width="336" height="90" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.4" />
+  <text x="494" y="331" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#064e3b">Prevenção Secundária Pós-SCA / SCC</text>
+  <text x="494" y="350" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.45" fill="#065f46">• Estatina de alta potência (LDL &lt; 50 mg/dL na SBC 2025)</text>
+  <text x="494" y="364" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#065f46">• AAS contínuo + P2Y12 (12 meses padrão após SCA)</text>
+  <text x="494" y="378" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#065f46">• Betabloqueador (especialmente se FEVE reduzida)</text>
+  <text x="494" y="392" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#065f46">• iECA/BRA + controle rigoroso de PA, DM2 e tabagismo</text>
+
+  <rect x="24" y="426" width="812" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="442" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.19" font-weight="600" fill="#334155">Fontes: ECG Fácil — John Hampton 10ª ed. (2025) · Braunwald 13ª ed. (2025/2026) · Harrison 22ª ed. (2025) · Diretrizes SBC (2022/2025)</text>
+</svg>

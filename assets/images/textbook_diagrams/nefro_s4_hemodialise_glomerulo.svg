@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-labelledby="t-hemodiálise--princípios">
+  <title id="t-hemodiálise--princípios">Hemodiálise (Princípios e Complicações) &amp; Síndromes Glomerulares</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="860" height="460" fill="#ffffff" rx="12" />
+  <text x="430" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">Hemodiálise (Princípios e Complicações) &amp; Síndromes Glomerulares</text>
+  <rect x="24" y="48" width="412" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="230" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.38" font-weight="700" fill="#0f172a">Terapia Renal Substitutiva: Hemodiálise na Prática</text>
+  <rect x="40" y="82" width="380" height="96" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="50" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0c4a6e">Princípios Físico-Químicos do Dialisador</text>
+  <text x="50" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.58" fill="#1e3a8a">• Difusão: transporte por gradiente de concentração (ureia, K⁺)</text>
+  <text x="50" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.66" fill="#1e3a8a">• Ultrafiltração (UF): gradiente de pressão hidrostática (remove H₂O)</text>
+  <text x="50" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">• Fluxo em CONTRACORRENTE (sangue ↔ dialisato) mantém eficácia</text>
+  <text x="50" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">• Meta de adequação: Kt/V ≥ 1,2 por sessão (3×/sem · ~4h)</text>
+  <rect x="40" y="188" width="380" height="100" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.4" />
+  <text x="50" y="209" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#064e3b">Acesso Vascular &amp; Acompanhamento Ambulatorial</text>
+  <text x="50" y="228" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.95" fill="#065f46">• 1ª escolha: Fístula Arteriovenosa (FAV) — menor infecção/trombose</text>
+  <text x="50" y="243" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.39" fill="#065f46">  (preservar veias do membro não dominante; aguardar maturação 4–8 sem)</text>
+  <text x="50" y="258" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.52" fill="#065f46">• Cateter Duplo Lúmen (CDL): ponte urgente (maior risco de bacteremia)</text>
+  <text x="50" y="273" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.8" fill="#065f46">• Avaliar peso seco, TJP, edema e frêmito/sopro da FAV à beira-leito</text>
+  <rect x="40" y="298" width="380" height="102" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="50" y="319" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#991b1b">Complicações Intradialíticas Mais Frequentes</text>
+  <text x="50" y="338" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.55" fill="#7f1d1d">• Hipotensão intradialítica (#1): excesso de UF rápida → reduzir UF / Trendel.</text>
+  <text x="50" y="353" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.01" fill="#7f1d1d">• Síndrome do Desequilíbrio: edema cerebral (1ª sessão / ureia muito alta)</text>
+  <text x="50" y="368" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.66" fill="#7f1d1d">• Cãibras, reação ao dialisador, embolia gasosa e infecção de cateter</text>
+  <rect x="450" y="48" width="386" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="643" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">Barreira Glomerular: Síndrome Nefrítica vs Nefrótica</text>
+  <rect x="466" y="82" width="354" height="134" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="476" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.66" font-weight="700" fill="#92400e">Síndrome Nefrítica (Inflamação Endotelial / Mesangial)</text>
+  <text x="476" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.23" fill="#78350f">• Clínica: Hematúria dismórfica (acantócitos) + cilindros hemáticos</text>
+  <text x="476" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.14" fill="#78350f">  + Hipertensão + Edema + Oligúria + Proteinúria subnefrótica</text>
+  <text x="476" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.14" fill="#78350f">• GNPE (consome C3, anti-DNase B/ASLO; biópsia só se atípica)</text>
+  <text x="476" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#78350f">• Nefropatia por IgA (sinfaringítica, complemento NORMAL)</text>
+  <text x="476" y="182" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.14" fill="#78350f">• GNRP: crescentes → Pulso Metilprednisolona + Ciclofosfamida</text>
+  <rect x="466" y="226" width="354" height="174" rx="8" fill="#ede9fe" stroke="#6366f1" stroke-width="1.4" />
+  <text x="476" y="247" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#3730a3">Síndrome Nefrótica (Lesão Podocitária / MBG)</text>
+  <text x="476" y="264" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.1" fill="#312e81">• Tétrade: Proteinúria ≥ 3,5 g/24h (ou ≥ 50 mg/kg) + Hipoalbuminemia</text>
+  <text x="476" y="279" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.48" fill="#312e81">  (&lt; 3,0) + Edema generalizado + Hiperlipidemia / Lipidúria</text>
+  <text x="476" y="294" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.84" fill="#312e81">• Complicações: Trombose (veia renal — ↓ antitrombina III), PBE/infec.</text>
+  <text x="476" y="309" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#312e81">• Criança: Lesões Mínimas (#1 · corticoide sensível)</text>
+  <text x="476" y="324" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.98" fill="#312e81">• Adulto: GESF (#1 geral) · Membranosa (#1 idoso · anti-PLA2R)</text>
+  <text x="476" y="339" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.23" fill="#312e81">• Suporte: iECA/BRA + estatina + diurético + avaliar anticoagulação</text>
+
+  <rect x="24" y="426" width="812" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="442" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155">Fontes: Riella 7ª ed. (2024) · Brenner &amp; Rector 12ª ed. (2026) · Cecil 27ª ed. (2023) · Porto &amp; Porto 9ª ed. (2025) · KDIGO &amp; SBN</text>
+</svg>

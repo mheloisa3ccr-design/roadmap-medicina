@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-labelledby="t-curso-ecg-módulo-i--pote">
+  <title id="t-curso-ecg-módulo-i--pote">Curso ECG Módulo I: Potencial de Ação Cardíaco, Teoria do Dipolo e Derivações</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="860" height="460" fill="#ffffff" rx="12" />
+  <text x="430" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">Curso ECG Módulo I: Potencial de Ação Cardíaco, Teoria do Dipolo e Derivações</text>
+  <rect x="24" y="48" width="412" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="230" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.12" font-weight="700" fill="#0f172a">Potencial de Ação Rápido (Miócito) vs Lento (Nó SA)</text>
+  <line x1="60" y1="214" x2="412" y2="214" stroke="#64748b" stroke-width="1.3" />
+  <line x1="60" y1="84" x2="60" y2="232" stroke="#64748b" stroke-width="1.3" />
+  <path d="M 62 204 L 96 204 L 104 102 L 116 116 L 194 122 Q 222 156 236 204 L 386 204" fill="none" stroke="#0284c7" stroke-width="3" />
+  <path d="M 88 186 Q 134 170 154 128 Q 186 154 214 186 Q 258 170 278 128 Q 312 154 342 186" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="5 3" />
+  <text x="104" y="94" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#0369a1">0 (INa)</text>
+  <text x="155" y="114" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#0369a1">2 Platô (ICaL/IK)</text>
+  <text x="236" y="170" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#0369a1">3 Repol. (IKr)</text>
+  <text x="304" y="118" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#b45309">Nó SA (If + ICaL)</text>
+  <rect x="40" y="240" width="380" height="160" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="50" y="261" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">Correntes Iônicas e Período Refratário</text>
+  <text x="50" y="278" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#334155">• Fase 4 (-90 mV): bomba Na⁺/K⁺ e canal IK1 mantêm repouso</text>
+  <text x="50" y="293" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#334155">• Fase 0 (INa rápido): entrada súbita de Na⁺ → origina o QRS</text>
+  <text x="50" y="308" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#334155">• Fase 2 (Platô): equilíbrio Ca²⁺ entrando (ICaL) × K⁺ saindo</text>
+  <text x="50" y="323" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#334155">• Fase 3 (IKr/IKs): efluxo de K⁺ repolariza → origina a onda T</text>
+  <text x="50" y="338" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.26" fill="#334155">• Nó SA (-60 mV): canal Funny (If) gera despolarização diastólica</text>
+  <text x="50" y="353" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.39" fill="#334155">• PRA (até ~-50 mV) impede tetania; PRR permite reentrada se extra-est.</text>
+  <rect x="450" y="48" width="386" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="643" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Teoria do Dipolo, Triângulo de Einthoven e Papel</text>
+  <rect x="466" y="82" width="354" height="102" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="476" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0c4a6e">Regra Fundamental do Vetor / Dipolo Elétrico</text>
+  <text x="476" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.52" fill="#1e3a8a">• Despolarização indo AO ENCONTRO do polo (+) → deflexão POSITIVA</text>
+  <text x="476" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.14" fill="#1e3a8a">• Despolarização se AFASTANDO do polo (+) → deflexão NEGATIVA</text>
+  <text x="476" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.82" fill="#1e3a8a">• Vetor PERPENDICULAR ao eixo da derivação → padrão isodifásico</text>
+  <text x="476" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.36" fill="#1e3a8a">• Gradiente transmural: endocárdio despol. 1º, epicárdio repol. 1º → T (+)</text>
+  <rect x="466" y="194" width="354" height="102" rx="8" fill="#ede9fe" stroke="#6366f1" stroke-width="1.4" />
+  <text x="476" y="215" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#3730a3">As 12 Derivações: Plano Frontal × Horizontal</text>
+  <text x="476" y="234" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.47" fill="#312e81">• Bipolares (Einthoven): DI (BD→BE), DII (BD→PE), DIII (BE→PE) | II=I+III</text>
+  <text x="476" y="249" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.98" fill="#312e81">• Aumentadas (Goldberger): aVR (-150°), aVL (-30°), aVF (+90°)</text>
+  <text x="476" y="264" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.36" fill="#312e81">• Precordiais (Wilson): V1–V2 (septo/VD), V3–V4 (ant.), V5–V6 (lat. baixa)</text>
+  <text x="476" y="279" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.71" fill="#312e81">• Calibração padrão: 25 mm/s (1 mm = 0,04 s) e 10 mm/mV (1 mm = 0,1 mV)</text>
+  <rect x="466" y="306" width="354" height="94" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.4" />
+  <text x="476" y="327" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#064e3b">Cálculo de Frequência Cardíaca (Papel 25 mm/s)</text>
+  <text x="476" y="346" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.14" fill="#065f46">• Ritmo regular: 1500 / nº de quadradinhos (mm) entre ondas R</text>
+  <text x="476" y="361" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.96" fill="#065f46">  ou sequência prática dos quadradões: 300 - 150 - 100 - 75 - 60 - 50</text>
+  <text x="476" y="376" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.52" fill="#065f46">• Ritmo irregular: contar complexos em 6 seg (30 quadradões) × 10</text>
+
+  <rect x="24" y="426" width="812" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="442" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155">Fontes: Guyton &amp; Hall 15ª ed. (2025) · Braunwald 13ª ed. (2025/2026) · ECG Fácil — John Hampton 10ª ed. (2025)</text>
+</svg>

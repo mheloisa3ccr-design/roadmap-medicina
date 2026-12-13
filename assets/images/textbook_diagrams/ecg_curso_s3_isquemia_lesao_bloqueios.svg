@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-labelledby="t-curso-ecg-módulo-iii--is">
+  <title id="t-curso-ecg-módulo-iii--is">Curso ECG Módulo III: Isquemia, Corrente de Lesão, Bloqueios de Ramo e BAVs</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="860" height="460" fill="#ffffff" rx="12" />
+  <text x="430" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">Curso ECG Módulo III: Isquemia, Corrente de Lesão, Bloqueios de Ramo e BAVs</text>
+  <rect x="24" y="48" width="404" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="226" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Biofísica da Isquemia, Lesão e Necrose (IAM)</text>
+  <rect x="40" y="82" width="372" height="102" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="50" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0c4a6e">1. Isquemia (Onda T) — Abertura dos Canais K-ATP</text>
+  <text x="50" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.93" fill="#1e3a8a">• Subendocárdica (fase inicial): retarda/alonga potencial no endocárdio →</text>
+  <text x="50" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#1e3a8a">  Onda T apiculada e simétrica (&#x27;T hiperaguda&#x27;)</text>
+  <text x="50" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.19" fill="#1e3a8a">• Subepicárdica / Transmural: inverte sentido da repolarização →</text>
+  <text x="50" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.4" fill="#1e3a8a">  Onda T invertida SIMÉTRICA (diferente do strain assimétrico)</text>
+  <rect x="40" y="194" width="372" height="108" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="50" y="215" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.29" font-weight="700" fill="#991b1b">2. Corrente de Lesão (Segmento ST) — Diastólica &amp; Sistólica</text>
+  <text x="50" y="234" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.45" fill="#7f1d1d">• Célula lesada despolariza parcialmente (-60 mV) → fluxo na diástole</text>
+  <text x="50" y="249" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.73" fill="#7f1d1d">  (deprime linha de base) e na sístole (rep. precoce) → SUPRA de ST</text>
+  <text x="50" y="264" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.59" fill="#7f1d1d">• Supra transmural aponta para o eletrodo sobre o infarto; eletrodos</text>
+  <text x="50" y="279" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.05" fill="#7f1d1d">  opostos registram INFRA recíproco (&#x27;imagem em espelho&#x27;, ex.: DIII/aVL)</text>
+  <rect x="40" y="312" width="372" height="88" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="50" y="333" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.45" font-weight="700" fill="#92400e">3. Necrose (&#x27;Janela Elétrica&#x27;) &amp; Evolução Cronológica</text>
+  <text x="50" y="352" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.05" fill="#78350f">• Tecido necrótico eletricamente inerte deixa captar vetor oposto → Onda Q patol.</text>
+  <text x="50" y="367" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.73" fill="#78350f">• Cronologia: T hiperaguda (min) → Supra ST (h) → Q + T inv. (dias)</text>
+  <rect x="442" y="48" width="394" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="639" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.51" font-weight="700" fill="#0f172a">Distúrbios da Condução: Ramos &amp; Nó Atrioventricular</text>
+  <rect x="458" y="82" width="362" height="114" rx="8" fill="#ede9fe" stroke="#6366f1" stroke-width="1.4" />
+  <text x="468" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#3730a3">Bloqueios de Ramo (QRS ≥ 120 ms — Assincronia)</text>
+  <text x="468" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.74" fill="#312e81">• BRD: atraso no VD → padrão rSR&#x27; (&#x27;orelha de coelho&#x27;) em V1–V2 +</text>
+  <text x="468" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.22" fill="#312e81">  onda S empastada em DI/V5–V6 (c/ T inv. secundária em V1–V2)</text>
+  <text x="468" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.74" fill="#312e81">• BRE: septo ativa da dir.→esq. → R monofásica larga entalhada em</text>
+  <text x="468" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.18" fill="#312e81">  DI/aVL/V5–V6 (sem q septais!) + rS/QS em V1 (usar Sgarbossa no IAM)</text>
+  <rect x="458" y="206" width="362" height="82" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="468" y="227" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Hemibloqueios (QRS &lt; 120 ms — Desvio de Eixo)</text>
+  <text x="468" y="246" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.33" fill="#334155">• BDAS: desvio acentuado para esquerda (&lt; -45°) com qR em DI/aVL e rS II/III</text>
+  <text x="468" y="261" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.8" fill="#334155">• BDPI: desvio para direita (&gt; +90°) com rS em DI/aVL e qR em II/III/aVF</text>
+  <rect x="458" y="298" width="362" height="102" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="468" y="319" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.92" font-weight="700" fill="#991b1b">Bloqueios Atrioventriculares (Nodal vs Infra-Hissiano)</text>
+  <text x="468" y="338" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.05" fill="#7f1d1d">• 1º Grau: PR fixo &gt; 200 ms (todo P conduz) — geralmente nodal benigno</text>
+  <text x="468" y="353" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.68" fill="#7f1d1d">• 2º Grau Mobitz I (Wenckebach): alargamento progressivo do PR até falhar</text>
+  <text x="468" y="368" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.92" fill="#7f1d1d">• 2º Grau Mobitz II: PR fixo + bloqueio súbito (infra-His → marcapasso)</text>
+  <text x="468" y="383" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.05" fill="#7f1d1d">• 3º Grau (BAVT): dissociação AV completa (onda P sem relação com QRS)</text>
+
+  <rect x="24" y="426" width="812" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="442" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155">Fontes: Braunwald 13ª ed. (2025/2026) · ECG Fácil — John Hampton 10ª ed. (2025) · Tratado SOCESP 4ª ed. · Diretrizes SBC</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-labelledby="t-insuficiência-cardíaca">
+  <title id="t-insuficiência-cardíaca">Insuficiência Cardíaca: Perfis de Stevenson, Fenótipos e 4 Pilares Terapêuticos</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="860" height="460" fill="#ffffff" rx="12" />
+  <text x="430" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">Insuficiência Cardíaca: Perfis de Stevenson, Fenótipos e 4 Pilares Terapêuticos</text>
+  <rect x="24" y="48" width="398" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="223" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Perfis Clínico-Hemodinâmicos (IC Descompensada)</text>
+  <rect x="40" y="82" width="178" height="118" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.4" />
+  <text x="50" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#064e3b">A · Quente e Seco</text>
+  <text x="50" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#065f46">Sem congestão</text>
+  <text x="50" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#065f46">Sem hipoperfusão</text>
+  <text x="50" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#065f46">• Paciente compensado</text>
+  <text x="50" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#065f46">• Manter / otimizar os</text>
+  <text x="50" y="182" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#065f46">  4 pilares ambulatoriais</text>
+  <rect x="228" y="82" width="178" height="118" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="238" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.79" font-weight="700" fill="#0c4a6e">B · Quente e Úmido (Mais comum)</text>
+  <text x="238" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#1e3a8a">Congestão + Boa perfusão</text>
+  <text x="238" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.45" fill="#1e3a8a">(estertores, B3, TJP, edema)</text>
+  <text x="238" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#1e3a8a">• Furosemida EV</text>
+  <text x="238" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#1e3a8a">• Vasodilatador se PA alta</text>
+  <text x="238" y="182" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.75" fill="#1e3a8a">  (Nitroglicerina/Nitropruss.)</text>
+  <rect x="40" y="212" width="178" height="118" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="50" y="233" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#92400e">L · Frio e Seco</text>
+  <text x="50" y="252" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#78350f">Hipoperfusão sem congestão</text>
+  <text x="50" y="267" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#78350f">(PA baixa, extrem. frias)</text>
+  <text x="50" y="282" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#78350f">• Prova volêmica cautelosa</text>
+  <text x="50" y="297" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#78350f">• Avaliar inotrópico se</text>
+  <text x="50" y="312" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#78350f">  refratário ao volume</text>
+  <rect x="228" y="212" width="178" height="118" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="238" y="233" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.08" font-weight="700" fill="#991b1b">C · Frio e Úmido (Pior progn.)</text>
+  <text x="238" y="252" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#7f1d1d">Congestão + Hipoperfusão</text>
+  <text x="238" y="267" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#7f1d1d">(choque cardiogênico)</text>
+  <text x="238" y="282" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#7f1d1d">• Inotrópico (Dobutamina)</text>
+  <text x="238" y="297" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#7f1d1d">• Vasopressor se hipotensão</text>
+  <text x="238" y="312" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.8" fill="#7f1d1d">• Diurético após perfundir</text>
+  <rect x="40" y="342" width="366" height="56" rx="24" fill="#ede9fe" stroke="#6366f1" stroke-width="1.8" />
+  <text x="223" y="362" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.21" font-weight="700" fill="#3730a3">Critérios Diagnósticos: Clínica + BNP/NT-proBNP + Ecocardiograma</text>
+  <text x="223" y="380" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#312e81">ICFEr ≤ 40% · ICFElr 41–49% · ICFEp ≥ 50% (H₂FPEF)</text>
+  <rect x="436" y="48" width="400" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="636" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.01" font-weight="700" fill="#0f172a">Terapia Modificadora de Mortalidade (ICFEr — SBC 2026)</text>
+  <rect x="452" y="82" width="180" height="96" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="462" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0c4a6e">1. ARNI (ou iECA / BRA)</text>
+  <text x="462" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">Sacubitril-valsartana é 1ª</text>
+  <text x="462" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.58" fill="#1e3a8a">linha preferencial (ou iECA)</text>
+  <text x="462" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">Aguardar 36h de washout</text>
+  <text x="462" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">iECA ↔ ARNI (angioedema)</text>
+  <rect x="640" y="82" width="180" height="96" rx="8" fill="#ede9fe" stroke="#6366f1" stroke-width="1.4" />
+  <text x="650" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#3730a3">2. Betabloqueador (BB)</text>
+  <text x="650" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.22" fill="#312e81">Apenas 3 reduzem mortalidade:</text>
+  <text x="650" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#312e81">Carvedilol, Bisoprolol,</text>
+  <text x="650" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#312e81">Succinato de Metoprolol</text>
+  <text x="650" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#312e81">Iniciar estável/euvolêmico</text>
+  <rect x="452" y="190" width="180" height="96" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="462" y="211" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.85" font-weight="700" fill="#92400e">3. Antag. Mineralocorticoide</text>
+  <text x="462" y="230" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.58" fill="#78350f">Espironolactona / Eplerenona</text>
+  <text x="462" y="245" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.58" fill="#78350f">Reduz morte súbita e fibrose</text>
+  <text x="462" y="260" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#78350f">Monitorar K⁺ (&lt; 5,0) e</text>
+  <text x="462" y="275" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#78350f">função renal (TFGe ≥ 30)</text>
+  <rect x="640" y="190" width="180" height="96" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.4" />
+  <text x="650" y="211" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#064e3b">4. Inibidor de SGLT2</text>
+  <text x="650" y="230" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.56" fill="#065f46">Dapagliflozina / Empagliflozina</text>
+  <text x="650" y="245" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#065f46">Benefício em TODAS as FEVEs</text>
+  <text x="650" y="260" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#065f46">(ICFEr, ICFElr e ICFEp)!</text>
+  <text x="650" y="275" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#065f46">Independe de diabetes</text>
+  <rect x="452" y="298" width="368" height="102" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="462" y="319" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Integração HAS ↔ IC e Segunda Linha</text>
+  <text x="462" y="338" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#334155">• Bloqueadores de canal de cálcio (verapamil/diltiazem) são</text>
+  <text x="462" y="353" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.07" fill="#334155">  CONTRAINDICADOS na ICFEr; anlodipino pode tratar HAS residual.</text>
+  <text x="462" y="368" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.83" fill="#334155">• Hidralazina + Dinitrato de isossorbida: alternativa na DRC/intolerância</text>
+  <text x="462" y="383" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.21" fill="#334155">  a iECA/BRA/ARNI ou classe III–IV em pacientes autodeclarados negros.</text>
+
+  <rect x="24" y="426" width="812" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="442" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155">Fontes: Braunwald 13ª ed. (2025/2026) · Tratado SOCESP 4ª ed. · Diretrizes Brasileiras de IC — SBC (2026)</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 468" width="860" height="468" role="img" aria-labelledby="dm2-title">
+  <title id="dm2-title">Fisiopatologia do DM2, Alvos Terapêuticos e Critérios SBD 2026</title>
+  <rect width="860" height="468" fill="#ffffff" rx="12" />
+  <text x="430" y="34" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f172a">DM2: Eixo Fisiopatológico, Alvos Terapêuticos e Critérios SBD 2026</text>
+
+  <!-- Left column: Pathophysiology & Drug Targets -->
+  <rect x="28" y="56" width="490" height="356" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="273" y="82" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0369a1">Alvos Terapêuticos Cardiorrenal-Metabólicos</text>
+
+  <!-- Box 1: Liver + Muscle -->
+  <rect x="48" y="102" width="210" height="84" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+  <text x="153" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0c4a6e">Fígado e Músculo</text>
+  <text x="153" y="143" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">Resistência à insulina</text>
+  <text x="153" y="160" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">↑ Gliconeogênese hepática</text>
+  <text x="153" y="177" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0369a1">Alvo: Metformina · Glitazonas</text>
+
+  <!-- Box 2: Pancreas & Brain -->
+  <rect x="288" y="102" width="210" height="84" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.5" />
+  <text x="393" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#064e3b">Pâncreas, Intestino e SNC</text>
+  <text x="393" y="143" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">↓ Efeito incretínico (GLP-1)</text>
+  <text x="393" y="160" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">Apoptose de células β · ↑ Glucagon</text>
+  <text x="393" y="177" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#047857">Alvo: AR GLP-1 · Tirzepatida</text>
+
+  <!-- Central Node: Hyperglycemia -->
+  <rect x="138" y="218" width="270" height="58" rx="28" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="273" y="243" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#92400e">Hiperglicemia Crônica</text>
+  <text x="273" y="262" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#78350f">Risco microvascular + macrovascular</text>
+
+  <!-- Arrows -->
+  <line x1="153" y1="186" x2="215" y2="216" stroke="#64748b" stroke-width="2" />
+  <line x1="393" y1="186" x2="331" y2="216" stroke="#64748b" stroke-width="2" />
+  <line x1="273" y1="276" x2="273" y2="306" stroke="#64748b" stroke-width="2" />
+
+  <!-- Box 3: Kidney + Heart -->
+  <rect x="88" y="308" width="370" height="86" rx="8" fill="#ede9fe" stroke="#6366f1" stroke-width="1.5" />
+  <text x="273" y="330" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#3730a3">Rim (Túbulo Proximal) e Coração</text>
+  <text x="273" y="350" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">Reabsorção aumentada via SGLT2 → hiperfiltração glomerular</text>
+  <text x="273" y="368" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">Proteção prioritária na IC e DRC com TFGe ≥ 20 mL/min</text>
+  <text x="273" y="385" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#4338ca">Alvo: Inibidores de SGLT2 (empagliflozina / dapagliflozina)</text>
+
+  <!-- Right column: SBD 2026 Criteria -->
+  <rect x="536" y="56" width="296" height="356" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="684" y="82" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Critérios Diagnósticos (SBD 2026)</text>
+  <text x="684" y="102" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">Rastreamento universal a partir dos 35 anos</text>
+
+  <rect x="554" y="118" width="260" height="58" rx="7" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="568" y="139" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Glicemia de Jejum</text>
+  <text x="568" y="158" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">Pré-DM: 100–125 · DM: ≥ 126 mg/dL</text>
+
+  <rect x="554" y="186" width="260" height="58" rx="7" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="568" y="207" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Hemoglobina Glicada (HbA1c)</text>
+  <text x="568" y="226" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">Pré-DM: 5,7–6,4% · DM: ≥ 6,5%</text>
+
+  <rect x="554" y="254" width="260" height="58" rx="7" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="568" y="275" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">TTGO 75 g (2 horas)</text>
+  <text x="568" y="294" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">Pré-DM: 140–199 · DM: ≥ 200 mg/dL</text>
+
+  <rect x="554" y="322" width="260" height="72" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="566" y="343" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">TTGO 75 g (1 hora) · Atualização SBD</text>
+  <text x="568" y="362" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#1e3a8a">Pré-DM: 155–208 mg/dL</text>
+  <text x="568" y="380" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">DM confirmado: ≥ 209 mg/dL</text>
+  <rect x="28" y="430" width="804" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="446" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155">Fontes: Lúcio Vilar 8ª ed. (2025) · Williams 15ª ed. (2025) · Diretrizes SBD (2026) · Diretrizes SBEM</text>
+</svg>

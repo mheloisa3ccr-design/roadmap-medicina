@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-labelledby="t-tireoide--eixo-hht--diag">
+  <title id="t-tireoide--eixo-hht--diag">Tireoide: Eixo HHT, Diagnóstico Diferencial e Abordagem de Nódulos</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="860" height="460" fill="#ffffff" rx="12" />
+  <text x="430" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">Tireoide: Eixo HHT, Diagnóstico Diferencial e Abordagem de Nódulos</text>
+  <rect x="24" y="48" width="402" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="225" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Eixo Hipotálamo–Hipófise–Tireoide &amp; Semiologia</text>
+  <rect x="115" y="78" width="220" height="42" rx="21" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+  <text x="225" y="104" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0c4a6e">Hipotálamo → TRH</text>
+  <line x1="225" y1="120" x2="225" y2="138" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+  <rect x="115" y="138" width="220" height="42" rx="21" fill="#ede9fe" stroke="#6366f1" stroke-width="1.8" />
+  <text x="225" y="164" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#3730a3">Hipófise Anterior → TSH</text>
+  <line x1="225" y1="180" x2="225" y2="198" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+  <rect x="95" y="198" width="260" height="46" rx="23" fill="#dcfce7" stroke="#059669" stroke-width="1.8" />
+  <text x="225" y="218" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#064e3b">Tireoide → T4 Livre (pró-horm.) + T3</text>
+  <text x="225" y="236" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.16" fill="#065f46">Feedback negativo de T3/T4L sobre TRH e TSH</text>
+  <rect x="40" y="256" width="370" height="144" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="50" y="277" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">Padrões Laboratoriais &amp; Palpação (Porto &amp; Porto)</text>
+  <text x="50" y="296" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.67" fill="#334155">• Hipo 1º (Hashimoto #1): ↑ TSH + ↓ T4L · Subclínico: ↑ TSH + T4L N</text>
+  <text x="50" y="311" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.53" fill="#334155">• Hiper 1º (Graves #1): ↓ TSH + ↑ T4L/T3 · Subclínico: ↓ TSH + T4L N</text>
+  <text x="50" y="326" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#334155">• Doença Central (rara): TSH normal/baixo com T4L baixo</text>
+  <text x="50" y="341" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.53" fill="#334155">• Tireoidite Subaguda (De Quervain): dor cervical, ↑ VHS, ↓ captação</text>
+  <text x="50" y="356" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.45" fill="#334155">• Exame físico: palpação por abordagem posterior na deglutição</text>
+  <rect x="440" y="48" width="396" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="638" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Investigação de Nódulo Tireoidiano &amp; Tratamento</text>
+  <rect x="458" y="82" width="360" height="44" rx="22" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <text x="638" y="109" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.53" font-weight="700" fill="#92400e">Nódulo palpável / incidental → Dosar TSH + USG Cervical</text>
+  <line x1="548" y1="126" x2="548" y2="148" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+  <line x1="728" y1="126" x2="728" y2="148" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+  <rect x="456" y="148" width="174" height="126" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="466" y="169" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0c4a6e">TSH Suprimido (↓)</text>
+  <text x="466" y="186" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#1e3a8a">Cintilografia c/ Iodo/Tc</text>
+  <text x="466" y="201" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#1e3a8a">• Nódulo QUENTE</text>
+  <text x="466" y="216" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#1e3a8a">  (hipercaptante):</text>
+  <text x="466" y="231" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#1e3a8a">  rarissimamente maligno</text>
+  <text x="466" y="246" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#1e3a8a">  (NÃO fazer PAAF!)</text>
+  <text x="466" y="261" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#1e3a8a">• Nódulo frio → PAAF</text>
+  <rect x="640" y="148" width="180" height="126" rx="8" fill="#ede9fe" stroke="#6366f1" stroke-width="1.4" />
+  <text x="650" y="169" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#3730a3">TSH Normal ou Alto</text>
+  <text x="650" y="186" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#312e81">PAAF guiada por USG</text>
+  <text x="650" y="201" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#312e81">conforme risco (TI-RADS</text>
+  <text x="650" y="216" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#312e81">e tamanho ≥ 1,0–2,5 cm)</text>
+  <text x="650" y="231" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#312e81">Sistema Bethesda (I–VI):</text>
+  <text x="650" y="246" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#312e81">• II: Benigno (seguimento)</text>
+  <text x="650" y="261" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.56" fill="#312e81">• V/VI: Cirurgia (Ca papil. #1)</text>
+  <rect x="456" y="286" width="364" height="114" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.4" />
+  <text x="466" y="307" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.98" font-weight="700" fill="#064e3b">Conduta nas Disfunções (Lúcio Vilar / Williams / SBEM)</text>
+  <text x="466" y="326" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.95" fill="#065f46">• Hipotireoidismo: Levotiroxina em jejum (dose plena 1,6 mcg/kg;</text>
+  <text x="466" y="341" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#065f46">  iniciar 12,5–25 mcg em idosos/coronariopatas)</text>
+  <text x="466" y="356" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.1" fill="#065f46">• Hipertireoidismo Graves: Metimazol (1ª linha; PTU no 1º trim. gest.)</text>
+  <text x="466" y="371" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.65" fill="#065f46">  + Betabloqueador · Temp. tireoidiana: PTU + Lugol (1h após) + CE</text>
+
+  <rect x="24" y="426" width="812" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="442" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155">Fontes: Lúcio Vilar 8ª ed. (2025) · Williams 15ª ed. (2025) · Porto &amp; Porto 9ª ed. (2025) · Cecil 27ª ed. (2023) · Diretrizes SBEM</text>
+</svg>

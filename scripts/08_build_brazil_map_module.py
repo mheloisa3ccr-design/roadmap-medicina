@@ -1,0 +1,400 @@
+"""
+08_build_brazil_map_module.py
+Baixa a malha GeoJSON oficial simplificada das 27 UFs do Brasil via API do IBGE v3,
+projeta os polígonos e os marcadores geográficos por cidade/esfera (Federal, Estadual, Privado)
+no mesmo sistema de coordenadas SVG (viewBox 0 0 680 680) e gera o módulo OCP ES2017:
+  data/modules/mapa_brasil_editais_residencia.js
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import ssl
+import urllib.request
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+GEO_CACHE = BASE_DIR / "data" / "extracted_sources" / "json" / "ibge_br_uf_min.geojson"
+OUT_JS = BASE_DIR / "data" / "modules" / "mapa_brasil_editais_residencia.js"
+
+IBGE_URL = (
+    "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR"
+    "?intrarregiao=UF&qualidade=minima&formato=application/vnd.geo+json"
+)
+
+IBGE_TO_UF = {
+    "11": ("RO", "Rondônia", "Norte"),
+    "12": ("AC", "Acre", "Norte"),
+    "13": ("AM", "Amazonas", "Norte"),
+    "14": ("RR", "Roraima", "Norte"),
+    "15": ("PA", "Pará", "Norte"),
+    "16": ("AP", "Amapá", "Norte"),
+    "17": ("TO", "Tocantins", "Norte"),
+    "21": ("MA", "Maranhão", "Nordeste"),
+    "22": ("PI", "Piauí", "Nordeste"),
+    "23": ("CE", "Ceará", "Nordeste"),
+    "24": ("RN", "Rio Grande do Norte", "Nordeste"),
+    "25": ("PB", "Paraíba", "Nordeste"),
+    "26": ("PE", "Pernambuco", "Nordeste"),
+    "27": ("AL", "Alagoas", "Nordeste"),
+    "28": ("SE", "Sergipe", "Nordeste"),
+    "29": ("BA", "Bahia", "Nordeste"),
+    "31": ("MG", "Minas Gerais", "Sudeste"),
+    "32": ("ES", "Espírito Santo", "Sudeste"),
+    "33": ("RJ", "Rio de Janeiro", "Sudeste"),
+    "35": ("SP", "São Paulo", "Sudeste"),
+    "41": ("PR", "Paraná", "Sul"),
+    "42": ("SC", "Santa Catarina", "Sul"),
+    "43": ("RS", "Rio Grande do Sul", "Sul"),
+    "50": ("MS", "Mato Grosso do Sul", "Centro-Oeste"),
+    "51": ("MT", "Mato Grosso", "Centro-Oeste"),
+    "52": ("GO", "Goiás", "Centro-Oeste"),
+    "53": ("DF", "Distrito Federal", "Centro-Oeste"),
+}
+
+# Marcadores geográficos reais (cidade, UF, lat, lon, esfera, processId)
+RAW_PINS = [
+    # São Paulo (Capital & Interior)
+    ("pin_usp_sp", "USP-SP (FUVEST)", "USP-SP", "São Paulo", "SP", -23.555, -46.669, "estadual", "usp_sp"),
+    ("pin_sus_sp", "SUS-SP (SES-SP)", "SUS-SP", "São Paulo", "SP", -23.550, -46.633, "estadual", "sus_sp"),
+    ("pin_iamspe", "IAMSPE (HSPE)", "IAMSPE", "São Paulo", "SP", -23.597, -46.654, "estadual", "iamspe"),
+    ("pin_unifesp", "UNIFESP (EPM / Hosp. São Paulo)", "UNIFESP", "São Paulo", "SP", -23.598, -46.644, "federal", "unifesp"),
+    ("pin_einstein", "Hospital Israelita Albert Einstein", "Einstein", "São Paulo", "SP", -23.600, -46.715, "privado", "albert_einstein"),
+    ("pin_sirio_sp", "Hospital Sírio-Libanês (Bela Vista)", "Sírio-Libanês", "São Paulo", "SP", -23.556, -46.653, "privado", "sirio_libanes"),
+    ("pin_santacasa_sp", "Santa Casa de São Paulo", "Santa Casa SP", "São Paulo", "SP", -23.543, -46.649, "privado", "santa_casa_sp"),
+    ("pin_bp", "BP — Beneficência Portuguesa de SP", "BP São Paulo", "São Paulo", "SP", -23.568, -46.642, "privado", "bp_beneficencia"),
+    ("pin_accamargo", "A.C.Camargo Cancer Center", "A.C.Camargo", "São Paulo", "SP", -23.569, -46.638, "privado", "accamargo"),
+    ("pin_unicamp", "UNICAMP (FCM / HC)", "UNICAMP", "Campinas", "SP", -22.830, -47.062, "estadual", "unicamp"),
+    ("pin_usp_rp", "USP-RP (HCFMRP)", "USP-RP", "Ribeirão Preto", "SP", -21.164, -47.850, "estadual", "usp_rp"),
+    ("pin_unesp", "UNESP (FMB)", "UNESP", "Botucatu", "SP", -22.889, -48.496, "estadual", "unesp"),
+    ("pin_famerp", "FAMERP (Hospital de Base)", "FAMERP", "São José do Rio Preto", "SP", -20.828, -49.397, "estadual", "famerp"),
+    ("pin_famema", "FAMEMA (HC Marília)", "FAMEMA", "Marília", "SP", -22.223, -49.946, "estadual", "famema"),
+    # Rio de Janeiro
+    ("pin_ufrj", "UFRJ / UFF / UNIRIO (via ENARE)", "UFRJ (ENARE)", "Rio de Janeiro", "RJ", -22.842, -43.235, "federal", "ufrj"),
+    ("pin_uerj", "UERJ (HUPE — CEPUERJ)", "UERJ", "Rio de Janeiro", "RJ", -22.915, -43.241, "estadual", "uerj"),
+    ("pin_ses_rj", "SES-RJ (FUNDATEC)", "SES-RJ", "Rio de Janeiro", "RJ", -22.906, -43.173, "estadual", "ses_rj"),
+    ("pin_rededor_rj", "Rede D'Or / IDOR (Sede Nacional)", "Rede D'Or/IDOR", "Rio de Janeiro", "RJ", -22.952, -43.184, "privado", "rede_dor_idor"),
+    ("pin_ffaa_rj", "Forças Armadas (HCE / HNMD / HFAG)", "Forças Armadas", "Rio de Janeiro", "RJ", -22.889, -43.229, "federal", "forcas_armadas"),
+    # Minas Gerais & Espírito Santo
+    ("pin_psumg_bh", "PSU-MG (AREMG — Hospitais MG)", "PSU-MG", "Belo Horizonte", "MG", -19.924, -43.935, "estadual", "psu_mg"),
+    ("pin_enare_ufmg", "HC-UFMG (EBSERH / ENARE)", "HC-UFMG", "Belo Horizonte", "MG", -19.924, -43.929, "federal", "enare_enamed"),
+    ("pin_enare_jf", "HU-UFJF (ENARE Interior MG)", "HU-UFJF", "Juiz de Fora", "MG", -21.776, -43.368, "federal", "enare_enamed"),
+    ("pin_hucam_es", "HUCAM-UFES (ENARE)", "HUCAM-UFES", "Vitória", "ES", -20.298, -40.319, "federal", "enare_enamed"),
+    ("pin_sesa_es", "SESA-ES / ICEPi", "SESA-ES", "Vitória", "ES", -20.315, -40.312, "estadual", "enare_enamed"),
+    # Sul (RS, PR, SC)
+    ("pin_hcpa", "HCPA (Hospital de Clínicas de POA / UFRGS)", "HCPA", "Porto Alegre", "RS", -30.038, -51.206, "federal", "hcpa_ufrgs"),
+    ("pin_amrigs_poa", "AMRIGS / FUNDATEC (RS & Parceiros)", "AMRIGS", "Porto Alegre", "RS", -30.056, -51.175, "privado", "amrigs"),
+    ("pin_hmv", "Hospital Moinhos de Vento", "Moinhos de Vento", "Porto Alegre", "RS", -30.025, -51.208, "privado", "moinhos_de_vento"),
+    ("pin_ufsm_rs", "HUSM-UFSM / HE-UFPel (ENARE)", "HUSM-UFSM", "Santa Maria", "RS", -29.713, -53.716, "federal", "enare_enamed"),
+    ("pin_amp_pr", "AMP / UCAMP (42 Instituições PR)", "AMP-PR", "Curitiba", "PR", -25.430, -49.271, "privado", "amp_pr"),
+    ("pin_chc_ufpr", "CHC-UFPR (EBSERH / ENARE)", "CHC-UFPR", "Curitiba", "PR", -25.424, -49.261, "federal", "enare_enamed"),
+    ("pin_ses_sc", "SES-SC / ACM (ACAFE & AMRIGS)", "SES-SC/ACM", "Florianópolis", "SC", -27.595, -48.548, "estadual", "amrigs"),
+    ("pin_hu_ufsc", "HU-UFSC (EBSERH / ENARE)", "HU-UFSC", "Florianópolis", "SC", -27.599, -48.518, "federal", "enare_enamed"),
+    # Centro-Oeste (DF, GO, MT, MS)
+    ("pin_ses_df", "SES-DF (IADES — Rede GDF)", "SES-DF", "Brasília", "DF", -15.784, -47.882, "estadual", "ses_df"),
+    ("pin_hub_unb", "ENARE / ENAMED & HUB-UnB (Coord. Nacional)", "ENARE/HUB-UnB", "Brasília", "DF", -15.772, -47.873, "federal", "enare_enamed"),
+    ("pin_hsl_df", "Hospital Sírio-Libanês (Unidade Brasília)", "HSL-DF", "Brasília", "DF", -15.814, -47.916, "privado", "sirio_libanes"),
+    ("pin_psugo", "PSU-GO (AREMG — HC-UFG & Santa Casa)", "PSU-GO", "Goiânia", "GO", -16.678, -49.242, "estadual", "psu_go"),
+    ("pin_hujm_mt", "HUJM-UFMT / SES-MT (ENARE)", "HUJM-UFMT", "Cuiabá", "MT", -15.586, -56.082, "federal", "enare_enamed"),
+    ("pin_ufms_ms", "HUMAP-UFMS / AMRIGS-AMMS", "HUMAP-UFMS", "Campo Grande", "MS", -20.501, -54.613, "federal", "amrigs"),
+    # Nordeste
+    ("pin_sus_ba", "SUS-BA / PSU-BA (Strix Educação)", "SUS-BA", "Salvador", "BA", -12.952, -38.458, "estadual", "sus_ba"),
+    ("pin_hupes_ba", "HUPES-UFBA (EBSERH / ENARE)", "HUPES-UFBA", "Salvador", "BA", -12.990, -38.521, "federal", "enare_enamed"),
+    ("pin_ses_pe", "SES-PE / SUS-PE (IAUPE/UPE)", "SES-PE", "Recife", "PE", -8.048, -34.896, "estadual", "ses_pe"),
+    ("pin_surce_ce", "SURCE → ENARE (HUWC / HGF / ESP-CE)", "SURCE/ENARE", "Fortaleza", "CE", -3.748, -38.551, "federal", "surce_ce"),
+    ("pin_ufal_al", "PSU-AL & HUPAA-UFAL (ENARE)", "PSU-AL/UFAL", "Maceió", "AL", -9.555, -35.776, "estadual", "enare_enamed"),
+    ("pin_huufma_ma", "HU-UFMA (ENARE) & Hosp. São Domingos", "HU-UFMA", "São Luís", "MA", -2.530, -44.303, "federal", "enare_enamed"),
+    ("pin_ufpb_pb", "HULW-UFPB (ENARE — João Pessoa)", "HULW-UFPB", "João Pessoa", "PB", -7.139, -34.844, "federal", "enare_enamed"),
+    ("pin_ufpi_pi", "HU-UFPI (ENARE) & SESAPI", "HU-UFPI", "Teresina", "PI", -5.089, -42.801, "federal", "enare_enamed"),
+    ("pin_ufrn_rn", "HUOL-UFRN (ENARE) & FUNCITERN", "HUOL-UFRN", "Natal", "RN", -5.785, -35.199, "federal", "enare_enamed"),
+    ("pin_ufs_se", "HU-UFS (ENARE) & Rede D'Or SE", "HU-UFS", "Aracaju", "SE", -10.916, -37.071, "federal", "enare_enamed"),
+    # Norte
+    ("pin_ufpa_pa", "PSU UEPA & Complexo UFPA (ENARE)", "UEPA/UFPA", "Belém", "PA", -1.448, -48.468, "estadual", "enare_enamed"),
+    ("pin_cermam_am", "CERMAM (UEA) & HUGV-UFAM (ENARE)", "CERMAM/UFAM", "Manaus", "AM", -3.118, -60.015, "estadual", "enare_enamed"),
+    ("pin_sesacre_ac", "SESACRE / Fundhacre (ENARE)", "SESACRE", "Rio Branco", "AC", -9.975, -67.824, "estadual", "enare_enamed"),
+    ("pin_unifap_ap", "UNIFAP / SESA-AP (ENARE)", "UNIFAP/AP", "Macapá", "AP", 0.006, -51.084, "federal", "enare_enamed"),
+    ("pin_sesau_ro", "SESAU-RO / AMRIGS-ENARE", "SESAU-RO", "Porto Velho", "RO", -8.761, -63.903, "estadual", "amrigs"),
+    ("pin_sesau_rr", "SESAU-RR / UFRR (ENARE)", "SESAU-RR", "Boa Vista", "RR", 2.823, -60.675, "estadual", "enare_enamed"),
+    ("pin_sesto_to", "SES-TO / HDT-UFT (ENARE)", "SES-TO/UFT", "Palmas", "TO", -10.184, -48.333, "estadual", "enare_enamed"),
+    # Municipais (SMS / Prefeituras — 10 pins geográficos)
+    ("pin_sms_sp", "SMS-SP (Rede Municipal de São Paulo)", "SMS-SP", "São Paulo", "SP", -23.548, -46.638, "municipal", "sms_sp"),
+    ("pin_sms_rj", "SMS-RJ (Clínicas da Família / HMs RJ)", "SMS-RJ", "Rio de Janeiro", "RJ", -22.912, -43.205, "municipal", "sms_rj"),
+    ("pin_mario_gatti", "Hosp. Municipal Dr. Mário Gatti", "Mário Gatti", "Campinas", "SP", -22.921, -47.068, "municipal", "mario_gatti"),
+    ("pin_fmabc_sbc", "FMABC / SMS-SBC & Santo André", "FMABC/ABC", "Santo André", "SP", -23.660, -46.533, "municipal", "fmabc_sbc"),
+    ("pin_feas_curitiba", "FEAS / SMS-Curitiba (Municipal)", "FEAS Curitiba", "Curitiba", "PR", -25.458, -49.286, "municipal", "feas_curitiba"),
+    ("pin_odilon_behrens", "Hosp. Metropolitano Odilon Behrens (BH)", "Odilon Behrens", "Belo Horizonte", "MG", -19.898, -43.944, "municipal", "odilon_behrens"),
+    ("pin_hmsj_joinville", "Hosp. Municipal São José (Joinville)", "HMSJ Joinville", "Joinville", "SC", -26.304, -48.846, "municipal", "hmsj_joinville"),
+    ("pin_sms_florianopolis", "SMS-Florianópolis (MFC / APS Municipal)", "SMS-Floripa", "Florianópolis", "SC", -27.593, -48.554, "municipal", "sms_florianopolis"),
+    ("pin_sms_palmas", "SMS-Palmas / FESP (Pró-Residência TO)", "FESP Palmas", "Palmas", "TO", -10.188, -48.326, "municipal", "sms_palmas"),
+    ("pin_fmj_jundiai", "FMJ — Fac. Medicina de Jundiaí", "FMJ Jundiaí", "Jundiaí", "SP", -23.195, -46.885, "municipal", "fmj_jundiai"),
+    # Filantrópicos & Beneficentes (11 pins geográficos por cidade)
+    ("pin_santa_casa_bh", "Santa Casa de Belo Horizonte (IBGP)", "Santa Casa BH", "Belo Horizonte", "MG", -19.924, -43.922, "privado", "santa_casa_bh"),
+    ("pin_santa_casa_poa", "Santa Casa de Porto Alegre / UFCSPA", "Santa Casa POA", "Porto Alegre", "RS", -30.029, -51.221, "privado", "santa_casa_poa"),
+    ("pin_pequeno_principe", "Hospital Pequeno Príncipe (HPP/FPP)", "Peq. Príncipe", "Curitiba", "PR", -25.439, -49.283, "privado", "pequeno_principe"),
+    ("pin_santa_marcelina", "Casa de Saúde Santa Marcelina (Zona Leste)", "Sta Marcelina", "São Paulo", "SP", -23.553, -46.462, "privado", "santa_marcelina"),
+    ("pin_haoc_sp", "Hospital Alemão Oswaldo Cruz (HAOC)", "Oswaldo Cruz", "São Paulo", "SP", -23.569, -46.643, "privado", "haoc_sp"),
+    ("pin_hcor_sp", "HCor (Assoc. Beneficente Síria)", "HCor SP", "São Paulo", "SP", -23.571, -46.643, "privado", "hcor_sp"),
+    ("pin_hosp_amor", "Hospital de Amor (Fundação Pio XII)", "Hosp. de Amor", "Barretos", "SP", -20.583, -48.572, "privado", "hospital_amor_barretos"),
+    ("pin_puc_campinas", "PUC-Campinas (Hosp. Celso Pierro)", "PUC-Campinas", "Campinas", "SP", -22.922, -47.120, "privado", "puc_campinas_sp"),
+    ("pin_puc_sorocaba", "PUC-SP (Conjunto Hospitalar Sorocaba)", "PUC-SP", "Sorocaba", "SP", -23.508, -47.460, "privado", "puc_campinas_sp"),
+    ("pin_imip_recife", "IMIP (Inst. Med. Integral Fernando Figueira)", "IMIP Recife", "Recife", "PE", -8.065, -34.892, "privado", "imip_recife"),
+    ("pin_osid_ba", "Obras Sociais Irmã Dulce & Santa Izabel", "OSID / Sta Izabel", "Salvador", "BA", -12.930, -38.497, "privado", "osid_santa_izabel_ba"),
+    # Paraíba (PB) — Editais Privados, Filantrópicos, Municipais, Estaduais e Federais
+    ("pin_famene_pb", "FAMENE — Fac. Medicina Nova Esperança", "FAMENE (JP)", "João Pessoa", "PB", -7.207, -34.862, "privado", "famene_pb"),
+    ("pin_unifacisa_fpa_pb", "UNIFACISA / Fund. Pedro Américo (Hospital HELP)", "UNIFACISA / HELP", "Campina Grande", "PB", -7.248, -35.870, "privado", "unifacisa_pedro_americo_pb"),
+    ("pin_sms_jp_pb", "SMS-João Pessoa (Rede Municipal — 52 vagas)", "SMS-João Pessoa", "João Pessoa", "PB", -7.120, -34.873, "municipal", "sms_jp_pb"),
+    ("pin_unifip_patos_pb", "UNIFIP / SMS-Patos (Sertão PB — 54 vagas)", "UNIFIP / Patos", "Patos", "PB", -7.024, -37.280, "municipal", "unifip_sms_patos_pb"),
+    ("pin_hnl_pb", "Hospital Napoleão Laureano (Oncologia PB)", "Hosp. Laureano", "João Pessoa", "PB", -7.131, -34.868, "privado", "hosp_napoleao_laureano_pb"),
+    ("pin_ses_pb", "SES-PB / ESP-PB (Rede Estadual da Paraíba)", "SES-PB / ESP-PB", "João Pessoa", "PB", -7.125, -34.855, "estadual", "ses_pb_esp"),
+    ("pin_huac_pb", "HUAC-UFCG (ENARE — Campina Grande)", "HUAC-UFCG", "Campina Grande", "PB", -7.226, -35.891, "federal", "enare_enamed"),
+    ("pin_hujb_pb", "HUJB-UFCG (ENARE — Cajazeiras)", "HUJB-UFCG", "Cajazeiras", "PB", -6.889, -38.556, "federal", "enare_enamed"),
+    # Expansão Nacional: IES Privadas, Redes Educacionais, Comunitárias e Hospitais-Escola (5 Regiões)
+    # Norte (10)
+    ("pin_idomed_itacoatiara_am", "Estácio / IDOMED — Itacoatiara (AM)", "IDOMED Itacoatiara", "Itacoatiara", "AM", -3.143, -58.444, "privado", "idomed_estacio_rede"),
+    ("pin_idomed_manacapuru_am", "Estácio / IDOMED — Manacapuru (AM)", "IDOMED Manacapuru", "Manacapuru", "AM", -3.299, -60.621, "privado", "idomed_estacio_rede"),
+    ("pin_idomed_castanhal_pa", "Estácio / IDOMED — Castanhal (PA)", "IDOMED Castanhal", "Castanhal", "PA", -1.297, -47.922, "privado", "idomed_estacio_rede"),
+    ("pin_afya_abaetetuba_pa", "Afya Fac. Ciências Médicas — Abaetetuba (PA)", "Afya Abaetetuba", "Abaetetuba", "PA", -1.721, -48.882, "privado", "afya_rede_nacional"),
+    ("pin_afya_braganca_pa", "Afya Fac. Ciências Médicas — Bragança (PA)", "Afya Bragança", "Bragança", "PA", -1.061, -46.773, "privado", "afya_rede_nacional"),
+    ("pin_unijipa_ro", "Estácio UNIJIPA & FAMEJIPA — Ji-Paraná (RO)", "UNIJIPA/FAMEJIPA", "Ji-Paraná", "RO", -10.885, -61.951, "privado", "idomed_estacio_rede"),
+    ("pin_uninassau_cacoal_ro", "UNINASSAU — Cacoal (RO)", "UNINASSAU Cacoal", "Cacoal", "RO", -11.438, -61.447, "privado", "uninassau_asces_ne"),
+    ("pin_afya_palmas_to", "Afya Fac. Ciências Médicas — Palmas (TO)", "Afya Palmas", "Palmas", "TO", -10.212, -48.348, "privado", "afya_rede_nacional"),
+    ("pin_afya_araguaina_to", "Afya Centro Universitário — Araguaína (TO)", "Afya Araguaína", "Araguaína", "TO", -7.191, -48.207, "privado", "afya_rede_nacional"),
+    ("pin_unirg_gurupi_to", "Universidade de Gurupi (UnirG / SMS-Gurupi)", "UnirG Gurupi", "Gurupi", "TO", -11.729, -49.068, "municipal", "unirg_gurupi_to"),
+    # Nordeste (26)
+    ("pin_santacasa_maceio_al", "Santa Casa de Maceió (CONSESP — AL)", "Sta Casa Maceió", "Maceió", "AL", -9.665, -35.735, "privado", "santa_casa_maceio_al"),
+    ("pin_bahiana_ba", "Escola Bahiana de Medicina (EBMSP — SUS-BA)", "Bahiana Salvador", "Salvador", "BA", -12.985, -38.498, "privado", "bahiana_salvador_ba"),
+    ("pin_zarns_salvador_ba", "Zarns — Salvador (BA)", "Zarns Salvador", "Salvador", "BA", -12.942, -38.442, "privado", "imepac_zarns_rede"),
+    ("pin_unesulbahia_ba", "UNESULBAHIA — Eunápolis (BA)", "UNESULBAHIA", "Eunápolis", "BA", -16.371, -39.580, "privado", "uninassau_asces_ne"),
+    ("pin_idomed_juazeiro_ba", "Estácio / IDOMED — Juazeiro (BA)", "IDOMED Juazeiro-BA", "Juazeiro", "BA", -9.416, -40.503, "privado", "idomed_estacio_rede"),
+    ("pin_idomed_alagoinhas_ba", "Estácio / IDOMED — Alagoinhas (BA)", "IDOMED Alagoinhas", "Alagoinhas", "BA", -12.135, -38.419, "privado", "idomed_estacio_rede"),
+    ("pin_afya_itabuna_ba", "Afya — Itabuna (BA)", "Afya Itabuna", "Itabuna", "BA", -14.787, -39.278, "privado", "afya_rede_nacional"),
+    ("pin_uninassau_barreiras_ba", "UNINASSAU — Barreiras (BA)", "UNINASSAU Barreiras", "Barreiras", "BA", -12.148, -44.996, "privado", "uninassau_asces_ne"),
+    ("pin_unifaahf_lem_ba", "UNIFAAHF — Luís Eduardo Magalhães (BA)", "UNIFAAHF LEM", "Luís Eduardo Magalhães", "BA", -12.096, -45.786, "privado", "uninassau_asces_ne"),
+    ("pin_unifametro_ce", "UNIFAMETRO — Fortaleza (CE)", "UNIFAMETRO", "Fortaleza", "CE", -3.729, -38.526, "privado", "uninassau_asces_ne"),
+    ("pin_idomed_caninde_ce", "Estácio / IDOMED — Canindé (CE)", "IDOMED Canindé", "Canindé", "CE", -4.358, -39.313, "privado", "idomed_estacio_rede"),
+    ("pin_idomed_juazeiro_ce", "Estácio / IDOMED — Juazeiro do Norte (CE)", "IDOMED Juazeiro-CE", "Juazeiro do Norte", "CE", -7.213, -39.315, "privado", "idomed_estacio_rede"),
+    ("pin_idomed_quixada_ce", "Estácio / IDOMED — Quixadá (CE)", "IDOMED Quixadá", "Quixadá", "CE", -4.971, -39.015, "privado", "idomed_estacio_rede"),
+    ("pin_idomed_iguatu_ce", "Estácio / IDOMED — Iguatu (CE)", "IDOMED Iguatu", "Iguatu", "CE", -6.359, -39.298, "privado", "idomed_estacio_rede"),
+    ("pin_idomed_saoluis_ma", "Fac. Ciências e Saúde / Tec. Adm. São Luís (IDOMED)", "IDOMED São Luís", "São Luís", "MA", -2.515, -44.275, "privado", "idomed_estacio_rede"),
+    ("pin_fameac_ma", "FAMEAC / IDOMED — Açailândia (MA)", "FAMEAC/IDOMED", "Açailândia", "MA", -4.947, -47.504, "privado", "idomed_estacio_rede"),
+    ("pin_unifacema_ma", "UniFacema — Caxias (MA)", "UniFacema Caxias", "Caxias", "MA", -4.859, -43.356, "privado", "uninassau_asces_ne"),
+    ("pin_afya_jaboatao_pe", "Afya — Recife / Jaboatão dos Guararapes (PE)", "Afya Recife/Jaboatão", "Jaboatão dos Guararapes", "PE", -8.163, -34.918, "privado", "afya_rede_nacional"),
+    ("pin_asces_uninassau_caruaru_pe", "ASCES-UNITA & UNINASSAU — Caruaru (PE)", "ASCES/UNINASSAU", "Caruaru", "PE", -8.282, -35.976, "privado", "uninassau_asces_ne"),
+    ("pin_afya_garanhuns_pe", "Afya — Garanhuns (PE)", "Afya Garanhuns", "Garanhuns", "PE", -8.890, -36.496, "privado", "afya_rede_nacional"),
+    ("pin_fms_arcoverde_pe", "Fac. Medicina do Sertão (Grupo Mandic — Arcoverde/PE)", "FMS Mandic Arcoverde", "Arcoverde", "PE", -8.419, -37.053, "privado", "slmandic_sp_pe"),
+    ("pin_unit_goiana_pe", "UNIT — Goiana (PE)", "UNIT Goiana", "Goiana", "PE", -7.560, -35.002, "privado", "unit_se_pe"),
+    ("pin_unifacid_pi", "UniFacid Wyden / IDOMED — Teresina (PI)", "UniFacid/IDOMED", "Teresina", "PI", -5.068, -42.785, "privado", "idomed_estacio_rede"),
+    ("pin_liga_cancer_rn", "Liga Contra o Câncer (FUNCITERN — Natal/RN)", "Liga Câncer RN", "Natal", "RN", -5.814, -35.206, "privado", "liga_cancer_rn"),
+    ("pin_unit_aracaju_se", "UNIT — Universidade Tiradentes (Aracaju/SE)", "UNIT Aracaju", "Aracaju", "SE", -10.971, -37.058, "privado", "unit_se_pe"),
+    ("pin_unit_estancia_se", "UNIT — Estância (SE)", "UNIT Estância", "Estância", "SE", -11.268, -37.438, "privado", "unit_se_pe"),
+    # Centro-Oeste (7)
+    ("pin_uniceub_df", "UniCEUB — Brasília (DF)", "UniCEUB", "Brasília", "DF", -15.767, -47.893, "privado", "uniceub_faciso_co"),
+    ("pin_imepac_catalao_go", "IMEPAC — Catalão (GO)", "IMEPAC Catalão", "Catalão", "GO", -18.165, -47.944, "privado", "imepac_zarns_rede"),
+    ("pin_zarns_itumbiara_go", "Zarns — Itumbiara (GO)", "Zarns Itumbiara", "Itumbiara", "GO", -18.419, -49.215, "privado", "imepac_zarns_rede"),
+    ("pin_unimais_inhumas_go", "UNIMAIS — Inhumas (GO)", "UNIMAIS Inhumas", "Inhumas", "GO", -16.358, -49.496, "privado", "imepac_zarns_rede"),
+    ("pin_faciso_sinop_mt", "FACISO — Sinop (MT)", "FACISO Sinop", "Sinop", "MT", -11.864, -55.502, "privado", "uniceub_faciso_co"),
+    ("pin_unipantanal_mt", "Estácio do Pantanal (UNIPANTANAL — Cuiabá/MT)", "UNIPANTANAL/Estácio", "Cuiabá", "MT", -15.605, -56.096, "privado", "idomed_estacio_rede"),
+    ("pin_santacasa_cg_ms", "Santa Casa de Campo Grande (CONSESP — MS)", "Sta Casa CG", "Campo Grande", "MS", -20.463, -54.611, "privado", "santa_casa_cg_ms"),
+    # Sudeste (15)
+    ("pin_emescam_es", "EMESCAM / Santa Casa de Vitória (ES)", "EMESCAM/HSCMV", "Vitória", "ES", -20.307, -40.308, "privado", "emescam_vitoria_es"),
+    ("pin_imepac_araguari_mg", "IMEPAC / HUSF — Araguari (MG)", "IMEPAC Araguari", "Araguari", "MG", -18.647, -48.187, "privado", "imepac_zarns_rede"),
+    ("pin_zarns_pouso_alegre_mg", "Zarns — Pouso Alegre (MG)", "Zarns Pouso Alegre", "Pouso Alegre", "MG", -22.228, -45.936, "privado", "imepac_zarns_rede"),
+    ("pin_unifaj_extrema_mg", "Extrema — Local de Prova UniFAJ (curso Jaguariúna/SP)", "Extrema (Prova UniFAJ)", "Extrema", "MG", -22.854, -46.318, "privado", "unifaj_unifadra_sp"),
+    ("pin_idomed_rj", "Estácio / IDOMED — Vista Carioca & Città (RJ)", "IDOMED Rio", "Rio de Janeiro", "RJ", -22.903, -43.188, "privado", "idomed_estacio_rede"),
+    ("pin_idomed_angra_rj", "Estácio / IDOMED — Angra dos Reis (RJ)", "IDOMED Angra", "Angra dos Reis", "RJ", -23.006, -44.318, "privado", "idomed_estacio_rede"),
+    ("pin_slmandic_campinas_sp", "São Leopoldo Mandic — Campinas (SP)", "Mandic Campinas", "Campinas", "SP", -22.915, -47.056, "privado", "slmandic_sp_pe"),
+    ("pin_slmandic_araras_sp", "São Leopoldo Mandic — Araras (SP)", "Mandic Araras", "Araras", "SP", -22.357, -47.384, "privado", "slmandic_sp_pe"),
+    ("pin_slmandic_limeira_sp", "São Leopoldo Mandic — Limeira (SP)", "Mandic Limeira", "Limeira", "SP", -22.564, -47.401, "privado", "slmandic_sp_pe"),
+    ("pin_idomed_rp_sp", "Estácio / IDOMED — Ribeirão Preto (SP)", "IDOMED Rib. Preto", "Ribeirão Preto", "SP", -21.202, -47.786, "privado", "idomed_estacio_rede"),
+    ("pin_unimes_santos_sp", "UNIMES — Univ. Metropolitana de Santos (SP)", "UNIMES Santos", "Santos", "SP", -23.959, -46.332, "privado", "unimes_santos_sp"),
+    ("pin_unisa_sp", "UNISA — Univ. Santo Amaro / Grajaú (SP)", "UNISA São Paulo", "São Paulo", "SP", -23.679, -46.706, "privado", "unisa_sp"),
+    ("pin_sao_camilo_sp", "Centro Univ. São Camilo (São Paulo/SP)", "São Camilo SP", "São Paulo", "SP", -23.591, -46.605, "privado", "sao_camilo_sp"),
+    ("pin_unifaj_jaguariuna_sp", "UniFAJ — Sede do Curso (Jaguariúna/SP)", "UniFAJ Jaguariúna", "Jaguariúna", "SP", -22.704, -46.985, "privado", "unifaj_unifadra_sp"),
+    ("pin_unifadra_dracena_sp", "Unifadra — Dracena (SP)", "Unifadra Dracena", "Dracena", "SP", -21.482, -51.533, "privado", "unifaj_unifadra_sp"),
+    # Sul (8)
+    ("pin_pucpr_curitiba_pr", "PUC-PR / Cajuru & Santa Casa (AMP — PR)", "PUC-PR Curitiba", "Curitiba", "PR", -25.451, -49.251, "privado", "pucpr_curitiba_pr"),
+    ("pin_pucrs_hsl_rs", "PUCRS — Hospital São Lucas (AMRIGS — Porto Alegre/RS)", "PUCRS / HSL", "Porto Alegre", "RS", -30.055, -51.174, "privado", "pucrs_hsl_rs"),
+    ("pin_upf_hsvp_atitus_rs", "Atitus / UPF / HSVP — Passo Fundo (RS)", "Passo Fundo (HSVP/Atitus)", "Passo Fundo", "RS", -28.262, -52.406, "privado", "passo_fundo_upf_hsvp_rs"),
+    ("pin_idomed_jaragua_sc", "Estácio / IDOMED — Jaraguá do Sul (SC)", "IDOMED Jaraguá", "Jaraguá do Sul", "SC", -26.486, -49.067, "privado", "idomed_estacio_rede"),
+    ("pin_univali_itajai_sc", "UNIVALI — Itajaí (SC)", "UNIVALI Itajaí", "Itajaí", "SC", -26.915, -48.665, "privado", "comunitarias_sc"),
+    ("pin_unochapeco_sc", "UNOCHAPECÓ — Chapecó (SC)", "UNOCHAPECÓ", "Chapecó", "SC", -27.092, -52.665, "privado", "comunitarias_sc"),
+    ("pin_unesc_criciuma_sc", "UNESC — Criciúma (SC)", "UNESC Criciúma", "Criciúma", "SC", -28.702, -49.406, "privado", "comunitarias_sc"),
+    ("pin_univille_joinville_sc", "UNIVILLE — Joinville (SC)", "UNIVILLE Joinville", "Joinville", "SC", -26.254, -48.855, "privado", "comunitarias_sc"),
+]
+
+
+def load_or_fetch_geojson() -> dict:
+    if GEO_CACHE.exists():
+        return json.loads(GEO_CACHE.read_text(encoding="utf-8"))
+    GEO_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    ctx = ssl.create_default_context()
+    req = urllib.request.Request(IBGE_URL, headers={"User-Agent": "RoadmapMedicina/1.0", "Accept": "application/vnd.geo+json"})
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=ctx))
+    with opener.open(req, timeout=25) as resp:
+        raw = resp.read().decode("utf-8")
+    data = json.loads(raw)
+    GEO_CACHE.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    return data
+
+
+def project_raw(lon: float, lat: float) -> tuple[float, float]:
+    # Projeção equiretangular centrada no Brasil (-14° lat) para preservar proporções
+    cos_lat = math.cos(math.radians(-14.0))
+    return (lon * cos_lat, -lat)
+
+
+def ring_area_centroid(ring: list[list[float]]) -> tuple[float, float, float]:
+    if len(ring) < 3:
+        return (0.0, 0.0, 0.0)
+    pts = [project_raw(p[0], p[1]) for p in ring]
+    area2 = 0.0
+    cx = 0.0
+    cy = 0.0
+    for i in range(len(pts)):
+        x0, y0 = pts[i]
+        x1, y1 = pts[(i + 1) % len(pts)]
+        cross = x0 * y1 - x1 * y0
+        area2 += cross
+        cx += (x0 + x1) * cross
+        cy += (y0 + y1) * cross
+    if abs(area2) < 1e-9:
+        avg_x = sum(p[0] for p in pts) / len(pts)
+        avg_y = sum(p[1] for p in pts) / len(pts)
+        return (0.001, avg_x, avg_y)
+    return (abs(area2) * 0.5, cx / (3.0 * area2), cy / (3.0 * area2))
+
+
+def main() -> None:
+    geo = load_or_fetch_geojson()
+    features = geo.get("features", [])
+    assert len(features) >= 27, f"Expected 27 UF features, got {len(features)}"
+
+    # Calcular bounding box global em coordenadas projetadas
+    min_x, max_x = float("inf"), float("-inf")
+    min_y, max_y = float("inf"), float("-inf")
+
+    parsed_feats = []
+    for feat in features:
+        props = feat.get("properties", {})
+        cod = str(props.get("codarea") or props.get("CD_UF") or props.get("id") or "")
+        if cod not in IBGE_TO_UF:
+            continue
+        uf, name, region = IBGE_TO_UF[cod]
+        geom = feat.get("geometry", {})
+        gtype = geom.get("type")
+        coords = geom.get("coordinates", [])
+        polygons = [coords] if gtype == "Polygon" else (coords if gtype == "MultiPolygon" else [])
+
+        best_area = -1.0
+        best_cx, best_cy = 0.0, 0.0
+        for poly in polygons:
+            for ring in poly:
+                for pt in ring:
+                    px, py = project_raw(pt[0], pt[1])
+                    min_x = min(min_x, px)
+                    max_x = max(max_x, px)
+                    min_y = min(min_y, py)
+                    max_y = max(max_y, py)
+            if poly:
+                ar, cx, cy = ring_area_centroid(poly[0])
+                if ar > best_area:
+                    best_area, best_cx, best_cy = ar, cx, cy
+
+        parsed_feats.append((cod, uf, name, region, polygons, best_cx, best_cy))
+
+    assert len(parsed_feats) == 27, f"Expected 27 mapped UFs, got {len(parsed_feats)}"
+
+    vw, vh = 680.0, 680.0
+    pad = 26.0
+    span_x = max_x - min_x
+    span_y = max_y - min_y
+    scale = min((vw - 2 * pad) / span_x, (vh - 2 * pad) / span_y)
+    off_x = (vw - span_x * scale) * 0.5 - min_x * scale
+    off_y = (vh - span_y * scale) * 0.5 - min_y * scale
+
+    def to_svg(lon: float, lat: float) -> tuple[float, float]:
+        px, py = project_raw(lon, lat)
+        return (round(px * scale + off_x, 1), round(py * scale + off_y, 1))
+
+    states_out = []
+    for cod, uf, name, region, polygons, cx_raw, cy_raw in sorted(parsed_feats, key=lambda r: r[1]):
+        d_parts = []
+        for poly in polygons:
+            for ring in poly:
+                pts = [to_svg(p[0], p[1]) for p in ring]
+                if not pts:
+                    continue
+                cmds = [f"M{pts[0][0]},{pts[0][1]}"]
+                for x, y in pts[1:]:
+                    cmds.append(f"L{x},{y}")
+                cmds.append("Z")
+                d_parts.append("".join(cmds))
+        states_out.append({
+            "uf": uf,
+            "name": name,
+            "region": region,
+            "d": " ".join(d_parts),
+            "lx": round(cx_raw * scale + off_x, 1),
+            "ly": round(cy_raw * scale + off_y, 1),
+        })
+
+    # Projetar pins e aplicar micro-dispersão determinística quando pins estão muito próximos (< 9px)
+    placed_coords: list[tuple[float, float]] = []
+    pins_out = []
+    for idx, (pid, label, short_lbl, city, uf, lat, lon, sphere, proc_id) in enumerate(RAW_PINS):
+        sx, sy = to_svg(lon, lat)
+        # Se houver sobreposição próxima (< 8.5 px), deslocar em espiral leve ao redor da cidade real
+        orig_x, orig_y = sx, sy
+        attempt = 0
+        while any((sx - ox) ** 2 + (sy - oy) ** 2 < 60.0 for ox, oy in placed_coords) and attempt < 24:
+            attempt += 1
+            ang = attempt * 0.92 + (idx % 3) * 0.25
+            rad = 7.7 + (attempt // 6) * 5.8
+            sx = round(orig_x + math.cos(ang) * rad, 1)
+            sy = round(orig_y + math.sin(ang) * rad, 1)
+        placed_coords.append((sx, sy))
+        pins_out.append({
+            "id": pid,
+            "label": label,
+            "shortLabel": short_lbl,
+            "city": city,
+            "uf": uf,
+            "sphere": sphere,
+            "processId": proc_id,
+            "x": sx,
+            "y": sy,
+        })
+
+    payload = {
+        "viewBox": "0 0 680 680",
+        "sourceLabel": "Malha Territorial IBGE v3 (27 UFs) + Coordenadas Municipais",
+        "states": states_out,
+        "pins": pins_out,
+    }
+
+    js_txt = (
+        "/**\n"
+        " * mapa_brasil_editais_residencia.js — Malha Vetorial IBGE (27 UFs) & Pins Geográficos (Gerado automaticamente)\n"
+        " * Compatível estritamente com ES2017 e 100% offline.\n"
+        " */\n"
+        "(function (global) {\n"
+        '  "use strict";\n\n'
+        "  var R = global.StudyRoadmap;\n"
+        '  if (!R || typeof R.registerResidencyObservatory !== "function") return;\n\n'
+        "  R.registerResidencyObservatory({\n"
+        "    brazilMap: " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+        "  });\n"
+        "})(window);\n"
+    )
+    OUT_JS.write_text(js_txt, encoding="utf-8")
+    print(json.dumps({
+        "states": len(states_out),
+        "pins": len(pins_out),
+        "outBytes": len(js_txt.encode("utf-8")),
+        "geoCacheUsed": GEO_CACHE.exists(),
+    }))
+
+
+if __name__ == "__main__":
+    main()

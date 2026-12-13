@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 468" width="860" height="468" role="img" aria-labelledby="dm1-title">
+  <title id="dm1-title">Perfis de Ação das Insulinas e Segurança do Potássio na Cetoacidose Diabética</title>
+  <rect width="860" height="468" fill="#ffffff" rx="12" />
+  <text x="430" y="34" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f172a">DM1: Esquema Basal-Bolus e Segurança do Potássio na CAD</text>
+
+  <!-- Left panel: Insulin profiles schematic -->
+  <rect x="28" y="56" width="440" height="356" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="248" y="82" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0369a1">Perfis Cinéticos (Início · Pico · Duração)</text>
+
+  <!-- Axes -->
+  <line x1="66" y1="264" x2="442" y2="264" stroke="#64748b" stroke-width="1.5" />
+  <line x1="66" y1="106" x2="66" y2="264" stroke="#64748b" stroke-width="1.5" />
+  <text x="54" y="185" text-anchor="middle" transform="rotate(-90 54 185)" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Efeito insulínico</text>
+  <text x="80" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">0h</text>
+  <text x="155" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">2h</text>
+  <text x="235" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">6h</text>
+  <text x="325" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">12h</text>
+  <text x="415" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">24h+</text>
+
+  <!-- Curves -->
+  <!-- Ultrarrapida -->
+  <path d="M 70 262 Q 112 115 170 262" fill="none" stroke="#dc2626" stroke-width="3" />
+  <!-- Regular -->
+  <path d="M 85 262 Q 155 138 245 262" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4" />
+  <!-- NPH -->
+  <path d="M 110 262 Q 225 148 370 262" fill="none" stroke="#2563eb" stroke-width="3" />
+  <!-- Glargina / Degludeca -->
+  <path d="M 105 262 L 135 215 L 430 215" fill="none" stroke="#059669" stroke-width="3" />
+
+  <!-- Legend box -->
+  <rect x="46" y="294" width="404" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="56" y="316" font-family="system-ui, -apple-system, sans-serif" font-size="9.6" font-weight="700" fill="#dc2626">● Ultrarrápida (Lispro/Asparte/Glulisina): início 10–15 min · dura 3–5h</text>
+  <text x="62" y="338" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#d97706">┈ Regular: início 30–60 min · pico 2–4h · dura 6–8h</text>
+  <text x="62" y="360" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">● NPH (basal com pico): pico 4–10h · dura 12–18h</text>
+  <text x="62" y="382" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#059669">● Glargina / Degludeca: perfil plano sem pico · dura 24–42h</text>
+
+  <!-- Right panel: CAD K+ Protocol -->
+  <rect x="486" y="56" width="346" height="356" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="659" y="82" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Regra do Potássio na CAD</text>
+  <text x="659" y="102" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">1º Hidratação (SF 0,9%) + dosar K⁺ antes da insulina</text>
+
+  <rect x="504" y="120" width="310" height="82" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
+  <text x="518" y="143" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#991b1b">K⁺ &lt; 3,3 mEq/L · Bloqueio Crítico</text>
+  <text x="516" y="163" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#7f1d1d">Adiar insulina endovenosa (risco de parada cardíaca).</text>
+  <text x="516" y="182" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#7f1d1d">Repor 20–40 mEq/h de KCl até atingir ≥ 3,3 mEq/L.</text>
+
+  <rect x="504" y="216" width="310" height="82" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+  <text x="518" y="239" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#92400e">K⁺ 3,3 a 5,2 mEq/L · Reposição Conjunta</text>
+  <text x="518" y="259" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#78350f">Iniciar insulina regular EV em bomba contínua</text>
+  <text x="518" y="278" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#78350f">+ adicionar 20–30 mEq de K⁺ por litro de soro.</text>
+
+  <rect x="504" y="312" width="310" height="82" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.5" />
+  <text x="518" y="335" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#065f46">K⁺ &gt; 5,2 mEq/L · Sem KCl Inicial</text>
+  <text x="518" y="355" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#064e3b">Iniciar hidratação e insulina regular EV.</text>
+  <text x="518" y="374" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#064e3b">Dosar K⁺ a cada 2h e repor assim que cair ≤ 5,2.</text>
+  <rect x="28" y="430" width="804" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="446" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155">Fontes: Lúcio Vilar 8ª ed. (2025) · Williams 15ª ed. (2025) · Diretrizes SBD (2026) · Porto &amp; Porto 9ª ed. (2025)</text>
+</svg>

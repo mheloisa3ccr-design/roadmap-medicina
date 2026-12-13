@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-labelledby="t-obesidade-e-síndrome-met">
+  <title id="t-obesidade-e-síndrome-met">Obesidade e Síndrome Metabólica: Fisiopatologia, Diagnóstico e Terapia</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="860" height="460" fill="#ffffff" rx="12" />
+  <text x="430" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">Obesidade e Síndrome Metabólica: Fisiopatologia, Diagnóstico e Terapia</text>
+  <rect x="24" y="48" width="404" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="226" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.36" font-weight="700" fill="#0f172a">Eixo Neuro-Hormonal, Adipopatia &amp; Síndrome Metabólica</text>
+  <rect x="40" y="82" width="372" height="114" rx="8" fill="#ede9fe" stroke="#6366f1" stroke-width="1.4" />
+  <text x="50" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.29" font-weight="700" fill="#3730a3">Regulação Central do Apetite (Núcleo Arqueado — Hipotálamo)</text>
+  <text x="50" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.59" fill="#312e81">• Via Anorexígena (POMC/CART): ativada por Leptina, Insulina e GLP-1</text>
+  <text x="50" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.18" fill="#312e81">• Via Orexígena (NPY/AgRP): ativada por Grelina (gástrica pré-prandial)</text>
+  <text x="50" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.18" fill="#312e81">• Na Obesidade: resistência hipotalâmica à leptina + inflamação crônica</text>
+  <text x="50" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.73" fill="#312e81">  do tecido adiposo visceral (↑ TNF-α, IL-6, PAI-1; ↓ adiponectina)</text>
+  <rect x="40" y="206" width="372" height="114" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="50" y="227" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.46" font-weight="700" fill="#92400e">Critérios de Síndrome Metabólica (Harmonizados — ≥ 3 de 5)</text>
+  <text x="50" y="246" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.73" fill="#78350f">1. Circunferência abdominal aumentada (sul-am.: ≥ 90 H / ≥ 80 M cm)</text>
+  <text x="50" y="261" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#78350f">2. Triglicerídeos ≥ 150 mg/dL (ou em tratamento específico)</text>
+  <text x="50" y="276" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#78350f">3. HDL-c &lt; 40 mg/dL (H) ou &lt; 50 mg/dL (M)</text>
+  <text x="50" y="291" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#78350f">4. PA ≥ 130/85 mmHg   ·   5. Glicemia jejum ≥ 100 mg/dL</text>
+  <rect x="40" y="330" width="372" height="70" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="50" y="351" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">Investigação Secundária &amp; Comorbidades</text>
+  <text x="50" y="370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.51" fill="#334155">• Excluir hipotireoidismo, Cushing e fármacos; rastrear MASLD,</text>
+  <text x="50" y="385" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.19" fill="#334155">  SAHOS, osteoartrite, DM2, HAS e risco CV (metas lipídicas SBC)</text>
+  <rect x="442" y="48" width="394" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="639" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.51" font-weight="700" fill="#0f172a">Escalonamento Terapêutico (SBD / SBEM / ABESO 2025)</text>
+  <rect x="458" y="82" width="362" height="74" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.4" />
+  <text x="468" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#064e3b">1. Base Universal: Tratamento Não Farmacológico</text>
+  <text x="468" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.56" fill="#065f46">• Déficit calórico sustentável + treino aeróbico e resistido</text>
+  <text x="468" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.31" fill="#065f46">• Meta clínica inicial: perda ≥ 5–10% já reduz esteatose e risco DM2</text>
+  <rect x="458" y="166" width="362" height="134" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="468" y="187" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.13" font-weight="700" fill="#0c4a6e">2. Farmacoterapia (IMC ≥ 30 ou ≥ 27 com comorbidades)</text>
+  <text x="468" y="206" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">• Agonistas GLP-1 / Duplos GIP-GLP-1 (Semaglutida 2,4 mg;</text>
+  <text x="468" y="221" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">  Tirzepatida): perda ~15–22% + proteção CV (SELECT)</text>
+  <text x="468" y="236" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.9" fill="#1e3a8a">• Liraglutida 3,0 mg · Sibutramina (evitar em DCV/HAS descontr.)</text>
+  <text x="468" y="251" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.6" fill="#1e3a8a">• Orlistate (inibe lipase; esteatorreia) · Naltrexona + Bupropiona</text>
+  <text x="468" y="266" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#1e3a8a">  (reduz fissura/compulsão; cuidado em HAS e epilepsia)</text>
+  <rect x="458" y="310" width="362" height="90" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="468" y="331" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.13" font-weight="700" fill="#991b1b">3. Cirurgia Bariátrica (Bypass em Y de Roux / Sleeve)</text>
+  <text x="468" y="350" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.74" fill="#7f1d1d">• IMC ≥ 40 kg/m² ou ≥ 35 c/ comorbidades (ou ≥ 30 se DM2 refrat.)</text>
+  <text x="468" y="365" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.9" fill="#7f1d1d">• Suplementação vitalícia pós-op (B12, Fe, Ca/Vit D, tiamina B1)</text>
+
+  <rect x="24" y="426" width="812" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="442" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155">Fontes: Lúcio Vilar 8ª ed. (2025) · Williams 15ª ed. (2025) · Diretrizes SBEM &amp; SBD (2025/2026)</text>
+</svg>

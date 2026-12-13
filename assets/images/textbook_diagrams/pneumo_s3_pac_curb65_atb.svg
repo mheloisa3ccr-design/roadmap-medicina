@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460" role="img" aria-labelledby="t-pneumonia-adquirida-na-c">
+  <title id="t-pneumonia-adquirida-na-c">Pneumonia Adquirida na Comunidade: Síndromes, CURB-65 e Antibioticoterapia</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="860" height="460" fill="#ffffff" rx="12" />
+  <text x="430" y="32" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">Pneumonia Adquirida na Comunidade: Síndromes, CURB-65 e Antibioticoterapia</text>
+  <rect x="24" y="48" width="390" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="219" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Diferenciação Clínica &amp; Radiológica</text>
+  <rect x="40" y="82" width="358" height="96" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="50" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0c4a6e">Pneumonia Bacteriana Típica (S. pneumoniae #1)</text>
+  <text x="50" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.63" fill="#1e3a8a">• Início súbito: febre alta, calafrios, tosse produtiva purulenta</text>
+  <text x="50" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.2" fill="#1e3a8a">• Dor torácica pleurítica + consolidação lobar com broncograma aéreo</text>
+  <text x="50" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.2" fill="#1e3a8a">• Exame (Porto): macicez, FTV aumentado, crepitações e sopro tubário</text>
+  <rect x="40" y="188" width="358" height="96" rx="8" fill="#ede9fe" stroke="#6366f1" stroke-width="1.4" />
+  <text x="50" y="209" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.22" font-weight="700" fill="#3730a3">Pneumonia Atípica (Mycoplasma, Chlamydophila, Legionella)</text>
+  <text x="50" y="228" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.26" fill="#312e81">• Início subagudo: febre baixa, tosse seca, mialgia, cefaleia</text>
+  <text x="50" y="243" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.48" fill="#312e81">• Dissociação clínico-radiológica (infiltrado intersticial difuso)</text>
+  <text x="50" y="258" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.94" fill="#312e81">• Atenção Legionella: diarreia, hiponatremia, alteração TGO/TGP</text>
+  <rect x="40" y="294" width="358" height="106" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="50" y="315" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Pneumonias Virais (Influenza, SARS-CoV-2, VSR)</text>
+  <text x="50" y="334" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#334155">• Padrão em vidro fosco bilateral periférico na TC de tórax</text>
+  <text x="50" y="349" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#334155">• Oseltamivir se Influenza grave/risco (idealmente ≤ 48h)</text>
+  <text x="50" y="364" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.1" fill="#334155">• Dexametasona 6 mg/dia na COVID-19 se hipoxemia (SatO₂ &lt; 94%)</text>
+  <rect x="428" y="48" width="408" height="366" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="632" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.26" font-weight="700" fill="#0f172a">Escore CURB-65 (Local de Tratamento) &amp; Antimicrobianos</text>
+  <rect x="444" y="82" width="376" height="98" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+  <text x="454" y="103" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#92400e">CURB-65 (1 ponto por critério presente)</text>
+  <text x="454" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.6" fill="#78350f">• C: Confusão mental (desorientação recente / AMTS ≤ 8)</text>
+  <text x="454" y="137" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.3" fill="#78350f">• U: Ureia &gt; 50 mg/dL   ·   R: Frequência Respiratória ≥ 30 irpm</text>
+  <text x="454" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.16" fill="#78350f">• B: PA sistólica &lt; 90 ou diastólica ≤ 60 mmHg   ·   65: Idade ≥ 65 anos</text>
+  <text x="454" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.46" fill="#78350f">• Sempre avaliar contexto social, tolerância VO e SatO₂ (&lt; 90%)</text>
+  <rect x="444" y="190" width="184" height="102" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="1.4" />
+  <text x="454" y="211" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#064e3b">0–1 ponto → Ambulatorial</text>
+  <text x="454" y="230" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#065f46">Sem comorbidades:</text>
+  <text x="454" y="243" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#065f46">Amoxicilina (ou Macrolídeo)</text>
+  <text x="454" y="256" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#065f46">Com comorbidade / ATB 90d:</text>
+  <text x="454" y="269" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#065f46">Amoxi-Clav + Macrolídeo</text>
+  <text x="454" y="282" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#065f46">ou Quinolona respiratória</text>
+  <rect x="636" y="190" width="184" height="102" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="646" y="211" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#991b1b">≥ 2 pontos → Hospitalar</text>
+  <text x="646" y="230" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#7f1d1d">2 pts: Enfermaria (avaliar)</text>
+  <text x="646" y="243" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#7f1d1d">≥ 3 pts: Internação / UTI</text>
+  <text x="646" y="256" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#7f1d1d">Enfermaria: Ceftriaxona +</text>
+  <text x="646" y="269" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#7f1d1d">Azitromicina (ou Quinolona)</text>
+  <text x="646" y="282" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.49" fill="#7f1d1d">UTI: Beta-lactâmico + Macrol./Q.</text>
+  <rect x="444" y="302" width="376" height="98" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="454" y="323" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Critérios Menores de Gravidade &amp; Seguimento</text>
+  <text x="454" y="342" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.99" fill="#334155">• Complicações: Derrame parapneumônico (toracocentese se &gt; 1 cm em</text>
+  <text x="454" y="357" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.42" fill="#334155">  decúbito lateral) · empiema (pH &lt; 7,2 / glicose &lt; 40 / pus → drenar)</text>
+  <text x="454" y="372" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.3" fill="#334155">• Troca para VO ao atingir estabilidade clínica (afebril 24–48h)</text>
+
+  <rect x="24" y="426" width="812" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="430" y="442" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155">Fontes: Murray &amp; Nadel 7ª ed. (2021) · Harrison 22ª ed. (2025) · Cecil 27ª ed. (2023) · Diretrizes SBPT (PAC)</text>
+</svg>
