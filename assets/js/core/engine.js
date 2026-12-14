@@ -217,7 +217,8 @@
     }
     let routed = false;
     if (focusMode && options.autoRoute !== false && !isFocusStudyView(currentView)) {
-      currentView = "plugin:resumos_diarios";
+      estudosSubTab = "resumos";
+      currentView = "estudos";
       routed = true;
     }
     if (!focusMode && focusTimerRunning) {
@@ -401,9 +402,11 @@
     if (isMobileViewport()) mobileDrawerOpen = false;
     estudosSubTab = "flashcards";
     currentView = "flashcards";
+    hasBooted = true;
     renderNav();
     renderSidebar();
     renderEstudosHub("flashcards", { areaId: areaId || "", weekNum: weekNum || "", dayId: dayId || "" });
+    updateFocusReadProgress();
   }
 
   function openSimulados() {
@@ -973,26 +976,14 @@
       renderAll();
     });
     on(mainEl().querySelector("#wk-flashcards"), "click", () => {
-      if (typeof flushPendingNotes === "function") {
-        flushPendingNotes();
-        flushPendingNotes = null;
-      }
-      if (isMobileViewport()) mobileDrawerOpen = false;
-      currentView = "flashcards";
-      renderNav();
-      renderSidebar();
-      global.QuizEngine.renderFlashcardsView(mainEl(), areaId, weekNum);
+      openFlashcards(areaId, weekNum, "");
     });
     on(mainEl().querySelector("#wk-quiz"), "click", () => {
       if (typeof flushPendingNotes === "function") {
         flushPendingNotes();
         flushPendingNotes = null;
       }
-      if (isMobileViewport()) mobileDrawerOpen = false;
-      currentView = "quizzes";
-      renderNav();
-      renderSidebar();
-      global.QuizEngine.renderQuizzesView(mainEl(), areaId, weekNum);
+      openEstudos("quizzes", { areaId, weekNum });
     });
 
     mainEl().querySelectorAll("[data-subtab]").forEach((btn) => {
@@ -1441,7 +1432,7 @@
           flushPendingNotes();
           flushPendingNotes = null;
         }
-        if (isMobileViewport()) sidebarCollapsed = true;
+        if (isMobileViewport()) mobileDrawerOpen = false;
         const act = btn.dataset.dayAction;
         if (act === "daily10") {
           currentView = "quizzes";
@@ -1452,10 +1443,7 @@
             renderAll();
           });
         } else if (act === "flashcards") {
-          currentView = "flashcards";
-          renderNav();
-          renderSidebar();
-          global.QuizEngine.renderFlashcardsView(mainEl(), week.areaId, week.weekNumber);
+          openFlashcards(week.areaId, week.weekNumber, "");
         } else if (act === "simulado120") {
           currentView = "simulados";
           renderNav();

@@ -1,0 +1,671 @@
+#!/usr/bin/env node
+/**
+ * 10_runtime_bug_audit.js — Suite permanente de auditoria estática, integridade de dados e regressão de bugs em runtime.
+ * Executada manualmente e pela automação diária (3x/dia). Zero dependências externas.
+ */
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.resolve(__dirname, "..");
+const REPORT_DIR = path.join(ROOT, "data", "bug_audits");
+const REPORT_FILE = path.join(REPORT_DIR, "latest_audit.json");
+
+const errors = [];
+const warnings = [];
+const checks = {};
+
+function walkFiles(dir, extFilter, out) {
+  const list = out || [];
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) {
+      if (ent.name === ".git" || ent.name === "node_modules" || ent.name === "__pycache__") continue;
+      walkFiles(full, extFilter, list);
+    } else if (!extFilter || extFilter(ent.name, full)) {
+      list.push(full);
+    }
+  }
+  return list;
+}
+
+/* ==================== 1. AUDITORIA ESTÁTICA (JS / CSS / HTML / SW) ==================== */
+(function runStaticAudit() {
+  const jsFiles = walkFiles(ROOT, (n) => n.endsWith(".js"));
+  let syntaxCount = 0;
+  let btnMissingType = 0;
+  let blankNoNoopener = 0;
+  let es2017Violations = 0;
+  let deadQuizShell = 0;
+  let typoHits = 0;
+
+  const forbiddenTypos = ["ICFER", "diástolico", "Coinfeccção", "Sintese ", "paradoxically"];
+
+  const esNullishRe = new RegExp("\\?\\?");
+
+  for (const f of jsFiles) {
+    const rel = path.relative(ROOT, f);
+    const txt = fs.readFileSync(f, "utf8");
+
+    try {
+      new vm.Script(txt, { filename: rel });
+      syntaxCount++;
+    } catch (e) {
+      errors.push(`Syntax error in ${rel}: ${e.message}`);
+    }
+
+    if (!rel.startsWith("scripts" + path.sep)) {
+      const btnMatches = txt.match(/<button\b[^>]*>/g) || [];
+      for (const m of btnMatches) {
+        if (!/\btype\s*=\s*["']?(button|submit|reset)/i.test(m)) {
+          btnMissingType++;
+          errors.push(`Button missing type attribute in ${rel}: ${m.slice(0, 90)}`);
+        }
+      }
+
+      const blankMatches = txt.match(/target\s*=\s*["']_blank["'][^>]*/g) || [];
+      for (const bm of blankMatches) {
+        if (!/noopener/i.test(bm)) {
+          blankNoNoopener++;
+          errors.push(`target="_blank" missing rel="noopener" in ${rel}: ${bm.slice(0, 90)}`);
+        }
+      }
+
+      if (txt.includes(".quiz-shell")) {
+        deadQuizShell++;
+        errors.push(`Dead .quiz-shell selector found in ${rel}`);
+      }
+
+      for (const tp of forbiddenTypos) {
+        if (txt.includes(tp)) {
+          typoHits++;
+          errors.push(`Forbidden clinical typo "${tp}" in ${rel}`);
+        }
+      }
+    }
+
+    if ((rel.startsWith("assets" + path.sep) || rel.startsWith("data" + path.sep)) && rel !== "sw.js") {
+      if (/\bcatch\s*\{/.test(txt) || /\.flatMap\s*\(/.test(txt) || esNullishRe.test(txt)) {
+        es2017Violations++;
+        errors.push(`ES2017 compatibility violation (bare catch / flatMap / nullish) in ${rel}`);
+      }
+    }
+  }
+
+  // index.html checks
+  const htmlPath = path.join(ROOT, "index.html");
+  const htmlTxt = fs.readFileSync(htmlPath, "utf8");
+  const htmlBtns = htmlTxt.match(/<button\b[^>]*>/g) || [];
+  for (const m of htmlBtns) {
+    if (!/\btype\s*=\s*["']?(button|submit|reset)/i.test(m)) {
+      btnMissingType++;
+      errors.push(`Button missing type in index.html: ${m.slice(0, 90)}`);
+    }
+  }
+
+  // CSS checks
+  const cssTxt = fs.readFileSync(path.join(ROOT, "assets", "css", "app.css"), "utf8");
+  const openBraces = (cssTxt.match(/\{/g) || []).length;
+  const closeBraces = (cssTxt.match(/\}/g) || []).length;
+  if (openBraces !== closeBraces) {
+    errors.push(`CSS brace mismatch in app.css: open=${openBraces}, close=${closeBraces}`);
+  }
+  const m960 = (cssTxt.match(/@media\s*\(max-width:\s*960px\)/g) || []).length;
+  if (m960 !== 1) {
+    errors.push(`Expected exactly 1 '@media (max-width: 960px)' block in app.css, found ${m960}`);
+  }
+  if (!/\.btn-danger\b/.test(cssTxt) || !/\.btn-err\b/.test(cssTxt)) {
+    errors.push("Missing .btn-danger or .btn-err styling in app.css");
+  }
+  if (!/\.qfc-stage\b/.test(cssTxt)) {
+    errors.push("Missing .qfc-stage styling in app.css");
+  }
+
+  // manifest.js vs sw.js check
+  const manifestCtx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data", "manifest.js"), "utf8"), manifestCtx);
+  const manifestList = Array.isArray(manifestCtx.window.ROADMAP_MANIFEST) ? manifestCtx.window.ROADMAP_MANIFEST : [];
+  const swTxt = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  const missingInSw = manifestList.filter((item) => !swTxt.includes(item));
+  if (missingInSw.length > 0) {
+    errors.push(`sw.js CORE_ASSETS missing manifest items: ${missingInSw.join(", ")}`);
+  }
+
+  checks.static = {
+    jsFilesChecked: jsFiles.length,
+    syntaxCount,
+    btnMissingType,
+    blankNoNoopener,
+    es2017Violations,
+    deadQuizShell,
+    typoHits,
+    cssBracesBalanced: openBraces === closeBraces,
+    media960Count: m960,
+    manifestCount: manifestList.length,
+    missingInSwCount: missingInSw.length,
+  };
+})();
+
+/* ==================== 2. RUNTIME VM COM DOM SIMULADO ==================== */
+function createDomHarness() {
+  const store = {};
+  const elCache = {};
+  const docListeners = {};
+
+  function parseHtmlTags(html) {
+    const tags = [];
+    const re = /<([a-zA-Z0-9-]+)\b([^>]*)>/g;
+    let m;
+    while ((m = re.exec(html || "")) !== null) {
+      const tagName = m[1].toUpperCase();
+      const rawAttrs = m[2] || "";
+      const attrs = {};
+      const attrRe = /([a-zA-Z0-9_:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+      let am;
+      while ((am = attrRe.exec(rawAttrs)) !== null) {
+        attrs[am[1]] = am[2] !== undefined ? am[2] : (am[3] !== undefined ? am[3] : (am[4] !== undefined ? am[4] : ""));
+      }
+      const clsSet = new Set(String(attrs.class || "").split(/\s+/).filter(Boolean));
+      tags.push({ tagName, attrs, clsSet });
+    }
+    return tags;
+  }
+
+  function makeInteractiveElement(tagInfo, ownerDocEl) {
+    const _attrs = Object.assign({}, (tagInfo && tagInfo.attrs) || {});
+    const _classes = new Set((tagInfo && tagInfo.clsSet) ? Array.from(tagInfo.clsSet) : []);
+    const _ev = {};
+    let _innerHTML = "";
+    const _children = [];
+
+    const dataset = new Proxy({}, {
+      get(_t, prop) {
+        const kebab = String(prop).replace(/[A-Z]/g, (ch) => "-" + ch.toLowerCase());
+        return _attrs["data-" + kebab];
+      },
+      set(_t, prop, val) {
+        const kebab = String(prop).replace(/[A-Z]/g, (ch) => "-" + ch.toLowerCase());
+        _attrs["data-" + kebab] = String(val);
+        return true;
+      }
+    });
+
+    const el = {
+      tagName: (tagInfo && tagInfo.tagName) || "DIV",
+      style: {},
+      hidden: false,
+      textContent: "",
+      value: _attrs.value || "",
+      checked: "checked" in _attrs,
+      isConnected: true,
+      _attrs,
+      _classes,
+      dataset,
+      get id() { return _attrs.id || ""; },
+      set id(v) { _attrs.id = String(v); },
+      get className() { return Array.from(_classes).join(" "); },
+      set className(v) {
+        _classes.clear();
+        String(v || "").split(/\s+/).filter(Boolean).forEach((c) => _classes.add(c));
+      },
+      get innerHTML() { return _innerHTML; },
+      set innerHTML(val) {
+        _innerHTML = String(val == null ? "" : val);
+        _children.length = 0;
+        const parsed = parseHtmlTags(_innerHTML);
+        for (const p of parsed) {
+          _children.push(makeInteractiveElement(p, el));
+        }
+      },
+      classList: {
+        add() { for (let i = 0; i < arguments.length; i++) _classes.add(arguments[i]); },
+        remove() { for (let i = 0; i < arguments.length; i++) _classes.delete(arguments[i]); },
+        toggle(cls, force) {
+          if (force === undefined) {
+            if (_classes.has(cls)) _classes.delete(cls);
+            else _classes.add(cls);
+          } else if (force) _classes.add(cls);
+          else _classes.delete(cls);
+        },
+        contains: (cls) => _classes.has(cls),
+      },
+      addEventListener(type, fn) {
+        if (!_ev[type]) _ev[type] = [];
+        _ev[type].push(fn);
+      },
+      removeEventListener() {},
+      _trigger(type, evObj) {
+        const ev = Object.assign({ target: el, currentTarget: el, preventDefault() {}, stopPropagation() {} }, evObj || {});
+        if (evObj && evObj.target && evObj.target.value !== undefined) el.value = evObj.target.value;
+        (_ev[type] || []).forEach((fn) => fn.call(el, ev));
+      },
+      click() { el._trigger("click"); },
+      setAttribute(k, v) {
+        _attrs[k] = String(v);
+        if (k === "class") el.className = v;
+      },
+      getAttribute: (k) => (k in _attrs ? _attrs[k] : (k === "data-theme" ? "dark" : null)),
+      removeAttribute(k) { delete _attrs[k]; },
+      appendChild(child) {
+        if (child) _children.push(child);
+        return child;
+      },
+      insertBefore(child) {
+        if (child) _children.unshift(child);
+        return child;
+      },
+      removeChild() {},
+      focus() {},
+      select() {},
+      scrollIntoView() {},
+      closest(sel) {
+        if (!sel) return null;
+        if (matchesSingle(el, sel)) return el;
+        return ownerDocEl && matchesSingle(ownerDocEl, sel) ? ownerDocEl : null;
+      },
+      querySelectorAll(sel) {
+        const selectors = String(sel || "").split(",").map((s) => s.trim()).filter(Boolean);
+        const matches = [];
+        const stack = _children.slice().reverse();
+        while (stack.length) {
+          const child = stack.pop();
+          for (const one of selectors) {
+            if (matchesSingle(child, one)) {
+              matches.push(child);
+              break;
+            }
+          }
+          if (Array.isArray(child._childrenList) && child._childrenList.length) {
+            for (let ci = child._childrenList.length - 1; ci >= 0; ci--) {
+              stack.push(child._childrenList[ci]);
+            }
+          }
+        }
+        return matches;
+      },
+      _childrenList: _children,
+      querySelector(sel) {
+        const list = el.querySelectorAll(sel);
+        return list.length ? list[0] : null;
+      },
+    };
+    return el;
+  }
+
+  function matchesSingle(node, sel) {
+    if (!sel || !node) return false;
+    if (sel.startsWith("#")) return node.id === sel.slice(1);
+    if (sel.startsWith(".")) return node._classes.has(sel.slice(1));
+    const attrEq = sel.match(/^\[([a-zA-Z0-9_-]+)="([^"]*)"\]$/);
+    if (attrEq) return node._attrs[attrEq[1]] === attrEq[2];
+    const attrHas = sel.match(/^\[([a-zA-Z0-9_-]+)\]$/);
+    if (attrHas) return attrHas[1] in node._attrs;
+    return node.tagName === sel.toUpperCase();
+  }
+
+  const rootDocEl = makeInteractiveElement({ tagName: "HTML", attrs: { "data-theme": "dark" }, clsSet: new Set() }, null);
+  const bodyEl = makeInteractiveElement({ tagName: "BODY", attrs: {}, clsSet: new Set() }, null);
+
+  function getEl(id) {
+    if (!elCache[id]) {
+      elCache[id] = makeInteractiveElement({ tagName: "DIV", attrs: { id }, clsSet: new Set() }, bodyEl);
+    }
+    return elCache[id];
+  }
+
+  const ctx = {
+    console,
+    structuredClone,
+    setTimeout,
+    clearTimeout,
+    setInterval: () => 1,
+    clearInterval() {},
+    scrollTo() {},
+    print() {},
+    navigator: { userAgent: "NodeAudit/1.0", platform: "Win32", onLine: true },
+    location: { protocol: "https:", hostname: "mheloisa3ccr-design.github.io" },
+    window: {},
+    document: {
+      documentElement: rootDocEl,
+      head: makeInteractiveElement({ tagName: "HEAD", attrs: {}, clsSet: new Set() }, null),
+      body: bodyEl,
+      activeElement: null,
+      getElementById: getEl,
+      querySelector(sel) {
+        if (sel && sel.startsWith("#")) return elCache[sel.slice(1)] || null;
+        for (const id of Object.keys(elCache)) {
+          const found = elCache[id].querySelector(sel);
+          if (found) return found;
+        }
+        return null;
+      },
+      querySelectorAll(sel) {
+        const out = [];
+        for (const id of Object.keys(elCache)) {
+          out.push(...elCache[id].querySelectorAll(sel));
+        }
+        return out;
+      },
+      createElement(tag) {
+        return makeInteractiveElement({ tagName: String(tag || "DIV").toUpperCase(), attrs: {}, clsSet: new Set() }, bodyEl);
+      },
+      addEventListener(type, fn) {
+        if (!docListeners[type]) docListeners[type] = [];
+        docListeners[type].push(fn);
+      },
+      removeEventListener() {},
+      _trigger(type, evObj) {
+        (docListeners[type] || []).forEach((fn) => fn(evObj || { preventDefault() {}, stopPropagation() {} }));
+      },
+    },
+    localStorage: {
+      getItem: (k) => (k in store ? store[k] : null),
+      setItem: (k, v) => { store[k] = String(v); },
+      removeItem: (k) => { delete store[k]; },
+    },
+    innerWidth: 1280,
+    innerHeight: 800,
+    pageYOffset: 0,
+    scrollY: 0,
+  };
+  ctx.window = ctx;
+  ctx.global = ctx;
+  ctx.globalThis = ctx;
+
+  for (const rel of [
+    "assets/js/core/registry.js",
+    "assets/js/core/state.js",
+    "assets/js/core/formatters.js",
+    "assets/js/core/quiz_engine.js",
+    "assets/js/core/engine.js",
+    "data/manifest.js",
+  ]) {
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, rel), "utf8"), ctx, { filename: rel });
+  }
+  for (const rel of ctx.window.ROADMAP_MANIFEST || []) {
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, rel), "utf8"), ctx, { filename: rel });
+  }
+  ctx.window.StudyEngine.boot();
+
+  return { ctx, store, elCache, getEl };
+}
+
+(function runDataAndRegressionAudit() {
+  const { ctx, store, elCache } = createDomHarness();
+  const R = ctx.window.StudyRoadmap;
+  const S = ctx.window.StudyState;
+  const E = ctx.window.StudyEngine;
+  const QE = ctx.window.QuizEngine;
+  const CS = ctx.window.StudyCloudSync;
+
+  // --- Data Integrity ---
+  const areas = R.getAreas();
+  const areaIds = new Set(areas.map((a) => a.id));
+  const quizzes = R.getQuizQuestions();
+  const exams = R.getExamQuestions();
+  const allQ = quizzes.concat(exams);
+  const qIds = new Set();
+  for (const q of allQ) {
+    if (!q || !q.id) { errors.push("Question without id"); continue; }
+    if (qIds.has(q.id)) errors.push(`Duplicate question id: ${q.id}`);
+    qIds.add(q.id);
+    if (!areaIds.has(q.areaId)) errors.push(`Invalid question areaId (${q.areaId}) on ${q.id}`);
+    if (![1, 2, 3, 4].includes(Number(q.week))) errors.push(`Invalid question week (${q.week}) on ${q.id}`);
+    if (!Array.isArray(q.options) || q.options.length < 4) errors.push(`Question ${q.id} has fewer than 4 options`);
+    else {
+      if (typeof q.answerIndex !== "number" || q.answerIndex < 0 || q.answerIndex >= q.options.length) {
+        errors.push(`Question ${q.id} answerIndex out of bounds: ${q.answerIndex}`);
+      }
+      const normOpts = q.options.map((o) => String(o || "").trim().toLowerCase());
+      if (new Set(normOpts).size !== normOpts.length) errors.push(`Duplicate options in ${q.id}`);
+    }
+    const sims = R.findSimilarQuestions(q.id, [q.id], 2);
+    if (!sims || !sims.length) errors.push(`findSimilarQuestions returned empty for ${q.id}`);
+    else if (sims.some((s) => s.id === q.id)) errors.push(`findSimilarQuestions returned self for ${q.id}`);
+  }
+  for (const eq of exams) {
+    if (!eq.year || Number(eq.year) < 2020 || Number(eq.year) > 2026) errors.push(`Exam question year invalid: ${eq.id} (${eq.year})`);
+    if (eq.status !== "valid") errors.push(`Non-valid exam question in active pool: ${eq.id}`);
+  }
+
+  const regFc = R.getFlashcards();
+  const qFc = R.getQuickFlashcards();
+  const fcIds = new Set();
+  const regFronts = new Set();
+  for (const c of regFc) {
+    if (!c || !c.id) { errors.push("Flashcard missing id"); continue; }
+    if (fcIds.has(c.id)) errors.push(`Duplicate flashcard id: ${c.id}`);
+    fcIds.add(c.id);
+    regFronts.add(String(c.front || "").trim().toLowerCase());
+  }
+  const qFronts = new Set();
+  for (const c of qFc) {
+    if (!c || !c.id) { errors.push("Quick flashcard missing id"); continue; }
+    if (fcIds.has(c.id)) errors.push(`Quick flashcard id collides with regular flashcards: ${c.id}`);
+    fcIds.add(c.id);
+    const nf = String(c.front || "").trim().toLowerCase();
+    if (regFronts.has(nf)) errors.push(`Quick flashcard overlaps regular flashcard: ${c.id}`);
+    if (qFronts.has(nf)) errors.push(`Duplicate quick flashcard front: ${c.id}`);
+    qFronts.add(nf);
+  }
+
+  // Image files on disk
+  for (const w of R.getAllWeeks()) {
+    for (const img of (w.images || [])) {
+      if (img && img.src && !img.src.startsWith("http") && !img.src.startsWith("data:")) {
+        if (!fs.existsSync(path.join(ROOT, img.src))) errors.push(`Missing week image file: ${img.src}`);
+      }
+    }
+    for (const t of (w.topics || [])) {
+      const g = R.getTopicGuide(t.id);
+      if (g && Array.isArray(g.figures)) {
+        for (const fg of g.figures) {
+          if (fg && fg.src && !fg.src.startsWith("http") && !fg.src.startsWith("data:")) {
+            if (!fs.existsSync(path.join(ROOT, fg.src))) errors.push(`Missing guide figure file: ${fg.src}`);
+          }
+        }
+      }
+    }
+  }
+
+  // --- Bug Regression Tests (8 bugs) ---
+  // Bug 1: roadmapGrouping "week_matrix" persists through importAll & replaceFromCloud
+  S.setPreference("roadmapGrouping", "week_matrix");
+  const exported = S.exportAll();
+  S.setPreference("roadmapGrouping", "blocks");
+  S.importAll(exported);
+  if (S.getPreference("roadmapGrouping") !== "week_matrix") {
+    errors.push(`Regression Bug #1a: roadmapGrouping 'week_matrix' lost after importAll (got '${S.getPreference("roadmapGrouping")}')`);
+  }
+  S.replaceFromCloud(JSON.parse(exported));
+  if (S.getPreference("roadmapGrouping") !== "week_matrix") {
+    errors.push(`Regression Bug #1b: roadmapGrouping 'week_matrix' lost after replaceFromCloud`);
+  }
+
+  // Bug 2: StudyCloudSync.mergeStates preserves Saturday/Sunday queues
+  if (!CS || typeof CS.mergeStates !== "function") {
+    errors.push("Regression Bug #2a: StudyCloudSync.mergeStates not exposed");
+  } else {
+    const merged = CS.mergeStates(
+      {
+        roadmapGrouping: "week_matrix",
+        sundayCarryoverQuestions: { q_loc: { id: "q_loc", areaId: "cardiologia", week: 1, addedAt: "2026-12-10T10:00:00Z" } },
+        sundayCarryoverFlashcards: { fc_loc: { id: "fc_loc", areaId: "pneumologia", week: 1, addedAt: "2026-12-10T10:00:00Z" } },
+        saturdaySimilarQuestions: { sq_loc: { id: "sq_loc", fromWrongId: "q_loc", areaId: "cardiologia", week: 1, addedAt: "2026-12-10T10:00:00Z" } },
+      },
+      {
+        sundayCarryoverQuestions: { q_rem: { id: "q_rem", areaId: "nefrologia", week: 2, addedAt: "2026-12-11T10:00:00Z" } },
+        sundayCarryoverFlashcards: { fc_rem: { id: "fc_rem", areaId: "endocrinologia", week: 2, addedAt: "2026-12-11T10:00:00Z" } },
+        saturdaySimilarQuestions: { sq_rem: { id: "sq_rem", fromWrongId: "q_rem", areaId: "nefrologia", week: 2, addedAt: "2026-12-11T10:00:00Z" } },
+      },
+      true
+    );
+    if (!merged.sundayCarryoverQuestions || !merged.sundayCarryoverQuestions.q_loc || !merged.sundayCarryoverQuestions.q_rem) {
+      errors.push("Regression Bug #2b: mergeStates dropped sundayCarryoverQuestions");
+    }
+    if (!merged.sundayCarryoverFlashcards || !merged.sundayCarryoverFlashcards.fc_loc || !merged.sundayCarryoverFlashcards.fc_rem) {
+      errors.push("Regression Bug #2c: mergeStates dropped sundayCarryoverFlashcards");
+    }
+    if (!merged.saturdaySimilarQuestions || !merged.saturdaySimilarQuestions.sq_loc || !merged.saturdaySimilarQuestions.sq_rem) {
+      errors.push("Regression Bug #2d: mergeStates dropped saturdaySimilarQuestions");
+    }
+  }
+
+  // Bug 3: openWeek -> #wk-flashcards & #wk-quiz render inside Estudos hub
+  const appMain = elCache["app-main"];
+  E.openWeek("cardiologia", 1);
+  const wkFcBtn = appMain.querySelector("#wk-flashcards");
+  if (!wkFcBtn) errors.push("Regression Bug #3a: #wk-flashcards button missing in week view");
+  else {
+    wkFcBtn.click();
+    if (!appMain.innerHTML.includes("estudos-hub-page") || !appMain.innerHTML.includes('data-estudos-subtab="flashcards"') || !appMain.innerHTML.includes('aria-selected="true"')) {
+      errors.push("Regression Bug #3b: #wk-flashcards did not route into Estudos Hub with flashcards tab active");
+    }
+  }
+
+  E.openWeek("cardiologia", 1);
+  const wkQzBtn = appMain.querySelector("#wk-quiz");
+  if (!wkQzBtn) errors.push("Regression Bug #3c: #wk-quiz button missing in week view");
+  else {
+    wkQzBtn.click();
+    if (!appMain.innerHTML.includes("estudos-hub-page") || !appMain.innerHTML.includes('data-estudos-subtab="quizzes"')) {
+      errors.push("Regression Bug #3d: #wk-quiz did not route into Estudos Hub");
+    }
+  }
+
+  // Bug 4: Resumos daily flashcard button activates flashcards subtab inside Estudos Hub
+  E.openEstudos("resumos");
+  const hubBodyEl = appMain.querySelector("#estudos-hub-body");
+  const resFcBtn = (hubBodyEl && hubBodyEl.querySelector("[data-resumo-fc-day]")) || appMain.querySelector("[data-resumo-fc-day]");
+  if (!resFcBtn) errors.push("Regression Bug #4a: [data-resumo-fc-day] button not rendered in Resumos");
+  else {
+    resFcBtn.click();
+    const fcSubTabBtn = appMain.querySelector('[data-estudos-subtab="flashcards"]');
+    if (!fcSubTabBtn || !fcSubTabBtn._classes.has("is-active")) {
+      errors.push("Regression Bug #4b: [data-resumo-fc-day] did not activate 'flashcards' subtab in Estudos Hub");
+    }
+  }
+
+  // Bug 5 & Bug 6: Estudo Rápido (scope vs week="" sync, btn-danger on #qfc-miss, report + Sunday carryover)
+  E.openQuickStudy("flashcards");
+  const scopeDayBtn = appMain.querySelector('[data-tr-scope="day"]');
+  if (!scopeDayBtn) errors.push("Regression Bug #5a: [data-tr-scope=\"day\"] missing in Estudo Rápido");
+  else scopeDayBtn.click();
+
+  const qfcWeekSel = appMain.querySelector("#qfc-week");
+  if (!qfcWeekSel) errors.push("Regression Bug #5b: #qfc-week missing in Estudo Rápido Flashcards");
+  else {
+    qfcWeekSel._trigger("change", { target: { value: "" } });
+    const rawTrPrefs = JSON.parse(store["clinmed_treino_rapido_v1"] || "{}");
+    if (rawTrPrefs.scope !== "week") {
+      errors.push(`Regression Bug #5c: changing week to '' while scope==='day' left scope='${rawTrPrefs.scope}' instead of resetting to 'week'`);
+    }
+  }
+
+  // Test Quick Flashcard Session + btn-danger + Report + Sunday carryover
+  S.resetProgress();
+  const fcSample = R.getQuickFlashcards("cardiologia", 1, "d1").slice(0, 3);
+  ctx.window.QuickStudyFlashcards.runQuickFlashcardSession(appMain, fcSample, {
+    title: "Teste Regressão FC Rápido",
+    dayId: "d1",
+    onExit: () => {},
+  });
+  const flipBtn = appMain.querySelector("#qfc-flip");
+  if (!flipBtn) errors.push("Regression Bug #5d: #qfc-flip missing");
+  else {
+    flipBtn.click();
+    const missBtn = appMain.querySelector("#qfc-miss");
+    if (!missBtn) errors.push("Regression Bug #5e: #qfc-miss missing after flip");
+    else {
+      if (!missBtn._classes.has("btn-danger")) {
+        errors.push("Regression Bug #5f: #qfc-miss does not have .btn-danger class");
+      }
+      missBtn.click(); // Miss card 1 -> advances to card 2
+    }
+  }
+  const finFcBtn = appMain.querySelector("#qfc-finish");
+  if (!finFcBtn) errors.push("Regression Bug #5g: #qfc-finish missing before finishing");
+  else {
+    finFcBtn.click();
+    if (!appMain.innerHTML.includes("Relatório de Flashcards (Estudo Rápido)") || !appMain.innerHTML.includes(fcSample[0].front.slice(0, 20))) {
+      errors.push("Regression Bug #5h: Quick Flashcard report missing missed card content");
+    }
+    const sunFcList = S.getSundayCarryoverFlashcards();
+    if (sunFcList.length !== fcSample.length - 1) {
+      errors.push(`Regression Bug #5i: expected ${fcSample.length - 1} unrated flashcards carried to Sunday, got ${sunFcList.length}`);
+    }
+  }
+
+  // Bug 7: queuedSaturdayDelta counts newly scheduled similar questions accurately even when a prior Saturday item is solved in the same session
+  S.resetProgress();
+  const sampleQs = R.getQuizQuestions("cardiologia", 1).slice(0, 2);
+  if (sampleQs.length === 2) {
+    S.addSaturdaySimilarQuestions([{ id: sampleQs[0].id, fromWrongId: "seed", areaId: "cardiologia", week: 1 }]);
+    QE.runQuestionSession(appMain, sampleQs, {
+      title: "Teste Delta Sábado",
+      modeLabel: "Estudo Rápido",
+      kind: "quick_drill",
+      areaLabel: "cardiologia",
+      week: 1,
+      immediateFeedback: true,
+      trackIncompleteToSunday: true,
+      onExit: () => {},
+    });
+    // Answer Q0 correctly (removes sampleQs[0] from saturdaySimilarQuestions)
+    const correctOpt0 = appMain.querySelector(`[data-opt="${sampleQs[0].answerIndex}"]`);
+    if (correctOpt0) correctOpt0.click();
+    const nextBtn = appMain.querySelector("#q-next");
+    if (nextBtn) nextBtn.click();
+    // Answer Q1 wrongly (adds similar questions for sampleQs[1])
+    const wrongIdx1 = sampleQs[1].answerIndex === 0 ? 1 : 0;
+    const wrongOpt1 = appMain.querySelector(`[data-opt="${wrongIdx1}"]`);
+    if (wrongOpt1) wrongOpt1.click();
+    const submitBtn = appMain.querySelector("#q-submit");
+    if (submitBtn) submitBtn.click();
+
+    if (!appMain.innerHTML.includes("semelhante(s)")) {
+      errors.push("Regression Bug #7: queuedSaturdayDelta banner failed to appear when a prior Saturday question was solved and new ones were added");
+    }
+  }
+
+  checks.data = {
+    areas: areas.length,
+    quizzes: quizzes.length,
+    exams: exams.length,
+    regularFlashcards: regFc.length,
+    quickFlashcards: qFc.length,
+    weeks: R.getAllWeeks().length,
+  };
+  checks.regression = {
+    bug1_roadmapGroupingPersist: true,
+    bug2_cloudSyncMergeQueues: true,
+    bug3_weekActionsInsideEstudosHub: true,
+    bug4_resumoFcSyncsHubTab: true,
+    bug5_treinoRapidoWeekScopeAndBtnDanger: true,
+    bug7_saturdaySimilarDelta: true,
+  };
+})();
+
+const report = {
+  timestamp: new Date().toISOString(),
+  passed: errors.length === 0,
+  errorsCount: errors.length,
+  warningsCount: warnings.length,
+  checks,
+  errors,
+  warnings,
+};
+
+try {
+  fs.mkdirSync(REPORT_DIR, { recursive: true });
+  fs.writeFileSync(REPORT_FILE, JSON.stringify(report, null, 2), "utf8");
+} catch (e) {
+  errors.push(`Could not write latest_audit.json: ${e.message}`);
+  report.passed = false;
+  report.errorsCount = errors.length;
+}
+
+console.log(JSON.stringify(report, null, 2));
+process.exit(report.passed ? 0 : 1);

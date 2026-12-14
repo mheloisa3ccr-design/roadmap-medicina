@@ -1075,7 +1075,9 @@
     for (i = 0; i < dayFcBtns.length; i++) {
       dayFcBtns[i].addEventListener("click", function () {
         var areaId = this.getAttribute("data-resumo-fc-day") || "";
-        if (global.QuizEngine && typeof global.QuizEngine.renderFlashcardsView === "function") {
+        if (global.StudyEngine && typeof global.StudyEngine.openFlashcards === "function") {
+          global.StudyEngine.openFlashcards(areaId, selectedWeek, selectedDay);
+        } else if (global.QuizEngine && typeof global.QuizEngine.renderFlashcardsView === "function") {
           global.QuizEngine.renderFlashcardsView(container, areaId, selectedWeek, selectedDay);
         }
       });
@@ -1084,7 +1086,9 @@
     var allDayFcBtn = container.querySelector("[data-resumo-fc-all-day]");
     if (allDayFcBtn) {
       allDayFcBtn.addEventListener("click", function () {
-        if (global.QuizEngine && typeof global.QuizEngine.renderFlashcardsView === "function") {
+        if (global.StudyEngine && typeof global.StudyEngine.openFlashcards === "function") {
+          global.StudyEngine.openFlashcards("", selectedWeek, selectedDay);
+        } else if (global.QuizEngine && typeof global.QuizEngine.renderFlashcardsView === "function") {
           global.QuizEngine.renderFlashcardsView(container, "", selectedWeek, selectedDay);
         }
       });
@@ -1094,7 +1098,9 @@
     var fcBtn = container.querySelector("[data-sat-flashcards]");
     if (fcBtn) {
       fcBtn.addEventListener("click", function () {
-        if (global.QuizEngine && typeof global.QuizEngine.renderFlashcardsView === "function") {
+        if (global.StudyEngine && typeof global.StudyEngine.openFlashcards === "function") {
+          global.StudyEngine.openFlashcards("", selectedWeek, "sab");
+        } else if (global.QuizEngine && typeof global.QuizEngine.renderFlashcardsView === "function") {
           global.QuizEngine.renderFlashcardsView(container, "", selectedWeek, "sab");
         }
       });

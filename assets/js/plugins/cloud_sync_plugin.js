@@ -185,6 +185,34 @@
     return isFinite(t) ? t : 0;
   }
 
+  function mergeObjectMapByIso(a, b, isoField) {
+    var out = {};
+    var field = isoField || "addedAt";
+    function ingest(src) {
+      if (!src || typeof src !== "object" || Array.isArray(src)) return;
+      var k;
+      for (k in src) {
+        if (!Object.prototype.hasOwnProperty.call(src, k) || !isSafeKey(k)) continue;
+        var val = src[k];
+        if (!val || typeof val !== "object" || Array.isArray(val)) continue;
+        var prev = out[k];
+        if (!prev || parseIsoMs(val[field]) >= parseIsoMs(prev[field])) {
+          var copy = {};
+          var sk;
+          for (sk in val) {
+            if (Object.prototype.hasOwnProperty.call(val, sk) && isSafeKey(sk)) {
+              copy[sk] = val[sk];
+            }
+          }
+          out[k] = copy;
+        }
+      }
+    }
+    ingest(a);
+    ingest(b);
+    return out;
+  }
+
   function mergeStates(localS, remoteS, remoteIsNewer) {
     var ls = localS && typeof localS === "object" ? localS : {};
     var rs = remoteS && typeof remoteS === "object" ? remoteS : {};
@@ -288,6 +316,9 @@
       quizHistory: histOut,
       wrongQuestionIds: mergeCountMap(ls.wrongQuestionIds, rs.wrongQuestionIds),
       questionStats: mergedQStats,
+      sundayCarryoverQuestions: mergeObjectMapByIso(ls.sundayCarryoverQuestions, rs.sundayCarryoverQuestions, "addedAt"),
+      sundayCarryoverFlashcards: mergeObjectMapByIso(ls.sundayCarryoverFlashcards, rs.sundayCarryoverFlashcards, "addedAt"),
+      saturdaySimilarQuestions: mergeObjectMapByIso(ls.saturdaySimilarQuestions, rs.saturdaySimilarQuestions, "addedAt"),
       notes: mergedNotes,
       customExtensions: extOut
     };
@@ -459,7 +490,7 @@
         global.StudyEngine.renderSidebar();
       }
       if (typeof document === "undefined") return;
-      var activeQuiz = document.querySelector(".quiz-shell");
+      var activeQuiz = document.querySelector("#qs-timer, .q-stem, .qfc-stage, .flashcard, .session-report-panel");
       if (activeQuiz) return; // Não interromper quiz ou simulado em andamento
       if (!document.querySelector("#cloud-sync-root") && global.StudyEngine && typeof global.StudyEngine.renderAll === "function") {
         global.StudyEngine.renderAll();
@@ -1058,6 +1089,10 @@
       });
     }
   }
+
+  global.StudyCloudSync = {
+    mergeStates: mergeStates
+  };
 
   R.registerTabPlugin({
     id: "cloud_sync",

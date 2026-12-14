@@ -425,7 +425,8 @@
       const breakdown = {};
       const areaBreakdown = {};
       const satMapBefore = (global.StudyState.get && global.StudyState.get().saturdaySimilarQuestions) || {};
-      const satBeforeCount = Object.keys(satMapBefore).length;
+      const satBeforeKeys = {};
+      Object.keys(satMapBefore).forEach((k) => { satBeforeKeys[k] = true; });
 
       questions.forEach((q) => {
         const aId = q.areaId || "geral";
@@ -452,7 +453,7 @@
 
       const queuedSundayCount = queueUnansweredToSunday();
       const satMapAfter = (global.StudyState.get && global.StudyState.get().saturdaySimilarQuestions) || {};
-      const queuedSaturdayDelta = Math.max(0, Object.keys(satMapAfter).length - satBeforeCount);
+      const queuedSaturdayDelta = Object.keys(satMapAfter).filter((k) => !satBeforeKeys[k]).length;
 
       global.StudyState.recordQuizResult({
         id: `sess_${Date.now()}`,

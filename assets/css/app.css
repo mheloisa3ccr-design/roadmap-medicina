@@ -467,6 +467,7 @@ body.is-focus-mode .quiz-shell {
   margin: 0 auto;
 }
 body.is-focus-mode .flashcard-stage,
+body.is-focus-mode .qfc-stage,
 body.is-focus-mode .fc-container {
   max-width: 720px;
   margin: 0 auto;
@@ -1338,7 +1339,8 @@ body.is-focus-mode .fc-container {
 }
 .btn-ok { background: var(--ok); color: var(--ok-fg); border-color: var(--ok); }
 .btn-warn { background: var(--warn); color: var(--warn-fg); border-color: var(--warn); }
-.btn-danger { background: var(--err); color: var(--err-fg); border-color: var(--err); }
+.btn-danger,
+.btn-err { background: var(--err); color: var(--err-fg); border-color: var(--err); }
 .btn-ghost {
   background: transparent;
   border-color: var(--border);

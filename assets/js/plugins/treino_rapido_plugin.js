@@ -516,7 +516,7 @@
         '  <div class="fc-actions">' +
         (!flipped
           ? '<button type="button" class="btn btn-primary" id="qfc-flip">Mostrar Resposta</button>'
-          : '<button type="button" class="btn btn-err" id="qfc-miss">✕ Não acertei</button>' +
+          : '<button type="button" class="btn btn-danger" id="qfc-miss">✕ Não acertei</button>' +
             '<button type="button" class="btn btn-ok" id="qfc-hit">✓ Acertei</button>') +
         "  </div>" +
         "</div>";
@@ -609,8 +609,9 @@
       );
 
       var dayFilterForFc = prefs.scope === "day" ? prefs.day : null;
+      var effectiveWeek = prefs.scope === "day" ? (prefs.week || "1") : (prefs.week || null);
       var quickFcFiltered = typeof road.getQuickFlashcards === "function"
-        ? road.getQuickFlashcards(prefs.area || null, prefs.week || null, dayFilterForFc)
+        ? road.getQuickFlashcards(prefs.area || null, effectiveWeek, dayFilterForFc)
         : [];
       var fcLimit = prefs.fcCount === "all" ? quickFcFiltered.length : Number(prefs.fcCount || 10);
       var quickFcSelected = shuffle(quickFcFiltered).slice(0, Math.min(fcLimit, quickFcFiltered.length));
@@ -1020,6 +1021,9 @@
         if (!el) return;
         el.addEventListener("change", function (e) {
           prefs[key] = e.target.value;
+          if (key === "week" && !prefs.week && prefs.scope === "day") {
+            prefs.scope = "week";
+          }
           savePrefs();
           draw();
         });

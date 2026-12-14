@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-14T05:08:37.496Z",
+  "passed": true,
+  "errorsCount": 0,
+  "warningsCount": 0,
+  "checks": {
+    "static": {
+      "jsFilesChecked": 48,
+      "syntaxCount": 48,
+      "btnMissingType": 0,
+      "blankNoNoopener": 0,
+      "es2017Violations": 0,
+      "deadQuizShell": 0,
+      "typoHits": 0,
+      "cssBracesBalanced": true,
+      "media960Count": 1,
+      "manifestCount": 38,
+      "missingInSwCount": 0
+    },
+    "data": {
+      "areas": 4,
+      "quizzes": 240,
+      "exams": 247,
+      "regularFlashcards": 247,
+      "quickFlashcards": 160,
+      "weeks": 16
+    },
+    "regression": {
+      "bug1_roadmapGroupingPersist": true,
+      "bug2_cloudSyncMergeQueues": true,
+      "bug3_weekActionsInsideEstudosHub": true,
+      "bug4_resumoFcSyncsHubTab": true,
+      "bug5_treinoRapidoWeekScopeAndBtnDanger": true,
+      "bug7_saturdaySimilarDelta": true
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

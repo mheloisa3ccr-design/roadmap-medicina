@@ -122,7 +122,7 @@
     const out = cloneDefault();
     out.theme = p.theme === "light" ? "light" : "dark";
     out.sidebarCollapsed = typeof p.sidebarCollapsed === "boolean" ? p.sidebarCollapsed : null;
-    out.roadmapGrouping = p.roadmapGrouping === "areas" ? "areas" : "blocks";
+    out.roadmapGrouping = p.roadmapGrouping === "week_matrix" ? "week_matrix" : "blocks";
     out.focusMode = p.focusMode === true;
     out.completedTopics = sanitizeBoolMap(p.completedTopics);
     out.completedWeeks = sanitizeBoolMap(p.completedWeeks);
