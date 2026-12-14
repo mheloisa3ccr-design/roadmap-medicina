@@ -23,6 +23,11 @@
   };
 
   var SDK_VERSION = "10.14.1";
+  var SDK_INTEGRITY = {
+    "firebase-app-compat.js": "sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1",
+    "firebase-auth-compat.js": "sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj",
+    "firebase-firestore-compat.js": "sha384-Ke0FJhH7LyRqDxZ0wt+/OXV38yfQVu7g9VPEEGjYmB4RVOY/ta04uecRhsMwT7V3"
+  };
   var OWNER_EMAIL = "mheloisa3ccr@gmail.com";
   var MARKS_KEY = "clinmed_resumo_marks_v1";
   var LOCAL_TS_KEY = "clinmed_cloud_local_ts_v1";
@@ -125,17 +130,30 @@
     } catch (e) {}
   }
 
+  function isSafeKey(k) {
+    if (typeof k !== "string") return false;
+    if (!k || k.length > 160) return false;
+    return k !== "__proto__" && k !== "constructor" && k !== "prototype";
+  }
+
+  function sanitizeMarkStyle(style) {
+    if (style === "highlight" || style === "bold" || style === "underline" || style === "bold-underline") {
+      return style;
+    }
+    return "highlight";
+  }
+
   function mergeBooleanMap(a, b) {
     var out = {};
     var k;
     if (a && typeof a === "object") {
       for (k in a) {
-        if (Object.prototype.hasOwnProperty.call(a, k) && a[k]) out[k] = true;
+        if (Object.prototype.hasOwnProperty.call(a, k) && isSafeKey(k) && a[k]) out[k] = true;
       }
     }
     if (b && typeof b === "object") {
       for (k in b) {
-        if (Object.prototype.hasOwnProperty.call(b, k) && b[k]) out[k] = true;
+        if (Object.prototype.hasOwnProperty.call(b, k) && isSafeKey(k) && b[k]) out[k] = true;
       }
     }
     return out;
@@ -146,14 +164,14 @@
     var k;
     if (a && typeof a === "object") {
       for (k in a) {
-        if (Object.prototype.hasOwnProperty.call(a, k) && Number(a[k]) > 0) {
+        if (Object.prototype.hasOwnProperty.call(a, k) && isSafeKey(k) && Number(a[k]) > 0) {
           out[k] = Number(a[k]);
         }
       }
     }
     if (b && typeof b === "object") {
       for (k in b) {
-        if (Object.prototype.hasOwnProperty.call(b, k) && Number(b[k]) > 0) {
+        if (Object.prototype.hasOwnProperty.call(b, k) && isSafeKey(k) && Number(b[k]) > 0) {
           out[k] = Math.max(out[k] || 0, Number(b[k]));
         }
       }
@@ -178,10 +196,10 @@
     var rSrs = rs.srsCards || {};
     var lSrs = ls.srsCards || {};
     for (cardId in rSrs) {
-      if (Object.prototype.hasOwnProperty.call(rSrs, cardId)) mergedSrs[cardId] = rSrs[cardId];
+      if (Object.prototype.hasOwnProperty.call(rSrs, cardId) && isSafeKey(cardId)) mergedSrs[cardId] = rSrs[cardId];
     }
     for (cardId in lSrs) {
-      if (!Object.prototype.hasOwnProperty.call(lSrs, cardId)) continue;
+      if (!Object.prototype.hasOwnProperty.call(lSrs, cardId) || !isSafeKey(cardId)) continue;
       if (!mergedSrs[cardId]) {
         mergedSrs[cardId] = lSrs[cardId];
       } else {
@@ -198,10 +216,10 @@
     var rQs = rs.questionStats || {};
     var lQs = ls.questionStats || {};
     for (qid in rQs) {
-      if (Object.prototype.hasOwnProperty.call(rQs, qid)) mergedQStats[qid] = rQs[qid];
+      if (Object.prototype.hasOwnProperty.call(rQs, qid) && isSafeKey(qid)) mergedQStats[qid] = rQs[qid];
     }
     for (qid in lQs) {
-      if (!Object.prototype.hasOwnProperty.call(lQs, qid)) continue;
+      if (!Object.prototype.hasOwnProperty.call(lQs, qid) || !isSafeKey(qid)) continue;
       if (!mergedQStats[qid]) {
         mergedQStats[qid] = lQs[qid];
       } else {
@@ -218,12 +236,12 @@
     var secNotes = secondary.notes || {};
     var priNotes = primary.notes || {};
     for (nKey in secNotes) {
-      if (Object.prototype.hasOwnProperty.call(secNotes, nKey) && secNotes[nKey]) {
+      if (Object.prototype.hasOwnProperty.call(secNotes, nKey) && isSafeKey(nKey) && secNotes[nKey]) {
         mergedNotes[nKey] = secNotes[nKey];
       }
     }
     for (nKey in priNotes) {
-      if (Object.prototype.hasOwnProperty.call(priNotes, nKey) && priNotes[nKey]) {
+      if (Object.prototype.hasOwnProperty.call(priNotes, nKey) && isSafeKey(nKey) && priNotes[nKey]) {
         mergedNotes[nKey] = priNotes[nKey];
       }
     }
@@ -261,6 +279,7 @@
       theme: ls.theme || rs.theme || "dark",
       sidebarCollapsed: typeof ls.sidebarCollapsed === "boolean" ? ls.sidebarCollapsed : rs.sidebarCollapsed,
       roadmapGrouping: ls.roadmapGrouping || rs.roadmapGrouping || "blocks",
+      focusMode: typeof ls.focusMode === "boolean" ? ls.focusMode : !!rs.focusMode,
       completedTopics: mergeBooleanMap(ls.completedTopics, rs.completedTopics),
       completedWeeks: mergeBooleanMap(ls.completedWeeks, rs.completedWeeks),
       completedDailyTasks: mergeBooleanMap(ls.completedDailyTasks, rs.completedDailyTasks),
@@ -283,9 +302,15 @@
       for (var i = 0; i < arr.length; i++) {
         var it = arr[i];
         if (!it || !it.topicId || !it.text) continue;
-        var k = String(it.topicId) + "::" + String(it.text);
-        if (!byKey[k]) order.push(k);
-        byKey[k] = { topicId: String(it.topicId), text: String(it.text), style: String(it.style || "highlight") };
+        var tid = String(it.topicId).slice(0, 120);
+        var txt = String(it.text).slice(0, 2000);
+        if (!isSafeKey(tid) || !txt) continue;
+        var k = tid + "::" + txt;
+        if (!byKey[k]) {
+          if (order.length >= 1000) continue;
+          order.push(k);
+        }
+        byKey[k] = { topicId: tid, text: txt, style: sanitizeMarkStyle(it.style) };
       }
     }
     ingest(first);
@@ -325,7 +350,7 @@
     }
   }
 
-  function loadScript(url) {
+  function loadScript(url, integrity) {
     return new Promise(function (resolve, reject) {
       if (typeof document === "undefined" || !document.head) {
         reject(new Error("DOM indisponível"));
@@ -340,6 +365,11 @@
       var s = document.createElement("script");
       s.src = url;
       s.async = false;
+      s.crossOrigin = "anonymous";
+      s.referrerPolicy = "no-referrer";
+      if (typeof integrity === "string" && integrity) {
+        s.integrity = integrity;
+      }
       s.setAttribute("data-fb-src", url);
       s.onload = function () {
         s.setAttribute("data-loaded", "1");
@@ -472,6 +502,12 @@
     var marksArr = loadLocalMarks();
     var stateJsonStr = JSON.stringify(stateObj);
     var marksJsonStr = JSON.stringify(marksArr);
+    if (stateJsonStr.length > 680000 || marksJsonStr.length > 190000) {
+      syncStatus = "error";
+      syncMessage = "Limite máximo de tamanho de sincronização excedido. Exporte backup e limpe anotações antigas.";
+      refreshViewIfNeeded();
+      return Promise.resolve();
+    }
     var nowMs = Date.now();
     var srvTs = global.firebase.firestore.FieldValue.serverTimestamp();
     setLocalUpdatedMs(nowMs);
@@ -706,9 +742,9 @@
 
     sdkState = "loading";
     var base = "https://www.gstatic.com/firebasejs/" + SDK_VERSION + "/";
-    sdkPromise = loadScript(base + "firebase-app-compat.js")
-      .then(function () { return loadScript(base + "firebase-auth-compat.js"); })
-      .then(function () { return loadScript(base + "firebase-firestore-compat.js"); })
+    sdkPromise = loadScript(base + "firebase-app-compat.js", SDK_INTEGRITY["firebase-app-compat.js"])
+      .then(function () { return loadScript(base + "firebase-auth-compat.js", SDK_INTEGRITY["firebase-auth-compat.js"]); })
+      .then(function () { return loadScript(base + "firebase-firestore-compat.js", SDK_INTEGRITY["firebase-firestore-compat.js"]); })
       .then(function () {
         var fb = global.firebase;
         if (!fb) throw new Error("Firebase SDK não inicializado.");

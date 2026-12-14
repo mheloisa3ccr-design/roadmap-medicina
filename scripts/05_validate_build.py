@@ -36,6 +36,7 @@ def main() -> None:
         "assets/js/core/formatters.js",
         "assets/js/core/quiz_engine.js",
         "assets/js/core/engine.js",
+        "assets/js/core/boot.js",
         "assets/icons/apple-touch-icon-180.png",
         "assets/icons/icon-192.png",
         "assets/icons/icon-512.png",

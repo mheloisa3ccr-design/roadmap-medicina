@@ -25,23 +25,117 @@
     customExtensions: [],     // array of user JSON extension bundles
   };
 
+  function isSafeKey(k) {
+    if (typeof k !== "string" || !k || k.length > 160) return false;
+    return k !== "__proto__" && k !== "constructor" && k !== "prototype";
+  }
+
+  function sanitizeBoolMap(obj) {
+    const out = {};
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return out;
+    const keys = Object.keys(obj);
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (isSafeKey(k) && obj[k] === true) {
+        out[k] = true;
+      }
+    }
+    return out;
+  }
+
+  function sanitizeCountMap(obj) {
+    const out = {};
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return out;
+    const keys = Object.keys(obj);
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (!isSafeKey(k)) continue;
+      const n = Number(obj[k]);
+      if (isFinite(n) && n > 0) out[k] = Math.floor(n);
+    }
+    return out;
+  }
+
+  function sanitizeNotesMap(obj) {
+    const out = {};
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return out;
+    const keys = Object.keys(obj);
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (!isSafeKey(k)) continue;
+      if (typeof obj[k] === "string" && obj[k]) {
+        out[k] = obj[k].slice(0, 20000);
+      }
+    }
+    return out;
+  }
+
+  function sanitizePlainObjectMap(obj) {
+    const out = {};
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return out;
+    const keys = Object.keys(obj);
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (!isSafeKey(k)) continue;
+      const val = obj[k];
+      if (!val || typeof val !== "object" || Array.isArray(val)) continue;
+      const cleanEntry = {};
+      const subKeys = Object.keys(val);
+      for (let j = 0; j < subKeys.length; j++) {
+        const sk = subKeys[j];
+        if (!isSafeKey(sk)) continue;
+        cleanEntry[sk] = val[sk];
+      }
+      out[k] = cleanEntry;
+    }
+    return out;
+  }
+
+  function sanitizeResumoMarks(list) {
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    for (let i = 0; i < list.length && out.length < 1000; i++) {
+      const it = list[i];
+      if (!it || typeof it !== "object" || !it.topicId || !it.text) continue;
+      const tid = String(it.topicId).slice(0, 120);
+      const txt = String(it.text).slice(0, 2000);
+      if (!isSafeKey(tid) || !txt) continue;
+      const st = it.style;
+      const safeStyle =
+        st === "highlight" || st === "bold" || st === "underline" || st === "bold-underline"
+          ? st
+          : "highlight";
+      out.push({ topicId: tid, text: txt, style: safeStyle });
+    }
+    return out;
+  }
+
   function cloneDefault() {
     return JSON.parse(JSON.stringify(defaultState));
   }
 
   function normalizeState(parsed) {
-    const merged = Object.assign({}, cloneDefault(), parsed && typeof parsed === "object" ? parsed : {});
-    if (!merged.completedTopics || typeof merged.completedTopics !== "object") merged.completedTopics = {};
-    if (!merged.completedWeeks || typeof merged.completedWeeks !== "object") merged.completedWeeks = {};
-    if (!merged.completedDailyTasks || typeof merged.completedDailyTasks !== "object") merged.completedDailyTasks = {};
-    if (!merged.completedObjectives || typeof merged.completedObjectives !== "object") merged.completedObjectives = {};
-    if (!merged.srsCards || typeof merged.srsCards !== "object") merged.srsCards = {};
-    if (!merged.wrongQuestionIds || typeof merged.wrongQuestionIds !== "object") merged.wrongQuestionIds = {};
-    if (!merged.questionStats || typeof merged.questionStats !== "object") merged.questionStats = {};
-    if (!merged.notes || typeof merged.notes !== "object") merged.notes = {};
-    if (!Array.isArray(merged.quizHistory)) merged.quizHistory = [];
-    if (!Array.isArray(merged.customExtensions)) merged.customExtensions = [];
-    return merged;
+    const p = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    const out = cloneDefault();
+    out.theme = p.theme === "light" ? "light" : "dark";
+    out.sidebarCollapsed = typeof p.sidebarCollapsed === "boolean" ? p.sidebarCollapsed : null;
+    out.roadmapGrouping = p.roadmapGrouping === "areas" ? "areas" : "blocks";
+    out.focusMode = p.focusMode === true;
+    out.completedTopics = sanitizeBoolMap(p.completedTopics);
+    out.completedWeeks = sanitizeBoolMap(p.completedWeeks);
+    out.completedDailyTasks = sanitizeBoolMap(p.completedDailyTasks);
+    out.completedObjectives = sanitizeBoolMap(p.completedObjectives);
+    out.wrongQuestionIds = sanitizeCountMap(p.wrongQuestionIds);
+    out.srsCards = sanitizePlainObjectMap(p.srsCards);
+    out.questionStats = sanitizePlainObjectMap(p.questionStats);
+    out.notes = sanitizeNotesMap(p.notes);
+    out.quizHistory = Array.isArray(p.quizHistory)
+      ? p.quizHistory.filter(function (h) { return h && typeof h === "object" && !Array.isArray(h); }).slice(0, 200)
+      : [];
+    out.customExtensions = Array.isArray(p.customExtensions)
+      ? p.customExtensions.filter(function (ex) { return ex && typeof ex === "object" && !Array.isArray(ex); }).slice(0, 50)
+      : [];
+    return out;
   }
 
   function loadState() {
@@ -253,13 +347,16 @@
     },
 
     importAll(jsonStr) {
+      if (typeof jsonStr !== "string" || jsonStr.length > 2000000) {
+        throw new Error("Backup JSON excede o tamanho máximo permitido (2 MB).");
+      }
       const parsed = JSON.parse(jsonStr);
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
         throw new Error("Backup JSON deve ser um objeto válido.");
       }
       if (Array.isArray(parsed.resumoMarks)) {
         try {
-          localStorage.setItem(MARKS_KEY, JSON.stringify(parsed.resumoMarks));
+          localStorage.setItem(MARKS_KEY, JSON.stringify(sanitizeResumoMarks(parsed.resumoMarks)));
         } catch (_e) {}
       }
       state = normalizeState(parsed);

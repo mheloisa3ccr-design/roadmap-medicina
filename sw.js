@@ -4,7 +4,7 @@
  */
 "use strict";
 
-var CACHE_NAME = "clinmed-roadmap-v30";
+var CACHE_NAME = "clinmed-roadmap-v31";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -16,6 +16,7 @@ var CORE_ASSETS = [
   "./assets/js/core/quiz_engine.js",
   "./assets/js/core/engine.js",
   "./data/manifest.js",
+  "./assets/js/core/boot.js",
   "./data/modules/nefrologia.js",
   "./data/modules/endocrinologia.js",
   "./data/modules/cardiologia.js",
