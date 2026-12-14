@@ -265,21 +265,21 @@ PUBLIC_INSTITUTIONS = [
      "SES-MA / COREME Imperatriz — Portal: saude.ma.gov.br (Imperatriz/MA).",
      "Notícias regionais já registraram sobrecarga assistencial e atrasos pontuais de insumos no Socorrão de Imperatriz."),
 
-    ("inst_pb_ufpb", "Universidade Federal da Paraíba (UFPB — HULW)", "João Pessoa", "PB", "federal", "ses_pb_esp", "inep_enamed", "Adesão Plena ENARE",
+    ("inst_pb_ufpb", "Universidade Federal da Paraíba (UFPB — HULW)", "João Pessoa", "PB", "federal", "enare_enamed", "inep_enamed", "Adesão Plena ENARE",
      "ENARE ~11,83 c/v (2026); antes seleção própria UFPB",
      "Hospital Universitário Lauro Wanderley (HULW-UFPB/EBSERH), referência terciária federal em João Pessoa desde 1980.",
      "Endocrinologia, cardiologia, reumatologia, infectologia, pediatria e cirurgia geral.",
      "COREME HULW-UFPB/EBSERH — Portal: ufpb.br · hulw.ebserh.gov.br (João Pessoa/PB).",
      "ALERTA PÚBLICO: Participou da greve nacional EBSERH de 2024; reportagens paraibanas também registraram demandas de manutenção predial e filas cirúrgicas no HULW."),
 
-    ("inst_pb_ufcg_cg", "Universidade Federal de Campina Grande (UFCG — HUAC Campina Grande)", "Campina Grande", "PB", "federal", "ses_pb_esp", "inep_enamed", "Adesão Plena ENARE",
+    ("inst_pb_ufcg_cg", "Universidade Federal de Campina Grande (UFCG — HUAC Campina Grande)", "Campina Grande", "PB", "federal", "enare_enamed", "inep_enamed", "Adesão Plena ENARE",
      "ENARE ~11,83 c/v (2026)",
      "Hospital Universitário Alcides Carneiro (HUAC-UFCG/EBSERH), principal polo acadêmico federal do interior da Paraíba.",
      "Clínica médica, pediatria, ginecologia/obstetrícia e cirurgia geral.",
      "COREME HUAC-UFCG/EBSERH — Portal: ufcg.edu.br · huac.ebserh.gov.br (Campina Grande/PB).",
      "ALERTA PÚBLICO: Greve nacional EBSERH (2024) e obras de ampliação hospitalar em andamento; boa avaliação de preceptoria acadêmica pelo CRM-PB."),
 
-    ("inst_pb_ufcg_cajazeiras", "Universidade Federal de Campina Grande (UFCG — HUJB Cajazeiras)", "Cajazeiras", "PB", "federal", "ses_pb_esp", "inep_enamed", "Adesão ENARE",
+    ("inst_pb_ufcg_cajazeiras", "Universidade Federal de Campina Grande (UFCG — HUJB Cajazeiras)", "Cajazeiras", "PB", "federal", "enare_enamed", "inep_enamed", "Adesão ENARE",
      "ENARE ~11,83 c/v (2026); interiorização no Sertão paraibano",
      "Hospital Universitário Júlio Bandeira (HUJB-UFCG/EBSERH) em Cajazeiras, referência em pediatria e atenção materno-infantil no Alto Sertão.",
      "Pediatria, clínica médica e Medicina de Família e Comunidade no Sertão.",
@@ -1643,6 +1643,76 @@ PRIVATE_INSTITUTIONS = [
      "Produção e atualização periódica das Diretrizes Brasileiras de Clínica Médica, Cardiologia, Pneumologia, Endocrinologia e Nefrologia.",
      "Portal AMB: amb.org.br · Portal CNRM/MEC: gov.br/mec/pt-br/residencia-medica (BR).",
      "ALERTAS CNRM (2023–2025): Publicações oficiais no DOU registraram descredenciamento e suspensão cautelar de programas por ociosidade contínua (2+ anos) ou deficiência grave de preceptoria/estrutura."),
+
+    ("inst_to_sesto", "Secretaria de Estado da Saúde do Tocantins (SES-TO / Hospital Geral de Palmas)", "Palmas", "TO", "estadual", "enare_enamed", "inep_enamed", "SES-TO / Integração ENARE",
+     "ENARE ~11,83 c/v (2026); séries estaduais isoladas: N/D oficial",
+     "Coordena os programas estaduais do Tocantins no Hospital Geral de Palmas (HGP) e hospitais regionais de Araguaína e Gurupi.",
+     "Urgência e emergência clínica, trauma, obstetrícia de alto risco e terapia intensiva.",
+     "SES-TO / ETSUS — Portal: to.gov.br/saude (Palmas/TO).",
+     "ALERTA PÚBLICO: Reportagens estaduais no Tocantins e notas do SIMED-TO registraram periodicamente superlotação no pronto-socorro do HGP e mobilizações de médicos residentes/servidores estaduais por condições estruturais."),
+
+    ("inst_mg_odilon_behrens", "Hospital Metropolitano Odilon Behrens (HOB — Prefeitura de BH)", "Belo Horizonte", "MG", "municipal", "odilon_behrens", "aremg_tri", "Edital Municipal HOB / PSU-MG",
+     "Geral ~8–16 c/v no certame municipal de Belo Horizonte",
+     "Autarquia hospitalar municipal centenária de Belo Horizonte (Lagoinha), principal porta municipal de trauma, emergência clínica e saúde materno-infantil.",
+     "Clínica médica, cirurgia do trauma, ginecologia/obstetrícia, neurologia/AVC e medicina de emergência.",
+     "COREME HOB — Portal: prefeitura.pbh.gov.br/odilon-behrens (Belo Horizonte/MG).",
+     "ALERTA PÚBLICO: Notícias de Belo Horizonte e sindicatos médicos apontam pressão assistencial constante na porta de urgência metropolitana e reivindicações recorrentes por reforço de equipes e leitos de retaguarda."),
+
+    ("inst_pb_unifip_patos", "UNIFIP / SMS-Patos (Centro Universitário de Patos & Rede Municipal — PB)", "Patos", "PB", "municipal", "unifip_sms_patos_pb", "inep_enamed", "Edital Próprio UNIFIP / SMS-Patos",
+     "54 vagas integradas no Sertão da Paraíba; séries por área: N/D oficial completo",
+     "Consórcio municipal e acadêmico no Sertão paraibano integrando a UNIFIP, a Secretaria Municipal de Saúde de Patos e o Complexo Hospitalar Regional Deputado Janduhy Carneiro.",
+     "Medicina de Família e Comunidade, clínica médica, pediatria e ginecologia/obstetrícia.",
+     "UNIFIP / SMS Patos — Portal: unifip.edu.br · patos.pb.gov.br (Patos/PB).",
+     "Notícias locais e fiscalizações do CRM-PB no Sertão paraibano destacam a importância do programa para fixação médica no interior, ao lado de desafios estruturais e de retaguarda no Hospital Regional de Patos."),
+
+    ("inst_df_sirio_libanes", "Hospital Sírio-Libanês — Unidade Brasília (DF)", "Brasília", "DF", "privado", "sirio_libanes", "fcc_comvest_iades", "Processo Próprio HSL (SP e DF)",
+     "Alta seletividade em Oncologia, Clínica Médica e subespecialidades em Brasília",
+     "Unidade brasiliense do Hospital Sírio-Libanês (Asa Sul), integrando assistência oncológica/cardiológica e residência médica sob coordenação de Ensino HSL.",
+     "Oncologia clínica, cardiologia, terapia intensiva e medicina interna.",
+     "Ensino Sírio-Libanês Brasília — Portal: ensino.hospitalsiriolibanes.org.br (Brasília/DF).",
+     "Estrutura privada acreditada em Brasília com preceptoria dedicada e baixa rotatividade; sem histórico de crises assistenciais públicas."),
+
+    ("inst_sp_puc_sorocaba", "PUC-SP — Faculdade de Ciências Médicas e da Saúde (Conjunto Hospitalar de Sorocaba)", "Sorocaba", "SP", "privado", "puc_campinas_sp", "vunesp", "Edital PUC-SP / VUNESP (Sorocaba)",
+     "Geral ~10–18 c/v em Sorocaba; tradição clínica e cirúrgica no interior paulista",
+     "Primeira faculdade de medicina privada do interior paulista (1950), historicamente ligada ao Conjunto Hospitalar de Sorocaba (CHS) e rede SUS local.",
+     "Clínica médica, cirurgia geral, ortopedia, dermatologia, nefrologia e obstetrícia.",
+     "COREME PUC-SP Sorocaba — Portal: pucsp.br · vunesp.com.br (Sorocaba/SP).",
+     "Notícias da região de Sorocaba acompanharam transições administrativas do Conjunto Hospitalar de Sorocaba (OSS/Seconci) e pressões assistenciais no pronto-socorro regional."),
+
+    ("inst_sp_mandic_araras", "São Leopoldo Mandic — Campus Araras (SP)", "Araras", "SP", "privado", "slmandic_sp_pe", "vunesp", "IES Privada / Hospitais Parceiros Araras",
+     "N/D oficial para PRM próprio separado (confirmar convênios hospitalares em Araras)",
+     "Unidade do grupo São Leopoldo Mandic em Araras (interior paulista) com campos em rede municipal e Santa Casa local.",
+     "Clínica médica e medicina de família regional.",
+     "Portal São Leopoldo Mandic Araras — slmandic.edu.br (Araras/SP).",
+     "Unidade focada em graduação médica em Araras; eventuais vagas de residência médica locais dependem de credenciamento CNRM junto à Santa Casa e SMS Araras."),
+
+    ("inst_sp_mandic_limeira", "São Leopoldo Mandic — Campus Limeira (SP)", "Limeira", "SP", "privado", "slmandic_sp_pe", "vunesp", "IES Privada / Hospitais Parceiros Limeira",
+     "N/D oficial para PRM próprio separado (confirmar Santa Casa de Limeira)",
+     "Campus médico privado em Limeira atuando em parceria com a rede municipal de saúde e serviços hospitalares locais.",
+     "Medicina ambulatorial e atenção primária.",
+     "Portal São Leopoldo Mandic Limeira — slmandic.edu.br (Limeira/SP).",
+     "Notícias regionais em Limeira acompanharam historicamente pressões financeiras de santas casas conveniadas ao SUS; confirmar edital específico de residência."),
+
+    ("inst_ba_osid_santaizabel", "Obras Sociais Irmã Dulce (OSID) & Hospital Santa Izabel (Salvador / BA)", "Salvador", "BA", "privado", "osid_santa_izabel_ba", "strix_ba", "SUS-BA / Editais Filantrópicos Salvador",
+     "Alta procura na Bahia em Clínica Médica, Cardiologia, Cirurgia e Pediatria",
+     "Duas instituições filantrópicas centenárias e emblemáticas de Salvador (Hospital Santo Antônio / OSID e Santa Casa da Bahia / Hospital Santa Izabel), com fortíssima atuação SUS.",
+     "Cardiologia (Santa Izabel), pneumologia, geriatria, pediatria e clínica médica (OSID).",
+     "DEP OSID / Hospital Santa Izabel — Portal: irmadulce.org.br · hospitalsantaizabel.org.br (Salvador/BA).",
+     "Notícias baianas registraram periodicamente alertas financeiros sobre o equilíbrio do teto SUS para manutenção dos atendimentos gratuitos da OSID, mantendo sólida avaliação acadêmica."),
+
+    ("inst_rs_santacasa_poa", "Santa Casa de Misericórdia de Porto Alegre (ISCMPA)", "Porto Alegre", "RS", "privado", "santa_casa_poa", "fundatec", "Processo Próprio ISCMPA/UFCSPA & AMRIGS",
+     "Geral ~14–24 c/v; referência nacional em transplantes e pneumologia",
+     "Complexo hospitalar filantrópico mais antigo do Rio Grande do Sul (1803), composto por 9 hospitais integrados em Porto Alegre.",
+     "Pneumologia (Pavilhão Pereira Filho), transplantes de órgãos (Hospital Dom Vicente Scherer), cardiologia, oncologia e clínica médica.",
+     "COREME ISCMPA — Portal: santacasa.org.br (Porto Alegre/RS).",
+     "Durante as enchentes históricas do RS em maio de 2024, a Santa Casa de Porto Alegre assumiu papel central de retaguarda assistencial; notícias locais relatam pressões de custeio filantrópico SUS."),
+
+    ("inst_rs_amrigs", "AMRIGS — Associação Médica do Rio Grande do Sul (Exame Unificado)", "Porto Alegre", "RS", "privado", "amrigs", "fundatec", "Exame Unificado AMRIGS (FUNDATEC)",
+     "Geral ~6–18 c/v entre dezenas de instituições no RS, SC, MS e RO",
+     "Tradicional exame médico unificado da Região Sul organizado pela AMRIGS/FUNDATEC, utilizado por dezenas de hospitais filantrópicos, públicos e universitários.",
+     "Abrange todas as grandes áreas clínicas, cirúrgicas e pediátricas dos hospitais conveniados.",
+     "Portal AMRIGS — amrigs.org.br · fundatec.org.br (Porto Alegre/RS).",
+     "Mudanças de participação hospitalar ano a ano exigem conferência do caderno de instituições no edital vigente; após as enchentes de 2024 no RS houve ajustes operacionais pontuais."),
 ]
 
 
@@ -1654,44 +1724,54 @@ def make_entry(item):
 
     if sphere == "federal":
         occ_note = (
-            "Hospitais universitários federais de capitais apresentam ocupação média ~95–100% nas principais especialidades; "
-            "no ENARE nacional (CNRM 2024), a ociosidade média R1 foi 19,2% (vs. 22,3% em 2023), concentrada em MFC (~44–50%) e polos do interior. "
-            "Evasão costuma decorrer de reopções em chamadas sucessivas ou desistência no R1 por defasagem da bolsa (R$ 4.106,09)."
+            "1) Taxa de ocupação na rede federal (" + city + "/" + uf + "): hospitais universitários federais de capitais alcançam ~95–100% nas especialidades clínicas e cirúrgicas principais; na média nacional do R1 CNRM (2024), a ociosidade caiu para 19,2% (vs. 22,3% em 2023).\n\n"
+            "2) Abandono e remanejamento: a maior ociosidade concentra-se em Medicina de Família e Comunidade (~44–50% no país) e em polos interioranos. As desistências decorrem principalmente de reopções em chamadas paralelas e evasão precoce pela defasagem da bolsa nacional (R$ 4.106,09)."
         )
+        sphere_context = "Acompanhamento institucional da rede federal (" + name + "): monitorar editais anuais de chamadas complementares e relatórios de preceptoria/EBSERH ou autarquia federal."
         curiosity = "Integra a rede pública federal com atuação universitária (EBSERH/MEC ou Ministério da Saúde) e forte vínculo com pesquisa."
         highlights = "Preceptoria acadêmica estruturada, ambulatórios de subespecialidades e maior transparência de chamadas via ENARE/COREME."
     elif sphere == "estadual":
         occ_note = (
-            "Ocupação elevada (>90–98%) nos grandes hospitais de emergência/referência das capitais, caindo para ~70–88% em polos interioranos. "
-            "Listas rodam intensamente nas primeiras 4 semanas devido às desistências em cascata de aprovados que migram para USP/ENARE/capitais."
+            "1) Taxa de ocupação na rede estadual (" + city + "/" + uf + "): ocupação elevada (>90–98%) nos grandes hospitais de emergência e referência das capitais, variando de ~70% a 88% em polos do interior.\n\n"
+            "2) Desistência em cascata: as listas rodam intensamente nas primeiras 4 semanas porque aprovados simultâneos em certames maiores (USP, ENARE, capitais) desistem da vaga estadual após a matrícula inicial."
         )
+        sphere_context = "Acompanhamento institucional da rede estadual (" + name + "): verificar junto à COREME local e à Secretaria Estadual de Saúde a regularidade de escalas, insumos e preceptoria no serviço."
         curiosity = "Porta assistencial estratégica do SUS estadual, frequentemente concentrando os maiores volumes de trauma, urgência e internação da UF."
         highlights = "Alto volume de procedimentos e casos agudos graves desde o primeiro ano de residência."
     elif sphere == "municipal":
         occ_note = (
-            "Programas hospitalares municipais têm ocupação ~85–95%; já vagas de MFC dependem fortemente de bolsas complementares municipais para evitar ociosidade de ~30–50%."
+            "1) Ocupação municipal (" + city + "/" + uf + "): programas hospitalares municipais mantêm ocupação de ~85–95%.\n\n"
+            "2) Fator de permanência em MFC: vagas de Medicina de Família e Comunidade dependem de complementação municipal de bolsa e estrutura de preceptoria nas UBS/Clínicas da Família para evitar ociosidade de ~30–50%."
         )
+        sphere_context = "Acompanhamento institucional da rede municipal (" + name + "): observar condições das unidades de urgência/APS e vigência de bolsas complementares da prefeitura."
         curiosity = "Gestão municipal direta ou por autarquia/fundação pública, aproximando o residente da Atenção Primária e das portas de urgência territoriais."
         highlights = "Imersão real nas redes de atenção do município e possibilidade de complementação financeira em editais de MFC."
     elif sphere == "forcas_armadas":
         occ_note = (
-            "Ocupação condicionada à aprovação médica + inspeção de saúde + aptidão física; algumas vagas militares específicas ficam ociosas quando não há habilitados no quadro."
+            "1) Ocupação militar (" + city + "/" + uf + "): condicionada não apenas à prova teórica, mas também à aprovação em inspeção de saúde (INSPSAU) e exame de aptidão física.\n\n"
+            "2) Vagas remanescentes: algumas vagas militares específicas ficam ociosas quando não há candidatos habilitados nos critérios estatutários da respectiva Força."
         )
+        sphere_context = "Acompanhamento militar (" + name + "): conferir anualmente o edital específico da Força Armada (Exército, Marinha, Aeronáutica ou HFA) quanto à natureza militar ou civil das vagas."
         curiosity = "Hospitais militares mantêm carreira própria com tradições centenárias e áreas exclusivas (aeroespacial, hiperbárica, medicina operativa)."
         highlights = "Ambiente organizado, hierarquia estável e foco em medicina operacional e clínica/cirúrgica hospitalar."
     elif sphere == "sociedade_amb":
         occ_note = (
-            "Exames certificadores da AMB não têm limite fixo de vagas; índices de aprovação variam (~40–70%) conforme edital da Sociedade e exigência de PRM concluído."
+            "1) Natureza certificadora: os exames de Título de Especialista da AMB/Sociedades não possuem limite fixo de vagas R1; a aprovação ocorre por nota mínima de corte e análise curricular.\n\n"
+            "2) Regulação CNRM: desde 2023, a Comissão Nacional de Residência Médica intensificou auditorias e suspendeu programas cronicamente ociosos por 2 anos ou sem preceptoria mínima."
         )
+        sphere_context = "Acompanhamento regulatório (" + name + "): acompanhar publicações da CNRM no Diário Oficial da União e atualizações das diretrizes científicas das Sociedades Médicas."
         curiosity = "A CNRM fiscaliza ativamente os programas e tem cancelado credenciamentos com baixa qualidade assistencial ou ociosidade crônica."
         highlights = "Concede o Título de Especialista oficial com RQE e consolida as diretrizes cobradas nas provas."
     else:
         occ_note = (
-            "Hospitais filantrópicos/privados de alta complexidade (Einstein, Sírio, Santa Casa, IMIP, HELP, HPP) alcançam ~96–100% de ocupação; "
-            "IES privadas focadas apenas em graduação não possuem série PRM própria (N/D oficial)."
+            "1) Ocupação privada/filantrópica (" + city + "/" + uf + "): hospitais filantrópicos e privados de alta complexidade (Einstein, Sírio, Santa Casa, IMIP, HELP, HPP) atingem ~96–100% de ocupação.\n\n"
+            "2) IES de graduação vs. PRM próprio: faculdades privadas voltadas prioritariamente à graduação médica não publicam série própria de Residência Médica (constam como N/D oficial até credenciamento CNRM autônomo)."
         )
+        sphere_context = "Acompanhamento privado/filantrópico (" + name + "): conferir no sistema CNRM/MEC se a unidade possui PRM próprio ativo ou atua em convênio com hospitais parceiros."
         curiosity = "Ecossistema privado/filantrópico varia desde grandes centros PROADI-SUS até faculdades regionais voltadas primordialmente à graduação."
         highlights = "Verificar rigorosamente se a instituição oferece PRM próprio credenciado pela CNRM ou se atua apenas como IES de graduação."
+
+    formatted_news = name + " (" + city + "/" + uf + "):\n\n" + quality_news + "\n\n" + sphere_context
 
     return {
         "id": inst_id,
@@ -1712,7 +1792,7 @@ def make_entry(item):
             "scientificProduction": research,
             "contact": contact,
             "highlights": highlights,
-            "serviceQualityNews": quality_news,
+            "serviceQualityNews": formatted_news,
         },
     }
 

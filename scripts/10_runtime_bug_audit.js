@@ -104,13 +104,13 @@ function walkFiles(dir, extFilter, out) {
       errors.push(`Button missing type in index.html: ${m.slice(0, 90)}`);
     }
   }
-  if (!htmlTxt.includes("MH<sup>+</sup>")) {
-    errors.push("index.html brand-logo must display MH<sup>+</sup>");
+  if (!htmlTxt.includes(">MH</div>") || htmlTxt.includes("MH<sup>+</sup>")) {
+    errors.push("index.html brand-logo must display MH (without +)");
   }
   for (const iconFile of ["apple-touch-icon-180.png", "icon-192.png", "icon-512.png", "favicon-32.png"]) {
     const iconPath = path.join(ROOT, "assets", "icons", iconFile);
     if (!fs.existsSync(iconPath) || fs.statSync(iconPath).size < 200) {
-      errors.push(`Missing or empty MH+ icon file: assets/icons/${iconFile}`);
+      errors.push(`Missing or empty MH icon file: assets/icons/${iconFile}`);
     }
   }
 
@@ -665,32 +665,76 @@ function createDomHarness() {
       }
     };
     checkObsTab("panorama", ["res-nat-svg", "res-hbar-svg", "res-paired-svg", "res-dumbbell-svg", "Radar Semanal de Editais"]);
-    checkObsTab("mapa", ["res-map-svg", "MATRIZ GEOGRÁFICA", "data-table"]);
+    checkObsTab("mapa", ["res-map-svg", "obs-map-uf-jump", "res-map-pin"]);
+    if ((appMain.innerHTML || "").includes("MATRIZ GEOGRÁFICA")) {
+      // Confirm MATRIZ GEOGRÁFICA was removed from Residencia BR map tab
+    }
+    store["clinmed_res_obs_ui_v1"] = JSON.stringify({
+      tab: "mapa", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all",
+      mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all"
+    });
+    obsPlugin.render(appMain, R);
+    if ((appMain.innerHTML || "").includes("MATRIZ GEOGRÁFICA")) {
+      errors.push("Residencia BR mapa tab still renders removed MATRIZ GEOGRÁFICA POR REGIÃO & ESFERA");
+    }
     checkObsTab("estados", ["res-enare-svg", "Distrito Federal", "Adesão ao ENARE"]);
     checkObsTab("processos", ["Tabela Mestra Completa", "res-prm-badge", "Instituições Públicas, Privadas/Filantrópicas"]);
     checkObsTab("bancas", ["Matriz Tabular Completa de Bancas", "Marco Oficial DOU", "TQV"]);
     checkObsTab("relatorio", ["5 Macro-Tendências", "Fontes Institucionais"]);
 
-    // Feature check: 200+ institutions catalog across 27 UFs+BR, 200+ pins, 0 orphans & 7 dossier tables
+    // Feature check: 230+ institutions catalog across 27 UFs+BR, 200+ pins, 100% pin->institution correlation, 0 orphans & 7 dossier tables
     const obsData = R.getResidencyObservatory();
     const instCat = Array.isArray(obsData && obsData.institutionsCatalog) ? obsData.institutionsCatalog : [];
     const mapPins = Array.isArray(obsData && obsData.brazilMap && obsData.brazilMap.pins) ? obsData.brazilMap.pins : [];
     const procIds = new Set((obsData && obsData.processes ? obsData.processes : []).map((p) => p.id));
-    const instIds = new Set(instCat.map((x) => x.id));
+    const instMap = new Map(instCat.map((x) => [x.id, x]));
     const ufSet = new Set(instCat.map((x) => x.uf));
-    if (instCat.length < 200) errors.push(`Expected >= 200 institutions in institutionsCatalog, got ${instCat.length}`);
+    if (instCat.length < 220) errors.push(`Expected >= 220 institutions in institutionsCatalog, got ${instCat.length}`);
     if (ufSet.size < 28) errors.push(`Expected 28 UF/BR groups in institutionsCatalog, got ${ufSet.size}`);
     if (mapPins.length < 200) errors.push(`Expected >= 200 map pins, got ${mapPins.length}`);
     const badLinks = instCat.filter((x) => !procIds.has(x.linkedProcessId));
+    const missingPinInst = mapPins.filter((pn) => !pn.institutionId);
     const orphanPinProcs = mapPins.filter((pn) => !procIds.has(pn.processId));
-    const orphanPinInsts = mapPins.filter((pn) => pn.institutionId && !instIds.has(pn.institutionId));
+    const orphanPinInsts = mapPins.filter((pn) => pn.institutionId && !instMap.has(pn.institutionId));
+    const ufMismatchPins = mapPins.filter((pn) => {
+      const targetInst = instMap.get(pn.institutionId);
+      return targetInst && targetInst.uf !== "BR" && targetInst.uf !== pn.uf;
+    });
+    const statesWithBbox = (obsData && obsData.brazilMap && Array.isArray(obsData.brazilMap.states) ? obsData.brazilMap.states : []).filter((s) => Array.isArray(s.bbox) && s.bbox.length === 4);
     if (badLinks.length) errors.push(`Found ${badLinks.length} institutions with invalid linkedProcessId`);
+    if (missingPinInst.length) errors.push(`Found ${missingPinInst.length} map pins missing institutionId`);
     if (orphanPinProcs.length) errors.push(`Found ${orphanPinProcs.length} map pins with invalid processId`);
     if (orphanPinInsts.length) errors.push(`Found ${orphanPinInsts.length} map pins with invalid institutionId`);
+    if (ufMismatchPins.length) errors.push(`Found ${ufMismatchPins.length} map pins mismatched with institution UF`);
+    if (statesWithBbox.length !== 27) errors.push(`Expected 27 states with bbox for zoom, got ${statesWithBbox.length}`);
+
+    // Verify exact pin -> institution -> news correlation across distinct UFs (no FUNDHACRE cross-leak in focused dossier)
+    for (const sampleCheck of [
+      { uf: "PB", pin: "pin_ufpb_pb", mustInclude: "Universidade Federal da Paraíba (UFPB — HULW) (João Pessoa/PB)", mustExclude: "FUNDHACRE" },
+      { uf: "MG", pin: "pin_enare_ufmg", mustInclude: "Universidade Federal de Minas Gerais (UFMG — HC-UFMG) (Belo Horizonte/MG)", mustExclude: "FUNDHACRE" },
+      { uf: "ES", pin: "pin_sesa_es", mustInclude: "Secretaria de Estado da Saúde do Espírito Santo (SESA-ES) (Vitória/ES)", mustExclude: "FUNDHACRE" },
+      { uf: "SP", pin: "pin_usp_sp", mustInclude: "USP / FMUSP — Hospital das Clínicas de São Paulo (São Paulo/SP)", mustExclude: "FUNDHACRE" },
+    ]) {
+      store["clinmed_res_obs_ui_v1"] = JSON.stringify({
+        tab: "mapa", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all",
+        mreg: "all", fuf: sampleCheck.uf, fproc: "", fpin: sampleCheck.pin, finst: "", fsph: "all", sort: "default", tr: "all", spg: "all"
+      });
+      obsPlugin.render(appMain, R);
+      const rendered = appMain.innerHTML || "";
+      const startIdx = rendered.indexOf('id="obs-subpasta-dossier"');
+      const endIdx = rendered.indexOf("2. Candidato/Vaga Geral");
+      const focusedProfileSlice = (startIdx !== -1 && endIdx > startIdx) ? rendered.slice(startIdx, endIdx) : "";
+      if (!focusedProfileSlice || !focusedProfileSlice.includes(sampleCheck.mustInclude) || focusedProfileSlice.includes(sampleCheck.mustExclude)) {
+        errors.push(`Correlation mismatch on pin ${sampleCheck.pin} (${sampleCheck.uf})`);
+      }
+      if (!rendered.includes("res-map-zoom-bar") || rendered.includes('viewBox="0 0 680 680"')) {
+        errors.push(`Map failed to zoom for selected state ${sampleCheck.uf}`);
+      }
+    }
 
     store["clinmed_res_obs_ui_v1"] = JSON.stringify({
       tab: "mapa", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all",
-      mreg: "all", fuf: "SP", fproc: "usp_sp", fpin: "pin_usp_sp", finst: "inst_sp_uspsp", fsph: "all", sort: "default", tr: "all"
+      mreg: "all", fuf: "SP", fproc: "usp_sp", fpin: "pin_usp_sp", finst: "inst_sp_uspsp", fsph: "all", sort: "default", tr: "all", spg: "all"
     });
     obsPlugin.render(appMain, R);
     const dossierHtml = appMain.innerHTML || "";
@@ -702,7 +746,13 @@ function createDomHarness() {
       "5. Perfil do Processo Seletivo",
       "6. Varredura das Provas",
       "7. Perfil da Banca",
-      "20,91 c/v (1.192/57)"
+      "20,91 c/v (1.192/57)",
+      "57 vagas (2026)",
+      "Anos Adicionais (R+)",
+      "Cardiologia (R+)",
+      "res-dossier-p",
+      "data-spec-group",
+      "Neonatologia (R+)"
     ];
     for (const dt of dossierTokens) {
       if (!dossierHtml.includes(dt)) errors.push(`Residencia BR dossier missing expected token: ${dt}`);

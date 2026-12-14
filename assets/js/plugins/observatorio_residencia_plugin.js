@@ -40,6 +40,7 @@
   var filterQuery = "";
   var sortMode = "default"; // default | name | vagas
   var trendFilter = "all"; // all | rising | stable | low_demand
+  var specGroupFilter = "all"; // all | ad_clinica | ad_cirurgica | ad_pediatria | r_plus_clinica | r_plus_cirurgica | r_plus_pediatria
 
   function loadUiState() {
     try {
@@ -71,6 +72,7 @@
       if (p && (p.tr === "all" || p.tr === "rising" || p.tr === "stable" || p.tr === "low_demand")) {
         trendFilter = p.tr;
       }
+      if (p && typeof p.spg === "string") specGroupFilter = p.spg;
     } catch (e) {}
   }
 
@@ -97,7 +99,8 @@
         sq: stateQuery,
         mq: mapSearch,
         sort: sortMode,
-        tr: trendFilter
+        tr: trendFilter,
+        spg: specGroupFilter
       }));
     } catch (e) {}
   }
@@ -124,6 +127,43 @@
     }
     var txt = String(str || "").trim();
     return txt ? ("<p" + (pClass ? ' class="' + esc(pClass) + '"' : "") + ">" + esc(txt) + "</p>") : "";
+  }
+
+  function formatDossierParagraphsHtml(str) {
+    var raw = String(str || "").replace(/\r\n/g, "\n").trim();
+    if (!raw) return '<p class="res-dossier-p">-</p>';
+    var blocks = raw.split(/\n{2,}/);
+    var paras = [];
+    var i;
+    var j;
+    for (i = 0; i < blocks.length; i++) {
+      var blk = blocks[i].trim();
+      if (!blk) continue;
+      var numberedSplit = blk.replace(/\s+(\(\d+\)\s+)/g, "\n$1").replace(/\s+(\d+\)\s+)/g, "\n$1").split("\n");
+      for (j = 0; j < numberedSplit.length; j++) {
+        var piece = numberedSplit[j].trim();
+        if (!piece) continue;
+        if (piece.length > 260) {
+          var sents = piece.replace(/([.;])\s+(?=[A-ZÁÀÂÃÉÊÍÓÔÕÚÇ])/g, "$1\n").split("\n");
+          if (sents.length >= 2) {
+            var buf = "";
+            for (var si = 0; si < sents.length; si++) {
+              buf = buf ? (buf + " " + sents[si]) : sents[si];
+              if (buf.length >= 165 || si === sents.length - 1) {
+                paras.push(buf.trim());
+                buf = "";
+              }
+            }
+            continue;
+          }
+        }
+        paras.push(piece);
+      }
+    }
+    if (!paras.length) return '<p class="res-dossier-p">' + esc(raw) + "</p>";
+    return paras.map(function (p) {
+      return '<p class="res-dossier-p">' + esc(p) + "</p>";
+    }).join("");
   }
 
   function scrollObsTarget(el) {
@@ -243,7 +283,7 @@
           break;
         }
       }
-      if (!inst) {
+      if (!inst && (!targetUf || targetUf === "BR")) {
         for (i = 0; i < cat.length; i++) {
           if (cat[i] && cat[i].linkedProcessId === procId) {
             inst = cat[i];
@@ -272,15 +312,20 @@
       migrationObservation: (inst && inst.enareStatus) || ""
     };
 
-    var procProf = profMap[procId] || {};
+    var procProf = (!inst || inst.linkedProcessId === "usp_sp" || inst.linkedProcessId === "sus_sp" || inst.linkedProcessId === "psu_mg" || inst.linkedProcessId === "ses_rj" || inst.linkedProcessId === "sms_rj" || inst.linkedProcessId === "ses_df" || inst.linkedProcessId === "ses_pe" || inst.linkedProcessId === "sus_ba" || inst.linkedProcessId === "forcas_armadas" || inst.linkedProcessId === "sociedades_amb_cnrm")
+      ? (profMap[procId] || {})
+      : {};
     var instProf = (inst && inst.profile) || {};
+    var newsStr = instProf.serviceQualityNews || procProf.serviceQualityNews ||
+      (inst ? (inst.name + " (" + inst.city + "/" + inst.uf + "): sem alerta público adicional registrado nesta atualização; verificar notas no edital vigente.") : "Sem registro específico adicional compilado nesta atualização; verificar notas de acompanhamento no edital vigente.");
+
     var mergedProfile = {
       history: instProf.history || procProf.history || (focusedProc ? focusedProc.name + " — processo seletivo de residência médica monitorado." : "-"),
       curiosities: instProf.curiosities || procProf.curiosities || "Programa estruturado conforme normas da Comissão Nacional de Residência Médica (CNRM/MEC).",
       scientificProduction: instProf.scientificProduction || procProf.scientificProduction || "Atuação assistencial e acadêmica vinculada às linhas clínicas do serviço.",
       contact: instProf.contact || procProf.contact || ((focusedProc && focusedProc.fontes) ? "Fontes oficiais: " + focusedProc.fontes : "Consultar COREME / edital oficial."),
       highlights: instProf.highlights || procProf.highlights || (focusedProc && focusedProc.especialidadesTop) || "-",
-      serviceQualityNews: instProf.serviceQualityNews || procProf.serviceQualityNews || "Sem registro específico adicional de crise crônica compilado nesta atualização; verificar notas de acompanhamento no edital vigente."
+      serviceQualityNews: newsStr
     };
 
     var bKey = inferBoardKey(focusedProc, inst);
@@ -1533,6 +1578,7 @@
       String(prof.serviceQualityNews || "").indexOf("déficit") !== -1 ||
       String(prof.serviceQualityNews || "").indexOf("insumos") !== -1;
 
+    var newsHtml = formatDossierParagraphsHtml(prof.serviceQualityNews || "-");
     var dossierProfileTableHtml =
       '<div class="res-dossier-section">' +
       '  <div class="didactic-sec-title">1. Perfil da Instituição, Produção Científica &amp; Alerta de Qualidade (Notícias)</div>' +
@@ -1550,17 +1596,45 @@
       "    </table>" +
       "  </div>" +
       '  <div class="' + (hasQualityAlert ? "res-quality-alert" : "res-dossier-note") + '">' +
-      "    <strong>Notícias &amp; Resumo sobre Qualidade do Serviço / Preceptoria:</strong> " + esc(prof.serviceQualityNews || "-") +
+      '    <div class="res-dossier-note-title">Notícias &amp; Resumo sobre Qualidade do Serviço / Preceptoria:</div>' +
+      newsHtml +
       "  </div>" +
       "</div>";
 
-    var specRows = Array.isArray(dossier.specBlock && dossier.specBlock.rows) ? dossier.specBlock.rows : [];
+    var allSpecRows = Array.isArray(dossier.specBlock && dossier.specBlock.rows) ? dossier.specBlock.rows : [];
+    var specGroupDefs = [
+      { id: "all", label: "Todas" },
+      { id: "ad_clinica", label: "AD · Clínicas" },
+      { id: "ad_cirurgica", label: "AD · Cirúrgicas" },
+      { id: "ad_pediatria", label: "AD · Pediatria" },
+      { id: "r_plus_clinica", label: "R+ · Clínicas" },
+      { id: "r_plus_cirurgica", label: "R+ · Cirúrgicas" },
+      { id: "r_plus_pediatria", label: "R+ · Pediatria" }
+    ];
+    var specGroupCounts = { all: allSpecRows.length };
+    for (i = 0; i < allSpecRows.length; i++) {
+      var sg = allSpecRows[i] && allSpecRows[i].group;
+      if (sg) specGroupCounts[sg] = (specGroupCounts[sg] || 0) + 1;
+    }
+    var specFilterChipsHtml = specGroupDefs.map(function (gd) {
+      var cnt = specGroupCounts[gd.id] || 0;
+      if (gd.id !== "all" && cnt === 0) return "";
+      return '<button type="button" class="filter-chip ' + (specGroupFilter === gd.id ? "is-active" : "") + '" data-spec-group="' + esc(gd.id) + '">' + esc(gd.label) + " (" + cnt + ")</button>";
+    }).join("");
+
+    var specRows = allSpecRows.filter(function (sr) {
+      if (specGroupFilter === "all") return true;
+      return sr && sr.group === specGroupFilter;
+    });
     var specRowsHtml = specRows.length === 0
-      ? '<tr><td colspan="9" class="muted small-txt">Série histórica por especialidade não publicada em tabela única oficial (N/D oficial).</td></tr>'
+      ? '<tr><td colspan="11" class="muted small-txt">Nenhuma especialidade encontrada para este filtro (N/D oficial).</td></tr>'
       : specRows.map(function (sr) {
+          var modStr = sr.groupLabel || sr.modality || "Acesso Direto";
           return (
             "<tr>" +
+            '  <td class="small-txt"><span class="res-spec-mod-badge">' + esc(modStr) + "</span></td>" +
             "  <td><strong>" + esc(sr.area || "-") + "</strong></td>" +
+            '  <td class="small-txt"><strong>' + esc(sr.vagas || "N/D oficial") + "</strong></td>" +
             '  <td class="small-txt">' + esc(sr.y2020 || "N/D oficial") + "</td>" +
             '  <td class="small-txt">' + esc(sr.y2021 || "N/D oficial") + "</td>" +
             '  <td class="small-txt">' + esc(sr.y2022 || "N/D oficial") + "</td>" +
@@ -1575,22 +1649,27 @@
 
     var dossierSpecTableHtml =
       '<div class="res-dossier-section">' +
-      '  <div class="didactic-sec-title">3. Candidato por Vaga por Especialidade / Área (2020–2026)</div>' +
+      '  <div class="didactic-sec-title">3. Candidato por Vaga por Especialidade / Área (2020–2026) — Individualizado (Acesso Direto &amp; R+)</div>' +
+      '  <div class="resumo-filter-row" role="group" aria-label="Filtrar especialidades por categoria" style="margin:8px 0 12px">' + specFilterChipsHtml + "</div>" +
       '  <div class="table-wrap">' +
       '    <table class="data-table">' +
-      "      <thead><tr><th>Área / Especialidade</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th><th>Observação Oficial</th></tr></thead>" +
+      "      <thead><tr><th>Modalidade / Grupo</th><th>Especialidade / Área</th><th>Vagas</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th><th>Observação Oficial</th></tr></thead>" +
       "      <tbody>" + specRowsHtml + "</tbody>" +
       "    </table>" +
       "  </div>" +
       '  <div class="res-dossier-note">' +
-      "    <strong>Transparência Estatística:</strong> " + esc((dossier.specBlock && dossier.specBlock.sourceNotice) || "N/D oficial.") +
+      '    <div class="res-dossier-note-title">Transparência Estatística:</div>' +
+      formatDossierParagraphsHtml((dossier.specBlock && dossier.specBlock.sourceNotice) || "N/D oficial.") +
       "  </div>" +
       "</div>";
 
     var occ = dossier.occBlock || {};
-    var occNoteText = (activeInst && activeInst.vacancyOccupancyNote)
-      ? activeInst.vacancyOccupancyNote + " — " + (occ.abandonmentObservation || "")
-      : (occ.abandonmentObservation || "-");
+    var occNoteCombined = "";
+    if (activeInst && activeInst.vacancyOccupancyNote && occ.abandonmentObservation) {
+      occNoteCombined = activeInst.vacancyOccupancyNote + "\n\n" + occ.abandonmentObservation;
+    } else {
+      occNoteCombined = (activeInst && activeInst.vacancyOccupancyNote) || occ.abandonmentObservation || "-";
+    }
     var dossierOccTableHtml =
       '<div class="res-dossier-section">' +
       '  <div class="didactic-sec-title">4. Relação de Vagas Ocupadas por Candidato &amp; Observação de Abandono/Ociosidade</div>' +
@@ -1606,7 +1685,8 @@
       "    </table>" +
       "  </div>" +
       '  <div class="res-dossier-note">' +
-      "    <strong>Observação sobre Abandono de Vagas, Desistência em Cascata &amp; Ociosidade:</strong> " + esc(occNoteText) +
+      '    <div class="res-dossier-note-title">Observação sobre Abandono de Vagas, Desistência em Cascata &amp; Ociosidade:</div>' +
+      formatDossierParagraphsHtml(occNoteCombined) +
       "  </div>" +
       "</div>";
 
@@ -1938,16 +2018,83 @@
       '<option value="BR" ' + (folderStateUf === "BR" ? "selected" : "") + ">BR — Nacional (Forças Armadas &amp; Sociedades AMB)</option>"
     ]).join("");
 
+    var zoomUfs = {};
+    var zoomLabel = "";
+    if (hasSelection && folderStateUf !== "BR") {
+      zoomUfs[folderStateUf] = true;
+      zoomLabel = folderStateUf;
+    } else if (!hasSelection) {
+      var filterActive = (selectedMapRegion !== "all") || !!q;
+      if (filterActive && filteredPins.length > 0) {
+        var uniquePinUfs = {};
+        for (i = 0; i < filteredPins.length; i++) {
+          if (filteredPins[i] && filteredPins[i].uf) uniquePinUfs[filteredPins[i].uf] = true;
+        }
+        var uKeys = Object.keys(uniquePinUfs);
+        if (uKeys.length === 1) {
+          zoomUfs[uKeys[0]] = true;
+          zoomLabel = uKeys[0];
+        } else if (selectedMapRegion !== "all") {
+          for (i = 0; i < uKeys.length; i++) zoomUfs[uKeys[i]] = true;
+          zoomLabel = "Região " + selectedMapRegion;
+        }
+      } else if (selectedMapRegion !== "all") {
+        for (i = 0; i < mapData.states.length; i++) {
+          if (mapData.states[i] && mapData.states[i].region === selectedMapRegion) {
+            zoomUfs[mapData.states[i].uf] = true;
+          }
+        }
+        zoomLabel = "Região " + selectedMapRegion;
+      }
+    }
+
+    var mapViewBox = mapData.viewBox || "0 0 680 680";
+    var isZoomed = false;
+    var zoomScale = 1;
+    var zKeys = Object.keys(zoomUfs);
+    if (zKeys.length > 0) {
+      var zx0 = 680, zy0 = 680, zx1 = 0, zy1 = 0, matchedBox = false;
+      for (i = 0; i < mapData.states.length; i++) {
+        var stItem = mapData.states[i];
+        if (stItem && zoomUfs[stItem.uf] && Array.isArray(stItem.bbox) && stItem.bbox.length === 4) {
+          zx0 = Math.min(zx0, stItem.bbox[0]);
+          zy0 = Math.min(zy0, stItem.bbox[1]);
+          zx1 = Math.max(zx1, stItem.bbox[2]);
+          zy1 = Math.max(zy1, stItem.bbox[3]);
+          matchedBox = true;
+        }
+      }
+      if (matchedBox && zx1 > zx0 && zy1 > zy0) {
+        var bw = zx1 - zx0;
+        var bh = zy1 - zy0;
+        var cx = (zx0 + zx1) / 2;
+        var cy = (zy0 + zy1) / 2;
+        var padSide = Math.max(bw * 1.44, bh * 1.44, 150);
+        if (padSide < 640) {
+          var half = padSide / 2;
+          var vx = Math.max(0, Math.min(680 - padSide, cx - half));
+          var vy = Math.max(0, Math.min(680 - padSide, cy - half));
+          mapViewBox = vx.toFixed(1) + " " + vy.toFixed(1) + " " + padSide.toFixed(1) + " " + padSide.toFixed(1);
+          isZoomed = true;
+          zoomScale = Math.max(0.35, Math.sqrt(padSide / 680));
+        }
+      }
+    }
+    var lblFontPx = (10 * zoomScale).toFixed(1);
+    var ufStrokeW = (1 * zoomScale).toFixed(2);
+    var pinDotR = (4.5 * zoomScale).toFixed(2);
+    var pinHaloR = (8.5 * zoomScale).toFixed(2);
+
     var statesSvgHtml = mapData.states.map(function (st) {
       var isSelUf = hasSelection && st.uf === folderStateUf;
       var dimmed = (!hasSelection && selectedMapRegion !== "all" && st.region !== selectedMapRegion) ? " is-dimmed" : "";
       var selCls = isSelUf ? " is-selected" : "";
       var titleTxt = st.name + " (" + st.uf + ") — Clique para evidenciar e abrir subpasta de editais";
       return (
-        '<path class="res-map-uf' + dimmed + selCls + '" d="' + esc(st.d) + '" data-map-uf="' + esc(st.uf) + '" tabindex="0" role="button" aria-label="' + esc(titleTxt) + '">' +
+        '<path class="res-map-uf' + dimmed + selCls + '" d="' + esc(st.d) + '" data-map-uf="' + esc(st.uf) + '" style="stroke-width:' + (isSelUf ? (2.2 * zoomScale).toFixed(2) : ufStrokeW) + '" tabindex="0" role="button" aria-label="' + esc(titleTxt) + '">' +
         "  <title>" + esc(titleTxt) + "</title>" +
         "</path>" +
-        '<text class="res-map-uf-lbl' + selCls + '" x="' + esc(st.lx) + '" y="' + esc(st.ly) + '" text-anchor="middle" dominant-baseline="central">' + esc(st.uf) + "</text>"
+        '<text class="res-map-uf-lbl' + selCls + '" x="' + esc(st.lx) + '" y="' + esc(st.ly) + '" style="font-size:' + (isSelUf ? (11.5 * zoomScale).toFixed(1) : lblFontPx) + 'px" text-anchor="middle" dominant-baseline="central">' + esc(st.uf) + "</text>"
       );
     }).join("");
 
@@ -1961,8 +2108,8 @@
       return (
         '<g class="res-map-pin is-' + esc(pn.sphere) + extraCls + '" data-map-pin="' + esc(pn.id) + '" tabindex="0" role="button" aria-label="' + esc(ttip) + '">' +
         "  <title>" + esc(ttip) + "</title>" +
-        '  <circle class="res-map-pin-halo" cx="' + esc(pn.x) + '" cy="' + esc(pn.y) + '" r="8.5" />' +
-        '  <circle class="res-map-pin-dot" cx="' + esc(pn.x) + '" cy="' + esc(pn.y) + '" r="4.5" />' +
+        '  <circle class="res-map-pin-halo" cx="' + esc(pn.x) + '" cy="' + esc(pn.y) + '" r="' + (isPinSel ? (10 * zoomScale).toFixed(2) : pinHaloR) + '" />' +
+        '  <circle class="res-map-pin-dot" cx="' + esc(pn.x) + '" cy="' + esc(pn.y) + '" r="' + (isPinSel ? (5.6 * zoomScale).toFixed(2) : pinDotR) + '" />' +
         "</g>"
       );
     }).join("");
@@ -2013,38 +2160,6 @@
       ? (inStateCount + " em " + folderStateUf + " · " + filteredPins.length + " no Brasil")
       : String(filteredPins.length);
 
-    // Tabela Matriz Geográfica Região × Esfera
-    var geoBuckets = {};
-    var regOrder = ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"];
-    for (i = 0; i < regOrder.length; i++) {
-      geoBuckets[regOrder[i]] = { region: regOrder[i], total: 0, federal: 0, estadual: 0, municipal: 0, privado: 0, ufs: {} };
-    }
-    for (i = 0; i < filteredPins.length; i++) {
-      var fp = filteredPins[i];
-      var frg = regByUf[fp.uf] || "Sudeste";
-      if (!geoBuckets[frg]) geoBuckets[frg] = { region: frg, total: 0, federal: 0, estadual: 0, municipal: 0, privado: 0, ufs: {} };
-      geoBuckets[frg].total++;
-      geoBuckets[frg][fp.sphere] = (geoBuckets[frg][fp.sphere] || 0) + 1;
-      geoBuckets[frg].ufs[fp.uf] = true;
-    }
-    var geoRowsHtml = regOrder.map(function (rName) {
-      var bk = geoBuckets[rName];
-      var ufBtns = Object.keys(bk.ufs).sort().map(function (ufCode) {
-        return '<button type="button" class="btn btn-ghost btn-sm" data-map-uf="' + esc(ufCode) + '">' + esc(ufCode) + "</button>";
-      }).join(" ");
-      return (
-        "<tr>" +
-        "  <td><strong>" + esc(rName) + "</strong></td>" +
-        "  <td><strong>" + bk.total + "</strong></td>" +
-        "  <td>" + bk.federal + "</td>" +
-        "  <td>" + bk.estadual + "</td>" +
-        "  <td>" + bk.municipal + "</td>" +
-        "  <td>" + bk.privado + "</td>" +
-        '  <td class="small-txt">' + (ufBtns || '<span class="muted">-</span>') + "</td>" +
-        "</tr>"
-      );
-    }).join("");
-
     var subpastaHtml = hasSelection ? renderSubpastaFolder(obs, mapData) : "";
 
     return (
@@ -2052,9 +2167,9 @@
       '  <section class="panel" id="obs-map-anchor">' +
       '    <div class="panel-header">' +
       "      <div>" +
-      '        <span class="hero-kicker">GEO-LOCALIZAÇÃO POR CIDADE &amp; ESFERA (IBGE · 27 UFs · SPOTLIGHT)</span>' +
+      '        <span class="hero-kicker">GEO-LOCALIZAÇÃO POR CIDADE &amp; ESFERA (IBGE · 27 UFs · ZOOM &amp; SPOTLIGHT)</span>' +
       "        <h3>Mapa Interativo dos Editais no Brasil (" + filteredPins.length + " locais · " + allProcs.length + " processos)</h3>" +
-      '        <p class="muted small-txt">Ao clicar em um estado ou marcador (Federal, Estadual, Municipal ou Privado/Filantrópico), os demais territórios e marcadores escurecem para deixar o local clicado em evidência e abrir a subpasta nacional logo abaixo.</p>' +
+      '        <p class="muted small-txt">Ao clicar em um estado, marcador ou filtrar uma região/localidade, o mapa aplica zoom automático no território destacado e abre a subpasta completa logo abaixo.</p>' +
       "      </div>" +
       (hasSelection
         ? '<div class="res-obs-actions"><button type="button" class="btn btn-primary btn-sm" data-map-back="1">✕ Limpar Seleção (Mostrar Todo o Brasil)</button></div>'
@@ -2075,9 +2190,15 @@
       "      </div>" +
       "    </div>" +
       '    <div class="res-map-legend" role="group" aria-label="Filtrar por esfera administrativa">' + sphereChips + "</div>" +
+      (isZoomed
+        ? '    <div class="res-map-zoom-bar">' +
+          '      <span class="small-txt"><strong>Zoom ativo:</strong> ' + esc(zoomLabel) + " · território destacado no enquadramento</span>" +
+          '      <button type="button" class="btn btn-ghost btn-sm" data-map-zoom-reset="1">↺ Ver Brasil Inteiro</button>' +
+          "    </div>"
+        : "") +
       '    <div class="res-map-layout">' +
       '      <div class="res-map-stage">' +
-      '        <svg class="res-map-svg' + (hasSelection ? " has-selection" : "") + '" viewBox="' + esc(mapData.viewBox || "0 0 680 680") + '" role="img" aria-label="Mapa interativo dos editais de Residência Médica no Brasil">' +
+      '        <svg class="res-map-svg' + (hasSelection ? " has-selection" : "") + (isZoomed ? " is-zoomed" : "") + '" viewBox="' + esc(mapViewBox) + '" role="img" aria-label="Mapa interativo dos editais de Residência Médica no Brasil">' +
       statesSvgHtml +
       pinsSvgHtml +
       "        </svg>" +
@@ -2090,20 +2211,6 @@
       "    </div>" +
       "  </section>" +
       subpastaHtml +
-      '  <section class="panel">' +
-      '    <div class="panel-header">' +
-      "      <div>" +
-      '        <span class="hero-kicker">MATRIZ GEOGRÁFICA POR REGIÃO &amp; ESFERA</span>' +
-      "        <h3>Distribuição Tabular dos Locais Mapeados (" + filteredPins.length + " locais no filtro atual)</h3>" +
-      "      </div>" +
-      "    </div>" +
-      '    <div class="table-wrap">' +
-      '      <table class="data-table">' +
-      "        <thead><tr><th>Região</th><th>Total de Locais</th><th>Federal</th><th>Estadual</th><th>Municipal</th><th>Privado / Filantrópico</th><th>UFs (Clique para Abrir Subpasta)</th></tr></thead>" +
-      "        <tbody>" + geoRowsHtml + "</tbody>" +
-      "      </table>" +
-      "    </div>" +
-      "  </section>" +
       "</div>"
     );
   }
@@ -2678,52 +2785,41 @@
       render(container, api);
     };
 
+    var openInstitutionTarget = function (iid, scrollToDossier) {
+      var targetInst = findInstitutionById(obsRef, iid);
+      if (!targetInst) return;
+      activeSubTab = "mapa";
+      focusedInstitutionId = targetInst.id;
+      folderStateUf = targetInst.uf;
+      folderProcessId = targetInst.linkedProcessId;
+      var pins = Array.isArray(mapDataRef && mapDataRef.pins) ? mapDataRef.pins : [];
+      var matchP = null;
+      for (var pi = 0; pi < pins.length; pi++) {
+        if (pins[pi] && (pins[pi].institutionId === targetInst.id || (pins[pi].processId === targetInst.linkedProcessId && pins[pi].uf === targetInst.uf))) {
+          matchP = pins[pi];
+          if (pins[pi].institutionId === targetInst.id) break;
+        }
+      }
+      folderPinId = matchP ? matchP.id : "";
+      saveUiState();
+      render(container, api);
+      if (scrollToDossier) {
+        var dAnchor = container.querySelector("#obs-subpasta-dossier");
+        scrollObsTarget(dAnchor || container.querySelector("#obs-map-anchor"));
+      }
+    };
+
     var folderInstBtns = container.querySelectorAll("[data-folder-inst]");
     for (i = 0; i < folderInstBtns.length; i++) {
       folderInstBtns[i].addEventListener("click", function () {
-        var iid = this.getAttribute("data-folder-inst");
-        var targetInst = findInstitutionById(obsRef, iid);
-        if (!targetInst) return;
-        focusedInstitutionId = targetInst.id;
-        folderStateUf = targetInst.uf;
-        folderProcessId = targetInst.linkedProcessId;
-        var pins = Array.isArray(mapDataRef && mapDataRef.pins) ? mapDataRef.pins : [];
-        var matchP = null;
-        for (var pi = 0; pi < pins.length; pi++) {
-          if (pins[pi] && (pins[pi].institutionId === targetInst.id || (pins[pi].processId === targetInst.linkedProcessId && pins[pi].uf === targetInst.uf))) {
-            matchP = pins[pi];
-            if (pins[pi].institutionId === targetInst.id) break;
-          }
-        }
-        folderPinId = matchP ? matchP.id : "";
-        saveUiState();
-        render(container, api);
+        openInstitutionTarget(this.getAttribute("data-folder-inst"), false);
       });
     }
 
     var openInstBtns = container.querySelectorAll("[data-open-inst]");
     for (i = 0; i < openInstBtns.length; i++) {
       openInstBtns[i].addEventListener("click", function () {
-        var iid = this.getAttribute("data-open-inst");
-        var targetInst = findInstitutionById(obsRef, iid);
-        if (!targetInst) return;
-        activeSubTab = "mapa";
-        focusedInstitutionId = targetInst.id;
-        folderStateUf = targetInst.uf;
-        folderProcessId = targetInst.linkedProcessId;
-        var pins = Array.isArray(mapDataRef && mapDataRef.pins) ? mapDataRef.pins : [];
-        var matchP = null;
-        for (var pi = 0; pi < pins.length; pi++) {
-          if (pins[pi] && (pins[pi].institutionId === targetInst.id || (pins[pi].processId === targetInst.linkedProcessId && pins[pi].uf === targetInst.uf))) {
-            matchP = pins[pi];
-            if (pins[pi].institutionId === targetInst.id) break;
-          }
-        }
-        folderPinId = matchP ? matchP.id : "";
-        saveUiState();
-        render(container, api);
-        var dAnchor = container.querySelector("#obs-subpasta-dossier");
-        scrollObsTarget(dAnchor || container.querySelector("#obs-map-anchor"));
+        openInstitutionTarget(this.getAttribute("data-open-inst"), true);
       });
     }
 
@@ -2871,13 +2967,31 @@
       });
     }
 
+    var resetMapSelection = function () {
+      folderStateUf = "";
+      folderPinId = "";
+      folderProcessId = "";
+      focusedInstitutionId = "";
+      selectedMapRegion = "all";
+      mapSearch = "";
+      saveUiState();
+      render(container, api);
+    };
+
     var mapBackBtns = container.querySelectorAll("[data-map-back]");
     for (i = 0; i < mapBackBtns.length; i++) {
-      mapBackBtns[i].addEventListener("click", function () {
-        folderStateUf = "";
-        folderPinId = "";
-        folderProcessId = "";
-        focusedInstitutionId = "";
+      mapBackBtns[i].addEventListener("click", resetMapSelection);
+    }
+
+    var mapZoomResetBtns = container.querySelectorAll("[data-map-zoom-reset]");
+    for (i = 0; i < mapZoomResetBtns.length; i++) {
+      mapZoomResetBtns[i].addEventListener("click", resetMapSelection);
+    }
+
+    var specGroupBtns = container.querySelectorAll("[data-spec-group]");
+    for (i = 0; i < specGroupBtns.length; i++) {
+      specGroupBtns[i].addEventListener("click", function () {
+        specGroupFilter = this.getAttribute("data-spec-group") || "all";
         saveUiState();
         render(container, api);
       });

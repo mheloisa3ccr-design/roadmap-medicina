@@ -14,147 +14,239 @@
   var R = global.StudyRoadmap;
   if (!R || typeof R.registerResidencyObservatory !== "function") return;
 
+  var BASE_SPECIALTY_CATALOG = [
+    // Acesso Direto — Áreas Clínicas
+    { key: "clinica_medica", group: "ad_clinica", groupLabel: "Clínicas (Acesso Direto)", modality: "Acesso Direto", area: "Clínica Médica" },
+    { key: "mfc", group: "ad_clinica", groupLabel: "Clínicas (Acesso Direto)", modality: "Acesso Direto", area: "Medicina de Família e Comunidade (MFC)" },
+    { key: "dermatologia", group: "ad_clinica", groupLabel: "Clínicas (Acesso Direto)", modality: "Acesso Direto", area: "Dermatologia" },
+    { key: "neurologia", group: "ad_clinica", groupLabel: "Clínicas (Acesso Direto)", modality: "Acesso Direto", area: "Neurologia" },
+    { key: "psiquiatria", group: "ad_clinica", groupLabel: "Clínicas (Acesso Direto)", modality: "Acesso Direto", area: "Psiquiatria" },
+    { key: "infectologia", group: "ad_clinica", groupLabel: "Clínicas (Acesso Direto)", modality: "Acesso Direto", area: "Infectologia" },
+    { key: "radiologia", group: "ad_clinica", groupLabel: "Clínicas (Acesso Direto)", modality: "Acesso Direto", area: "Radiologia e Diagnóstico por Imagem" },
+    { key: "med_emergencia", group: "ad_clinica", groupLabel: "Clínicas (Acesso Direto)", modality: "Acesso Direto", area: "Medicina de Emergência" },
+    { key: "med_intensiva", group: "ad_clinica", groupLabel: "Clínicas (Acesso Direto)", modality: "Acesso Direto", area: "Medicina Intensiva" },
+    // Acesso Direto — Áreas Cirúrgicas
+    { key: "cirurgia_geral", group: "ad_cirurgica", groupLabel: "Cirúrgicas (Acesso Direto)", modality: "Acesso Direto", area: "Cirurgia Geral" },
+    { key: "ortopedia", group: "ad_cirurgica", groupLabel: "Cirúrgicas (Acesso Direto)", modality: "Acesso Direto", area: "Ortopedia e Traumatologia" },
+    { key: "otorrino", group: "ad_cirurgica", groupLabel: "Cirúrgicas (Acesso Direto)", modality: "Acesso Direto", area: "Otorrinolaringologia" },
+    { key: "oftalmologia", group: "ad_cirurgica", groupLabel: "Cirúrgicas (Acesso Direto)", modality: "Acesso Direto", area: "Oftalmologia" },
+    { key: "neurocirurgia", group: "ad_cirurgica", groupLabel: "Cirúrgicas (Acesso Direto)", modality: "Acesso Direto", area: "Neurocirurgia" },
+    { key: "anestesiologia", group: "ad_cirurgica", groupLabel: "Cirúrgicas (Acesso Direto)", modality: "Acesso Direto", area: "Anestesiologia" },
+    { key: "go", group: "ad_cirurgica", groupLabel: "Cirúrgicas (Acesso Direto)", modality: "Acesso Direto", area: "Ginecologia e Obstetrícia" },
+    // Acesso Direto — Pediatria
+    { key: "pediatria", group: "ad_pediatria", groupLabel: "Pediátricas (Acesso Direto)", modality: "Acesso Direto", area: "Pediatria" },
+    // Anos Adicionais (R+) — Áreas Clínicas
+    { key: "cardiologia", group: "r_plus_clinica", groupLabel: "Clínicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Cardiologia (R+)" },
+    { key: "pneumologia", group: "r_plus_clinica", groupLabel: "Clínicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Pneumologia (R+)" },
+    { key: "endocrinologia", group: "r_plus_clinica", groupLabel: "Clínicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Endocrinologia e Metabologia (R+)" },
+    { key: "nefrologia", group: "r_plus_clinica", groupLabel: "Clínicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Nefrologia (R+)" },
+    { key: "gastroenterologia", group: "r_plus_clinica", groupLabel: "Clínicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Gastroenterologia (R+)" },
+    { key: "hematologia", group: "r_plus_clinica", groupLabel: "Clínicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Hematologia e Hemoterapia (R+)" },
+    { key: "oncologia_clinica", group: "r_plus_clinica", groupLabel: "Clínicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Oncologia Clínica (R+)" },
+    { key: "reumatologia", group: "r_plus_clinica", groupLabel: "Clínicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Reumatologia (R+)" },
+    // Anos Adicionais (R+) — Áreas Cirúrgicas
+    { key: "cirurgia_vascular", group: "r_plus_cirurgica", groupLabel: "Cirúrgicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Cirurgia Vascular (R+)" },
+    { key: "cirurgia_plastica", group: "r_plus_cirurgica", groupLabel: "Cirúrgicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Cirurgia Plástica (R+)" },
+    { key: "urologia", group: "r_plus_cirurgica", groupLabel: "Cirúrgicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Urologia (R+)" },
+    { key: "cir_ap_digestivo", group: "r_plus_cirurgica", groupLabel: "Cirúrgicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Cirurgia do Aparelho Digestivo (R+)" },
+    { key: "cirurgia_oncologica", group: "r_plus_cirurgica", groupLabel: "Cirúrgicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Cirurgia Oncológica (R+)" },
+    { key: "cirurgia_pediatrica", group: "r_plus_cirurgica", groupLabel: "Cirúrgicas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Cirurgia Pediátrica (R+)" },
+    // Anos Adicionais (R+) — Áreas Pediátricas
+    { key: "neonatologia", group: "r_plus_pediatria", groupLabel: "Pediátricas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Neonatologia (R+)" },
+    { key: "uti_pediatrica", group: "r_plus_pediatria", groupLabel: "Pediátricas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Terapia Intensiva Pediátrica (R+)" },
+    { key: "cardiologia_pediatrica", group: "r_plus_pediatria", groupLabel: "Pediátricas (Anos Adicionais R+)", modality: "Anos Adicionais (R+)", area: "Cardiologia Pediátrica (R+)" }
+  ];
+
+  function expandSpecialtyCatalogRows(customByKey, defaultRowNote, defaultVagasLabel) {
+    var overrides = customByKey || {};
+    var defNote = defaultRowNote || "Série anual específica não publicada em quadro aberto consolidado (consultar edital COREME)";
+    var defVagas = defaultVagasLabel || "N/D oficial";
+    return BASE_SPECIALTY_CATALOG.map(function (tpl) {
+      var ov = overrides[tpl.key] || {};
+      return {
+        key: tpl.key,
+        group: tpl.group,
+        groupLabel: tpl.groupLabel,
+        modality: tpl.modality,
+        area: tpl.area,
+        vagas: ov.vagas || defVagas,
+        y2020: ov.y2020 || "N/D oficial",
+        y2021: ov.y2021 || "N/D oficial",
+        y2022: ov.y2022 || "N/D oficial",
+        y2023: ov.y2023 || "N/D oficial",
+        y2024: ov.y2024 || "N/D oficial",
+        y2025: ov.y2025 || "N/D oficial",
+        y2026: ov.y2026 || "N/D oficial",
+        note: ov.note || defNote
+      };
+    });
+  }
+
   var specialtyConcurrencyByProcess = {
     usp_sp: {
-      sourceNotice: "Série oficial por especialidade publicada pela FUVEST/HC-FMUSP (2023–2026). Para 2020–2022, os quadros consolidados abertos por área específica constam como N/D oficial nesta base.",
-      migrationNote: "Processo próprio contínuo via FUVEST (não migrou ao ENARE).",
-      rows: [
-        { area: "Clínica Médica", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "~19–20 c/v", y2024: "19,50 c/v (1.014/52)", y2025: "19,81 c/v (1.129/57)", y2026: "20,91 c/v (1.192/57)", note: "Demanda crescente no acesso direto do HC-FMUSP" },
-        { area: "Medicina de Família e Comunidade (MFC)", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "~9–10 c/v", y2024: "10,70 c/v (107/10)", y2025: "8,90 c/v (89/10)", y2026: "11,50 c/v (115/10)", note: "Alta ocupação frente à média nacional de MFC" },
-        { area: "Cirurgia Geral", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "N/D oficial", y2025: "35–45 c/v (faixa ref.)", y2026: "35–45+ c/v (faixa ref.)", note: "Entre as mais concorridas da FUVEST" },
-        { area: "Dermatologia / Neurocirurgia / Otorrino", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "N/D oficial", y2025: ">45–70 c/v (faixa ref.)", y2026: ">45–70 c/v (faixa ref.)", note: "Otorrino e Neurocirurgia lideram picos históricos" }
-      ]
+      sourceNotice: "Série oficial por especialidade publicada pela FUVEST/HC-FMUSP (2023–2026), com discriminação individualizada de Acesso Direto e Anos Adicionais (R+). Onde não há quadro histórico completo aberto de 2020–2022 ou R+, mantém-se explicitamente N/D oficial.",
+      migrationNote: "Processo próprio contínuo via FUVEST (não migrou ao ENARE; 864 vagas totais em 2026 entre Acesso Direto e R+).",
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "57 vagas (2026)", y2023: "~19–20 c/v", y2024: "19,50 c/v (1.014/52)", y2025: "19,81 c/v (1.129/57)", y2026: "20,91 c/v (1.192/57)", note: "Demanda crescente no acesso direto do HC-FMUSP" },
+        mfc: { vagas: "10 vagas (2026)", y2023: "~9–10 c/v", y2024: "10,70 c/v (107/10)", y2025: "8,90 c/v (89/10)", y2026: "11,50 c/v (115/10)", note: "Alta ocupação frente à média nacional de MFC" },
+        cirurgia_geral: { vagas: "Quadro FUVEST AD", y2025: "35–45 c/v (faixa ref.)", y2026: "35–45+ c/v (faixa ref.)", note: "Entre as áreas cirúrgicas mais disputadas do HC-FMUSP" },
+        dermatologia: { vagas: "Quadro FUVEST AD", y2025: ">45–55 c/v (faixa ref.)", y2026: ">45–55 c/v (faixa ref.)", note: "Picos históricos de concorrência no Acesso Direto" },
+        neurocirurgia: { vagas: "Quadro FUVEST AD", y2025: ">45–55 c/v (faixa ref.)", y2026: ">45–55 c/v (faixa ref.)", note: "Vagas restritas com alta densidade por vaga" },
+        otorrino: { vagas: "Quadro FUVEST AD", y2025: "50–70 c/v (faixa ref.)", y2026: "50–70 c/v (faixa ref.)", note: "Lidera picos históricos de candidato/vaga na FUVEST" },
+        cardiologia: { vagas: "InCor / HC-FMUSP (R+)", note: "R+ com pré-requisito em Clínica Médica; consultar anexo R+ FUVEST (N/D oficial anual isolado)" },
+        nefrologia: { vagas: "HC-FMUSP (R+)", note: "R+ com pré-requisito em Clínica Médica; referência nacional em nefrologia e transplante renal" },
+        pneumologia: { vagas: "InCor / HC-FMUSP (R+)", note: "R+ com pré-requisito em Clínica Médica; referência em terapia intensiva respiratória" },
+        endocrinologia: { vagas: "HC-FMUSP (R+)", note: "R+ com pré-requisito em Clínica Médica; forte linha de pesquisa molecular" }
+      }, "Programa listado no HC-FMUSP / FUVEST; série anual isolada por ano: N/D oficial aberto nesta compilação")
     },
     enare_enamed: {
-      sourceNotice: "Quadros oficiais EBSERH/FGV (2024–2025) e INEP-ENAMED (2026). De 2020 a 2022, a adesão gradual de hospitais impede comparação homogênea direta por especialidade (N/D oficial consolidado).",
+      sourceNotice: "Quadros oficiais EBSERH/FGV (2024–2025) e INEP-ENAMED (2026; 8.287 vagas totais entre 98.034 inscritos). De 2020 a 2022, a adesão gradual de hospitais impede comparação homogênea direta por especialidade (N/D oficial consolidado).",
       migrationNote: "Processo unificado nacional (EBSERH/MEC; a partir de 2025/2026 integrado ao ENAMED/INEP). Absorveu múltiplas federais e estaduais.",
-      rows: [
-        { area: "Clínica Médica", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "~12–13 c/v", y2024: "13,17 c/v (5.282/401)", y2025: "12,29 c/v (7.557/615)", y2026: "12,20 c/v (13.425/1.100)", note: "Vagas quase dobraram em 2026 com adesão nacional" },
-        { area: "Medicina de Família e Comunidade (MFC)", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "~2,8–3,0 c/v", y2024: "3,07 c/v (1.067/347)", y2025: "4,28 c/v (2.484/581)", y2026: "7,82 c/v (7.774/994)", note: "Salto acentuado de inscritos impulsionado por bônus 10% e ENAMED" },
-        { area: "Geral Acesso Direto & R+", y2020: "~6–7 c/v", y2021: "~7–8 c/v", y2022: "~8,5 c/v", y2023: "~10,8 c/v", y2024: "~9,5–10 c/v", y2025: "~11,2 c/v", y2026: "11,83 c/v (98.034/8.287)", note: "Consolidação nacional de 98 mil inscritos" }
-      ]
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "1.100 vagas (2026)", y2023: "~12–13 c/v", y2024: "13,17 c/v (5.282/401)", y2025: "12,29 c/v (7.557/615)", y2026: "12,20 c/v (13.425/1.100)", note: "Vagas quase dobraram em 2026 com adesão nacional" },
+        mfc: { vagas: "994 vagas (2026)", y2023: "~2,8–3,0 c/v", y2024: "3,07 c/v (1.067/347)", y2025: "4,28 c/v (2.484/581)", y2026: "7,82 c/v (7.774/994)", note: "Salto acentuado de inscritos impulsionado por bônus 10% e ENAMED" },
+        pediatria: { vagas: "Quadro ENARE (~8.287 totais 2026)", y2026: "~11,83 c/v (ref. geral AD/R+)", note: "Demanda concentrada nos HUs de capitais (UFMG, UFPR, UFBA, UFSC, UnB)" },
+        cirurgia_geral: { vagas: "Quadro ENARE (~8.287 totais 2026)", y2026: "Alta procura nacional (ref. >15–25 c/v em HUs ponta)", note: "Notas de corte variam fortemente por instituição escolhida no leilão" }
+      }, "Oferta agregada nacional distribuída entre instituições participantes no ENARE/ENAMED; série isolada por área: N/D oficial aberto")
     },
     unicamp: {
-      sourceNotice: "Dados oficiais publicados pela COREME/COMVEST-UNICAMP (2024–2026). Séries anteriores por especialidade (2020–2023) constam como N/D oficial nesta compilação.",
+      sourceNotice: "Dados oficiais publicados pela COREME/COMVEST-UNICAMP (2024–2026), individualizando áreas de Acesso Direto e R+. Séries anteriores por especialidade (2020–2023) constam como N/D oficial nesta compilação.",
       migrationNote: "Processo próprio contínuo via COMVEST/COREME-UNICAMP (não aderiu ao ENARE).",
-      rows: [
-        { area: "Clínica Médica", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~15,3 c/v", y2025: "18,11 c/v (634/35)", y2026: "15,54 c/v (575/37)", note: "Estabilidade com leve ampliação de vagas em 2026" },
-        { area: "Cirurgia Geral", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~32,0 c/v", y2025: "32,36 c/v (453/14)", y2026: "40,25 c/v (483/12)", note: "Alta pressão em 2026 pela redução de 14 para 12 vagas" },
-        { area: "Pediatria", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~13,0 c/v", y2025: "14,94 c/v (239/16)", y2026: "13,19 c/v (211/16)", note: "Manutenção de 16 vagas anuais" },
-        { area: "Dermatologia", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~48,0 c/v", y2025: "54,20 c/v (271/5)", y2026: "48,80 c/v (244/5)", note: "Especialidade mais disputada em razão candidato/vaga" }
-      ]
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "37 vagas (2026)", y2024: "~15,3 c/v", y2025: "18,11 c/v (634/35)", y2026: "15,54 c/v (575/37)", note: "Estabilidade com leve ampliação de 35 para 37 vagas em 2026" },
+        cirurgia_geral: { vagas: "12 vagas (2026)", y2024: "~32,0 c/v", y2025: "32,36 c/v (453/14)", y2026: "40,25 c/v (483/12)", note: "Alta pressão em 2026 pela redução de 14 para 12 vagas" },
+        pediatria: { vagas: "16 vagas (2026)", y2024: "~13,0 c/v", y2025: "14,94 c/v (239/16)", y2026: "13,19 c/v (211/16)", note: "Manutenção de 16 vagas anuais no HC/CAISM" },
+        dermatologia: { vagas: "5 vagas (2026)", y2024: "~48,0 c/v", y2025: "54,20 c/v (271/5)", y2026: "48,80 c/v (244/5)", note: "Especialidade mais disputada em razão candidato/vaga na UNICAMP" }
+      }, "Especialidade integrante da matriz COREME-UNICAMP; série histórica numérica isolada: N/D oficial aberto")
     },
     unifesp: {
-      sourceNotice: "Relatórios oficiais COREME-EPM/UNIFESP (2024–2026). Para 2020–2023 por especialidade individualizada, N/D oficial.",
+      sourceNotice: "Relatórios oficiais COREME-EPM/UNIFESP (2024–2026). Para 2020–2023 por especialidade individualizada e áreas sem divulgação aberta separada, mantém-se N/D oficial.",
       migrationNote: "Processo próprio contínuo da Escola Paulista de Medicina (COREME/VUNESP; não migrou ao ENARE).",
-      rows: [
-        { area: "Clínica Médica", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "14,29 c/v (710/49)", y2025: "18,54 c/v (890/48)", y2026: "17,40 c/v (905/52)", note: "Inscritos cresceram para >900 em Clínica Médica" },
-        { area: "Cirurgia Geral", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "28,06 c/v (477/17)", y2025: "38,38 c/v (614/16)", y2026: "44,00 c/v (704/16)", note: "Escalada contínua na demanda cirúrgica" },
-        { area: "Pediatria", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "9,61 c/v (173/18)", y2025: "12,88 c/v (219/17)", y2026: "N/D oficial isolado (AD ~23–24 c/v)", note: "Crescimento em 2025 antes da consolidação AD 2026" },
-        { area: "Dermatologia", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "39,38 c/v (315/8)", y2025: "47,50 c/v (380/8)", y2026: "46,25 c/v (370/8)", note: "Estabilidade acima de 46 c/v" }
-      ]
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "52 vagas (2026)", y2024: "14,29 c/v (710/49)", y2025: "18,54 c/v (890/48)", y2026: "17,40 c/v (905/52)", note: "Inscritos cresceram para >900 em Clínica Médica" },
+        cirurgia_geral: { vagas: "16 vagas (2026)", y2024: "28,06 c/v (477/17)", y2025: "38,38 c/v (614/16)", y2026: "44,00 c/v (704/16)", note: "Escalada contínua na demanda cirúrgica na EPM" },
+        pediatria: { vagas: "17 vagas (2025)", y2024: "9,61 c/v (173/18)", y2025: "12,88 c/v (219/17)", y2026: "N/D oficial isolado (AD geral ~23–24 c/v)", note: "Crescimento em 2025 antes da consolidação AD 2026" },
+        dermatologia: { vagas: "8 vagas (2026)", y2024: "39,38 c/v (315/8)", y2025: "47,50 c/v (380/8)", y2026: "46,25 c/v (370/8)", note: "Estabilidade acima de 46 c/v" },
+        nefrologia: { vagas: "Hospital do Rim / EPM (R+)", note: "Maior centro mundial de transplante renal em volume; concorrência R+ específica: N/D oficial aberto" }
+      }, "Programa COREME-UNIFESP; série anual isolada não publicada em quadro aberto: N/D oficial")
     },
     usp_rp: {
-      sourceNotice: "Quadros oficiais HCFMRP/USP-RP (2024–2026). Para 2020–2023 por área específica, N/D oficial nesta base.",
+      sourceNotice: "Quadros oficiais HCFMRP/USP-RP (2024–2026). Para 2020–2023 por área específica e subespecialidades R+, indica-se N/D oficial nesta base.",
       migrationNote: "Processo próprio contínuo da Faculdade de Medicina de Ribeirão Preto (não migrou ao ENARE).",
-      rows: [
-        { area: "Clínica Médica", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~14,0 c/v", y2025: "14,36 c/v (517/36)", y2026: "15,00 c/v (510/34)", note: "Alta estabilidade no Acesso Direto" },
-        { area: "Cirurgia Geral", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~25,0 c/v", y2025: "25,47 c/v (382/15)", y2026: "27,53 c/v (413/15)", note: "Forte atração regional do interior paulista" },
-        { area: "Pediatria", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~11,5 c/v", y2025: "12,94 c/v (233/18)", y2026: "11,65 c/v (233/20)", note: "Ampliação de 18 para 20 vagas em 2026" },
-        { area: "Dermatologia", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~32,0 c/v", y2025: "34,17 c/v (205/6)", y2026: "34,67 c/v (208/6)", note: "Concorrência >34 c/v sustentada" }
-      ]
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "34 vagas (2026)", y2024: "~14,0 c/v", y2025: "14,36 c/v (517/36)", y2026: "15,00 c/v (510/34)", note: "Alta estabilidade no Acesso Direto do HCFMRP" },
+        cirurgia_geral: { vagas: "15 vagas (2026)", y2024: "~25,0 c/v", y2025: "25,47 c/v (382/15)", y2026: "27,53 c/v (413/15)", note: "Forte atração regional do interior paulista" },
+        pediatria: { vagas: "20 vagas (2026)", y2024: "~11,5 c/v", y2025: "12,94 c/v (233/18)", y2026: "11,65 c/v (233/20)", note: "Ampliação de 18 para 20 vagas em 2026" },
+        dermatologia: { vagas: "6 vagas (2026)", y2024: "~32,0 c/v", y2025: "34,17 c/v (205/6)", y2026: "34,67 c/v (208/6)", note: "Concorrência >34 c/v sustentada" }
+      }, "Programa HCFMRP/USP-RP; série numérica anual isolada: N/D oficial aberto")
     },
     sus_sp: {
       sourceNotice: "Faixas oficiais SUS-SP/SES-SP & Quadrix/VUNESP/Consesp (2024–2026). Por agregar dezenas de instituições no leilão pós-prova, o SUS-SP não publica candidato/vaga isolado por hospital antes da escolha de vagas (N/D oficial por hospital).",
       migrationNote: "Processo estadual unificado contínuo da SES-SP (não migrou ao ENARE); escolha presencial/online por nota após resultado.",
-      rows: [
-        { area: "Cirurgia Geral (Acesso Direto)", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~20,76 c/v", y2025: "~22–25 c/v", y2026: "~24–26,5 c/v", note: "Especialidade com maior disputa de corte entre as básicas" },
-        { area: "Clínica Médica (Acesso Direto)", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~9,5–11 c/v (>240 vagas)", y2025: "~11–13 c/v", y2026: "~12–14 c/v (~300+ vagas)", note: "Grande oferta de vagas na capital e interior; nota de corte varia por hospital no leilão" },
-        { area: "Medicina de Família e Comunidade / Pediatria", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "N/D oficial por hospital", y2025: "Menor relação c/v na base", y2026: "Ocupação dependente de chamadas", note: "Hospital específico só é escolhido na etapa de alocação" }
-      ]
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "~300+ vagas (2026)", y2024: "~9,5–11 c/v (>240 vagas)", y2025: "~11–13 c/v", y2026: "~12–14 c/v (~300+ vagas)", note: "Maior oferta conjunta de CM no país; nota de corte varia por hospital no leilão" },
+        cirurgia_geral: { vagas: "Quadro SUS-SP AD", y2024: "~20,76 c/v", y2025: "~22–25 c/v", y2026: "~24–26,5 c/v", note: "Especialidade com maior disputa de corte entre as básicas no SUS-SP" },
+        mfc: { vagas: "Rede estadual/municipal SP", note: "Menor relação candidato/vaga na base; preenchimento dependente de chamadas sucessivas" },
+        pediatria: { vagas: "Rede hospitalar SUS-SP", note: "Alocação por nota pós-prova entre hospitais da capital e interior paulista" },
+        cardiologia: { vagas: "Inst. Dante Pazzanese / rede (R+)", note: "Inclui subespecialidades R+ alocadas por edital próprio/unificado SES-SP" }
+      }, "Concorrência definida apenas após ranqueamento e leilão de escolha no SUS-SP (N/D oficial isolado por área)")
     },
     albert_einstein: {
-      sourceNotice: "Publicações oficiais Ensino Einstein / VUNESP / FGV (2024–2026). Séries detalhadas anuais completas constam como N/D oficial quando não disponibilizadas pela instituição.",
+      sourceNotice: "Publicações oficiais Ensino Einstein / VUNESP / FGV (2024–2026). Séries detalhadas anuais completas constam como N/D oficial quando não disponibilizadas individualmente pela instituição.",
       migrationNote: "Processo próprio (não migrou ao ENARE); inclui 1ª fase objetiva + OSCE/arguição na 2ª fase.",
-      rows: [
-        { area: "Geral Acesso Direto", y2020: "~25–30 c/v", y2021: "~28–32 c/v", y2022: "~32–36 c/v", y2023: "~35–38 c/v", y2024: "~40 c/v", y2025: "~41–42 c/v", y2026: ">42 c/v", note: "Entre os processos privados mais concorridos do Brasil" },
-        { area: "Cirurgia Geral", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: ">120 c/v", y2025: ">130 c/v", y2026: ">130 c/v", note: "Altíssima concentração em poucas vagas" },
-        { area: "Clínica Médica", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~50 c/v", y2025: "~55–60 c/v", y2026: "~55–60+ c/v", note: "Exige desempenho elevado na prova prática OSCE" }
-      ]
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "Vagas restritas HIAE", y2024: "~50 c/v", y2025: "~55–60 c/v", y2026: "~55–60+ c/v", note: "Exige desempenho elevado na prova prática OSCE (2ª fase)" },
+        cirurgia_geral: { vagas: "Vagas restritas HIAE", y2024: ">120 c/v", y2025: ">130 c/v", y2026: ">130 c/v", note: "Altíssima concentração de candidatos em poucas vagas" },
+        pediatria: { vagas: "Quadro HIAE AD", y2025: "Alta seletividade", y2026: "Alta seletividade (>30 c/v ref. AD)", note: "Média geral do Acesso Direto supera 42 c/v em 2026" },
+        go: { vagas: "Quadro HIAE AD", y2025: "Alta seletividade", y2026: "Alta seletividade", note: "2ª fase prática decisiva na nota final" }
+      }, "Vagas enxutas no HIAE; série numérica anual isolada não divulgada em tabela aberta: N/D oficial")
     },
     sirio_libanes: {
-      sourceNotice: "Boletins oficiais HSL / FCC & VUNESP. Campos sem tabela nominal aberta no portal público estão marcados como N/D oficial.",
+      sourceNotice: "Boletins oficiais HSL / FCC & VUNESP (SP e unidade Brasília/DF). Campos sem tabela nominal aberta no portal público estão marcados como N/D oficial.",
       migrationNote: "Processo próprio contínuo (SP e unidade DF — não migrou ao ENARE).",
-      rows: [
-        { area: "Clínica Médica", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: ">90 c/v (faixa)", y2025: "~104 c/v", y2026: "~95–105+ c/v", note: "Pico extremo de relação candidato/vaga em Clínica Médica" },
-        { area: "Cirurgia Geral / Pediatria / GO", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "N/D oficial", y2025: "Alta seletividade", y2026: "Alta seletividade", note: "Vagas enxutas com 2ª fase prático-curricular" }
-      ]
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "Vagas enxutas HSL", y2024: ">90 c/v (faixa)", y2025: "~104 c/v", y2026: "~95–105+ c/v", note: "Pico extremo de relação candidato/vaga em Clínica Médica" },
+        cirurgia_geral: { vagas: "Quadro HSL AD", y2025: "Alta seletividade", y2026: "Alta seletividade", note: "Seleção em 2 fases com arguição curricular rigorosa" },
+        pediatria: { vagas: "Quadro HSL AD", y2025: "Alta seletividade", y2026: "Alta seletividade", note: "Vagas limitadas com atuação integrada SP/DF" },
+        go: { vagas: "Quadro HSL AD", y2025: "Alta seletividade", y2026: "Alta seletividade", note: "Vagas enxutas com 2ª fase prático-curricular" },
+        oncologia_clinica: { vagas: "HSL SP e DF (R+)", note: "Um dos centros oncológicos mais disputados em R+ no país (N/D oficial anual isolado)" }
+      }, "Vagas altamente seletivas; série anual por subespecialidade: N/D oficial aberto")
     },
     hcpa_ufrgs: {
       sourceNotice: "Boletins oficiais HCPA / FAURGS-UFRGS (2024–2026). Para anos sem série pública aberta completa, indica-se N/D oficial.",
       migrationNote: "Processo próprio tradicional (não aderiu ao ENARE como seleção única; manteve edital HCPA).",
-      rows: [
-        { area: "Clínica Médica", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~16–18 c/v", y2025: "~16–18 c/v", y2026: "~16–18+ c/v", note: "Referência federal do Sul com alta taxa de retenção" },
-        { area: "Cirurgia Geral", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~30–35 c/v", y2025: "~30–35 c/v", y2026: "~30–35+ c/v", note: "Alta procura regional RS/SC" }
-      ]
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "Quadro HCPA AD", y2024: "~16–18 c/v", y2025: "~16–18 c/v", y2026: "~16–18+ c/v", note: "Referência federal do Sul com alta taxa de retenção" },
+        cirurgia_geral: { vagas: "Quadro HCPA AD", y2024: "~30–35 c/v", y2025: "~30–35 c/v", y2026: "~30–35+ c/v", note: "Alta procura regional RS/SC" }
+      }, "Programa credenciado HCPA/UFRGS; detalhamento numérico por subespecialidade: N/D oficial aberto")
     },
     uerj: {
       sourceNotice: "Publicações CEPUERJ / HUPE-UERJ (2024–2026). Anos anteriores sem publicação detalhada por área figuram como N/D oficial.",
       migrationNote: "Processo próprio contínuo da UERJ/CEPUERJ (não migrou ao ENARE).",
-      rows: [
-        { area: "Clínica Médica", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "~30 c/v", y2025: "~30 c/v", y2026: "~30+ c/v", note: "Uma das maiores concorrências do Estado do Rio" },
-        { area: "Cirurgia Geral", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: ">70 c/v", y2025: ">70 c/v", y2026: ">70 c/v", note: "Forte concentração em vagas cirúrgicas no HUPE" }
-      ]
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "Quadro HUPE-UERJ AD", y2024: "~30 c/v", y2025: "~30 c/v", y2026: "~30+ c/v", note: "Uma das maiores concorrências do Estado do Rio" },
+        cirurgia_geral: { vagas: "Quadro HUPE-UERJ AD", y2024: ">70 c/v", y2025: ">70 c/v", y2026: ">70 c/v", note: "Forte concentração em vagas cirúrgicas no HUPE" }
+      }, "Programa HUPE-UERJ (CEPUERJ); série anual completa isolada: N/D oficial")
     },
     psu_mg: {
       sourceNotice: "AREMG / PSU-MG publica listas de pontuação e convocações por programa, variando conforme hospital aderente. Sem consolidação única 2020–2026 por sub-hospital aberta, registra-se N/D oficial específico.",
-      migrationNote: "Processo estadual unificado pela AREMG com dezenas de hospitais (inclui FHEMIG, UFMG parcial/histórico e santas casas); parte das federais de MG migrou ao ENARE enquanto o PSU-MG segue ativo.",
-      rows: [
-        { area: "Clínica Médica / Cirurgia Geral / Dermatologia", y2020: "N/D oficial unif.", y2021: "N/D oficial unif.", y2022: "N/D oficial unif.", y2023: "N/D oficial unif.", y2024: "Alta disputa nos hospitais de BH", y2025: "Disputa múltipla por escolha de hospital", y2026: "Disputa múltipla por escolha de hospital", note: "Candidato escolhe múltiplas instituições no mesmo edital AREMG" },
-        { area: "Medicina de Família e Comunidade (MFC)", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "Baixa/média c/v", y2024: "Menor c/v; vagas remanescentes no interior", y2025: "Vagas remanescentes em editais complementares", y2026: "Editais de reopção após 1ª chamada", note: "Diferença expressiva entre capital (BH) e municípios do interior" }
-      ]
+      migrationNote: "Processo estadual unificado pela AREMG com dezenas de hospitais (inclui FHEMIG, UFMG parcial e santas casas); federais de MG usam também o ENARE.",
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "Múltiplos hospitais MG", y2024: "Alta disputa em BH", y2025: "Disputa múltipla por escolha hospitalar", y2026: "Disputa múltipla por escolha hospitalar", note: "Candidato escolhe múltiplas instituições no mesmo edital AREMG" },
+        cirurgia_geral: { vagas: "Múltiplos hospitais MG", y2024: "Alta disputa em BH (FHEMIG/SCBH)", y2025: "Alta procura cirúrgica", y2026: "Alta procura cirúrgica", note: "Hospital João XXIII / Santa Casa BH entre os mais disputados" },
+        dermatologia: { vagas: "Vagas restritas MG", y2025: "Picos de corte elevados em BH", y2026: "Picos de corte elevados em BH", note: "Exige pontuação objetiva e curricular próxima do teto" },
+        mfc: { vagas: "BH e interior MG", y2023: "Baixa/média c/v", y2024: "Vagas remanescentes no interior", y2025: "Editais complementares", y2026: "Reopção após 1ª chamada", note: "Diferença expressiva entre capital (BH) e interior" }
+      }, "Vagas pulverizadas em dezenas de hospitais na AREMG; série histórica única por especialidade: N/D oficial")
     },
     surce_ce: {
       sourceNotice: "Histórico SURCE/UFC-ESP-CE (2020–2024) e transição para o ENARE/ENAMED (2025–2026). Séries isoladas de 2025–2026 passam a integrar a estatística nacional ENARE.",
       migrationNote: "MIGRAÇÃO CONFIRMADA AO ENARE: O Ceará unificou sua seleção principal (UFC, ESP-CE, SESA, UFCA) ao ENARE a partir do ciclo 2025/2026.",
-      rows: [
-        { area: "Clínica Médica / Cirurgia Geral / Pediatria", y2020: "SURCE ativo (~8–15 c/v)", y2021: "SURCE ativo", y2022: "SURCE ativo", y2023: "SURCE ativo", y2024: "Último ciclo SURCE próprio", y2025: "Migrado ao ENARE (~12,3 c/v CM nac.)", y2026: "ENARE/ENAMED (~11,83 c/v geral)", note: "Consultar notas e concorrência na fila unificada ENARE" }
-      ]
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "Rede UFC/SESA via ENARE", y2020: "SURCE ativo (~10–14 c/v)", y2024: "Último SURCE próprio", y2025: "ENARE (~12,29 c/v nac.)", y2026: "ENARE (~12,20 c/v nac.)", note: "Migrou integralmente à fila unificada ENARE" },
+        cirurgia_geral: { vagas: "Rede UFC/HGF via ENARE", y2020: "SURCE ativo (~15–20+ c/v)", y2024: "Último SURCE próprio", y2025: "Migrado ao ENARE", y2026: "ENARE/ENAMED", note: "Consultar notas de corte por hospital cearense no ENARE" },
+        pediatria: { vagas: "HIAS/UFC via ENARE", y2024: "Último SURCE próprio", y2025: "Migrado ao ENARE", y2026: "ENARE/ENAMED", note: "Hospital Infantil Albert Sabin é referência estadual" }
+      }, "Transição SURCE → ENARE/ENAMED (2025–2026); consultar vagas vigentes no portal ENARE")
     },
     ses_pb_esp: {
       sourceNotice: "Editais ESP-PB / SES-PB e adesões federais (UFPB/HULW e UFCG/HUAC) no ENARE. Séries numéricas anuais detalhadas por especialidade no portal estadual constam como N/D oficial consolidado.",
       migrationNote: "PARCIAL ENARE: UFPB e UFCG integram o ENARE; ESP-PB/SES-PB coordena vagas estaduais em Campina Grande, João Pessoa, Patos e Sertão.",
-      rows: [
-        { area: "Clínica Médica / MFC / Pediatria / Cirurgia Geral", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "Edital estadual + vagas ENARE", y2025: "Edital estadual + vagas ENARE", y2026: "Integração ENARE (federais) e seleção PB", note: "Acompanhar publicações oficiais da ESP-PB e portal ENARE" }
-      ]
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "Hospitais SES-PB + ENARE", y2024: "Edital estadual + ENARE", y2025: "Edital estadual + ENARE", y2026: "ENARE (federais) + ESP-PB", note: "Trauma JP/CG e Metropolitano concentram maior procura" },
+        mfc: { vagas: "Rede PB (JP/CG/Patos)", y2024: "Oferta ampliada APS/Sertão", y2025: "Editais estaduais e municipais", y2026: "Chamadas estaduais ESP-PB", note: "Acompanhar publicações oficiais da ESP-PB" },
+        pediatria: { vagas: "Arlinda Marques / HUJB", y2024: "Edital estadual + ENARE", y2025: "Edital estadual + ENARE", y2026: "Edital estadual + ENARE", note: "Referência pediátrica estadual na Paraíba" },
+        cirurgia_geral: { vagas: "Hospitais Trauma JP/CG", y2024: "Alta demanda cirúrgica PB", y2025: "Edital ESP-PB / ENARE", y2026: "Edital ESP-PB / ENARE", note: "Forte demanda traumatológica nos hospitais de emergência" }
+      }, "Programa da Paraíba (ESP-PB/SES-PB ou parceiros); série numérica isolada: N/D oficial")
     },
     forcas_armadas: {
       sourceNotice: "Editais militares (Exército/EsFCEx, Marinha/HNMD, Aeronáutica/DIRSA e HFA-DF). Vagas específicas de Residência Médica (CEM / Oficiais Médicos) costumam exigir quadro militar ou processo próprio.",
       migrationNote: "Seleções autônomas das Forças Armadas (não participam do leilão civil ENARE, exceto HFA quando disponibiliza vagas civis específicas em edital).",
-      rows: [
-        { area: "Clínica Médica / Cirurgia Geral / Ortopedia / Anestesiologia", y2020: "N/D oficial unif.", y2021: "N/D oficial unif.", y2022: "N/D oficial unif.", y2023: "Edital específico por Força", y2024: "Vagas restritas / quadro próprio", y2025: "HFA (DF) e hospitais militares RJ/SP/RS/AM", y2026: "Seleção própria + carreira militar", note: "Exige inspeção de saúde, TAF e critérios estatutários além da prova teórica" }
-      ]
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "Quadro HCE/HNMD/FAB/HFA", y2024: "Vagas restritas / edital próprio", y2025: "HFA (DF) e hospitais militares", y2026: "Seleção própria + carreira militar", note: "Exige inspeção de saúde, TAF e critérios estatutários além da prova teórica" },
+        cirurgia_geral: { vagas: "Quadro HCE/HNMD/FAB/HFA", y2024: "Edital militar específico", y2025: "Seleção própria por Força", y2026: "Seleção própria por Força", note: "Foco em trauma e cirurgia geral hospitalar militar" },
+        ortopedia: { vagas: "Quadro HCE/HNMD/HFA", y2025: "Edital próprio por Força", y2026: "Edital próprio por Força", note: "Tradicional em hospitais centrais militares do RJ e DF" },
+        anestesiologia: { vagas: "Quadro HCE/HNMD/FAB", y2025: "Edital próprio por Força", y2026: "Edital próprio por Força", note: "Disponibilidade anual variável conforme quadro de oficiais" }
+      }, "Vagas autorizadas conforme edital militar anual (N/D oficial unificado entre Forças)")
     },
     sociedades_amb_cnrm: {
       sourceNotice: "Provas de Título de Especialista (AMB / Sociedades de Especialidade: SBC, SBP, SBPT, SBN, SBEM, AMB) e regulação CNRM/MEC. Não são processos de acesso direto de R1 (N/D oficial para R1).",
       migrationNote: "Exames de Titulação (pós-residência ou comprovação de tempo de serviço conforme edital AMB/Sociedade); distintos da matrícula CNRM R1.",
-      rows: [
-        { area: "Título de Especialista (Clínica, Cardio, Pneumo, Endo, Nefro)", y2020: "Prova anual por Sociedade", y2021: "Prova anual por Sociedade", y2022: "Exigência CNRM/AMB atualizada", y2023: "Prova teórica + prático-oral/currículo", y2024: "Exame nacional unificado por especialidade", y2025: "Atualizações de diretrizes 2025–2026", y2026: "Exige RQE prévio ou residência CNRM concluída", note: "Concorrência não se aplica como vaga limitada (aprovação por nota mínima de corte >= 60–70%)" }
-      ]
+      rows: expandSpecialtyCatalogRows({
+        clinica_medica: { vagas: "Certificação SBCM / AMB", y2026: "Aprovação >= 60–70%", note: "Exame de Título de Especialista (requer PRM ou tempo comprovado)" },
+        cardiologia: { vagas: "Título TEC / SBC-AMB", y2026: "Aprovação >= 60–70%", note: "Prova anual unificada da Sociedade Brasileira de Cardiologia (SBC)" },
+        pneumologia: { vagas: "Título SBPT / AMB", y2026: "Aprovação >= 60–70%", note: "Exame anual da Sociedade Brasileira de Pneumologia e Tisiologia" },
+        endocrinologia: { vagas: "Título TEEM / SBEM-AMB", y2026: "Aprovação >= 60–70%", note: "Exame anual da Sociedade Brasileira de Endocrinologia e Metabologia" },
+        nefrologia: { vagas: "Título SBN / AMB", y2026: "Aprovação >= 60–70%", note: "Exame anual da Sociedade Brasileira de Nefrologia" }
+      }, "Exame certificador de RQE pela AMB/Sociedade (sem limite numérico de vagas)")
     },
     __default_publica: {
-      sourceNotice: "A instituição ou rede pública não disponibiliza série histórica pública consolidada 2020–2026 por especialidade de forma unificada; campos sem divulgação oficial constam como N/D oficial.",
+      sourceNotice: "A instituição ou rede pública não disponibiliza série histórica pública consolidada 2020–2026 por especialidade de forma unificada; cada área abaixo é listada individualmente com indicação explícita de N/D oficial onde não há série aberta.",
       migrationNote: "Verificar no card da instituição se o ingresso permanece em edital próprio/estadual ou foi migrado para o ENARE/ENAMED.",
-      rows: [
-        { area: "Clínica Médica / Cirurgia Geral / Pediatria / GO / MFC", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "Consultar edital COREME / ENARE", y2025: "Consultar edital COREME / ENARE", y2026: "Consultar edital COREME / ENARE", note: "Sem publicação tabular aberta ano a ano por especialidade no portal consultado" }
-      ]
+      rows: expandSpecialtyCatalogRows({}, "Consultar edital COREME / ENARE vigente para oferta específica na unidade (N/D oficial isolado)")
     },
     __default_privada: {
       sourceNotice: "Muitas IES privadas de graduação atuam exclusivamente na graduação/internato ou em parcerias hospitalares/ENARE sem manter edital próprio de Residência Médica (PRM CNRM). Onde não há PRM próprio publicado, indica-se N/D oficial (sem edital PRM próprio).",
       migrationNote: "Diferenciar rigorosamente processo de ingresso na graduação (vestibular/ENEM) de Residência Médica credenciada CNRM.",
-      rows: [
-        { area: "Programas de Residência Médica (PRM CNRM)", y2020: "N/D oficial", y2021: "N/D oficial", y2022: "N/D oficial", y2023: "N/D oficial", y2024: "Verificar convênio ENARE / hospitais parceiros", y2025: "Verificar convênio ENARE / hospitais parceiros", y2026: "Verificar convênio ENARE / hospitais parceiros", note: "Instituições sem edital PRM próprio não divulgam candidato/vaga de residência" }
-      ]
+      rows: expandSpecialtyCatalogRows({}, "Sem publicação aberta de PRM próprio isolado nesta unidade; confirmar credenciamento CNRM/parceiros (N/D oficial)")
     }
   };
 
@@ -163,63 +255,63 @@
       ratioOccupiedPerCandidate: "~1 vaga ocupada por ~13,78 candidatos inscritos (geral) e ~100% de preenchimento no Acesso Direto",
       occupancyPct2023: "~99–100% (Acesso Direto)",
       occupancyPct2024: "~100% (Acesso Direto)",
-      abandonmentObservation: "No HC-FMUSP, a evasão no Acesso Direto é residual (<2%), concentrada em eventuais desistências precoces de reopção para outro serviço ou subespecialidades R+ muito específicas; vagas não preenchidas ocorrem quase exclusivamente em áreas superespecializadas sem candidatos aptos na arguição.",
+      abandonmentObservation: "1) Retenção no HC-FMUSP: a evasão no Acesso Direto é residual (<2%), mantendo ocupação próxima de 100% desde as primeiras convocações.\n\n2) Ociosidade pontual: limita-se a desistências precoces de reopção para outro serviço ou subespecialidades R+ muito específicas sem candidatos aptos na arguição curricular.",
       migrationObservation: "Mantém processo seletivo próprio pela FUVEST sem previsão de adesão ao ENARE."
     },
     enare_enamed: {
       ratioOccupiedPerCandidate: "Cerca de 1 vaga ofertada para cada 11,83 candidatos em 2026 (98.034 inscritos / 8.287 vagas); taxa nacional de ocupação R1 CNRM subiu de 77,7% (2023) para 80,8% (2024)",
       occupancyPct2023: "77,7% (média nacional CNRM R1 — 5.254 ociosas/23.526)",
       occupancyPct2024: "80,8% (média nacional CNRM R1 — 4.659 ociosas/24.210)",
-      abandonmentObservation: "OBSERVAÇÃO DE ABANDONO E OCIOSIDADE: Segundo dados CNRM/MEC e Demografia Médica (FMUSP/AMB), persistem 19,2% de ociosidade em R1 (e ~27,9% no estoque total R1–R3+, >21 mil vagas). As maiores perdas ocorrem por: (1) desistência em cascata quando o aprovado assume outra instituição em 2ª/3ª chamada após encerramento do prazo CNRM de remanejamento (março); (2) abandono ao longo do R1 motivado pela bolsa congelada (~R$ 4.106,09) frente à remuneração imediata em plantões; e (3) ociosidade estrutural de ~44–50% em Medicina de Família e Comunidade e >70% em Patologia Clínica em polos fora dos grandes centros.",
+      abandonmentObservation: "1) Panorama CNRM/Demografia Médica: persistem 19,2% de ociosidade em R1 (2024) e ~27,9% no estoque total R1–R3+ (>21 mil vagas em todo o país).\n\n2) Desistência em cascata: o aprovado assume uma vaga provisória e desiste após convocação em 2ª/3ª chamada de outro hospital, muitas vezes após o prazo limite CNRM de remanejamento (março).\n\n3) Evasão no R1 e áreas críticas: a bolsa congelada (~R$ 4.106,09) frente à remuneração imediata em plantões eleva a evasão precoce, deixando ~44–50% de ociosidade em MFC e >70% em Patologia Clínica fora dos grandes centros.",
       migrationObservation: "Porta de entrada unificada (EBSERH + INEP/ENAMED) para a maioria dos hospitais universitários federais e dezenas de redes estaduais/municipais."
     },
     sus_sp: {
       ratioOccupiedPerCandidate: "~95–99% de ocupação nos grandes hospitais da capital e ~85–95% em redes do interior após sucessivas chamadas",
       occupancyPct2023: "~93–96%",
       occupancyPct2024: "~94–97%",
-      abandonmentObservation: "Como a escolha da instituição funciona por ranqueamento de nota em múltiplas chamadas, há rotatividade elevada nas primeiras semanas (candidatos aprovados também na USP/UNIFESP/UNICAMP/IAMSPE desistem da vaga SUS-SP), gerando reabertura de vagas em especialidades básicas no interior e em MFC.",
+      abandonmentObservation: "1) Efeito leilão pós-prova: como a escolha da instituição funciona por ranqueamento de nota, há rotatividade elevada nas primeiras semanas.\n\n2) Reopções sucessivas: candidatos também aprovados na USP/UNIFESP/UNICAMP/IAMSPE desistem do SUS-SP, gerando reabertura de vagas básicas no interior e em MFC.",
       migrationObservation: "Permanece como seleção estadual unificada da SES-SP (não migrou ao ENARE)."
     },
     surce_ce: {
       ratioOccupiedPerCandidate: "Histórico SURCE ~90–96% em especialidades hospitalares; MFC com vagas ociosas antes das chamadas extras",
       occupancyPct2023: "~88–93%",
       occupancyPct2024: "~90–94% (transição ENARE)",
-      abandonmentObservation: "Antes da migração ao ENARE, o SURCE registrava desistências em cascata de aprovados que migravam para São Paulo ou outras capitais; com o ENARE, o ranqueamento nacional reduziu parte da duplicidade de matrículas, mas a ociosidade persiste em programas interioranos.",
+      abandonmentObservation: "1) Duplicidade pré-ENARE: antes da migração, o SURCE registrava desistências em cascata de aprovados que assumiam vagas em São Paulo ou outras capitais.\n\n2) Cenário pós-unificação: o ranqueamento nacional ENARE reduziu matrículas duplicadas, embora persista ociosidade em programas interioranos.",
       migrationObservation: "Encerrou seleção unificada estadual isolada e migrou ao ENARE a partir do ciclo 2025/2026."
     },
     psu_mg: {
       ratioOccupiedPerCandidate: "Alta ocupação (>95%) na Região Metropolitana de BH e média de ~70–85% em programas do interior/MFC",
       occupancyPct2023: "~85–90%",
       occupancyPct2024: "~86–92%",
-      abandonmentObservation: "O formato multiescolha da AREMG gera sucessivas rodadas de desistência simultânea quando candidatos aprovados em mais de um hospital da FHEMIG ou do interior optam pela capital ou pelo ENARE/UFMG, motivando editais de vagas remanescentes até o limite legal da CNRM.",
-      migrationObservation: "PSU-MG (AREMG) segue ativo para dezenas de hospitais estaduais, filantrópicos e municipais; parte das universidades federais de MG (como UFJF, UFTM, UFU, UFOP, UFLA, UFVJM e parte da UFMG) utiliza o ENARE."
+      abandonmentObservation: "1) Formato multiescolha AREMG: candidatos aprovados simultaneamente em vários hospitais da FHEMIG ou do interior optam pela capital ou pelo ENARE/UFMG.\n\n2) Editais remanescentes: essa dinâmica gera sucessivas rodadas de desistência simultânea até o prazo limite legal da CNRM.",
+      migrationObservation: "PSU-MG (AREMG) segue ativo para dezenas de hospitais estaduais, filantrópicos e municipais; parte das universidades federais de MG utiliza o ENARE."
     },
     forcas_armadas: {
       ratioOccupiedPerCandidate: "Ocupação variável conforme inspeção de saúde e quadro de oficiais médicos (N/D oficial consolidado)",
       occupancyPct2023: "N/D oficial unificado",
       occupancyPct2024: "N/D oficial unificado",
-      abandonmentObservation: "Desistências ligam-se sobretudo à incompatibilidade com o regime militar, realocação de posto ou opção por vagas civis com menor carga administrativa; algumas especialidades em hospitais militares de guarnição têm sobra de vagas quando não há candidatos habilitados no exame físico/psicológico.",
+      abandonmentObservation: "1) Adaptação estatutária: desistências ligam-se sobretudo à incompatibilidade com o regime militar, realocação de posto ou opção por vagas civis.\n\n2) Ociosidade em guarnições: algumas especialidades registram sobra de vagas quando não há candidatos habilitados na inspeção de saúde ou TAF.",
       migrationObservation: "Regime próprio das Forças Armadas (Exército, Marinha e Aeronáutica), independente do ENARE."
     },
     sociedades_amb_cnrm: {
       ratioOccupiedPerCandidate: "Não se aplica (exame certificador de Título de Especialista por nota de corte, sem limite fixo de vagas)",
       occupancyPct2023: "Não aplicável (certificação)",
       occupancyPct2024: "Não aplicável (certificação)",
-      abandonmentObservation: "Não há ociosidade de vaga assistencial; o fenômeno observado é o índice de reprovação nos exames de suficiência (média de aprovação variável entre 40% e 70% conforme a sociedade e a exigência de RQE/tempo de atuação).",
-      migrationObservation: "Normatização contínua CNRM/MEC: desde 2023, a CNRM intensificou o descredenciamento e a suspensão de programas cronicamente ociosos por 2 anos consecutivos ou sem preceptoria adequada."
+      abandonmentObservation: "1) Índice de suficiência: não há ociosidade assistencial de R1, mas reprovação variável (~30–60%) nos exames de Título conforme exigência de RQE.\n\n2) Auditoria CNRM/MEC: desde 2023, a CNRM intensificou o descredenciamento e suspensão de programas cronicamente ociosos por 2 anos consecutivos ou sem preceptoria mínima.",
+      migrationObservation: "Normatização contínua CNRM/MEC e Sociedades Médicas filiadas à AMB."
     },
     __default_publica: {
       ratioOccupiedPerCandidate: "Referência nacional CNRM R1: 80,8% de ocupação média (2024); hospitais universitários de capitais alcançam ~95–100%, enquanto redes estaduais/municipais variam de 65% a 95%",
       occupancyPct2023: "N/D oficial local (ref. CNRM: 77,7%)",
       occupancyPct2024: "N/D oficial local (ref. CNRM: 80,8%)",
-      abandonmentObservation: "Principais causas documentadas pela CNRM/Demografia Médica e imprensa médica: (1) desistências múltiplas entre listas de chamadas simultâneas; (2) evasão por atraso ou congelamento da bolsa-auxílio (R$ 4.106,09) frente à renda em plantões; (3) déficit de preceptoria ou insumos em unidades periféricas levando à transferência de residentes ou descredenciamento pela CNRM após 2 ciclos ociosos.",
+      abandonmentObservation: "1) Desistências em cascata: listas de chamadas simultâneas entre ENARE e certames estaduais/municipais geram vacância após prazos de remanejamento.\n\n2) Fator financeiro (R$ 4.106,09): a defasagem da bolsa-auxílio frente à remuneração imediata em plantões estimula evasão no R1.\n\n3) Infraestrutura e preceptoria: déficit de insumos ou preceptores em unidades periféricas pode levar a transferência de residentes ou descredenciamento CNRM após 2 ciclos ociosos.",
       migrationObservation: "Confirmar no edital vigente do ano se as vagas da instituição estão no ENARE/ENAMED ou em processo estadual/municipal independente."
     },
     __default_privada: {
       ratioOccupiedPerCandidate: "Grandes hospitais filantrópicos de excelência atingem ~98–100% de ocupação; IES de graduação sem PRM próprio não se aplicam (N/D oficial)",
       occupancyPct2023: "N/D oficial (variável por PRM)",
       occupancyPct2024: "N/D oficial (variável por PRM)",
-      abandonmentObservation: "Em hospitais filantrópicos de ponta (Einstein, Sírio-Libanês, Santa Casa, HCor, HAOC, IMIP, OSID), a taxa de abandono é baixa e há forte retenção em subespecialidades. Já em programas privados/regionais recém-abertos fora das capitais, há maior rotatividade inicial em MFC e Clínica Médica quando o residente é aprovado em serviços públicos de referência.",
+      abandonmentObservation: "1) Alta retenção em hospitais de ponta: serviços filantrópicos/privados tradicionais (Einstein, Sírio-Libanês, Santa Casa, HCor, HAOC, IMIP, OSID) têm evasão muito baixa.\n\n2) Rotatividade em programas regionais jovens: vagas recentes em MFC ou Clínica Médica fora das capitais sofrem maior troca quando o residente é convocado em serviços públicos maiores.",
       migrationObservation: "Algumas santas casas e hospitais filantrópicos aderiram ao ENARE ou a consórcios estaduais (PSU-MG, SUS-SP, AMP, AMRIGS), enquanto instituições-sede mantêm processo próprio."
     }
   };

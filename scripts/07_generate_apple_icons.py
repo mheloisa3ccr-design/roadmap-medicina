@@ -36,11 +36,11 @@ def render_icon(size: int, rounded: bool = True) -> Image.Image:
     s = size * scale
     img = Image.new("RGBA", (s, s), (12, 18, 30, 255))
 
-    # Linear diagonal gradient (#0ea5e9 -> #6366f1)
+    # Linear diagonal gradient matching dark-mode green (#7ec49b -> #4b8781)
     grad = Image.new("RGBA", (s, s))
     px = grad.load()
-    c1 = (14, 165, 233)
-    c2 = (99, 102, 241)
+    c1 = (126, 196, 155)
+    c2 = (75, 135, 129)
     denom = max(1, (s - 1) * 2)
     for y in range(s):
         for x in range(s):
@@ -61,30 +61,16 @@ def render_icon(size: int, rounded: bool = True) -> Image.Image:
 
     draw = ImageDraw.Draw(img)
 
-    # Discreet medical cross badge in top-right corner (scaled for all sizes including favicon)
-    cx = int(round(s * (0.78 if size >= 64 else 0.80)))
-    cy = int(round(s * (0.22 if size >= 64 else 0.21)))
-    arm_len = max(4, int(round(s * (0.08 if size >= 64 else 0.09))))
-    arm_thick = max(2, int(round(s * (0.03 if size >= 64 else 0.035))))
-    draw.rectangle(
-        [cx - arm_thick, cy - arm_len, cx + arm_thick, cy + arm_len],
-        fill=(255, 255, 255, 220),
-    )
-    draw.rectangle(
-        [cx - arm_len, cy - arm_thick, cx + arm_len, cy + arm_thick],
-        fill=(255, 255, 255, 220),
-    )
-
-    # Centered "MH" monogram
-    font_size = int(round(s * 0.39))
+    # Centered "MH" monogram in dark forest ink (#0d1f16)
+    font_size = int(round(s * 0.42))
     font = load_bold_font(font_size)
     text = "MH"
     bbox = draw.textbbox((0, 0), text, font=font)
     tw = bbox[2] - bbox[0]
     th = bbox[3] - bbox[1]
-    tx = (s - tw) / 2 - bbox[0] - (s * 0.02 if size >= 64 else s * 0.03)
-    ty = (s - th) / 2 - bbox[1] + (s * 0.03 if size >= 64 else s * 0.02)
-    draw.text((tx, ty), text, font=font, fill=(255, 255, 255, 255))
+    tx = (s - tw) / 2 - bbox[0]
+    ty = (s - th) / 2 - bbox[1]
+    draw.text((tx, ty), text, font=font, fill=(13, 31, 22, 255))
 
     return img.resize((size, size), Image.Resampling.LANCZOS)
 
