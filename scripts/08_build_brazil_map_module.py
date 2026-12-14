@@ -221,6 +221,65 @@ RAW_PINS = [
     ("pin_unochapeco_sc", "UNOCHAPECÓ — Chapecó (SC)", "UNOCHAPECÓ", "Chapecó", "SC", -27.092, -52.665, "privado", "comunitarias_sc"),
     ("pin_unesc_criciuma_sc", "UNESC — Criciúma (SC)", "UNESC Criciúma", "Criciúma", "SC", -28.702, -49.406, "privado", "comunitarias_sc"),
     ("pin_univille_joinville_sc", "UNIVILLE — Joinville (SC)", "UNIVILLE Joinville", "Joinville", "SC", -26.254, -48.855, "privado", "comunitarias_sc"),
+    # Expansão Completa Rede Pública (Federais, Estaduais, Municipais & Forças Armadas nas 27 UFs)
+    ("pin_fundhacre_ac", "FUNDHACRE — Fundação Hospital Estadual do Acre", "FUNDHACRE", "Rio Branco", "AC", -9.957, -67.856, "estadual", "enare_enamed", "inst_ac_fundhacre"),
+    ("pin_ufam_hugv_am", "UFAM — Hosp. Univ. Getúlio Vargas (HUGV)", "HUGV-UFAM", "Manaus", "AM", -3.128, -60.011, "federal", "enare_enamed", "inst_am_ufam"),
+    ("pin_uepa_pa", "UEPA — Univ. do Estado do Pará (Belém)", "UEPA Belém", "Belém", "PA", -1.437, -48.465, "estadual", "enare_enamed", "inst_pa_uepa"),
+    ("pin_psupa_maraba_pa", "PSU-PA — Polo Regional Marabá (PA)", "PSU-PA Marabá", "Marabá", "PA", -5.368, -49.118, "estadual", "enare_enamed", "inst_pa_psupa"),
+    ("pin_psupa_santarem_pa", "PSU-PA — Polo Regional Santarém (PA)", "PSU-PA Santarém", "Santarém", "PA", -2.443, -54.708, "estadual", "enare_enamed", "inst_pa_psupa"),
+    ("pin_arypinheiro_ro", "Hospital de Base Dr. Ary Pinheiro (RO)", "HB Ary Pinheiro", "Porto Velho", "RO", -8.782, -63.881, "estadual", "enare_enamed", "inst_ro_arypinheiro"),
+    ("pin_ufrr_rr", "UFRR — Univ. Federal de Roraima (Boa Vista)", "UFRR", "Boa Vista", "RR", 2.833, -60.694, "federal", "enare_enamed", "inst_rr_ufrr"),
+    ("pin_uft_palmas_to", "UFT — Univ. Federal do Tocantins (Palmas)", "UFT Palmas", "Palmas", "TO", -10.178, -48.361, "federal", "enare_enamed", "inst_to_uft"),
+    ("pin_ufnt_araguaina_to", "UFNT — HDT Univ. Fed. Norte do Tocantins", "UFNT / HDT", "Araguaína", "TO", -7.194, -48.221, "federal", "enare_enamed", "inst_to_ufnt"),
+    ("pin_uncisal_al", "UNCISAL — Univ. Estadual Ciências da Saúde AL", "UNCISAL", "Maceió", "AL", -9.677, -35.756, "estadual", "enare_enamed", "inst_al_uncisal"),
+    ("pin_susba_feira_ba", "SUS-BA — Polo Feira de Santana (HGCA)", "SUS-BA Feira", "Feira de Santana", "BA", -12.266, -38.966, "estadual", "sus_ba", "inst_ba_susba"),
+    ("pin_susba_conquista_ba", "SUS-BA — Polo Vitória da Conquista (HGVC)", "SUS-BA Conquista", "Vitória da Conquista", "BA", -14.866, -40.839, "estadual", "sus_ba", "inst_ba_susba"),
+    ("pin_susba_jequie_ba", "SUS-BA — Polo Jequié (HGPV)", "SUS-BA Jequié", "Jequié", "BA", -13.858, -40.083, "estadual", "sus_ba", "inst_ba_susba"),
+    ("pin_ufca_barbalha_ce", "UFCA — Univ. Federal do Cariri (Barbalha)", "UFCA Barbalha", "Barbalha", "CE", -7.305, -39.304, "federal", "surce_ce", "inst_ce_ufca"),
+    ("pin_ufc_sobral_ce", "UFC — Campus Sobral (ENARE)", "UFC Sobral", "Sobral", "CE", -3.688, -40.349, "federal", "surce_ce", "inst_ce_ufc"),
+    ("pin_uema_ma", "UEMA — Univ. Estadual do Maranhão (São Luís)", "UEMA São Luís", "São Luís", "MA", -2.578, -44.209, "estadual", "enare_enamed", "inst_ma_uema"),
+    ("pin_sesma_imperatriz_ma", "SES-MA — Hosp. Macrorregional de Imperatriz", "SES-MA Imperatriz", "Imperatriz", "MA", -5.526, -47.491, "estadual", "enare_enamed", "inst_ma_imperatriz"),
+    ("pin_smscg_pb", "SMS-Campina Grande (Rede Municipal PB)", "SMS Campina Grande", "Campina Grande", "PB", -7.230, -35.881, "municipal", "ses_pb_esp", "inst_pb_smscg"),
+    ("pin_ufpe_recife_pe", "UFPE — HC-UFPE (Recife)", "HC-UFPE", "Recife", "PE", -8.046, -34.946, "federal", "ses_pe", "inst_pe_ufpe"),
+    ("pin_univasf_petrolina_pe", "UNIVASF — HU-UNIVASF (Petrolina)", "HU-UNIVASF", "Petrolina", "PE", -9.389, -40.502, "federal", "enare_enamed", "inst_pe_univasf"),
+    ("pin_upe_garanhuns_pe", "UPE — Campus Garanhuns (SES-PE)", "UPE Garanhuns", "Garanhuns", "PE", -8.882, -36.492, "estadual", "ses_pe", "inst_pe_upe_garanhuns"),
+    ("pin_upe_serratalhada_pe", "UPE — Campus Serra Talhada (SES-PE)", "UPE Serra Talhada", "Serra Talhada", "PE", -7.991, -38.296, "estadual", "ses_pe", "inst_pe_upe_serratalhada"),
+    ("pin_uespi_pi", "UESPI — Hosp. Getúlio Vargas (Teresina)", "UESPI / HGV", "Teresina", "PI", -5.092, -42.801, "estadual", "enare_enamed", "inst_pi_uespi"),
+    ("pin_emcm_caico_rn", "EMCM-UFRN — Multicampi Caicó (RN)", "EMCM Caicó", "Caicó", "RN", -6.458, -37.097, "federal", "enare_enamed", "inst_rn_emcm_caico"),
+    ("pin_uern_ufersa_rn", "UERN & UFERSA — Mossoró (RN)", "UERN/UFERSA", "Mossoró", "RN", -5.188, -37.344, "estadual", "enare_enamed", "inst_rn_uern"),
+    ("pin_hfa_df", "HFA — Hospital das Forças Armadas (DF)", "HFA Brasília", "Brasília", "DF", -15.799, -47.935, "federal", "forcas_armadas", "inst_df_hfa"),
+    ("pin_hcufg_go", "UFG / HC-UFG (EBSERH — Goiânia)", "HC-UFG", "Goiânia", "GO", -16.679, -49.243, "federal", "enare_enamed", "inst_go_hcufg"),
+    ("pin_unemat_caceres_mt", "UNEMAT — Cáceres (MT)", "UNEMAT Cáceres", "Cáceres", "MT", -16.071, -57.678, "estadual", "enare_enamed", "inst_mt_unemat"),
+    ("pin_ufr_rondonopolis_mt", "UFR — Univ. Federal de Rondonópolis (MT)", "UFR Rondonópolis", "Rondonópolis", "MT", -16.470, -54.635, "federal", "enare_enamed", "inst_mt_ufr"),
+    ("pin_sms_sinop_mt", "SMS-Sinop — Rede Municipal (MT)", "SMS Sinop", "Sinop", "MT", -11.855, -55.515, "municipal", "enare_enamed", "inst_mt_smssinop"),
+    ("pin_ufgd_dourados_ms", "UFGD — HU-UFGD (Dourados / MS)", "HU-UFGD", "Dourados", "MS", -22.221, -54.806, "federal", "enare_enamed", "inst_ms_ufgd"),
+    ("pin_icepi_es", "ICEPi / SESA-ES (Vitória / ES)", "ICEPi ES", "Vitória", "ES", -20.315, -40.312, "estadual", "enare_enamed", "inst_es_icepi"),
+    ("pin_smsbh_mg", "SMS-BH — Rede Municipal Belo Horizonte", "SMS-BH", "Belo Horizonte", "MG", -19.918, -43.938, "municipal", "psu_mg", "inst_mg_smsbh"),
+    ("pin_ufla_mg", "UFLA — Univ. Federal de Lavras (MG)", "UFLA Lavras", "Lavras", "MG", -21.245, -45.000, "federal", "enare_enamed", "inst_mg_ufla"),
+    ("pin_ufop_mg", "UFOP — Univ. Federal de Ouro Preto (MG)", "UFOP", "Ouro Preto", "MG", -20.385, -43.503, "federal", "enare_enamed", "inst_mg_ufop"),
+    ("pin_uftm_uberaba_mg", "UFTM — HC-UFTM (Uberaba / MG)", "HC-UFTM", "Uberaba", "MG", -19.756, -47.932, "federal", "enare_enamed", "inst_mg_uftm"),
+    ("pin_ufu_uberlandia_mg", "UFU — HC-UFU (Uberlândia / MG)", "HC-UFU", "Uberlândia", "MG", -18.886, -48.261, "federal", "enare_enamed", "inst_mg_ufu"),
+    ("pin_unimontes_mg", "UNIMONTES — HUCF (Montes Claros / MG)", "UNIMONTES", "Montes Claros", "MG", -16.728, -43.861, "estadual", "psu_mg", "inst_mg_unimontes"),
+    ("pin_ufvjm_diamantina_mg", "UFVJM — Diamantina & Teófilo Otoni (MG)", "UFVJM", "Diamantina", "MG", -18.245, -43.600, "federal", "enare_enamed", "inst_mg_ufvjm"),
+    ("pin_unifal_alfenas_mg", "UNIFAL-MG — Alfenas (MG)", "UNIFAL-MG", "Alfenas", "MG", -21.426, -45.947, "federal", "enare_enamed", "inst_mg_unifal"),
+    ("pin_hmgv_gv_mg", "Hospital Municipal de Governador Valadares", "HMGV Valadares", "Governador Valadares", "MG", -18.854, -41.949, "municipal", "psu_mg", "inst_mg_hmgv"),
+    ("pin_uff_niteroi_rj", "UFF — Hosp. Univ. Antônio Pedro (HUAP)", "HUAP-UFF", "Niterói", "RJ", -22.897, -43.116, "federal", "enare_enamed", "inst_rj_uff"),
+    ("pin_fiocruz_rj", "Fiocruz (INI / IFF) & INCA / INTO (RJ)", "Fiocruz/INCA", "Rio de Janeiro", "RJ", -22.875, -43.245, "federal", "enare_enamed", "inst_rj_fiocruz"),
+    ("pin_sms_macae_rj", "SMS-Macaé — HPM Macaé (RJ)", "SMS Macaé", "Macaé", "RJ", -22.371, -41.786, "municipal", "ses_rj", "inst_rj_smsmacae"),
+    ("pin_usp_bauru_sp", "USP / FMBRU — HC Bauru (SP)", "USP Bauru", "Bauru", "SP", -22.324, -49.087, "estadual", "usp_rp", "inst_sp_uspbauru"),
+    ("pin_ufscar_saocarlos_sp", "UFSCar — HU-UFSCar (São Carlos / SP)", "HU-UFSCar", "São Carlos", "SP", -21.996, -47.882, "federal", "enare_enamed", "inst_sp_ufscar"),
+    ("pin_uel_londrina_pr", "UEL — HU-UEL (Londrina / PR)", "HU-UEL", "Londrina", "PR", -23.321, -51.132, "estadual", "amp_pr", "inst_pr_uel"),
+    ("pin_uem_maringa_pr", "UEM — HUM (Maringá / PR)", "HUM-UEM", "Maringá", "PR", -23.404, -51.939, "estadual", "amp_pr", "inst_pr_uem"),
+    ("pin_uepg_pontagrossa_pr", "UEPG — HU-UEPG (Ponta Grossa / PR)", "HU-UEPG", "Ponta Grossa", "PR", -25.091, -50.161, "estadual", "amp_pr", "inst_pr_uepg"),
+    ("pin_unicentro_guarapuava_pr", "UNICENTRO — Guarapuava (PR)", "UNICENTRO", "Guarapuava", "PR", -25.390, -51.462, "estadual", "amp_pr", "inst_pr_unicentro"),
+    ("pin_unioeste_cascavel_pr", "UNIOESTE — HUOP (Cascavel / PR)", "HUOP Cascavel", "Cascavel", "PR", -24.955, -53.455, "estadual", "amp_pr", "inst_pr_unioeste"),
+    ("pin_sms_foz_pr", "SMS Foz do Iguaçu — Hosp. Germano Lauck", "SMS Foz", "Foz do Iguaçu", "PR", -25.547, -54.588, "municipal", "amp_pr", "inst_pr_smsfoz"),
+    ("pin_ufpel_rs", "UFPel — HE-UFPel (Pelotas / RS)", "HE-UFPel", "Pelotas", "RS", -31.765, -52.342, "federal", "enare_enamed", "inst_rs_ufpel"),
+    ("pin_furg_rs", "FURG — HU-FURG (Rio Grande / RS)", "HU-FURG", "Rio Grande", "RS", -32.035, -52.098, "federal", "enare_enamed", "inst_rs_furg"),
+    ("pin_unipampa_bage_rs", "UNIPAMPA — Bagé & Fronteira Oeste (RS)", "UNIPAMPA", "Bagé", "RS", -31.328, -54.106, "federal", "enare_enamed", "inst_rs_unipampa"),
+    ("pin_ghc_poa_rs", "GHC — Grupo Hospitalar Conceição (POA/RS)", "GHC POA", "Porto Alegre", "RS", -30.014, -51.157, "federal", "amrigs", "inst_rs_ghc"),
+    ("pin_blumenau_mfc_sc", "Prefeitura de Blumenau — MFC (SC)", "SMS Blumenau", "Blumenau", "SC", -26.919, -49.066, "municipal", "comunitarias_sc", "inst_sc_blumenau"),
+    ("pin_hro_chapeco_sc", "Rede Pública Regional de Chapecó (HRO/SC)", "HRO Chapecó", "Chapecó", "SC", -27.101, -52.615, "municipal", "comunitarias_sc", "inst_sc_chapeco"),
 ]
 
 
@@ -342,19 +401,21 @@ def main() -> None:
     # Projetar pins e aplicar micro-dispersão determinística quando pins estão muito próximos (< 9px)
     placed_coords: list[tuple[float, float]] = []
     pins_out = []
-    for idx, (pid, label, short_lbl, city, uf, lat, lon, sphere, proc_id) in enumerate(RAW_PINS):
+    for idx, row in enumerate(RAW_PINS):
+        pid, label, short_lbl, city, uf, lat, lon, sphere, proc_id = row[:9]
+        inst_id = row[9] if len(row) > 9 else ""
         sx, sy = to_svg(lon, lat)
         # Se houver sobreposição próxima (< 8.5 px), deslocar em espiral leve ao redor da cidade real
         orig_x, orig_y = sx, sy
         attempt = 0
-        while any((sx - ox) ** 2 + (sy - oy) ** 2 < 60.0 for ox, oy in placed_coords) and attempt < 24:
+        while any((sx - ox) ** 2 + (sy - oy) ** 2 < 60.0 for ox, oy in placed_coords) and attempt < 40:
             attempt += 1
             ang = attempt * 0.92 + (idx % 3) * 0.25
             rad = 7.7 + (attempt // 6) * 5.8
             sx = round(orig_x + math.cos(ang) * rad, 1)
             sy = round(orig_y + math.sin(ang) * rad, 1)
         placed_coords.append((sx, sy))
-        pins_out.append({
+        pin_obj = {
             "id": pid,
             "label": label,
             "shortLabel": short_lbl,
@@ -364,7 +425,10 @@ def main() -> None:
             "processId": proc_id,
             "x": sx,
             "y": sy,
-        })
+        }
+        if inst_id:
+            pin_obj["institutionId"] = inst_id
+        pins_out.append(pin_obj)
 
     payload = {
         "viewBox": "0 0 680 680",

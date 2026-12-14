@@ -667,9 +667,67 @@ function createDomHarness() {
     checkObsTab("panorama", ["res-nat-svg", "res-hbar-svg", "res-paired-svg", "res-dumbbell-svg", "Radar Semanal de Editais"]);
     checkObsTab("mapa", ["res-map-svg", "MATRIZ GEOGRÁFICA", "data-table"]);
     checkObsTab("estados", ["res-enare-svg", "Distrito Federal", "Adesão ao ENARE"]);
-    checkObsTab("processos", ["Tabela Mestra Completa", "res-prm-badge"]);
+    checkObsTab("processos", ["Tabela Mestra Completa", "res-prm-badge", "Instituições Públicas, Privadas/Filantrópicas"]);
     checkObsTab("bancas", ["Matriz Tabular Completa de Bancas", "Marco Oficial DOU", "TQV"]);
     checkObsTab("relatorio", ["5 Macro-Tendências", "Fontes Institucionais"]);
+
+    // Feature check: 200+ institutions catalog across 27 UFs+BR, 200+ pins, 0 orphans & 7 dossier tables
+    const obsData = R.getResidencyObservatory();
+    const instCat = Array.isArray(obsData && obsData.institutionsCatalog) ? obsData.institutionsCatalog : [];
+    const mapPins = Array.isArray(obsData && obsData.brazilMap && obsData.brazilMap.pins) ? obsData.brazilMap.pins : [];
+    const procIds = new Set((obsData && obsData.processes ? obsData.processes : []).map((p) => p.id));
+    const instIds = new Set(instCat.map((x) => x.id));
+    const ufSet = new Set(instCat.map((x) => x.uf));
+    if (instCat.length < 200) errors.push(`Expected >= 200 institutions in institutionsCatalog, got ${instCat.length}`);
+    if (ufSet.size < 28) errors.push(`Expected 28 UF/BR groups in institutionsCatalog, got ${ufSet.size}`);
+    if (mapPins.length < 200) errors.push(`Expected >= 200 map pins, got ${mapPins.length}`);
+    const badLinks = instCat.filter((x) => !procIds.has(x.linkedProcessId));
+    const orphanPinProcs = mapPins.filter((pn) => !procIds.has(pn.processId));
+    const orphanPinInsts = mapPins.filter((pn) => pn.institutionId && !instIds.has(pn.institutionId));
+    if (badLinks.length) errors.push(`Found ${badLinks.length} institutions with invalid linkedProcessId`);
+    if (orphanPinProcs.length) errors.push(`Found ${orphanPinProcs.length} map pins with invalid processId`);
+    if (orphanPinInsts.length) errors.push(`Found ${orphanPinInsts.length} map pins with invalid institutionId`);
+
+    store["clinmed_res_obs_ui_v1"] = JSON.stringify({
+      tab: "mapa", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all",
+      mreg: "all", fuf: "SP", fproc: "usp_sp", fpin: "pin_usp_sp", finst: "inst_sp_uspsp", fsph: "all", sort: "default", tr: "all"
+    });
+    obsPlugin.render(appMain, R);
+    const dossierHtml = appMain.innerHTML || "";
+    const dossierTokens = [
+      "1. Perfil da Instituição",
+      "2. Candidato/Vaga Geral",
+      "3. Candidato por Vaga por Especialidade",
+      "4. Relação de Vagas Ocupadas",
+      "5. Perfil do Processo Seletivo",
+      "6. Varredura das Provas",
+      "7. Perfil da Banca",
+      "20,91 c/v (1.192/57)"
+    ];
+    for (const dt of dossierTokens) {
+      if (!dossierHtml.includes(dt)) errors.push(`Residencia BR dossier missing expected token: ${dt}`);
+    }
+    if (/\bundefined\b/.test(dossierHtml) || /\bNaN\b/.test(dossierHtml)) {
+      errors.push("Residencia BR dossier rendered undefined or NaN");
+    }
+
+    // Feature check: Reload tab persistence (clinmed_nav_session_v1)
+    E.openPlugin("observatorio_residencia");
+    const savedNav = JSON.parse(store["clinmed_nav_session_v1"] || "null");
+    if (!savedNav || savedNav.view !== "plugin:observatorio_residencia") {
+      errors.push("Nav persistence failed: clinmed_nav_session_v1 did not save plugin:observatorio_residencia");
+    } else {
+      E.boot();
+      const navEl = ctx.document.getElementById("app-nav");
+      if (!navEl || !navEl.innerHTML.includes('data-nav="plugin:observatorio_residencia"') || !appMain.innerHTML.includes("PROJETO MEDICINA 1–12")) {
+        errors.push("Nav persistence failed: boot() did not restore plugin:observatorio_residencia after reload");
+      }
+    }
+    delete store["clinmed_nav_session_v1"];
+    E.boot();
+    if (!appMain.innerHTML || !ctx.document.getElementById("app-nav").innerHTML.includes('is-active" data-nav="plugin:painel_semanal"')) {
+      errors.push("Nav persistence fallback failed: empty localStorage did not land on Início");
+    }
   }
 
   checks.data = {

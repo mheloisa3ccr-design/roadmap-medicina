@@ -31,7 +31,11 @@
   var folderStateUf = "";
   var folderProcessId = "";
   var folderPinId = "";
+  var focusedInstitutionId = "";
   var folderSphereFilter = "all";
+  var instCatalogSphereFilter = "all";
+  var instCatalogUfFilter = "all";
+  var instCatalogQuery = "";
   var stateQuery = "";
   var filterQuery = "";
   var sortMode = "default"; // default | name | vagas
@@ -55,7 +59,14 @@
       if (p && typeof p.fuf === "string") folderStateUf = p.fuf;
       if (p && typeof p.fproc === "string") folderProcessId = p.fproc;
       if (p && typeof p.fpin === "string") folderPinId = p.fpin;
+      if (p && typeof p.finst === "string") focusedInstitutionId = p.finst;
       if (p && typeof p.fsph === "string") folderSphereFilter = p.fsph;
+      if (p && typeof p.isph === "string") instCatalogSphereFilter = p.isph;
+      if (p && typeof p.iuf === "string") instCatalogUfFilter = p.iuf;
+      if (p && typeof p.iq === "string") instCatalogQuery = p.iq;
+      if (p && typeof p.q === "string") filterQuery = p.q;
+      if (p && typeof p.sq === "string") stateQuery = p.sq;
+      if (p && typeof p.mq === "string") mapSearch = p.mq;
       if (p && typeof p.sort === "string") sortMode = p.sort;
       if (p && (p.tr === "all" || p.tr === "rising" || p.tr === "stable" || p.tr === "low_demand")) {
         trendFilter = p.tr;
@@ -77,7 +88,14 @@
         fuf: folderStateUf,
         fproc: folderProcessId,
         fpin: folderPinId,
+        finst: focusedInstitutionId,
         fsph: folderSphereFilter,
+        isph: instCatalogSphereFilter,
+        iuf: instCatalogUfFilter,
+        iq: instCatalogQuery,
+        q: filterQuery,
+        sq: stateQuery,
+        mq: mapSearch,
         sort: sortMode,
         tr: trendFilter
       }));
@@ -185,6 +203,103 @@
       if (pins[i] && pins[i].id === pinId) return pins[i];
     }
     return null;
+  }
+
+  function findInstitutionById(obs, instId) {
+    if (!instId) return null;
+    var cat = Array.isArray(obs && obs.institutionsCatalog) ? obs.institutionsCatalog : [];
+    for (var i = 0; i < cat.length; i++) {
+      if (cat[i] && cat[i].id === instId) return cat[i];
+    }
+    return null;
+  }
+
+  function inferBoardKey(proc, inst) {
+    if (inst && inst.boardKey) return inst.boardKey;
+    var b = String((proc && (proc.bancaAtual || proc.bancasHistorico)) || "").toUpperCase();
+    if (b.indexOf("FUVEST") !== -1) return "fuvest";
+    if (b.indexOf("ENARE") !== -1 || b.indexOf("ENAMED") !== -1 || b.indexOf("INEP") !== -1 || b.indexOf("EBSERH") !== -1) return "inep_enamed";
+    if (b.indexOf("VUNESP") !== -1) return "vunesp";
+    if (b.indexOf("AREMG") !== -1) return "aremg_tri";
+    if (b.indexOf("FUNDATEC") !== -1 || b.indexOf("FAURGS") !== -1 || b.indexOf("AMRIGS") !== -1) return "fundatec";
+    if (b.indexOf("STRIX") !== -1 || b.indexOf("ABAEM") !== -1) return "strix_ba";
+    if (b.indexOf("AMP") !== -1 || b.indexOf("IAUPE") !== -1) return "amp_iaupe";
+    return "fcc_comvest_iades";
+  }
+
+  function resolveInstitutionDossier(obs, selectedPin, focusedProc, instId, ufFilter) {
+    var cat = Array.isArray(obs && obs.institutionsCatalog) ? obs.institutionsCatalog : [];
+    var inst = findInstitutionById(obs, instId);
+    if (!inst && selectedPin && selectedPin.institutionId) {
+      inst = findInstitutionById(obs, selectedPin.institutionId);
+    }
+    var procId = (inst && inst.linkedProcessId) || (focusedProc && focusedProc.id) || "";
+    var targetUf = (inst && inst.uf) || ufFilter || (selectedPin && selectedPin.uf) || (focusedProc && focusedProc.uf) || "";
+    var i;
+    if (!inst && procId) {
+      for (i = 0; i < cat.length; i++) {
+        if (cat[i] && cat[i].linkedProcessId === procId && (!targetUf || cat[i].uf === targetUf)) {
+          inst = cat[i];
+          break;
+        }
+      }
+      if (!inst) {
+        for (i = 0; i < cat.length; i++) {
+          if (cat[i] && cat[i].linkedProcessId === procId) {
+            inst = cat[i];
+            break;
+          }
+        }
+      }
+    }
+
+    var specMap = (obs && obs.specialtyConcurrencyByProcess) || {};
+    var occMap = (obs && obs.occupancyAbandonmentByProcess) || {};
+    var profMap = (obs && obs.institutionProfiles) || {};
+    var bpMap = (obs && obs.examBlueprintsByBoard) || {};
+
+    var isPriv = (inst && inst.sphere === "privado") || (focusedProc && focusedProc.category === "privada_filantropica") || (selectedPin && selectedPin.sphere === "privado");
+    var specBlock = specMap[procId] || (isPriv ? specMap.__default_privada : specMap.__default_publica) || {
+      sourceNotice: "Série por especialidade indisponível em base aberta consolidada (N/D oficial).",
+      migrationNote: (inst && inst.enareStatus) || "Consultar edital oficial vigente.",
+      rows: []
+    };
+    var occBlock = occMap[procId] || (isPriv ? occMap.__default_privada : occMap.__default_publica) || {
+      ratioOccupiedPerCandidate: "N/D oficial consolidado",
+      occupancyPct2023: "N/D oficial",
+      occupancyPct2024: "N/D oficial",
+      abandonmentObservation: "Consultar editais de reopção e chamadas complementares da COREME.",
+      migrationObservation: (inst && inst.enareStatus) || ""
+    };
+
+    var procProf = profMap[procId] || {};
+    var instProf = (inst && inst.profile) || {};
+    var mergedProfile = {
+      history: instProf.history || procProf.history || (focusedProc ? focusedProc.name + " — processo seletivo de residência médica monitorado." : "-"),
+      curiosities: instProf.curiosities || procProf.curiosities || "Programa estruturado conforme normas da Comissão Nacional de Residência Médica (CNRM/MEC).",
+      scientificProduction: instProf.scientificProduction || procProf.scientificProduction || "Atuação assistencial e acadêmica vinculada às linhas clínicas do serviço.",
+      contact: instProf.contact || procProf.contact || ((focusedProc && focusedProc.fontes) ? "Fontes oficiais: " + focusedProc.fontes : "Consultar COREME / edital oficial."),
+      highlights: instProf.highlights || procProf.highlights || (focusedProc && focusedProc.especialidadesTop) || "-",
+      serviceQualityNews: instProf.serviceQualityNews || procProf.serviceQualityNews || "Sem registro específico adicional de crise crônica compilado nesta atualização; verificar notas de acompanhamento no edital vigente."
+    };
+
+    var bKey = inferBoardKey(focusedProc, inst);
+    var blueprint = bpMap[bKey] || bpMap.inep_enamed || {
+      name: (focusedProc && focusedProc.bancaAtual) || "Banca Oficial",
+      trendsChanged: [],
+      trendsRemained: [],
+      topicScan: [],
+      boardProfileAndDistractors: { styleSummary: "-", commonDistractors: [] }
+    };
+
+    return {
+      inst: inst,
+      procId: procId,
+      specBlock: specBlock,
+      occBlock: occBlock,
+      profile: mergedProfile,
+      blueprint: blueprint
+    };
   }
 
   function filterProcesses(processes) {
@@ -1020,8 +1135,95 @@
           );
         }).join("");
 
+    var instCatalog = Array.isArray(obs.institutionsCatalog) ? obs.institutionsCatalog : [];
+    var iq = normalizeText(instCatalogQuery.trim());
+    var filteredInsts = instCatalog.filter(function (inst) {
+      if (!inst) return false;
+      if (instCatalogSphereFilter !== "all" && inst.sphere !== instCatalogSphereFilter) return false;
+      if (instCatalogUfFilter !== "all" && inst.uf !== instCatalogUfFilter) return false;
+      if (!iq) return true;
+      var hay = normalizeText(
+        (inst.name || "") + " " +
+        (inst.city || "") + " " +
+        (inst.uf || "") + " " +
+        (inst.region || "") + " " +
+        (inst.sphereLabel || "") + " " +
+        (inst.enareStatus || "") + " " +
+        (inst.generalCompetitionSummary || "")
+      );
+      return hay.indexOf(iq) !== -1;
+    });
+
+    var instUfSet = {};
+    for (var iu = 0; iu < instCatalog.length; iu++) {
+      if (instCatalog[iu] && instCatalog[iu].uf) instUfSet[instCatalog[iu].uf] = true;
+    }
+    var instUfOptions = ['<option value="all">Todas as 27 UFs + BR</option>'].concat(
+      Object.keys(instUfSet).sort().map(function (ufc) {
+        return '<option value="' + esc(ufc) + '" ' + (instCatalogUfFilter === ufc ? "selected" : "") + ">" + esc(ufc) + "</option>";
+      })
+    ).join("");
+
+    var instSphereOptions = [
+      { id: "all", label: "Todas as Esferas" },
+      { id: "federal", label: "Pública Federal" },
+      { id: "estadual", label: "Pública Estadual / DF" },
+      { id: "municipal", label: "Pública Municipal" },
+      { id: "privado", label: "Privada / Filantrópica" },
+      { id: "forcas_armadas", label: "Forças Armadas" },
+      { id: "sociedade_amb", label: "Sociedades Médicas / AMB" }
+    ].map(function (sp) {
+      return '<option value="' + esc(sp.id) + '" ' + (instCatalogSphereFilter === sp.id ? "selected" : "") + ">" + esc(sp.label) + "</option>";
+    }).join("");
+
+    var instRowsHtml = filteredInsts.length === 0
+      ? '<tr><td colspan="6" class="muted" style="text-align:center;padding:18px">Nenhuma instituição encontrada para os filtros selecionados.</td></tr>'
+      : filteredInsts.slice(0, 120).map(function (inst) {
+          var sphCls = inst.sphere === "forcas_armadas" ? "federal" : (inst.sphere === "sociedade_amb" ? "estadual" : inst.sphere);
+          return (
+            "<tr>" +
+            '  <td><strong>' + esc(inst.name) + '</strong><div class="small-txt muted">' + esc(inst.region) + "</div></td>" +
+            '  <td class="small-txt"><strong>' + esc(inst.city) + " / " + esc(inst.uf) + "</strong></td>" +
+            '  <td><span class="res-sphere-badge is-' + esc(sphCls) + '">' + esc(inst.sphereLabel) + "</span></td>" +
+            '  <td class="small-txt">' + esc(inst.enareStatus) + "</td>" +
+            '  <td class="small-txt">' + esc(inst.generalCompetitionSummary) + "</td>" +
+            '  <td><button type="button" class="btn btn-primary btn-sm" data-open-inst="' + esc(inst.id) + '">Abrir Dossiê →</button></td>' +
+            "</tr>"
+          );
+        }).join("");
+
     return (
       '<div class="res-obs-stack">' +
+      '  <section class="panel">' +
+      '    <div class="panel-header">' +
+      "      <div>" +
+      '        <span class="hero-kicker">CATÁLOGO NACIONAL INTEGRAL · 27 UFs + FORÇAS ARMADAS + SOCIEDADES/AMB (' + filteredInsts.length + " DE " + instCatalog.length + ")</span>" +
+      "        <h3>Instituições Públicas, Privadas/Filantrópicas, Militares &amp; Sociedades</h3>" +
+      '        <p class="muted small-txt">Selecione qualquer instituição para abrir na Subpasta o perfil histórico, notícias/qualidade do serviço, tabelas de candidato/vaga por área (ou N/D oficial), ocupação/abandono e análise da banca.</p>' +
+      "      </div>" +
+      "    </div>" +
+      '    <div class="filter-grid">' +
+      "      <div>" +
+      '        <label class="field-lbl" for="obs-inst-search">Buscar instituição, município ou UF</label>' +
+      '        <input type="search" class="input" id="obs-inst-search" placeholder="Ex: UFBA, FUNDHACRE, FAMENE, UNIFACISA, Marinha, SBC, HCPA..." value="' + esc(instCatalogQuery) + '" />' +
+      "      </div>" +
+      "      <div>" +
+      '        <label class="field-lbl" for="obs-inst-sphere">Esfera / Natureza</label>' +
+      '        <select class="input" id="obs-inst-sphere">' + instSphereOptions + "</select>" +
+      "      </div>" +
+      "      <div>" +
+      '        <label class="field-lbl" for="obs-inst-uf">Estado (UF)</label>' +
+      '        <select class="input" id="obs-inst-uf">' + instUfOptions + "</select>" +
+      "      </div>" +
+      "    </div>" +
+      '    <div class="table-wrap" style="margin-top:14px">' +
+      '      <table class="data-table">' +
+      "        <thead><tr><th>Instituição</th><th>Cidade / UF</th><th>Esfera</th><th>Regime / ENARE</th><th>Concorrência Geral</th><th>Dossiê Completo</th></tr></thead>" +
+      "        <tbody>" + instRowsHtml + "</tbody>" +
+      "      </table>" +
+      (filteredInsts.length > 120 ? '<div class="small-txt muted" style="padding:10px 4px">Mostrando as 120 primeiras instituições de ' + filteredInsts.length + ". Use os filtros de UF, Esfera ou busca acima para refinar.</div>" : "") +
+      "    </div>" +
+      "  </section>" +
       '  <section class="panel">' +
       '    <div class="filter-grid">' +
       "      <div>" +
@@ -1239,6 +1441,7 @@
     var allPins = Array.isArray(mapData && mapData.pins) ? mapData.pins : [];
     var allProcs = Array.isArray(obs && obs.processes) ? obs.processes : [];
     var states27 = Array.isArray(obs && obs.statesCoverage27) ? obs.statesCoverage27 : [];
+    var allInsts = Array.isArray(obs && obs.institutionsCatalog) ? obs.institutionsCatalog : [];
 
     var statePins = allPins.filter(function (pn) {
       return pn && pn.uf === folderStateUf;
@@ -1248,10 +1451,20 @@
       selectedPin = statePins[0] || null;
     }
 
-    var focusedProc = folderProcessId ? findProcessById(obs, folderProcessId) : (selectedPin ? findProcessById(obs, selectedPin.processId) : allProcs[0]);
+    var focusedInst = findInstitutionById(obs, focusedInstitutionId);
+    if (focusedInst && focusedInst.uf !== folderStateUf) {
+      focusedInst = null;
+    }
+
+    var focusedProc = (focusedInst && findProcessById(obs, focusedInst.linkedProcessId))
+      || (folderProcessId ? findProcessById(obs, folderProcessId) : (selectedPin ? findProcessById(obs, selectedPin.processId) : allProcs[0]));
     if (!focusedProc && allProcs.length) focusedProc = allProcs[0];
 
-    var focusedSphere = selectedPin ? selectedPin.sphere : inferProcessSphere(focusedProc);
+    var dossier = resolveInstitutionDossier(obs, selectedPin, focusedProc, focusedInst ? focusedInst.id : focusedInstitutionId, folderStateUf);
+    var activeInst = dossier.inst;
+    var activeSphereRaw = (activeInst && activeInst.sphere) || (selectedPin && selectedPin.sphere) || inferProcessSphere(focusedProc);
+    var focusedSphere = activeSphereRaw === "forcas_armadas" ? "federal" : (activeSphereRaw === "sociedade_amb" ? "estadual" : activeSphereRaw);
+
     var stateInfo = null;
     var i;
     for (i = 0; i < states27.length; i++) {
@@ -1260,6 +1473,30 @@
         break;
       }
     }
+    if (!stateInfo && folderStateUf === "BR") {
+      stateInfo = {
+        uf: "BR",
+        state: "Nacional — Forças Armadas & Sociedades/AMB",
+        region: "Brasil",
+        enareAdhesion: "Editais Nacionais / Titulação AMB",
+        editalChanges2020_2026: "Inclui Exército, Marinha, Aeronáutica, Hospital das Forças Armadas e Provas de Título / Regulação CNRM-MEC."
+      };
+    }
+
+    var stateInsts = allInsts.filter(function (it) {
+      return it && it.uf === folderStateUf;
+    });
+
+    var instChipsHtml = stateInsts.map(function (it) {
+      var isAct = activeInst && it.id === activeInst.id;
+      var dotCls = it.sphere === "forcas_armadas" ? "federal" : (it.sphere === "sociedade_amb" ? "estadual" : it.sphere);
+      return (
+        '<button type="button" class="filter-chip ' + (isAct ? "is-active" : "") + '" data-folder-inst="' + esc(it.id) + '">' +
+        '  <span class="res-sphere-dot is-' + esc(dotCls) + '"></span>' +
+        "  <span>" + esc(it.name) + "</span>" +
+        "</button>"
+      );
+    }).join("");
 
     var pinChipsHtml = statePins.map(function (pn) {
       var isAct = selectedPin && pn.id === selectedPin.id;
@@ -1287,6 +1524,162 @@
         "</tr>"
       );
     }).join("");
+
+    // 7 Tabelas Estruturadas do Dossiê Institucional & Processo Seletivo
+    var prof = dossier.profile || {};
+    var hasQualityAlert = String(prof.serviceQualityNews || "").indexOf("ALERTA") !== -1 ||
+      String(prof.serviceQualityNews || "").indexOf("superlot") !== -1 ||
+      String(prof.serviceQualityNews || "").indexOf("greve") !== -1 ||
+      String(prof.serviceQualityNews || "").indexOf("déficit") !== -1 ||
+      String(prof.serviceQualityNews || "").indexOf("insumos") !== -1;
+
+    var dossierProfileTableHtml =
+      '<div class="res-dossier-section">' +
+      '  <div class="didactic-sec-title">1. Perfil da Instituição, Produção Científica &amp; Alerta de Qualidade (Notícias)</div>' +
+      '  <div class="table-wrap">' +
+      '    <table class="data-table">' +
+      "      <thead><tr><th>Dimensão Institucional</th><th>Registro Compilado</th></tr></thead>" +
+      "      <tbody>" +
+      "        <tr><td><strong>Instituição / Unidade</strong></td><td class=\"small-txt\"><strong>" + esc((activeInst && activeInst.name) || (focusedProc && focusedProc.name) || "-") + "</strong>" + (activeInst ? " — " + esc(activeInst.city + "/" + activeInst.uf + " (" + activeInst.sphereLabel + ")") : "") + "</td></tr>" +
+      "        <tr><td><strong>História Breve</strong></td><td class=\"small-txt\">" + esc(prof.history || "-") + "</td></tr>" +
+      "        <tr><td><strong>Curiosidades &amp; Marcos</strong></td><td class=\"small-txt\">" + esc(prof.curiosities || "-") + "</td></tr>" +
+      "        <tr><td><strong>Produção Científica &amp; Linhas de Pesquisa</strong></td><td class=\"small-txt\">" + esc(prof.scientificProduction || "-") + "</td></tr>" +
+      "        <tr><td><strong>Contato Oficial / COREME</strong></td><td class=\"small-txt\">" + esc(prof.contact || "-") + "</td></tr>" +
+      "        <tr><td><strong>Destaques Relevantes</strong></td><td class=\"small-txt\">" + esc(prof.highlights || "-") + "</td></tr>" +
+      "      </tbody>" +
+      "    </table>" +
+      "  </div>" +
+      '  <div class="' + (hasQualityAlert ? "res-quality-alert" : "res-dossier-note") + '">' +
+      "    <strong>Notícias &amp; Resumo sobre Qualidade do Serviço / Preceptoria:</strong> " + esc(prof.serviceQualityNews || "-") +
+      "  </div>" +
+      "</div>";
+
+    var specRows = Array.isArray(dossier.specBlock && dossier.specBlock.rows) ? dossier.specBlock.rows : [];
+    var specRowsHtml = specRows.length === 0
+      ? '<tr><td colspan="9" class="muted small-txt">Série histórica por especialidade não publicada em tabela única oficial (N/D oficial).</td></tr>'
+      : specRows.map(function (sr) {
+          return (
+            "<tr>" +
+            "  <td><strong>" + esc(sr.area || "-") + "</strong></td>" +
+            '  <td class="small-txt">' + esc(sr.y2020 || "N/D oficial") + "</td>" +
+            '  <td class="small-txt">' + esc(sr.y2021 || "N/D oficial") + "</td>" +
+            '  <td class="small-txt">' + esc(sr.y2022 || "N/D oficial") + "</td>" +
+            '  <td class="small-txt">' + esc(sr.y2023 || "N/D oficial") + "</td>" +
+            '  <td class="small-txt">' + esc(sr.y2024 || "N/D oficial") + "</td>" +
+            '  <td class="small-txt">' + esc(sr.y2025 || "N/D oficial") + "</td>" +
+            '  <td class="small-txt"><strong>' + esc(sr.y2026 || "N/D oficial") + "</strong></td>" +
+            '  <td class="small-txt muted">' + esc(sr.note || "-") + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+    var dossierSpecTableHtml =
+      '<div class="res-dossier-section">' +
+      '  <div class="didactic-sec-title">3. Candidato por Vaga por Especialidade / Área (2020–2026)</div>' +
+      '  <div class="table-wrap">' +
+      '    <table class="data-table">' +
+      "      <thead><tr><th>Área / Especialidade</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th><th>Observação Oficial</th></tr></thead>" +
+      "      <tbody>" + specRowsHtml + "</tbody>" +
+      "    </table>" +
+      "  </div>" +
+      '  <div class="res-dossier-note">' +
+      "    <strong>Transparência Estatística:</strong> " + esc((dossier.specBlock && dossier.specBlock.sourceNotice) || "N/D oficial.") +
+      "  </div>" +
+      "</div>";
+
+    var occ = dossier.occBlock || {};
+    var occNoteText = (activeInst && activeInst.vacancyOccupancyNote)
+      ? activeInst.vacancyOccupancyNote + " — " + (occ.abandonmentObservation || "")
+      : (occ.abandonmentObservation || "-");
+    var dossierOccTableHtml =
+      '<div class="res-dossier-section">' +
+      '  <div class="didactic-sec-title">4. Relação de Vagas Ocupadas por Candidato &amp; Observação de Abandono/Ociosidade</div>' +
+      '  <div class="table-wrap">' +
+      '    <table class="data-table">' +
+      "      <thead><tr><th>Indicador de Ocupação &amp; Abandono</th><th>Dado Auditado</th></tr></thead>" +
+      "      <tbody>" +
+      "        <tr><td><strong>Vagas Ocupadas / Candidato</strong></td><td class=\"small-txt\"><strong>" + esc(occ.ratioOccupiedPerCandidate || "-") + "</strong></td></tr>" +
+      "        <tr><td><strong>Ocupação Referência 2023</strong></td><td class=\"small-txt\">" + esc(occ.occupancyPct2023 || "N/D oficial") + "</td></tr>" +
+      "        <tr><td><strong>Ocupação Referência 2024</strong></td><td class=\"small-txt\">" + esc(occ.occupancyPct2024 || "N/D oficial") + "</td></tr>" +
+      "        <tr><td><strong>Status Migração / ENARE</strong></td><td class=\"small-txt\">" + esc((activeInst && activeInst.enareStatus) || occ.migrationObservation || "-") + "</td></tr>" +
+      "      </tbody>" +
+      "    </table>" +
+      "  </div>" +
+      '  <div class="res-dossier-note">' +
+      "    <strong>Observação sobre Abandono de Vagas, Desistência em Cascata &amp; Ociosidade:</strong> " + esc(occNoteText) +
+      "  </div>" +
+      "</div>";
+
+    var bp = dossier.blueprint || {};
+    var chArr = Array.isArray(bp.trendsChanged) ? bp.trendsChanged : [];
+    var remArr = Array.isArray(bp.trendsRemained) ? bp.trendsRemained : [];
+    var maxTr = Math.max(chArr.length, remArr.length, 1);
+    var trRowsHtml = "";
+    for (var ti = 0; ti < maxTr; ti++) {
+      trRowsHtml +=
+        "<tr>" +
+        '  <td class="small-txt">' + esc(chArr[ti] || "-") + "</td>" +
+        '  <td class="small-txt">' + esc(remArr[ti] || "-") + "</td>" +
+        "</tr>";
+    }
+    var dossierTrendsTableHtml =
+      '<div class="res-dossier-section">' +
+      '  <div class="didactic-sec-title">5. Perfil do Processo Seletivo: O que Mudou vs. O que Permanece (2020–2026)</div>' +
+      '  <div class="table-wrap">' +
+      '    <table class="data-table">' +
+      "      <thead><tr><th>O que Mudou (2020–2026)</th><th>O que Permanece Consistente</th></tr></thead>" +
+      "      <tbody>" + trRowsHtml + "</tbody>" +
+      "    </table>" +
+      "  </div>" +
+      "</div>";
+
+    var scanArr = Array.isArray(bp.topicScan) ? bp.topicScan : [];
+    var scanRowsHtml = scanArr.length === 0
+      ? '<tr><td colspan="4" class="muted small-txt">Matriz temática padrão das 5 grandes áreas (CM, CG, Pediatria, GO, Preventiva/MFC).</td></tr>'
+      : scanArr.map(function (sc) {
+          return (
+            "<tr>" +
+            "  <td><strong>" + esc(sc.macroArea || "-") + "</strong></td>" +
+            '  <td class="small-txt">' + esc(sc.topSubjects || "-") + "</td>" +
+            '  <td class="small-txt"><strong>' + esc(sc.weightPct || "-") + "</strong></td>" +
+            '  <td class="small-txt muted">' + esc(sc.examFocus || "-") + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+    var dossierScanTableHtml =
+      '<div class="res-dossier-section">' +
+      '  <div class="didactic-sec-title">6. Varredura das Provas: Assuntos Mais Cobrados (' + esc(bp.name || "Banca") + ")</div>" +
+      '  <div class="table-wrap">' +
+      '    <table class="data-table">' +
+      "      <thead><tr><th>Grande Área</th><th>Assuntos Mais Cobrados</th><th>Peso Aprox.</th><th>Foco de Cobrança</th></tr></thead>" +
+      "      <tbody>" + scanRowsHtml + "</tbody>" +
+      "    </table>" +
+      "  </div>" +
+      "</div>";
+
+    var bpd = bp.boardProfileAndDistractors || {};
+    var distArr = Array.isArray(bpd.commonDistractors) ? bpd.commonDistractors : [];
+    var distRowsHtml = distArr.length === 0
+      ? '<tr><td colspan="2" class="muted small-txt">Padrão clássico de alternativas clínicas com pegadinhas de conduta sequencial.</td></tr>'
+      : distArr.map(function (dt, di) {
+          return (
+            "<tr>" +
+            "  <td><strong>Distrator #" + (di + 1) + "</strong></td>" +
+            '  <td class="small-txt">' + esc(dt) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+    var dossierBoardTableHtml =
+      '<div class="res-dossier-section">' +
+      '  <div class="didactic-sec-title">7. Perfil da Banca &amp; Distratores Mais Comuns</div>' +
+      '  <div class="res-dossier-note" style="margin-bottom:10px"><strong>Estilo da Banca (' + esc(bp.name || "-") + "):</strong> " + esc(bpd.styleSummary || "-") + "</div>" +
+      '  <div class="table-wrap">' +
+      '    <table class="data-table">' +
+      "      <thead><tr><th>Padrão</th><th>Como a Banca Constrói o Distrator (Evitar Armadilha)</th></tr></thead>" +
+      "      <tbody>" + distRowsHtml + "</tbody>" +
+      "    </table>" +
+      "  </div>" +
+      "</div>";
 
     // Tabela Ficha Técnica do Edital Selecionado
     var techSpecTableHtml = focusedProc
@@ -1401,16 +1794,16 @@
 
     return (
       '<div class="res-obs-stack">' +
-      '  <section class="panel">' +
+      '  <section class="panel" id="obs-subpasta-dossier">' +
       '    <div class="res-folder-head">' +
       "      <div>" +
       '        <div class="res-obs-proc-kicker">' +
       '          <span class="res-obs-uf-badge">' + esc(folderStateUf) + "</span>" +
-      '          <span class="res-sphere-badge is-' + esc(focusedSphere) + '">' + esc(sphereLabel(focusedSphere)) + "</span>" +
-      (selectedPin ? '          <span class="badge">Cidade: ' + esc(selectedPin.city) + "/" + esc(selectedPin.uf) + "</span>" : "") +
+      '          <span class="res-sphere-badge is-' + esc(focusedSphere) + '">' + esc((activeInst && activeInst.sphereLabel) || sphereLabel(focusedSphere)) + "</span>" +
+      ((activeInst || selectedPin) ? '          <span class="badge">Cidade: ' + esc((activeInst && activeInst.city) || (selectedPin && selectedPin.city)) + "/" + esc((activeInst && activeInst.uf) || (selectedPin && selectedPin.uf)) + "</span>" : "") +
       (focusedProc && focusedProc.statusPRM ? '          <span class="res-prm-badge">' + esc(focusedProc.statusPRM) + "</span>" : "") +
       "        </div>" +
-      '        <h2 style="margin:6px 0 4px">Subpasta · ' + esc(focusedProc ? focusedProc.name : (stateInfo ? stateInfo.state : folderStateUf)) + "</h2>" +
+      '        <h2 style="margin:6px 0 4px">Subpasta · ' + esc((activeInst && activeInst.name) || (focusedProc ? focusedProc.name : (stateInfo ? stateInfo.state : folderStateUf))) + "</h2>" +
       (stateInfo
         ? '        <div class="res-obs-lead">' + formatObsTextHtml(stateInfo.state + " (" + stateInfo.region + ") — Adesão ENARE: " + stateInfo.enareAdhesion + ". " + stateInfo.editalChanges2020_2026, "res-prose-p") + "</div>"
         : "") +
@@ -1420,12 +1813,34 @@
       '        <button type="button" class="btn btn-primary btn-sm" data-map-back="1">✕ Limpar Seleção (Mostrar Todo o Brasil)</button>' +
       "      </div>" +
       "    </div>" +
+      (instChipsHtml
+        ? '    <div style="margin-top:14px">' +
+          '      <div class="small-txt muted" style="margin-bottom:6px"><strong>Instituições cadastradas em ' + esc(stateInfo ? stateInfo.state : folderStateUf) + " (" + stateInsts.length + " unidades — clique para abrir o dossiê completo):</strong></div>" +
+          '      <div class="res-inst-chips">' + instChipsHtml + "</div>" +
+          "    </div>"
+        : "") +
       (pinChipsHtml
         ? '    <div style="margin-top:12px">' +
-          '      <div class="small-txt muted" style="margin-bottom:6px"><strong>Editais mapeados em ' + esc(stateInfo ? stateInfo.state : folderStateUf) + " (clique para alternar na subpasta):</strong></div>" +
+          '      <div class="small-txt muted" style="margin-bottom:6px"><strong>Editais mapeados no mapa (' + esc(stateInfo ? stateInfo.state : folderStateUf) + "):</strong></div>" +
           '      <div class="resumo-filter-row">' + pinChipsHtml + "</div>" +
           "    </div>"
         : "") +
+      dossierProfileTableHtml +
+      (focusedProc
+        ? '    <div class="res-dossier-section">' +
+          '      <div class="didactic-sec-title">2. Candidato/Vaga Geral (2020–2026+) &amp; Evolução do Processo</div>' +
+          evoChartHtml +
+          '      <div class="table-wrap" style="margin-top:16px">' +
+          '        <table class="data-table"><thead><tr><th>Ano</th><th>Banca</th><th>Vagas</th><th>Inscritos / Inscrições</th><th>Concorrência</th><th>Ocupação</th><th>Destaque</th></tr></thead><tbody>' + procRowsHtml + "</tbody></table>" +
+          "      </div>" +
+          '      <div class="res-dossier-note"><strong>Observação de Vigência &amp; Migração ENARE/ENAMED:</strong> ' + esc((dossier.specBlock && dossier.specBlock.migrationNote) || (activeInst && activeInst.enareStatus) || "-") + "</div>" +
+          "    </div>"
+        : "") +
+      dossierSpecTableHtml +
+      dossierOccTableHtml +
+      dossierTrendsTableHtml +
+      dossierScanTableHtml +
+      dossierBoardTableHtml +
       (focusedProc
         ? '    <div class="res-obs-meta-grid" style="margin-top:18px">' +
           '      <div class="mini-card res-prose-card"><div class="res-prose-card-title">Banca Atual &amp; Histórico</div>' + formatObsTextHtml(focusedProc.bancaAtual + " · " + focusedProc.bancasHistorico, "res-prose-p") + "</div>" +
@@ -1433,14 +1848,7 @@
           '      <div class="mini-card res-prose-card"><div class="res-prose-card-title">Especialidades Mais Disputadas</div>' + formatObsTextHtml(focusedProc.especialidadesTop, "res-prose-p") + "</div>" +
           '      <div class="mini-card res-prose-card"><div class="res-prose-card-title">Tendência das Questões &amp; Ocupação</div>' + formatObsTextHtml(focusedProc.tendenciaQuestoes, "res-prose-p") + "</div>" +
           "    </div>" +
-          techSpecTableHtml +
-          '    <div style="margin-top:22px">' +
-          '      <div class="didactic-sec-title">Evolução da Concorrência deste Edital (2020–2026+)</div>' +
-          evoChartHtml +
-          "    </div>" +
-          '    <div class="table-wrap" style="margin-top:16px">' +
-          '      <table class="data-table"><thead><tr><th>Ano</th><th>Banca</th><th>Vagas</th><th>Inscritos / Inscrições</th><th>Concorrência</th><th>Ocupação</th><th>Destaque</th></tr></thead><tbody>' + procRowsHtml + "</tbody></table>" +
-          "    </div>"
+          techSpecTableHtml
         : "") +
       "  </section>" +
       '  <section class="panel">' +
@@ -1524,9 +1932,11 @@
     var sortedUfs = mapData.states.slice().sort(function (a, b) {
       return String(a.uf || "").localeCompare(String(b.uf || ""));
     });
-    var ufJumpOptions = ['<option value="">Ir para UF (27)...</option>'].concat(sortedUfs.map(function (st) {
+    var ufJumpOptions = ['<option value="">Ir para UF (27 + BR)...</option>'].concat(sortedUfs.map(function (st) {
       return '<option value="' + esc(st.uf) + '" ' + (folderStateUf === st.uf ? "selected" : "") + ">" + esc(st.uf) + " — " + esc(st.name) + "</option>";
-    })).join("");
+    })).concat([
+      '<option value="BR" ' + (folderStateUf === "BR" ? "selected" : "") + ">BR — Nacional (Forças Armadas &amp; Sociedades AMB)</option>"
+    ]).join("");
 
     var statesSvgHtml = mapData.states.map(function (st) {
       var isSelUf = hasSelection && st.uf === folderStateUf;
@@ -2151,6 +2561,7 @@
       searchEl.addEventListener("input", function () {
         filterQuery = this.value || "";
         var pos = this.selectionStart;
+        saveUiState();
         render(container, api);
         var nextInput = container.querySelector("#obs-search");
         if (nextInput && typeof nextInput.focus === "function") {
@@ -2187,6 +2598,7 @@
       stateSearchEl.addEventListener("input", function () {
         stateQuery = this.value || "";
         var pos = this.selectionStart;
+        saveUiState();
         render(container, api);
         var nextInput = container.querySelector("#obs-state-search");
         if (nextInput && typeof nextInput.focus === "function") {
@@ -2236,6 +2648,7 @@
       folderStateUf = pn.uf;
       folderPinId = pn.id;
       folderProcessId = pn.processId;
+      focusedInstitutionId = pn.institutionId || "";
       saveUiState();
       render(container, api);
     };
@@ -2244,6 +2657,7 @@
       if (!uf) return;
       activeSubTab = "mapa";
       folderStateUf = uf;
+      focusedInstitutionId = "";
       var pins = Array.isArray(mapDataRef && mapDataRef.pins) ? mapDataRef.pins : [];
       var first = null;
       var matchedSpherePin = null;
@@ -2259,10 +2673,96 @@
       }
       var chosenPin = matchedSpherePin || first;
       folderPinId = chosenPin ? chosenPin.id : "";
-      folderProcessId = chosenPin ? chosenPin.processId : "";
+      folderProcessId = chosenPin ? chosenPin.processId : (uf === "BR" ? "forcas_armadas" : "");
       saveUiState();
       render(container, api);
     };
+
+    var folderInstBtns = container.querySelectorAll("[data-folder-inst]");
+    for (i = 0; i < folderInstBtns.length; i++) {
+      folderInstBtns[i].addEventListener("click", function () {
+        var iid = this.getAttribute("data-folder-inst");
+        var targetInst = findInstitutionById(obsRef, iid);
+        if (!targetInst) return;
+        focusedInstitutionId = targetInst.id;
+        folderStateUf = targetInst.uf;
+        folderProcessId = targetInst.linkedProcessId;
+        var pins = Array.isArray(mapDataRef && mapDataRef.pins) ? mapDataRef.pins : [];
+        var matchP = null;
+        for (var pi = 0; pi < pins.length; pi++) {
+          if (pins[pi] && (pins[pi].institutionId === targetInst.id || (pins[pi].processId === targetInst.linkedProcessId && pins[pi].uf === targetInst.uf))) {
+            matchP = pins[pi];
+            if (pins[pi].institutionId === targetInst.id) break;
+          }
+        }
+        folderPinId = matchP ? matchP.id : "";
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    var openInstBtns = container.querySelectorAll("[data-open-inst]");
+    for (i = 0; i < openInstBtns.length; i++) {
+      openInstBtns[i].addEventListener("click", function () {
+        var iid = this.getAttribute("data-open-inst");
+        var targetInst = findInstitutionById(obsRef, iid);
+        if (!targetInst) return;
+        activeSubTab = "mapa";
+        focusedInstitutionId = targetInst.id;
+        folderStateUf = targetInst.uf;
+        folderProcessId = targetInst.linkedProcessId;
+        var pins = Array.isArray(mapDataRef && mapDataRef.pins) ? mapDataRef.pins : [];
+        var matchP = null;
+        for (var pi = 0; pi < pins.length; pi++) {
+          if (pins[pi] && (pins[pi].institutionId === targetInst.id || (pins[pi].processId === targetInst.linkedProcessId && pins[pi].uf === targetInst.uf))) {
+            matchP = pins[pi];
+            if (pins[pi].institutionId === targetInst.id) break;
+          }
+        }
+        folderPinId = matchP ? matchP.id : "";
+        saveUiState();
+        render(container, api);
+        var dAnchor = container.querySelector("#obs-subpasta-dossier");
+        scrollObsTarget(dAnchor || container.querySelector("#obs-map-anchor"));
+      });
+    }
+
+    var instSph = container.querySelector("#obs-inst-sphere");
+    if (instSph) {
+      instSph.addEventListener("change", function () {
+        instCatalogSphereFilter = this.value || "all";
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    var instUfEl = container.querySelector("#obs-inst-uf");
+    if (instUfEl) {
+      instUfEl.addEventListener("change", function () {
+        instCatalogUfFilter = this.value || "all";
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    var instSearchEl = container.querySelector("#obs-inst-search");
+    if (instSearchEl) {
+      instSearchEl.addEventListener("input", function () {
+        instCatalogQuery = this.value || "";
+        var pos = this.selectionStart;
+        saveUiState();
+        render(container, api);
+        var nextInput = container.querySelector("#obs-inst-search");
+        if (nextInput && typeof nextInput.focus === "function") {
+          nextInput.focus();
+          if (typeof nextInput.setSelectionRange === "function" && typeof pos === "number") {
+            try {
+              nextInput.setSelectionRange(pos, pos);
+            } catch (e) {}
+          }
+        }
+      });
+    }
 
     var pinTriggers = container.querySelectorAll("[data-map-pin]");
     for (i = 0; i < pinTriggers.length; i++) {
@@ -2357,6 +2857,7 @@
       mapSearchEl.addEventListener("input", function () {
         mapSearch = this.value || "";
         var pos = this.selectionStart;
+        saveUiState();
         render(container, api);
         var nextInput = container.querySelector("#obs-map-search");
         if (nextInput && typeof nextInput.focus === "function") {
@@ -2376,6 +2877,7 @@
         folderStateUf = "";
         folderPinId = "";
         folderProcessId = "";
+        focusedInstitutionId = "";
         saveUiState();
         render(container, api);
       });
@@ -2407,6 +2909,7 @@
         }
         if (openMap) activeSubTab = "mapa";
         folderProcessId = pid;
+        focusedInstitutionId = "";
         folderStateUf = matchPin ? matchPin.uf : puf;
         folderPinId = matchPin ? matchPin.id : "";
         saveUiState();

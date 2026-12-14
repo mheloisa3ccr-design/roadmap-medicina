@@ -44,6 +44,77 @@
   let _searchIndex = [];
   let lastFocusedBeforeLightbox = null;
 
+  const NAV_SESSION_KEY = "clinmed_nav_session_v1";
+
+  function saveNavSession() {
+    try {
+      if (!global.localStorage) return;
+      const payload = {
+        view: currentView,
+        estudosSubTab: estudosSubTab,
+        areaId: currentAreaId,
+        weekNum: currentWeekNum,
+        weekSubTab: weekSubTab,
+        openSidebarAreaId: openSidebarAreaId,
+        updatedAt: Date.now(),
+      };
+      global.localStorage.setItem(NAV_SESSION_KEY, JSON.stringify(payload));
+    } catch (_e) {}
+  }
+
+  function isValidRestoredView(view, areaId, weekNum) {
+    if (!view || typeof view !== "string") return false;
+    if (
+      view === "roadmap" ||
+      view === "estudos" ||
+      view === "flashcards" ||
+      view === "quizzes" ||
+      view === "simulados" ||
+      view === "sources" ||
+      view === "extend" ||
+      view === "plugin:resumos_diarios"
+    ) {
+      return true;
+    }
+    if (view === "area") {
+      return global.StudyRoadmap.getAreas().some((a) => a.id === areaId);
+    }
+    if (view === "week") {
+      return !!global.StudyRoadmap.getWeek(areaId, Number(weekNum));
+    }
+    if (view.indexOf("plugin:") === 0) {
+      const pid = view.slice(7);
+      return global.StudyRoadmap.getTabPlugins().some((p) => p.id === pid);
+    }
+    return false;
+  }
+
+  function restoreNavSession() {
+    try {
+      if (!global.localStorage) return null;
+      const raw = global.localStorage.getItem(NAV_SESSION_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return null;
+      const areaId = typeof parsed.areaId === "string" && parsed.areaId ? parsed.areaId : "cardiologia";
+      const weekNum = Number(parsed.weekNum) || 1;
+      if (!isValidRestoredView(parsed.view, areaId, weekNum)) return null;
+      const validEstudosTabs = { resumos: true, flashcards: true, quizzes: true, simulados: true };
+      const validWeekSubTabs = { topics: true, daily: true, atlas: true, notes: true };
+      return {
+        view: parsed.view,
+        estudosSubTab: validEstudosTabs[parsed.estudosSubTab] ? parsed.estudosSubTab : "resumos",
+        areaId: areaId,
+        weekNum: weekNum,
+        weekSubTab: validWeekSubTabs[parsed.weekSubTab] ? parsed.weekSubTab : "topics",
+        openSidebarAreaId:
+          typeof parsed.openSidebarAreaId === "string" && parsed.openSidebarAreaId ? parsed.openSidebarAreaId : areaId,
+      };
+    } catch (_e) {
+      return null;
+    }
+  }
+
   function announceStatus(msg) {
     const el = document.getElementById("app-live-status");
     if (!el) return;
@@ -407,6 +478,7 @@
     renderSidebar();
     renderEstudosHub("flashcards", { areaId: areaId || "", weekNum: weekNum || "", dayId: dayId || "" });
     updateFocusReadProgress();
+    saveNavSession();
   }
 
   function openSimulados() {
@@ -429,6 +501,7 @@
     renderSidebar();
     renderEstudosHub(estudosSubTab, opts || {});
     updateFocusReadProgress();
+    saveNavSession();
   }
 
   function openQuickStudy(subTab) {
@@ -990,6 +1063,7 @@
       btn.addEventListener("click", () => {
         if (typeof flushPendingNotes === "function") flushPendingNotes();
         weekSubTab = btn.dataset.subtab;
+        saveNavSession();
         renderWeekView(areaId, weekNum);
       });
     });
@@ -1821,6 +1895,7 @@
       if (plugin) plugin.render(mainEl(), global.StudyRoadmap);
       else renderRoadmapHome();
     }
+    if (hasBooted) saveNavSession();
   }
 
   function boot() {
@@ -1834,7 +1909,17 @@
       global.StudyRoadmap.applyExtensionBundle(b);
     });
     rebuildSearchIndex();
-    currentView = getDefaultLandingView();
+    const restored = restoreNavSession();
+    if (restored) {
+      currentView = restored.view;
+      estudosSubTab = restored.estudosSubTab;
+      currentAreaId = restored.areaId;
+      currentWeekNum = restored.weekNum;
+      weekSubTab = restored.weekSubTab;
+      openSidebarAreaId = restored.openSidebarAreaId;
+    } else {
+      currentView = getDefaultLandingView();
+    }
     applyFocusMode(focusMode, { autoRoute: true });
 
     const focusCb = document.getElementById("focus-mode-cb");
