@@ -6,7 +6,7 @@
   "title": "Observatório de Atualizações Clínicas (Antes × Depois)",
   "subtitle": "Auditoria semanal automatizada de diretrizes, condutas, farmacoterapia e vigilância SUS nas 4 áreas da Clínica Médica.",
   "scheduleLabel": "Domingos às 21:00 (America/Sao_Paulo)",
-  "lastAuditIso": "2026-12-13T23:04:21.898097-03:00",
+  "lastAuditIso": "2026-12-13T23:11:06.184506-03:00",
   "lastAuditDate": "2026-12-13",
   "latestReportPath": "data/weekly_audits/2026-12-13.md",
   "sources": [
@@ -72,11 +72,11 @@
       "areaId": "cardiologia",
       "week": 4,
       "category": "Farmacoterapia",
-      "title": "Insuficiência Cardíaca: 4 pilares simultâneos na ICFEr e iSGLT2 na ICFElr/ICFEp",
-      "before": "Escalonamento sequencial lento (IECA primeiro, depois betabloqueador e ARM, aguardando meses até ajustar classes) e poucas opções com benefício em desfecho duro na ICFEp.",
-      "after": "Diretriz ESC 2026 consolida implementação rápida dos 4 pilares na ICFEr (ARNI/IECA + betabloqueador + ARM + iSGLT2 em baixas doses desde a alta/início) e estende iSGLT2 como base transversal para ICFElr e ICFEp.",
-      "practicalImpact": "A questão clássica de prova hoje cobra iniciar os 4 pilares precocemente na ICFEr e lembrar do iSGLT2 independentemente de diabetes na ICFEp.",
-      "source": "2026 ESC Guidelines for Heart Failure (PMID: 42661420) & DATASUS SIH-SUS (CID-10 I50)"
+      "title": "Insuficiência Cardíaca: 4 pilares simultâneos na ICFEr, iSGLT2 na ICFEp e implementação global (ESC/iCARDIO 2026)",
+      "before": "Escalonamento sequencial lento (IECA primeiro, depois betabloqueador e ARM, aguardando meses até ajustar classes) e poucas recomendações adaptadas a cenários de restrição de recursos.",
+      "after": "Diretriz ESC 2026 consolida implementação rápida dos 4 pilares na ICFEr e estende iSGLT2 para ICFElr/ICFEp; as diretrizes globais iCARDIO Alliance 2026 complementam com recomendações ajustadas à disponibilidade de recursos para assegurar GDMT em diferentes sistemas de saúde.",
+      "practicalImpact": "Na prova e no SUS: iniciar os 4 pilares precocemente na ICFEr, usar iSGLT2 na ICFEp e adaptar a priorização terapêutica conforme acesso local sem atrasar classes essenciais.",
+      "source": "2026 ESC Guidelines for Heart Failure (PMID: 42661420); 2026 iCARDIO Alliance Global Implementation Guidelines on HF (PMID: 42822640) & DATASUS SIH-SUS (CID-10 I50)"
     },
     {
       "id": "chg_pneumo_s1_asma_gina_2025",
@@ -139,6 +139,18 @@
       "source": "ADA Standards of Care 2026 (PMID: 41358883; PMID: 41358900) & ADA/EASD 2026 (PMID: 42825923)"
     },
     {
+      "id": "chg_endo_s2_dm1_ada_easd_2026",
+      "date": "2026-12-13",
+      "areaId": "endocrinologia",
+      "week": 2,
+      "category": "Diretriz",
+      "title": "DM1 no Adulto (Consenso ADA/EASD 2026): atraso do Estágio 3, tecnologias e risco cardiometabólico",
+      "before": "Consenso ADA/EASD 2021 centrado no controle glicêmico por insulinoterapia e automonitorização, sem incorporação estruturada de intervenções para retardar o Estágio 3 nem foco ampliado em obesidade e risco cardiovascular no DM1.",
+      "after": "Consenso atualizado ADA/EASD 2026 para DM1 em adultos enfatiza integração de novas tecnologias (CGM/AID), intervenções para atrasar o início do DM1 Estágio 3, educação estruturada (DSMES) e manejo ativo de obesidade, fatores de risco cardiovascular e rastreamento de complicações.",
+      "practicalImpact": "Em provas e ambulatório: diferenciar Estágios 1, 2 e 3 (com foco em retardar a progressão ao Estágio 3), priorizar CGM/AID no basal-bolus e avaliar obesidade e risco CV também no DM1.",
+      "source": "2026 ADA/EASD Consensus Report on Type 1 Diabetes in Adults (PMID: 42747450; Erratum PMID: 42814152)"
+    },
+    {
       "id": "chg_endo_s2_cad_2024_2026",
       "date": "2026-12-13",
       "areaId": "endocrinologia",
@@ -160,7 +172,7 @@
       "before": "Referências cirúrgicas e de PAAF seguiam principalmente a diretriz ATA 2015, com indicações mais amplas de tireoidectomia total e radioiodoterapia adjuvante.",
       "after": "ATA 2025 atualiza estratificação ultrassonográfica de nódulos, amplia vigilância ativa e lobectomia em baixo risco, refinando supressão de TSH; na Semana 4, Comissão Lancet 2025 redefine obesidade clínica (prevalência brasileira Vigitel 2024 em 25,7%).",
       "practicalImpact": "Distinguir critério de PAAF por tamanho + padrão ecográfico e aplicar critérios funcionais (não apenas IMC isolado) na obesidade clínica.",
-      "source": "ATA 2025 Guidelines (PMID: 40844370) & Lancet Clinical Obesity Commission 2025 (PMID: 39824205)"
+      "source": "ATA 2025 Guidelines (PMID: 40844370), 2026 ETA Calcitonin Consensus (PMID: 43023873 / PMCID: PMC13843555) & Lancet Clinical Obesity Commission 2025 (PMID: 39824205)"
     },
     {
       "id": "chg_nefro_s1_ab_dhe_kdigo",
@@ -190,11 +202,11 @@
   "weeklyRuns": [
     {
       "date": "2026-12-13",
-      "ranAtIso": "2026-12-13T23:04:21.898097-03:00",
+      "ranAtIso": "2026-12-13T23:11:06.184506-03:00",
       "sourcesChecked": 5,
       "candidatesScanned": 25,
       "newCandidatesCount": 24,
-      "changesLoggedCount": 12,
+      "changesLoggedCount": 13,
       "summary": "Varredura de 5 frentes oficiais: 25 publicações analisadas (24 novas candidatas)."
     }
   ],
@@ -209,15 +221,15 @@
     {
       "source": "Europe PMC (Open Access)",
       "status": "partial",
-      "checkedQueries": 2,
-      "itemsFound": 6,
-      "error": "HTTP Error 503: Service Unavailable"
+      "checkedQueries": 1,
+      "itemsFound": 3,
+      "error": "The read operation timed out"
     },
     {
       "source": "SciELO / OpenAlex (Periódicos BR)",
       "status": "partial",
-      "checkedQueries": 1,
-      "itemsFound": 3,
+      "checkedQueries": 2,
+      "itemsFound": 6,
       "error": "HTTP Error 429: Too Many Requests"
     },
     {
@@ -398,83 +410,83 @@
     },
     {
       "source": "Europe PMC (Open Access)",
-      "areaId": "endocrinologia",
-      "id": "PMCID:PMC13844990",
+      "areaId": "pneumologia",
+      "id": "PMCID:PMC13833038",
       "alreadyIndexed": false,
-      "title": "Spanish national multidisciplinary GRADE-informed Delphi consensus on acquired hypothalamic obesity: clinical recommendations and care pathway across the lifespan.",
-      "journal": "Pituitary",
-      "pubDate": "2026-12-07",
-      "url": "https://europepmc.org/article/MED/43147456"
+      "title": "Enhancing Regional COPD Care Through Guideline Implementation and Audit of a Postexacerbation Transition Bundle in China's County-Level Hospitals: Protocol for a Multicenter, Prospective, Cluster-Randomized Interventional Study (BRIDGE-COPD).",
+      "journal": "JMIR Res Protoc",
+      "pubDate": "2026-12-03",
+      "url": "https://europepmc.org/article/MED/43131499"
     },
     {
       "source": "Europe PMC (Open Access)",
-      "areaId": "endocrinologia",
-      "id": "PMCID:PMC13843555",
+      "areaId": "pneumologia",
+      "id": "PMCID:PMC13828450",
       "alreadyIndexed": false,
-      "title": "2026 ETA consensus statement on the interpretation and management of calcitonin levels in patients with thyroid nodules.",
-      "journal": "Eur Thyroid J",
+      "title": "P-1977. Pneumocystis jirovecii pneumonia in hematologic malignancies: Identifying gaps in guideline-directed prophylaxis in the era of novel therapies",
+      "journal": "Open Forum Infect Dis",
       "pubDate": "2026-12-01",
-      "url": "https://europepmc.org/article/MED/43023873"
+      "url": "https://europepmc.org/article/PMC/PMC13828450"
     },
     {
       "source": "Europe PMC (Open Access)",
-      "areaId": "endocrinologia",
-      "id": "PMCID:PMC13782395",
+      "areaId": "pneumologia",
+      "id": "PMCID:PMC13828154",
       "alreadyIndexed": false,
-      "title": "Defining the Role of DSMES Nurses in Advanced Diabetes Technologies: An Expert Consensus Study with External Professional Assessment.",
-      "journal": "Diabetes Ther",
-      "pubDate": "2026-11-04",
-      "url": "https://europepmc.org/article/MED/42980925"
-    },
-    {
-      "source": "Europe PMC (Open Access)",
-      "areaId": "nefrologia",
-      "id": "PMCID:PMC13347847",
-      "alreadyIndexed": false,
-      "title": "ICU-acquired acute kidney injury in critically ill adults: a retrospective cohort study of risk factors and KDIGO stage dynamics in a Brazilian ICU.",
-      "journal": "Ren Fail",
-      "pubDate": "2026-07-06",
-      "url": "https://europepmc.org/article/MED/42410341"
-    },
-    {
-      "source": "Europe PMC (Open Access)",
-      "areaId": "nefrologia",
-      "id": "PMCID:PMC12978183",
-      "alreadyIndexed": false,
-      "title": "MedFusion-gP-AKI: development and multicenter validation of a machine learning fusion model for early prediction of KDIGO stage 3 acute kidney injury in critically ill traumatic cervicothoracic spinal cord injury patients.",
-      "journal": "Ren Fail",
-      "pubDate": "2026-03-09",
-      "url": "https://europepmc.org/article/MED/41803650"
-    },
-    {
-      "source": "Europe PMC (Open Access)",
-      "areaId": "nefrologia",
-      "id": "PMCID:PMC13723086",
-      "alreadyIndexed": false,
-      "title": "Factors associated with KDIGO stage 3 acute kidney injury in pediatric leptospirosis.",
-      "journal": "BMC Nephrol",
-      "pubDate": "2026-10-13",
-      "url": "https://europepmc.org/article/MED/42963733"
+      "title": "P-1819. Evaluation of Vancomycin Restriction on Empiric Antibiotic Adherence to the IDSA Community Acquired Pneumonia Guideline",
+      "journal": "Open Forum Infect Dis",
+      "pubDate": "2026-12-01",
+      "url": "https://europepmc.org/article/PMC/PMC13828154"
     },
     {
       "source": "SciELO / OpenAlex",
-      "areaId": "endocrinologia",
-      "id": "DOI:10.55905/rdelosv19.n88-064",
+      "areaId": "cardiologia",
+      "id": "DOI:10.56238/iimedcientifica-185",
       "alreadyIndexed": false,
-      "title": "El riesgo del uso de análogos de GLP-1 en individuos con trastornos alimentarios",
-      "journal": "DELOS Desarrollo Local Sostenible",
-      "pubDate": "2026-11-24",
-      "url": "https://doi.org/10.55905/rdelosv19.n88-064"
+      "title": "FIBRILAÇÃO ATRIAL DE INÍCIO RECENTE: CONTROLE DE FREQUÊNCIA VERSUS CONTROLE DE RITMO EM PACIENTES ESTÁVEIS",
+      "journal": "Periódico Open Access",
+      "pubDate": "2026-12-09",
+      "url": "https://doi.org/10.56238/iimedcientifica-185"
     },
     {
       "source": "SciELO / OpenAlex",
-      "areaId": "endocrinologia",
-      "id": "https://openalex.org/W7221582482",
+      "areaId": "cardiologia",
+      "id": "DOI:10.54899/dcs.v23i102.141",
       "alreadyIndexed": false,
-      "title": "Prospecção in silico da associação entre obesidade e câncer de mama: Identificação do SLC27A2 como potencial alvo terapêutico",
-      "journal": "Revista brasileira de obesidade, nutrição e emagrecimento",
-      "pubDate": "2026-10-11",
-      "url": "https://www.rbone.com.br/index.php/rbone/article/view/3325"
+      "title": "FLUTTER ATRIAL: DIAGNÓSTICO E MANEJO CLÍNICO",
+      "journal": "Derecho y cambio social",
+      "pubDate": "2026-12-09",
+      "url": "https://doi.org/10.54899/dcs.v23i102.141"
+    },
+    {
+      "source": "SciELO / OpenAlex",
+      "areaId": "cardiologia",
+      "id": "DOI:10.56238/sevened2026.038-093",
+      "alreadyIndexed": false,
+      "title": "FIBRILAÇÃO ATRIAL DE INÍCIO RECENTE: CONTROLE DE FREQUÊNCIA VERSUS CONTROLE DE RITMO EM PACIENTES ESTÁVEIS",
+      "journal": "Seven Editora eBooks",
+      "pubDate": "2026-12-09",
+      "url": "https://doi.org/10.56238/sevened2026.038-093"
+    },
+    {
+      "source": "SciELO / OpenAlex",
+      "areaId": "pneumologia",
+      "id": "DOI:10.18226/9786558075936",
+      "alreadyIndexed": false,
+      "title": "Guia Prático de Pneumologia Clínica",
+      "journal": "Periódico Open Access",
+      "pubDate": "2026-10-26",
+      "url": "https://doi.org/10.18226/9786558075936"
+    },
+    {
+      "source": "SciELO / OpenAlex",
+      "areaId": "pneumologia",
+      "id": "DOI:10.66104/r60h9881",
+      "alreadyIndexed": false,
+      "title": "Fatores associados ao subdiagnóstico da Doença Pulmonar Obstrutiva Crônica na Atenção Primária à Saúde",
+      "journal": "Revista Multidisciplinar do Nordeste Mineiro",
+      "pubDate": "2026-09-17",
+      "url": "https://doi.org/10.66104/r60h9881"
     }
   ]
 };

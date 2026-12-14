@@ -66,11 +66,11 @@
       "areaId": "cardiologia",
       "week": 4,
       "category": "Farmacoterapia",
-      "title": "Insuficiência Cardíaca: 4 pilares simultâneos na ICFEr e iSGLT2 na ICFElr/ICFEp",
-      "before": "Escalonamento sequencial lento (IECA primeiro, depois betabloqueador e ARM, aguardando meses até ajustar classes) e poucas opções com benefício em desfecho duro na ICFEp.",
-      "after": "Diretriz ESC 2026 consolida implementação rápida dos 4 pilares na ICFEr (ARNI/IECA + betabloqueador + ARM + iSGLT2 em baixas doses desde a alta/início) e estende iSGLT2 como base transversal para ICFElr e ICFEp.",
-      "practicalImpact": "A questão clássica de prova hoje cobra iniciar os 4 pilares precocemente na ICFEr e lembrar do iSGLT2 independentemente de diabetes na ICFEp.",
-      "source": "2026 ESC Guidelines for Heart Failure (PMID: 42661420) & DATASUS SIH-SUS (CID-10 I50)"
+      "title": "Insuficiência Cardíaca: 4 pilares simultâneos na ICFEr, iSGLT2 na ICFEp e implementação global (ESC/iCARDIO 2026)",
+      "before": "Escalonamento sequencial lento (IECA primeiro, depois betabloqueador e ARM, aguardando meses até ajustar classes) e poucas recomendações adaptadas a cenários de restrição de recursos.",
+      "after": "Diretriz ESC 2026 consolida implementação rápida dos 4 pilares na ICFEr e estende iSGLT2 para ICFElr/ICFEp; as diretrizes globais iCARDIO Alliance 2026 complementam com recomendações ajustadas à disponibilidade de recursos para assegurar GDMT em diferentes sistemas de saúde.",
+      "practicalImpact": "Na prova e no SUS: iniciar os 4 pilares precocemente na ICFEr, usar iSGLT2 na ICFEp e adaptar a priorização terapêutica conforme acesso local sem atrasar classes essenciais.",
+      "source": "2026 ESC Guidelines for Heart Failure (PMID: 42661420); 2026 iCARDIO Alliance Global Implementation Guidelines on HF (PMID: 42822640) & DATASUS SIH-SUS (CID-10 I50)"
     },
     {
       "id": "chg_pneumo_s1_asma_gina_2025",
@@ -133,6 +133,18 @@
       "source": "ADA Standards of Care 2026 (PMID: 41358883; PMID: 41358900) & ADA/EASD 2026 (PMID: 42825923)"
     },
     {
+      "id": "chg_endo_s2_dm1_ada_easd_2026",
+      "date": "2026-12-13",
+      "areaId": "endocrinologia",
+      "week": 2,
+      "category": "Diretriz",
+      "title": "DM1 no Adulto (Consenso ADA/EASD 2026): atraso do Estágio 3, tecnologias e risco cardiometabólico",
+      "before": "Consenso ADA/EASD 2021 centrado no controle glicêmico por insulinoterapia e automonitorização, sem incorporação estruturada de intervenções para retardar o Estágio 3 nem foco ampliado em obesidade e risco cardiovascular no DM1.",
+      "after": "Consenso atualizado ADA/EASD 2026 para DM1 em adultos enfatiza integração de novas tecnologias (CGM/AID), intervenções para atrasar o início do DM1 Estágio 3, educação estruturada (DSMES) e manejo ativo de obesidade, fatores de risco cardiovascular e rastreamento de complicações.",
+      "practicalImpact": "Em provas e ambulatório: diferenciar Estágios 1, 2 e 3 (com foco em retardar a progressão ao Estágio 3), priorizar CGM/AID no basal-bolus e avaliar obesidade e risco CV também no DM1.",
+      "source": "2026 ADA/EASD Consensus Report on Type 1 Diabetes in Adults (PMID: 42747450; Erratum PMID: 42814152)"
+    },
+    {
       "id": "chg_endo_s2_cad_2024_2026",
       "date": "2026-12-13",
       "areaId": "endocrinologia",
@@ -154,7 +166,7 @@
       "before": "Referências cirúrgicas e de PAAF seguiam principalmente a diretriz ATA 2015, com indicações mais amplas de tireoidectomia total e radioiodoterapia adjuvante.",
       "after": "ATA 2025 atualiza estratificação ultrassonográfica de nódulos, amplia vigilância ativa e lobectomia em baixo risco, refinando supressão de TSH; na Semana 4, Comissão Lancet 2025 redefine obesidade clínica (prevalência brasileira Vigitel 2024 em 25,7%).",
       "practicalImpact": "Distinguir critério de PAAF por tamanho + padrão ecográfico e aplicar critérios funcionais (não apenas IMC isolado) na obesidade clínica.",
-      "source": "ATA 2025 Guidelines (PMID: 40844370) & Lancet Clinical Obesity Commission 2025 (PMID: 39824205)"
+      "source": "ATA 2025 Guidelines (PMID: 40844370), 2026 ETA Calcitonin Consensus (PMID: 43023873 / PMCID: PMC13843555) & Lancet Clinical Obesity Commission 2025 (PMID: 39824205)"
     },
     {
       "id": "chg_nefro_s1_ab_dhe_kdigo",
@@ -184,11 +196,11 @@
   "weeklyRuns": [
     {
       "date": "2026-12-13",
-      "ranAtIso": "2026-12-13T23:04:21.898097-03:00",
+      "ranAtIso": "2026-12-13T23:11:06.184506-03:00",
       "sourcesChecked": 5,
       "candidatesScanned": 25,
       "newCandidatesCount": 24,
-      "changesLoggedCount": 12,
+      "changesLoggedCount": 13,
       "summary": "Varredura de 5 frentes oficiais: 25 publicações analisadas (24 novas candidatas)."
     }
   ]

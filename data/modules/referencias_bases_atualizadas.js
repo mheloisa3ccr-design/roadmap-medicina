@@ -53,7 +53,7 @@
 
   addRefs("cardiologia", 4, [
     "UpToDate (2025/2026) — Overview of the management of heart failure with reduced ejection fraction (HFrEF) and preserved ejection fraction (HFpEF) (Wolters Kluwer)",
-    "PubMed / MEDLINE — 2026 ESC Guidelines for the Management of Heart Failure (GDMT, iSGLT2, ARNI, MRA). Eur Heart J. 2026 (PMID: 42661420)",
+    "PubMed / MEDLINE — 2026 ESC Guidelines for the Management of Heart Failure (GDMT, iSGLT2, ARNI, MRA). Eur Heart J. 2026 (PMID: 42661420) & 2026 iCARDIO Alliance Global Implementation Guidelines on Heart Failure (J Card Fail; PMID: 42822640)",
     "DATASUS / SIH-SUS & SIM (TABNET 2024–2025) — Internações Hospitalares, Custos Assistenciais e Letalidade por Insuficiência Cardíaca (CID-10 I50) no SUS"
   ]);
 
@@ -91,13 +91,13 @@
 
   addRefs("endocrinologia", 2, [
     "UpToDate (2025/2026) — Diabetic ketoacidosis and hyperosmolar hyperglycemic state in adults & Management of blood glucose in adults with type 1 diabetes mellitus (Wolters Kluwer)",
-    "PubMed / MEDLINE — Umpierrez et al. Hyperglycemic Crises in Adults With Diabetes: Consensus Report (ADA/EASD/JBDS). Diabetes Care. 2024;47(8):1257-1275 (PMID: 39052901) & ADA 2026 (PMID: 41358883)",
+    "PubMed / MEDLINE — The management of type 1 diabetes in adults: updated 2026 consensus report by the ADA and EASD (Diabetologia 2026/2027; PMID: 42747450; Erratum PMID: 42814152); Umpierrez et al. Hyperglycemic Crises Consensus Report (Diabetes Care 2024; PMID: 39052901) & ADA 2026 (PMID: 41358883)",
     "DATASUS / SIH-SUS & PCDT DM1 (CONITEC/MS 2024–2025) — Internações por Cetoacidose Diabética e Dispensação de Análogos de Insulina no SUS"
   ]);
 
   addRefs("endocrinologia", 3, [
     "UpToDate (2025/2026) — Diagnosis and treatment of hypothyroidism, Graves' hyperthyroidism, thyroiditis & Diagnostic approach to thyroid nodules (Wolters Kluwer)",
-    "PubMed / MEDLINE — Ringel MD et al. 2025 American Thyroid Association (ATA) Management Guidelines for Adult Patients with Differentiated Thyroid Cancer. Thyroid. 2025;35(8):841-985 (PMID: 40844370)",
+    "PubMed / MEDLINE — Ringel MD et al. 2025 ATA Management Guidelines for Adult Patients with Differentiated Thyroid Cancer (Thyroid 2025; PMID: 40844370) & 2026 ETA Consensus Statement on Calcitonin Levels in Thyroid Nodules (Eur Thyroid J 2026; PMID: 43023873 / PMCID: PMC13843555)",
     "DATASUS / SIA-SUS & SIH-SUS (TABNET 2024–2025) — Produção Ambulatorial (TSH, T4L, PAAF) e Cirurgias Tireoidianas no SUS"
   ]);
 
@@ -151,7 +151,7 @@
         status: "PMIDs verificados",
         ok: true,
         url: "https://pubmed.ncbi.nlm.nih.gov/",
-        detail: "Indexação direta das diretrizes recentes com PMIDs verificados: AHA/ACC HAS (40811516), ACC/AHA SCA (40013746), ESC IC 2026 (42661420), GINA 2025 (40582369), GOLD 2025 (39647487), ATS PAC (40679934), OMS TB (NBK387622), ADA 2026 (41358883), Umpierrez CAD (39052901), ATA 2025 (40844370), Lancet Obesidade (39824205), KDIGO DRC (38490803) e NL (38182286)."
+        detail: "Indexação direta das diretrizes recentes com PMIDs verificados: AHA/ACC HAS (40811516), ACC/AHA SCA (40013746), ESC IC 2026 (42661420), iCARDIO IC 2026 (42822640), GINA 2025 (40582369), GOLD 2025 (39647487), ATS PAC (40679934), OMS TB (NBK387622), ADA 2026 (41358883), ADA/EASD DM1 2026 (42747450), Umpierrez CAD (39052901), ATA 2025 (40844370), ETA Calcitonina 2026 (43023873), Lancet Obesidade (39824205), KDIGO DRC (38490803) e NL (38182286)."
       },
       {
         area: "geral",
