@@ -84,12 +84,10 @@
   }
 
   function esc(str) {
-    return String(str == null ? "" : str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+    if (global.StudyFormatters && typeof global.StudyFormatters.esc === "function") {
+      return global.StudyFormatters.esc(str);
+    }
+    return String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   function getLocalUpdatedMs() {

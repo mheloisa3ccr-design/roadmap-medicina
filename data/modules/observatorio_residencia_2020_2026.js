@@ -23,11 +23,11 @@
   R.registerResidencyObservatory({
     id: "observatorio_brasil_2020_2026",
     title: "Observatório Nacional de Residência Médica (2020–2026)",
-    subtitle: "Editais, bancas, tendências de questões, concorrência e evolução de ocupação das vagas no Brasil",
-    updatedLabel: "Ciclos 2020 a 2026 (editais até ingresso 2026/2027)",
+    subtitle: "Panorama editorial e quantitativo dos editais, bancas organizadoras, perfis de prova e evolução da ocupação no Brasil",
+    updatedLabel: "Ciclos 2020 a 2026 (até ingresso 2026/2027)",
     methodology: {
       summary:
-        "Este observatório consolida séries históricas oficiais da porta de entrada (R1 — Demografia Médica no Brasil / FMUSP-AMB) e do estoque total credenciado (Painel CNRM/MEC — R1, R2, R3 e áreas de atuação), além dos editais e relatórios de inscritos publicados pelas bancas organizadoras entre 2020 e 2026.",
+        "Este observatório reúne séries históricas oficiais de ingresso em R1 (Demografia Médica / FMUSP-AMB) e do estoque nacional credenciado (Painel CNRM/MEC — R1 a R3+ e áreas de atuação), cruzadas com editais e relatórios de inscritos das principais bancas brasileiras entre 2020 e 2026.",
       caveats: [
         "Vagas R1 de ingresso vs. Estoque total CNRM/MEC: a série anual 2020–2024 da Demografia Médica mede vagas autorizadas e ocupadas no 1º ano (R1); o Painel CNRM/MEC consolidado contabiliza todo o estoque multi-anual (75,4 mil a 80 mil+ vagas totais).",
         "Inscritos vs. Inscrições homologadas: certames multi-institucionais como PSU-MG, AMRIGS, AMP e PSU-GO permitem múltiplas inscrições por candidato (mesmo médico em mais de um hospital), elevando a razão nominal inscrições/vaga.",
@@ -1120,7 +1120,7 @@
           "Detalhes fisiopatológicos de mecanismos renais, endócrinos, hemodinâmicos e respiratórios",
           "Forte correlação semiológica (Porto & Porto) útil tanto na fase teórica quanto nas estações práticas OSCE"
         ],
-        pitfalls: "Resumos superficiais não bastam; cobram o 'porquê' fisiológico e contraindicacões finas de fármacos.",
+        pitfalls: "Resumos superficiais não bastam; cobram o 'porquê' fisiológico e contraindicações finas de fármacos.",
         studyAlignment: "Atendido diretamente pelos resumos completos 'primeiro contato' fundamentados nos 19 livros-texto e nas 3 bases (UpToDate, PubMed, DATASUS)."
       },
       {
@@ -1139,7 +1139,7 @@
     ],
     globalReport: {
       executiveSummary:
-        "Entre 2020 e 2026, o mapa da Residência Médica no Brasil passou por três transformações estruturais simultâneas: (1) concentração histórica de candidatos no ENARE, que saltou de ~1,39 mil inscritos em 2020 para 98.034 inscritos (~8.287 vagas) em 2026 com a adoção do ENAMED/INEP; (2) redução gradual da ociosidade de R1 de 27,8% (2021) para 19,2% (2024), embora o estoque multi-anual CNRM ainda mantenha ~27,9% de vagas ociosas concentradas no interior e em especialidades de menor procura; e (3) elevação expressiva das notas de corte e relação candidato/vaga nas redes paulistas (SUS-SP 32.383 inscritos; USP-SP 11.904; Einstein/Sírio >42–46 c/v) e unificados estaduais (PSU-MG ~49,7 mil e AMRIGS ~51,5 mil inscrições).",
+        "(1) Unificação e escala nacional: o ENARE saltou de ~1,39 mil inscritos em 2020 para 98.034 inscritos (~8.287 vagas) no ciclo 2026/2027 com a integração ao ENAMED/INEP; (2) Ocupação vs. ociosidade: a ociosidade anual em R1 recuou de 27,8% (2021) para 19,2% (2024), embora o estoque total multi-anual CNRM ainda registre ~27,9% de vagas desocupadas no interior e em especialidades de menor procura; (3) Disputa recorde nos grandes polos: SUS-SP (32.383 inscritos), USP-SP (11.904), Einstein/Sírio (>42–46 c/v), PSU-MG (~49,7 mil) e AMRIGS (~51,5 mil inscrições) concentram as maiores notas de corte do país.",
       trends2020_2026: [
         "Unificação nacional acelerada: criação do ENARE (2020) e integração com o ENAMED/INEP (2025/2026) absorveram dezenas de hospitais universitários e estaduais (como UFRJ e grande parte da SURCE-CE).",
         "Adoção ampla da TRI (ENAMED/INEP e AREMG/PSU-MG): o foco deixou de premiar apenas acertos isolados em 'rodapés raros' e passou a exigir domínio consistente dos fundamentos básicos e moderados.",
@@ -1155,7 +1155,7 @@
         { period: "Janeiro – Março", event: "Chamadas sucessivas de suplentes (reduzindo vagas ociosas), matrícula e início oficial em 1º de março (ano R1)." }
       ],
       strategyForProject1_12:
-        "No Projeto Medicina 1–12, dominar já nas férias pré-5º período os 4 blocos de Clínica Médica (Cardiologia+ECG, Pneumologia, Endocrinologia e Nefrologia) com base nos 19 tratados/diretrizes cria a espinha dorsal que responde pela maior fatia das provas FUVEST, VUNESP, AREMG, FUNDATEC e ENAMED — permitindo chegar às aulas apenas para lapidar dúvidas e avançar progressivamente da meta de ≥ 85% atual para 90% na revisão final de 4 semanas."
+        "(1) Base sólida desde o 5º período: dominar já no ciclo clínico os 4 blocos de Clínica Médica (Cardiologia + ECG, Pneumologia, Endocrinologia e Nefrologia) pelos 19 tratados e diretrizes atualizadas cria a base para FUVEST, VUNESP, AREMG, FUNDATEC e ENAMED; (2) Progressão planejada (85% → 90%): chegar às aulas para lapidar dúvidas e avançar gradualmente até a meta de 90% de acertos na revisão final do internato.",
     }
   });
 })(window);

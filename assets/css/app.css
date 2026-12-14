@@ -265,6 +265,75 @@ summary:focus-visible,
   gap: 8px;
 }
 
+  .focus-mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 4px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-soft);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .focus-mode-toggle:hover {
+    border-color: var(--primary);
+    color: var(--text);
+  }
+  .focus-mode-toggle input {
+    margin: 0;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .focus-mode-toggle.is-active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* MODO FOCO: apenas conteudo principal de estudo sem distratores */
+  body.is-focus-mode .top-nav,
+  body.is-focus-mode .brand-sub,
+  body.is-focus-mode #sidebar-toggle,
+  body.is-focus-mode #tools-dropdown,
+  body.is-focus-mode #cloud-auth-btn,
+  body.is-focus-mode .sidebar,
+  body.is-focus-mode .sidebar-backdrop,
+  body.is-focus-mode .resumo-weekday-intro,
+  body.is-focus-mode .resumo-card-actions,
+  body.is-focus-mode .resumo-refs-drawer,
+  body.is-focus-mode .resumo-refs,
+  body.is-focus-mode .resumo-sat-cta,
+  body.is-focus-mode .breadcrumb-bar,
+  body.is-focus-mode .week-actions-bar,
+  body.is-focus-mode .audit-box {
+    display: none !important;
+  }
+  body.is-focus-mode .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.is-focus-mode .main-content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding-top: 22px;
+  }
+  body.is-focus-mode .quiz-shell {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  body.is-focus-mode .flashcard-stage,
+  body.is-focus-mode .fc-container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
 .dropdown { position: relative; }
 .dropdown-menu {
   position: absolute;
@@ -2403,7 +2472,25 @@ p.topic-summary:last-child { margin-bottom: 0; }
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 24px;
+}
+.res-obs-lead {
+  max-width: 100%;
+  margin: 0 0 14px;
+}
+.res-obs-callout {
+  max-width: 100%;
+  margin: 12px 0;
+  line-height: 1.78;
+}
+.res-obs-callout p {
+  margin: 6px 0 0;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.res-obs-callout .didactic-inline-list {
+  max-width: 100%;
+  margin: 8px 0 0;
 }
 .res-obs-actions {
   display: flex;
@@ -3101,6 +3188,7 @@ p.topic-summary:last-child { margin-bottom: 0; }
 
   /* Alvos de toque mínimos Apple HIG (44px) */
   .icon-btn { min-width: 44px; min-height: 44px; }
+  .focus-mode-toggle { min-height: 44px; padding: 6px 12px; }
   .nav-tab, .subtab, .btn, .week-row-btn, .q-option, .sb-week-btn { min-height: 44px; }
   .q-progress-dots {
     flex-wrap: nowrap;
@@ -3331,7 +3419,7 @@ p.topic-summary:last-child { margin-bottom: 0; }
 
 @media print {
   body { background: #ffffff !important; color: #0f172a !important; }
-  .topbar, .sidebar, .breadcrumb-bar, .week-actions-bar, .subtabs, .topics-toolbar, .lightbox, #tools-dropdown, .cloud-auth-btn,
+  .topbar, .sidebar, .breadcrumb-bar, .week-actions-bar, .subtabs, .topics-toolbar, .lightbox, #tools-dropdown, .cloud-auth-btn, .focus-mode-toggle,
   .resumo-controls, .resumo-format-bar, .resumo-filter-row, .resumo-card-actions, .resumo-sat-cta, .resumo-anchor-row,
   .sidebar-backdrop, .sb-mobile-head, .sb-mobile-nav,
   .home-sched-bar, .home-next-actions, .schedule-slot-actions {

@@ -84,20 +84,33 @@
   loadUiState();
 
   function esc(str) {
-    return String(str == null ? "" : str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+    if (global.StudyFormatters && typeof global.StudyFormatters.esc === "function") {
+      return global.StudyFormatters.esc(str);
+    }
+    return String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   function normalizeText(str) {
-    var s = String(str || "");
-    if (typeof s.normalize === "function") {
-      return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    if (global.StudyFormatters && typeof global.StudyFormatters.normalizeText === "function") {
+      return global.StudyFormatters.normalizeText(str);
     }
-    return s.toLowerCase();
+    return String(str || "").toLowerCase();
+  }
+
+  function formatObsTextHtml(str, pClass) {
+    if (global.StudyFormatters && typeof global.StudyFormatters.formatParagraphsHtml === "function") {
+      return global.StudyFormatters.formatParagraphsHtml(str, pClass);
+    }
+    var txt = String(str || "").trim();
+    return txt ? ("<p" + (pClass ? ' class="' + esc(pClass) + '"' : "") + ">" + esc(txt) + "</p>") : "";
+  }
+
+  function scrollObsTarget(el) {
+    if (global.StudyFormatters && typeof global.StudyFormatters.scrollIntoViewSafe === "function") {
+      global.StudyFormatters.scrollIntoViewSafe(el);
+    } else if (el && typeof el.scrollIntoView === "function") {
+      el.scrollIntoView();
+    }
   }
 
   function formatInt(n) {
@@ -388,11 +401,11 @@
             '      <div class="mini-card"><div class="small-txt muted"><strong>2ª Fase / Critérios Finais</strong></div><div class="small-txt">' + esc(p.segundaFase) + "</div></div>" +
             '      <div class="mini-card"><div class="small-txt muted"><strong>Especialidades Mais Disputadas</strong></div><div class="small-txt">' + esc(p.especialidadesTop) + "</div></div>" +
             "    </div>" +
-            '    <div class="callout callout-practice">' +
-            "      <strong>Tendência das Questões &amp; Estilo da Prova:</strong> " + esc(p.tendenciaQuestoes) +
+            '    <div class="callout callout-practice res-obs-callout">' +
+            "      <strong>Tendência das Questões &amp; Estilo da Prova</strong>" + formatObsTextHtml(p.tendenciaQuestoes) +
             "    </div>" +
-            '    <div class="callout callout-pearl">' +
-            "      <strong>Evolução da Ocupação das Vagas:</strong> " + esc(p.ocupacaoResumo) +
+            '    <div class="callout callout-pearl res-obs-callout">' +
+            "      <strong>Evolução da Ocupação das Vagas</strong>" + formatObsTextHtml(p.ocupacaoResumo) +
             "    </div>" +
             '    <div class="table-wrap">' +
             '      <table class="data-table">' +
@@ -1050,7 +1063,7 @@
         "        <h3>" + esc(dou.title) + "</h3>" +
         "      </div>" +
         "    </div>" +
-        '    <div class="didactic-lead"><p>' + esc(dou.summary || "") + "</p></div>" +
+        '    <div class="didactic-lead res-obs-lead">' + formatObsTextHtml(dou.summary || "") + "</div>" +
         (douList ? '    <ul class="pearls-list" style="margin-top:12px">' + douList + "</ul>" : "") +
         "  </section>";
     }
@@ -1127,13 +1140,13 @@
       '        <button type="button" class="btn btn-primary btn-sm" id="obs-back-home">Voltar ao Início</button>' +
       "      </div>" +
       "    </div>" +
-      '    <div class="didactic-lead"><p>' + esc(rep.executiveSummary || "") + "</p></div>" +
+      '    <div class="didactic-lead res-obs-lead">' + formatObsTextHtml(rep.executiveSummary || "") + "</div>" +
       '    <div class="section-block">' +
       "      <h3>5 Macro-Tendências Validadas no Ciclo 2020–2026</h3>" +
       '      <ul class="pearls-list">' + trendsHtml + "</ul>" +
       "    </div>" +
-      '    <div class="callout callout-pearl">' +
-      "      <strong>Aplicação Direta ao Projeto Medicina 1–12 (Meta 85% → 90%):</strong> " + esc(rep.strategyForProject1_12 || "") +
+      '    <div class="callout callout-pearl res-obs-callout">' +
+      "      <strong>Aplicação Direta ao Projeto Medicina 1–12 (Meta 85% → 90%)</strong>" + formatObsTextHtml(rep.strategyForProject1_12 || "") +
       "    </div>" +
       "  </section>" +
       renderSpecialtyTrendsSection(obs, true) +
@@ -1201,13 +1214,7 @@
         var card = container.querySelector("#proc-" + pid);
         if (card) {
           card.setAttribute("open", "open");
-          if (typeof card.scrollIntoView === "function") {
-            try {
-              card.scrollIntoView({ behavior: "smooth", block: "start" });
-            } catch (e) {
-              card.scrollIntoView();
-            }
-          }
+          scrollObsTarget(card);
         }
       });
     }
@@ -1571,10 +1578,10 @@
       '      <div><button type="button" class="btn btn-ghost btn-sm" id="obs-hero-home">← Voltar ao Início</button></div>' +
       "    </div>" +
       '    <div class="kpi-strip home-kpi-strip">' +
-      '      <div class="kpi-card"><div class="kpi-val">' + esc(procsCount) + ' / ' + esc(statesCount || 27) + '</div><div class="kpi-lbl">Processos &amp; ' + esc(statesCount || 27) + ' UFs Mapeadas (Estados + DF)</div></div>' +
-      '      <div class="kpi-card"><div class="kpi-val">80,8%</div><div class="kpi-lbl">Ocupação R1 CNRM 2024 (19,2% ociosidade; caiu de 27,8% em 2021)</div></div>' +
-      '      <div class="kpi-card"><div class="kpi-val">98.034</div><div class="kpi-lbl">Inscritos ENARE/ENAMED 2026 (~8.287 vagas; 11,83 c/v)</div></div>' +
-      '      <div class="kpi-card"><div class="kpi-val">75,4k–80k</div><div class="kpi-lbl">Estoque Total CNRM (R1–R3+; ~27,9% ociosas no país)</div></div>' +
+      '      <div class="kpi-card"><div class="kpi-val">' + esc(procsCount) + ' / ' + esc(statesCount || 27) + '</div><div class="kpi-lbl">Certames &amp; Editais em ' + esc(statesCount || 27) + ' UFs (Estados + DF)</div></div>' +
+      '      <div class="kpi-card"><div class="kpi-val">80,8%</div><div class="kpi-lbl">Ocupação R1 CNRM (2024) · ociosidade caiu de 27,8% para 19,2%</div></div>' +
+      '      <div class="kpi-card"><div class="kpi-val">98.034</div><div class="kpi-lbl">Inscritos no ENARE/ENAMED 2026 (~8.287 vagas; 11,83 c/v)</div></div>' +
+      '      <div class="kpi-card"><div class="kpi-val">75,4k–80k</div><div class="kpi-lbl">Estoque Total CNRM (R1–R3+; ~27,9% de ociosidade média)</div></div>' +
       "    </div>" +
       '    <div class="subtabs home-subtabs">' + subTabsHtml + "</div>" +
       "  </div>" +

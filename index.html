@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Clínica Médica" />
   <meta name="theme-color" content="#131819" id="meta-theme-color" />
   <meta name="format-detection" content="telephone=no" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Clínica Médica — Roadmap de Estudos (Nefro, Endo, Cardio &amp; Pneumo)</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon-180.png" />
@@ -34,6 +35,10 @@
     <nav class="top-nav" id="app-nav" aria-label="Navegação principal"></nav>
 
     <div class="top-actions">
+      <label class="focus-mode-toggle" for="focus-mode-cb" title="Ativar/desativar Modo Foco (remove distratores da tela)">
+        <input type="checkbox" id="focus-mode-cb" aria-label="Alternar Modo Foco" />
+        <span>Foco</span>
+      </label>
       <div class="dropdown" id="tools-dropdown">
         <button type="button" class="btn btn-ghost btn-sm" id="tools-toggle" aria-haspopup="menu" aria-controls="tools-menu" aria-expanded="false">Ferramentas ▾</button>
         <div class="dropdown-menu" id="tools-menu" role="menu" hidden></div>
@@ -66,6 +71,7 @@
   <!-- CLOSED CORE ENGINE -->
   <script src="assets/js/core/registry.js"></script>
   <script src="assets/js/core/state.js"></script>
+  <script src="assets/js/core/formatters.js"></script>
   <script src="assets/js/core/quiz_engine.js"></script>
   <script src="assets/js/core/engine.js"></script>
 

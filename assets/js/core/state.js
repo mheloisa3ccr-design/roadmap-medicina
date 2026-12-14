@@ -12,6 +12,7 @@
     theme: "dark",
     sidebarCollapsed: null,
     roadmapGrouping: "blocks",
+    focusMode: false,
     completedTopics: {},      // topicId -> true
     completedWeeks: {},       // "area::week" -> true
     completedDailyTasks: {},  // dailyTaskId -> true
@@ -88,7 +89,7 @@
     },
 
     setPreference(key, value) {
-      if (key !== "sidebarCollapsed" && key !== "roadmapGrouping") return;
+      if (key !== "sidebarCollapsed" && key !== "roadmapGrouping" && key !== "focusMode") return;
       state[key] = value;
       saveState();
     },

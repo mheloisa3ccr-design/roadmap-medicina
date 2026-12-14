@@ -33,6 +33,7 @@ def main() -> None:
         "assets/css/app.css",
         "assets/js/core/registry.js",
         "assets/js/core/state.js",
+        "assets/js/core/formatters.js",
         "assets/js/core/quiz_engine.js",
         "assets/js/core/engine.js",
         "assets/icons/apple-touch-icon-180.png",
