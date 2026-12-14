@@ -812,6 +812,22 @@ function createDomHarness() {
     if (!appMain.innerHTML || !ctx.document.getElementById("app-nav").innerHTML.includes('is-active" data-nav="plugin:painel_semanal"')) {
       errors.push("Nav persistence fallback failed: empty localStorage did not land on Início");
     }
+
+    // Feature check: Home page hideSemesters toggle & persistence (clinmed_home_ui_v1)
+    const homeDefaultHtml = appMain.innerHTML || "";
+    if (!homeDefaultHtml.includes("journey-periods-bar") || !homeDefaultHtml.includes("journey-cycles") || !homeDefaultHtml.includes("Ocultar semestres") || !homeDefaultHtml.includes('data-toggle-semesters="1"')) {
+      errors.push("Home page default render missing semesters bar or Ocultar semestres toggle");
+    }
+    store["clinmed_home_ui_v1"] = JSON.stringify({
+      w: 1, tab: "horario", d: "d1", rd: "d1", allDays: false, hideSemesters: true
+    });
+    E.boot();
+    const homeHiddenHtml = appMain.innerHTML || "";
+    if (!homeHiddenHtml.includes("journey-card is-collapsed") || !homeHiddenHtml.includes("Mostrar semestres") || homeHiddenHtml.includes("journey-periods-bar") || homeHiddenHtml.includes("journey-cycles")) {
+      errors.push("Home page failed to hide semesters block when hideSemesters=true");
+    }
+    delete store["clinmed_home_ui_v1"];
+    E.boot();
   }
 
   checks.data = {
@@ -831,6 +847,7 @@ function createDomHarness() {
     bug7_saturdaySimilarDelta: true,
     residenciaBrTablesAndCharts: true,
     specialtyProfiles63Catalog: true,
+    homeHideSemestersToggle: true,
   };
 })();
 

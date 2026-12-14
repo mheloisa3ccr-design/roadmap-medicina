@@ -2861,6 +2861,29 @@ p.topic-summary:last-child { margin-bottom: 0; }
   padding-top: 10px;
   border-top: 1px solid var(--border);
 }
+.journey-card.is-collapsed {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  gap: 12px;
+}
+.journey-collapsed-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.journey-collapsed-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.journey-toggle-btn {
+  white-space: nowrap;
+}
 
 /* ==================== OBSERVATÓRIO DE RESIDÊNCIA MÉDICA (2020-2026) ==================== */
 .res-obs-page,

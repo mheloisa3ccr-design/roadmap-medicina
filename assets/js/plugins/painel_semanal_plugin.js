@@ -62,6 +62,7 @@
   var selectedDay = "d1";
   var roteiroDay = "d1";
   var showAllDays = false;
+  var hideSemesters = false;
   var slotRegistry = {};
 
   function loadUiState() {
@@ -75,6 +76,7 @@
       if (p && ALL_DAYS.some(function (x) { return x.id === p.d; })) selectedDay = p.d;
       if (p && ROTEIRO_DAYS.some(function (x) { return x.id === p.rd; })) roteiroDay = p.rd;
       if (p && typeof p.allDays === "boolean") showAllDays = p.allDays;
+      if (p && typeof p.hideSemesters === "boolean") hideSemesters = p.hideSemesters;
     } catch (e) {}
   }
 
@@ -86,7 +88,8 @@
         tab: selectedSubTab,
         d: selectedDay,
         rd: roteiroDay,
-        allDays: showAllDays
+        allDays: showAllDays,
+        hideSemesters: hideSemesters
       }));
     } catch (e) {}
   }
@@ -1786,6 +1789,15 @@
         }
       });
     }
+
+    var toggleSemBtns = container.querySelectorAll("[data-toggle-semesters]");
+    for (i = 0; i < toggleSemBtns.length; i++) {
+      toggleSemBtns[i].addEventListener("click", function () {
+        hideSemesters = !hideSemesters;
+        saveUiState();
+        render(container, api);
+      });
+    }
   }
 
   function renderJourneyBanner(api) {
@@ -1794,6 +1806,21 @@
 
     var totalP = Number(j.totalPeriods) || 12;
     var activeP = Number(j.activePeriod) || 5;
+    if (hideSemesters) {
+      return (
+        '<section class="panel journey-card is-collapsed" aria-label="Projeto Medicina 1–12">' +
+        '  <div class="journey-collapsed-info">' +
+        '    <span class="hero-kicker">PROJETO MEDICINA 1–12</span>' +
+        '    <span class="small-txt muted">Semestres ocultos · Foco atual: ' + activeP + "º Período</span>" +
+        "  </div>" +
+        '  <div class="journey-collapsed-actions">' +
+        '    <button type="button" class="btn btn-ghost btn-sm" data-open-residency-obs="1">Residência BR →</button>' +
+        '    <button type="button" class="btn btn-soft btn-sm" data-toggle-semesters="1" aria-expanded="false">Mostrar semestres</button>' +
+        "  </div>" +
+        "</section>"
+      );
+    }
+
     var cycles = Array.isArray(j.cycles) ? j.cycles : [];
     var phases = Array.isArray(j.routinePhases) ? j.routinePhases : [];
 
@@ -1842,6 +1869,7 @@
       '    <div class="journey-badges">' +
       '      <span class="badge badge-ok">' + esc(j.currentStatusLabel || "Em férias · Pré-5º período") + "</span>" +
       '      <span class="badge badge-warn">' + esc(j.startDateLabel || "Início: final de jan ou fev · data a definir") + "</span>" +
+      '      <button type="button" class="btn btn-ghost btn-sm journey-toggle-btn" data-toggle-semesters="1" aria-expanded="true">Ocultar semestres</button>' +
       "    </div>" +
       "  </div>" +
       '  <p class="journey-desc muted">' + esc(j.activeBlockSummary || "") + "</p>" +

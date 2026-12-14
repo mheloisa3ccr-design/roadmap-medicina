@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-14T20:47:33.884Z",
+  "timestamp": "2026-12-14T21:11:00.134Z",
   "passed": true,
   "errorsCount": 0,
   "warningsCount": 0,
@@ -33,7 +33,8 @@
       "bug5_treinoRapidoWeekScopeAndBtnDanger": true,
       "bug7_saturdaySimilarDelta": true,
       "residenciaBrTablesAndCharts": true,
-      "specialtyProfiles63Catalog": true
+      "specialtyProfiles63Catalog": true,
+      "homeHideSemestersToggle": true
     }
   },
   "errors": [],
