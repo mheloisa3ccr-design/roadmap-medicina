@@ -16,6 +16,7 @@ window.ROADMAP_MANIFEST = [
   "data/modules/ies_privadas_expansao_nacional_2020_2026.js",
   "data/modules/mapa_brasil_editais_residencia.js",
   "data/modules/varredura_estados_editais_anulacoes_2020_2026.js",
+  "data/modules/editais_residencia_live_updates.js",
   "data/modules/quizzes_bloco1_cardio_pneumo.js",
   "data/modules/quizzes_bloco2_endo_nefro.js",
   "data/modules/quizzes_expansao_2020_2026.js",

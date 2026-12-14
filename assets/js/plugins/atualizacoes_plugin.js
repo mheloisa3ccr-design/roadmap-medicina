@@ -181,6 +181,42 @@
       candidatesHtml = '<p class="muted small-txt">Nenhum candidato registrado nesta varredura.</p>';
     }
 
+    var resLive = global.ROADMAP_RESIDENCY_LIVE_UPDATES || {};
+    var resPortals = Array.isArray(resLive.portals) ? resLive.portals : (Array.isArray(data.residencyPortalsStatus) ? data.residencyPortalsStatus : []);
+    var resPortalsTableHtml = "";
+    if (resPortals.length) {
+      var resPortalRows = resPortals.map(function (rp) {
+        var safeUrl = rp.url && /^https?:\/\//i.test(String(rp.url)) ? String(rp.url) : "";
+        var noticesTxt = Array.isArray(rp.notices) && rp.notices.length ? rp.notices[0] : (rp.pageTitle || "Portal monitorado");
+        return (
+          "<tr>" +
+          "  <td><strong>" + esc(rp.name || "") + "</strong></td>" +
+          '  <td><span class="pill">' + esc(rp.uf || "") + " · " + esc(rp.sphere || "") + "</span></td>" +
+          '  <td class="small-txt"><code>' + esc(rp.httpStatus || "-") + "</code> " + esc(rp.portalStatus || "") + "</td>" +
+          '  <td class="small-txt">' + esc(noticesTxt) + "</td>" +
+          '  <td class="small-txt">' + (safeUrl ? '<a class="ref-link" href="' + esc(safeUrl) + '" target="_blank" rel="noopener noreferrer">Portal ↗</a>' : "-") + "</td>" +
+          "</tr>"
+        );
+      }).join("");
+      resPortalsTableHtml = [
+        '<section class="panel" style="margin-top:16px">',
+        '  <div class="row-between row-wrap" style="gap:10px;margin-bottom:10px">',
+        "    <div>",
+        '      <h3 style="margin:0 0 4px">Monitoramento Semanal de Editais de Residência Médica (Portais Oficiais)</h3>',
+        '      <p class="muted small-txt" style="margin:0">Última checagem automática: <strong>' + esc(resLive.lastCheckedDate || data.lastAuditDate || "-") + "</strong> · Portais verificados: <strong>" + resPortals.length + "</strong></p>",
+        "    </div>",
+        '    <button type="button" class="btn btn-primary btn-sm" id="audit-open-res-br">Abrir Tabelas em Residência BR →</button>',
+        "  </div>",
+        '  <div class="table-wrap">',
+        '    <table class="data-table">',
+        "      <thead><tr><th>Instituição / Banca</th><th>UF / Esfera</th><th>Status</th><th>Edital / Aviso Detectado</th><th>Portal Oficial</th></tr></thead>",
+        "      <tbody>" + resPortalRows + "</tbody>",
+        "    </table>",
+        "  </div>",
+        "</section>"
+      ].join("\n");
+    }
+
     container.innerHTML = [
       '<section class="panel audit-hero">',
       '  <div class="row-between row-wrap" style="gap:10px">',
@@ -196,7 +232,7 @@
       '    <div class="mini-card"><span>Candidatos na última varredura</span><strong>' + esc(candidates.length) + " (" + esc(newCandCount) + " novos)</strong></div>",
       "  </div>",
       '  <div class="row-wrap" style="gap:6px;margin-top:12px">' + sourcesBadgesHtml + "</div>",
-      '  <p class="muted small-txt" style="margin:10px 0 0">Varredura ética via APIs e portais abertos oficiais (PubMed/PMC, Europe PMC, SciELO/OpenAlex, Ministério da Saúde/CONITEC/DATASUS e novidades públicas do UpToDate), sem Sci-Hub ou contorno de assinatura. Relatório completo em Markdown: <code>' + esc(data.latestReportPath || "data/weekly_audits/") + "</code>.</p>",
+      '  <p class="muted small-txt" style="margin:10px 0 0">Varredura ética via APIs e portais abertos oficiais (PubMed/PMC, Europe PMC, SciELO/OpenAlex, Ministério da Saúde/CONITEC/DATASUS, cabeçalhos públicos do UpToDate e portais oficiais de Residência Médica), sem Sci-Hub ou contorno de assinatura. Relatório completo em Markdown: <code>' + esc(data.latestReportPath || "data/weekly_audits/") + "</code>.</p>",
       "</section>",
 
       '<section class="panel audit-filters">',
@@ -205,6 +241,7 @@
       "</section>",
 
       '<section class="audit-diff-list">' + cardsHtml + "</section>",
+      resPortalsTableHtml,
 
       '<details class="panel audit-drawer">',
       '  <summary style="cursor:pointer;font-weight:700">Histórico de Auditorias Semanais &amp; Candidatos Detectados (' + esc(runs.length) + " execuções)</summary>",
@@ -218,6 +255,15 @@
       "  </div>",
       "</details>"
     ].join("\n");
+
+    var openResBrBtn = container.querySelector("#audit-open-res-br");
+    if (openResBrBtn) {
+      openResBrBtn.addEventListener("click", function () {
+        if (global.StudyEngine && typeof global.StudyEngine.openPlugin === "function") {
+          global.StudyEngine.openPlugin("observatorio_residencia");
+        }
+      });
+    }
 
     var areaBtns = container.querySelectorAll("[data-audit-area]");
     for (var b = 0; b < areaBtns.length; b++) {

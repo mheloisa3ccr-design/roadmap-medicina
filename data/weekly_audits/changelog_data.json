@@ -195,6 +195,16 @@
   ],
   "weeklyRuns": [
     {
+      "date": "2026-12-14",
+      "ranAtIso": "2026-12-14T14:51:36.446026-03:00",
+      "sourcesChecked": 6,
+      "candidatesScanned": 28,
+      "newCandidatesCount": 27,
+      "changesLoggedCount": 13,
+      "residencyPortalsChecked": 15,
+      "summary": "Varredura de 6 frentes oficiais: 28 publicações (27 novas) e 15 portais de Residência Médica verificados."
+    },
+    {
       "date": "2026-12-13",
       "ranAtIso": "2026-12-13T23:11:06.184506-03:00",
       "sourcesChecked": 5,

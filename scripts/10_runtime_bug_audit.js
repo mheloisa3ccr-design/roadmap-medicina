@@ -94,7 +94,7 @@ function walkFiles(dir, extFilter, out) {
     }
   }
 
-  // index.html checks
+  // index.html & MH+ icon checks
   const htmlPath = path.join(ROOT, "index.html");
   const htmlTxt = fs.readFileSync(htmlPath, "utf8");
   const htmlBtns = htmlTxt.match(/<button\b[^>]*>/g) || [];
@@ -102,6 +102,15 @@ function walkFiles(dir, extFilter, out) {
     if (!/\btype\s*=\s*["']?(button|submit|reset)/i.test(m)) {
       btnMissingType++;
       errors.push(`Button missing type in index.html: ${m.slice(0, 90)}`);
+    }
+  }
+  if (!htmlTxt.includes("MH<sup>+</sup>")) {
+    errors.push("index.html brand-logo must display MH<sup>+</sup>");
+  }
+  for (const iconFile of ["apple-touch-icon-180.png", "icon-192.png", "icon-512.png", "favicon-32.png"]) {
+    const iconPath = path.join(ROOT, "assets", "icons", iconFile);
+    if (!fs.existsSync(iconPath) || fs.statSync(iconPath).size < 200) {
+      errors.push(`Missing or empty MH+ icon file: assets/icons/${iconFile}`);
     }
   }
 
@@ -131,6 +140,9 @@ function walkFiles(dir, extFilter, out) {
   const missingInSw = manifestList.filter((item) => !swTxt.includes(item));
   if (missingInSw.length > 0) {
     errors.push(`sw.js CORE_ASSETS missing manifest items: ${missingInSw.join(", ")}`);
+  }
+  if (!manifestList.includes("data/modules/editais_residencia_live_updates.js")) {
+    errors.push("data/manifest.js missing data/modules/editais_residencia_live_updates.js");
   }
 
   checks.static = {
@@ -630,6 +642,36 @@ function createDomHarness() {
     }
   }
 
+  // Feature check: Residencia BR tabular organization, dynamic SVG charts & weekly edital live module
+  const obsPlugin = R.getTabPlugins().find((p) => p.id === "observatorio_residencia");
+  if (!obsPlugin) {
+    errors.push("Residencia BR plugin observatorio_residencia missing");
+  } else {
+    if (!ctx.window.ROADMAP_RESIDENCY_LIVE_UPDATES || !Array.isArray(ctx.window.ROADMAP_RESIDENCY_LIVE_UPDATES.portals)) {
+      errors.push("ROADMAP_RESIDENCY_LIVE_UPDATES missing or invalid");
+    }
+    const checkObsTab = (tabId, expectedTokens) => {
+      store["clinmed_res_obs_ui_v1"] = JSON.stringify({
+        tab: tabId, cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all",
+        mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all"
+      });
+      obsPlugin.render(appMain, R);
+      const h = appMain.innerHTML || "";
+      if (!h || /\bundefined\b/.test(h)) {
+        errors.push(`Residencia BR tab ${tabId} rendered empty or undefined`);
+      }
+      for (const tk of expectedTokens) {
+        if (!h.includes(tk)) errors.push(`Residencia BR tab ${tabId} missing token: ${tk}`);
+      }
+    };
+    checkObsTab("panorama", ["res-nat-svg", "res-hbar-svg", "res-paired-svg", "res-dumbbell-svg", "Radar Semanal de Editais"]);
+    checkObsTab("mapa", ["res-map-svg", "MATRIZ GEOGRÁFICA", "data-table"]);
+    checkObsTab("estados", ["res-enare-svg", "Distrito Federal", "Adesão ao ENARE"]);
+    checkObsTab("processos", ["Tabela Mestra Completa", "res-prm-badge"]);
+    checkObsTab("bancas", ["Matriz Tabular Completa de Bancas", "Marco Oficial DOU", "TQV"]);
+    checkObsTab("relatorio", ["5 Macro-Tendências", "Fontes Institucionais"]);
+  }
+
   checks.data = {
     areas: areas.length,
     quizzes: quizzes.length,
@@ -645,6 +687,7 @@ function createDomHarness() {
     bug4_resumoFcSyncsHubTab: true,
     bug5_treinoRapidoWeekScopeAndBtnDanger: true,
     bug7_saturdaySimilarDelta: true,
+    residenciaBrTablesAndCharts: true,
   };
 })();
 

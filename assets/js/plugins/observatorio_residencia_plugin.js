@@ -1,12 +1,15 @@
 /**
- * observatorio_residencia_plugin.js — Página Dedicada OCP: Observatório de Residência Médica (2020–2026)
+ * observatorio_residencia_plugin.js — Página Dedicada OCP: Observatório de Residência Médica (2020–2026+)
  *
  * Acessível pela barra superior ("Residência BR") e diretamente pelo card Projeto Medicina 1–12 na aba Início.
- * Apresenta 4 sub-abas limpas:
- *   1) Panorama Geral (2020–2026): série nacional CNRM/Demografia Médica, tabela comparativa e regiões
- *   2) Processos & Editais (2020–2026): filtros por categoria/região/busca + linha do tempo 2020–2026 de cada processo
- *   3) Bancas & Tendências de Questões: perfil das 8 principais bancas e impacto no 5º período
- *   4) Relatório Geral & Estratégia 90%: síntese consolidada 2020–2026 e calendário anual de editais
+ * Estruturada em 6 sub-abas baseadas em fontes oficiais (CNRM/MEC, Demografia Médica FMUSP/AMB, EBSERH/ENARE,
+ * INEP/ENAMED, FUVEST, VUNESP, AREMG, FUNDATEC, AMP, Strix, IAUPE, COREMEs e portais oficiais):
+ *   1) Panorama Geral: gráficos dinâmicos + 6 tabelas consolidadas + monitor semanal de editais abertos
+ *   2) Mapa Interativo BR: spotlight geográfico IBGE (27 UFs), subpasta nacional e matriz Região × Esfera
+ *   3) Mapa 27 UFs (Estados + DF): gráfico de adesão ENARE + resumo regional + varredura completa das 27 UFs
+ *   4) Processos & Editais (78+): tabela mestra integral de todos os certames + dossiês anuais 2020–2026+
+ *   5) Editais, Bancas & Anulações: DOU/Pró-Residência, normas CNRM, trocas de banca, TQV/TRI e matriz das bancas
+ *   6) Relatório Geral & Meta 90%: macro-tendências, demanda por especialidade, calendário anual e fontes oficiais
  *
  * Compatível estritamente com ES2017 (Safari iOS 12+ / macOS WebKit).
  */
@@ -22,7 +25,7 @@
   var selectedRegion = "all";
   var selectedStateRegion = "all";
   var selectedEnareFilter = "all";
-  var selectedSphere = "all"; // all | federal | estadual | privado
+  var selectedSphere = "all"; // all | federal | estadual | municipal | privado
   var selectedMapRegion = "all";
   var mapSearch = "";
   var folderStateUf = "";
@@ -131,6 +134,59 @@
     return Number(m[m.length - 1]) || -1;
   }
 
+  function sphereLabel(sphere) {
+    if (sphere === "federal") return "Federal";
+    if (sphere === "estadual") return "Estadual";
+    if (sphere === "municipal") return "Municipal";
+    if (sphere === "privado") return "Privado / Filantrópico";
+    return "Nacional / Regulação";
+  }
+
+  function inferProcessSphere(proc) {
+    if (!proc) return "estadual";
+    if (proc.category === "municipal") return "municipal";
+    if (proc.category === "privada_filantropica" || proc.category === "associacao") return "privado";
+    if (proc.category === "nacional" || proc.category === "forcas_armadas" || proc.category === "sociedade_amb") return "federal";
+    if (proc.id === "unifesp" || proc.id === "ufrj" || proc.id === "hcpa_ufrgs") return "federal";
+    return "estadual";
+  }
+
+  function parseConcurrencyScore(str) {
+    var s = String(str || "");
+    if (!s || /N\/D|Varia|Pool|Regul|Migrada|Unificadas/i.test(s)) return -1;
+    var nums = s.replace(/\./g, "").match(/\d+(?:,\d+)?/g);
+    if (!nums || !nums.length) return -1;
+    var v = parseFloat(nums[0].replace(",", "."));
+    return isNaN(v) ? -1 : v;
+  }
+
+  function parseConcurrencyRange(str) {
+    var s = String(str || "");
+    var nums = s.replace(/\./g, "").match(/\d+(?:,\d+)?/g);
+    if (!nums || !nums.length) return null;
+    var a = parseFloat(nums[0].replace(",", "."));
+    var b = nums.length >= 2 ? parseFloat(nums[1].replace(",", ".")) : a;
+    if (isNaN(a)) return null;
+    if (isNaN(b) || b < a) b = a;
+    return { min: a, max: b };
+  }
+
+  function findProcessById(obs, pid) {
+    var procs = Array.isArray(obs && obs.processes) ? obs.processes : [];
+    for (var i = 0; i < procs.length; i++) {
+      if (procs[i] && procs[i].id === pid) return procs[i];
+    }
+    return procs[0] || null;
+  }
+
+  function findPinById(mapData, pinId) {
+    var pins = Array.isArray(mapData && mapData.pins) ? mapData.pins : [];
+    for (var i = 0; i < pins.length; i++) {
+      if (pins[i] && pins[i].id === pinId) return pins[i];
+    }
+    return null;
+  }
+
   function filterProcesses(processes) {
     var q = normalizeText(filterQuery.trim());
     var out = (processes || []).filter(function (p) {
@@ -144,7 +200,8 @@
         (p.region || "") + " " +
         (p.bancaAtual || "") + " " +
         (p.bancasHistorico || "") + " " +
-        (p.especialidadesTop || "")
+        (p.especialidadesTop || "") + " " +
+        (p.fontes || "")
       );
       return hay.indexOf(q) !== -1;
     });
@@ -161,66 +218,19 @@
     return out;
   }
 
-  function renderSpecialtyTrendsSection(obs, compact) {
-    var trends = obs && obs.specialtyDemandTrends2020_2026 ? obs.specialtyDemandTrends2020_2026 : null;
-    if (!trends || !Array.isArray(trends.groups) || trends.groups.length === 0) return "";
-
-    var chipDefs = [
-      { id: "all", label: "Todas as Tendências" },
-      { id: "rising", label: "▲ Em Alta / Disputa Extrema" },
-      { id: "stable", label: "● Procura Estável" },
-      { id: "low_demand", label: "▼ Menor Procura / Ociosidade" }
-    ];
-    var chipsHtml = chipDefs.map(function (c) {
-      return '<button type="button" class="filter-chip ' + (trendFilter === c.id ? "is-active" : "") + '" data-trend-filter="' + esc(c.id) + '">' + esc(c.label) + "</button>";
-    }).join("");
-
-    var groupsHtml = trends.groups.filter(function (g) {
-      return trendFilter === "all" || g.id === trendFilter;
-    }).map(function (g) {
-      var items = Array.isArray(g.items) ? g.items : [];
-      var cardsHtml = items.map(function (it) {
-        return (
-          '<article class="res-trend-card is-' + esc(g.id) + '">' +
-          '  <div class="res-trend-card-head">' +
-          "    <strong>" + esc(it.specialty) + "</strong>" +
-          '    <span class="res-trend-pill is-' + esc(g.id) + '">' + esc(it.concurrencyRange || "") + "</span>" +
-          "  </div>" +
-          '  <div class="res-trend-card-meta small-txt">' +
-          "    <span>" + esc(it.trendLabel || "") + "</span>" +
-          "    <span>" + esc(it.vacancyFill || "") + "</span>" +
-          "  </div>" +
-          '  <div class="res-trend-reason">' + formatObsTextHtml(it.reason || "", "res-prose-p") + "</div>" +
-          "</article>"
-        );
-      }).join("");
-
-      return (
-        '<div class="res-trend-group">' +
-        '  <div class="res-trend-group-head">' +
-        '    <div><h4>' + esc(g.label) + '</h4><div class="res-obs-lead" style="margin:6px 0 0">' + formatObsTextHtml(g.description, "res-prose-p") + "</div></div>" +
-        '    <span class="res-trend-pill is-' + esc(g.id) + '">' + esc(g.badge) + " (" + items.length + ")</span>" +
-        "  </div>" +
-        '  <div class="res-trend-grid">' + cardsHtml + "</div>" +
-        "</div>"
-      );
-    }).join("");
-
-    return (
-      '  <section class="panel" id="obs-specialty-trends">' +
-      '    <div class="panel-header">' +
-      "      <div>" +
-      '        <span class="hero-kicker">DEMOGRAFIA MÉDICA &amp; PAINEL CNRM · DEMANDA POR ÁREA (2020–2026)</span>' +
-      "        <h3>" + esc(trends.title || "Evolução do Interesse por Especialidade (2020–2026)") + "</h3>" +
-      (compact ? "" : '        <div class="res-obs-lead">' + formatObsTextHtml(trends.summary || "", "res-prose-p") + "</div>") +
-      "      </div>" +
-      '      <div class="resumo-filter-row" role="group" aria-label="Filtrar tendência por especialidade">' + chipsHtml + "</div>" +
-      "    </div>" +
-      groupsHtml +
-      "  </section>"
-    );
+  function collectTimelineYears(processes) {
+    var base = { "2020": true, "2021": true, "2022": true, "2023": true, "2024": true, "2025": true, "2026": true };
+    var arr = Array.isArray(processes) ? processes : [];
+    for (var i = 0; i < arr.length; i++) {
+      var tl = Array.isArray(arr[i] && arr[i].timeline2020_2026) ? arr[i].timeline2020_2026 : [];
+      for (var j = 0; j < tl.length; j++) {
+        if (tl[j] && tl[j].ano) base[String(tl[j].ano)] = true;
+      }
+    }
+    return Object.keys(base).sort();
   }
 
+  /* ==================== GRÁFICOS DIDÁTICOS SVG ==================== */
   function renderNationalOccupancyChartSvg(nat) {
     if (!Array.isArray(nat) || !nat.length) return "";
     var maxAuth = 1;
@@ -280,7 +290,8 @@
 
       barsHtml += '<text class="res-svg-val-muted" x="' + cx.toFixed(1) + '" y="' + (topY - 6).toFixed(1) + '" text-anchor="middle">' + esc((row.year >= 2025 ? "~" : "") + kTxt) + "</text>";
       barsHtml += '<text class="res-svg-yr-lbl" x="' + cx.toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle">' + esc(row.year) + "</text>";
-      barsHtml += '<text class="res-svg-sub-lbl" x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(row.year >= 2025 ? "CNRM total" : "R1") + "</text>";
+      var subTxt = (row.scope && String(row.scope).indexOf("R1") !== -1) ? "R1" : (row.year >= 2025 ? "CNRM total" : "Ciclo");
+      barsHtml += '<text class="res-svg-sub-lbl" x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(subTxt) + "</text>";
 
       if (row.occupancyPct !== null && row.occupancyPct !== undefined) {
         var py = padT + plotH - (Math.max(0, Math.min(100, Number(row.occupancyPct))) / 100) * plotH;
@@ -298,37 +309,445 @@
       '  <div class="res-chart-legend">' +
       '    <span><i class="res-legend-swatch is-occ"></i>Vagas R1 ocupadas</span>' +
       '    <span><i class="res-legend-swatch is-idle"></i>Vagas R1 ociosas</span>' +
-      '    <span><i class="res-legend-swatch is-pending"></i>Estoque total CNRM (2025–2026)</span>' +
+      '    <span><i class="res-legend-swatch is-pending"></i>Estoque total CNRM (2025–2026+)</span>' +
       '    <span><i class="res-legend-swatch is-line"></i>Taxa de ocupação R1 (%)</span>' +
       "  </div>" +
-      '  <svg class="res-nat-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico combinado de vagas ocupadas, ociosas e taxa de ocupação nacional de 2020 a 2026">' +
+      '  <svg class="res-nat-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico combinado de vagas ocupadas, ociosas e taxa de ocupação nacional">' +
       gridHtml + barsHtml + lineHtml + dotsHtml +
       "  </svg>" +
       "</div>"
     );
   }
 
+  function renderCategorySphereChartSvg(procs, cats) {
+    if (!Array.isArray(procs) || !procs.length) return "";
+    var byCat = {};
+    var i;
+    for (i = 0; i < procs.length; i++) {
+      var p = procs[i];
+      if (!p) continue;
+      var c = p.category || "outro";
+      if (!byCat[c]) byCat[c] = { id: c, count: 0, sphCounts: { federal: 0, estadual: 0, municipal: 0, privado: 0 } };
+      byCat[c].count++;
+      var s = inferProcessSphere(p);
+      byCat[c].sphCounts[s] = (byCat[c].sphCounts[s] || 0) + 1;
+    }
+
+    var rows = [];
+    for (var k in byCat) {
+      if (Object.prototype.hasOwnProperty.call(byCat, k)) {
+        var entry = byCat[k];
+        var domSph = "estadual";
+        var bestVal = -1;
+        var sphKeys = ["federal", "estadual", "municipal", "privado"];
+        for (var si = 0; si < sphKeys.length; si++) {
+          if ((entry.sphCounts[sphKeys[si]] || 0) > bestVal) {
+            bestVal = entry.sphCounts[sphKeys[si]] || 0;
+            domSph = sphKeys[si];
+          }
+        }
+        rows.push({
+          id: entry.id,
+          label: categoryLabel(cats || [], entry.id),
+          count: entry.count,
+          pct: Math.round((entry.count / procs.length) * 100),
+          sphere: domSph
+        });
+      }
+    }
+    rows.sort(function (a, b) { return b.count - a.count; });
+
+    var maxCnt = rows.length ? rows[0].count : 1;
+    var W = 540;
+    var rowH = 34;
+    var padL = 175;
+    var padR = 64;
+    var padT = 10;
+    var H = padT + rows.length * rowH + 14;
+    var barArea = W - padL - padR;
+
+    var bars = rows.map(function (rw, idx) {
+      var y = padT + idx * rowH;
+      var bw = Math.max(8, (rw.count / Math.max(1, maxCnt)) * barArea);
+      var lbl = rw.label.length > 24 ? rw.label.slice(0, 23) + "…" : rw.label;
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 10) + '" y="' + (y + 18) + '" text-anchor="end">' + esc(lbl) + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 6) + '" width="' + barArea + '" height="16" rx="5"></rect>' +
+        '<rect class="res-bar-' + esc(rw.sphere) + '" x="' + padL + '" y="' + (y + 6) + '" width="' + bw.toFixed(1) + '" height="16" rx="5"><title>' + esc(rw.label) + ": " + rw.count + " processos (" + rw.pct + "%)</title></rect>" +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 8) + '" y="' + (y + 18) + '" text-anchor="start">' + esc(rw.count + " (" + rw.pct + "%)") + "</text>"
+      );
+    }).join("");
+
+    return (
+      '<div class="res-nat-chart-wrap">' +
+      '  <div><strong>Distribuição de Certames por Categoria &amp; Esfera (' + procs.length + " processos)</strong></div>" +
+      '  <div class="res-chart-legend">' +
+      '    <span><i class="res-legend-dot is-federal"></i>Federal / Nacional</span>' +
+      '    <span><i class="res-legend-dot is-estadual"></i>Estadual</span>' +
+      '    <span><i class="res-legend-dot is-municipal"></i>Municipal</span>' +
+      '    <span><i class="res-legend-dot is-privado"></i>Privado / Filantrópico</span>' +
+      "  </div>" +
+      '  <svg class="res-hbar-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico de barras horizontais mostrando os processos seletivos por categoria e esfera">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderRegionalComparisonChartSvg(regs, procs, mapData) {
+    if (!Array.isArray(regs) || !regs.length) return "";
+    var pinRegCounts = {};
+    var regByUf = {};
+    var states = Array.isArray(mapData && mapData.states) ? mapData.states : [];
+    var i;
+    for (i = 0; i < states.length; i++) {
+      if (states[i]) regByUf[states[i].uf] = states[i].region;
+    }
+    var pins = Array.isArray(mapData && mapData.pins) ? mapData.pins : [];
+    var totalPins = pins.length || 1;
+    for (i = 0; i < pins.length; i++) {
+      var rg = regByUf[pins[i].uf] || "Outro";
+      pinRegCounts[rg] = (pinRegCounts[rg] || 0) + 1;
+    }
+
+    var rows = regs.map(function (r) {
+      var pCount = pinRegCounts[r.region] || 0;
+      var pPct = Math.round((pCount / totalPins) * 1000) / 10;
+      return {
+        region: r.region,
+        specPct: Number(r.specialistsSharePct || 0),
+        pinPct: pPct,
+        pinCount: pCount
+      };
+    });
+
+    var W = 540;
+    var rowH = 44;
+    var padL = 112;
+    var padR = 54;
+    var padT = 12;
+    var H = padT + rows.length * rowH + 14;
+    var barArea = W - padL - padR;
+
+    var bars = rows.map(function (rw, idx) {
+      var y = padT + idx * rowH;
+      var w1 = Math.max(4, (Math.min(70, rw.specPct) / 70) * barArea);
+      var w2 = Math.max(4, (Math.min(70, rw.pinPct) / 70) * barArea);
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 10) + '" y="' + (y + 24) + '" text-anchor="end">' + esc(rw.region) + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 6) + '" width="' + barArea + '" height="11" rx="4"></rect>' +
+        '<rect class="res-bar-specialists" x="' + padL + '" y="' + (y + 6) + '" width="' + w1.toFixed(1) + '" height="11" rx="4"><title>' + esc(rw.region) + ": " + rw.specPct + "% dos especialistas BR</title></rect>" +
+        '<text class="res-svg-val-lbl" x="' + (padL + w1 + 6).toFixed(1) + '" y="' + (y + 15) + '" text-anchor="start">' + esc(String(rw.specPct).replace(".", ",") + "%") + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 21) + '" width="' + barArea + '" height="11" rx="4"></rect>' +
+        '<rect class="res-bar-processes" x="' + padL + '" y="' + (y + 21) + '" width="' + w2.toFixed(1) + '" height="11" rx="4"><title>' + esc(rw.region) + ": " + rw.pinCount + " locais no mapa (" + rw.pinPct + "%)</title></rect>" +
+        '<text class="res-svg-val-lbl" x="' + (padL + w2 + 6).toFixed(1) + '" y="' + (y + 30) + '" text-anchor="start">' + esc(String(rw.pinPct).replace(".", ",") + "% (" + rw.pinCount + ")") + "</text>"
+      );
+    }).join("");
+
+    return (
+      '<div class="res-nat-chart-wrap">' +
+      "  <div><strong>Comparativo Regional: % Especialistas × % Locais Mapeados</strong></div>" +
+      '  <div class="res-chart-legend">' +
+      '    <span><i class="res-legend-swatch" style="background:var(--primary)"></i>% Especialistas (Demografia Médica)</span>' +
+      '    <span><i class="res-legend-swatch" style="background:var(--warn)"></i>% Locais/Editais no Mapa (' + pins.length + ")</span>" +
+      "  </div>" +
+      '  <svg class="res-paired-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico comparativo pareado de especialistas e editais mapeados por região">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderSpecialtyDemandChartSvg(trends) {
+    if (!trends || !Array.isArray(trends.groups)) return "";
+    var rows = [];
+    for (var g = 0; g < trends.groups.length; g++) {
+      var grp = trends.groups[g];
+      if (!grp || !Array.isArray(grp.items)) continue;
+      for (var k = 0; k < grp.items.length; k++) {
+        var it = grp.items[k];
+        var rng = parseConcurrencyRange(it && it.concurrencyRange);
+        if (!rng) continue;
+        rows.push({
+          specialty: it.specialty,
+          groupId: grp.id,
+          rangeStr: it.concurrencyRange,
+          min: rng.min,
+          max: rng.max
+        });
+      }
+    }
+    if (!rows.length) return "";
+    var maxVal = 10;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].max > maxVal) maxVal = rows[i].max;
+    }
+    var xAxisMax = Math.ceil(maxVal / 10) * 10;
+    if (xAxisMax < 30) xAxisMax = 30;
+
+    var W = 740;
+    var rowH = 26;
+    var padL = 195;
+    var padR = 90;
+    var padT = 22;
+    var H = padT + rows.length * rowH + 18;
+    var plotW = W - padL - padR;
+
+    function xPos(v) {
+      return padL + (Math.max(0, Math.min(xAxisMax, v)) / xAxisMax) * plotW;
+    }
+
+    var gridHtml = "";
+    var ticks = [0, 0.25, 0.5, 0.75, 1];
+    for (i = 0; i < ticks.length; i++) {
+      var val = Math.round(ticks[i] * xAxisMax);
+      var gx = xPos(val).toFixed(1);
+      gridHtml += '<line class="res-svg-grid" x1="' + gx + '" y1="' + (padT - 4) + '" x2="' + gx + '" y2="' + (H - 18) + '"></line>';
+      gridHtml += '<text class="res-svg-axis-lbl" x="' + gx + '" y="' + (H - 4) + '" text-anchor="middle">' + esc(val + " c/v") + "</text>";
+    }
+
+    var bodyHtml = rows.map(function (rw, idx) {
+      var cy = padT + idx * rowH + 11;
+      var x1 = xPos(rw.min);
+      var x2 = xPos(rw.max);
+      if (Math.abs(x2 - x1) < 4) x2 = x1 + 4;
+      var spLbl = rw.specialty.length > 26 ? rw.specialty.slice(0, 25) + "…" : rw.specialty;
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 10) + '" y="' + (cy + 4) + '" text-anchor="end">' + esc(spLbl) + "</text>" +
+        '<line class="res-dumb-stem is-' + esc(rw.groupId) + '" x1="' + x1.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + cy.toFixed(1) + '"><title>' + esc(rw.specialty + ": " + rw.rangeStr) + "</title></line>" +
+        '<circle class="res-dumb-dot is-' + esc(rw.groupId) + '" cx="' + x1.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5"></circle>' +
+        '<circle class="res-dumb-dot is-' + esc(rw.groupId) + '" cx="' + x2.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5.5"></circle>' +
+        '<text class="res-svg-val-lbl" x="' + (padL + plotW + 8) + '" y="' + (cy + 4) + '" text-anchor="start">' + esc(rw.rangeStr) + "</text>"
+      );
+    }).join("");
+
+    return (
+      '<div class="res-nat-chart-wrap" style="margin-bottom:16px">' +
+      "  <div><strong>Faixa de Concorrência por Especialidade (Gráfico de Amplitude c/v · 2020–2026)</strong></div>" +
+      '  <div class="res-chart-legend">' +
+      '    <span><i class="res-legend-swatch" style="background:var(--err)"></i>Em Alta / Disputa Extrema</span>' +
+      '    <span><i class="res-legend-swatch" style="background:var(--primary)"></i>Procura Estável</span>' +
+      '    <span><i class="res-legend-swatch" style="background:var(--warn)"></i>Menor Procura / Ociosidade</span>' +
+      "  </div>" +
+      '  <svg class="res-dumbbell-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico de amplitude da concorrência por especialidade médica">' +
+      gridHtml + bodyHtml +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderEnareAdhesionChartSvg(states) {
+    if (!Array.isArray(states) || !states.length) return "";
+    var order = ["Nordeste", "Sudeste", "Norte", "Sul", "Centro-Oeste"];
+    var map = {};
+    var i;
+    for (i = 0; i < states.length; i++) {
+      var st = states[i];
+      if (!st) continue;
+      var rg = st.region || "Outra";
+      if (!map[rg]) map[rg] = { region: rg, total: 0, mista: 0, parcial: 0, ufs: 0 };
+      map[rg].ufs++;
+      if (st.enareAdhesion === "Total/Majoritária") map[rg].total++;
+      else if (st.enareAdhesion === "Mista") map[rg].mista++;
+      else map[rg].parcial++;
+    }
+    var rows = [];
+    for (i = 0; i < order.length; i++) {
+      if (map[order[i]]) rows.push(map[order[i]]);
+    }
+    if (!rows.length) return "";
+    var maxUfs = 9;
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].ufs > maxUfs) maxUfs = rows[i].ufs;
+    }
+
+    var W = 680;
+    var rowH = 34;
+    var padL = 115;
+    var padR = 70;
+    var padT = 12;
+    var H = padT + rows.length * rowH + 10;
+    var barArea = W - padL - padR;
+
+    var bars = rows.map(function (rw, idx) {
+      var y = padT + idx * rowH;
+      var wTot = (rw.total / maxUfs) * barArea;
+      var wMis = (rw.mista / maxUfs) * barArea;
+      var wPar = (rw.parcial / maxUfs) * barArea;
+      var x0 = padL;
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 10) + '" y="' + (y + 19) + '" text-anchor="end">' + esc(rw.region) + "</text>" +
+        '<rect class="res-enare-total" x="' + x0.toFixed(1) + '" y="' + (y + 7) + '" width="' + wTot.toFixed(1) + '" height="16" rx="3"><title>' + esc(rw.region) + " · Total/Majoritária: " + rw.total + " UFs</title></rect>" +
+        '<rect class="res-enare-mista" x="' + (x0 + wTot).toFixed(1) + '" y="' + (y + 7) + '" width="' + wMis.toFixed(1) + '" height="16" rx="3"><title>' + esc(rw.region) + " · Mista: " + rw.mista + " UFs</title></rect>" +
+        '<rect class="res-enare-parcial" x="' + (x0 + wTot + wMis).toFixed(1) + '" y="' + (y + 7) + '" width="' + wPar.toFixed(1) + '" height="16" rx="3"><title>' + esc(rw.region) + " · Parcial: " + rw.parcial + " UFs</title></rect>" +
+        '<text class="res-svg-val-lbl" x="' + (x0 + wTot + wMis + wPar + 8).toFixed(1) + '" y="' + (y + 19) + '" text-anchor="start">' + esc(rw.ufs + " UFs") + "</text>"
+      );
+    }).join("");
+
+    return (
+      '<div class="res-nat-chart-wrap" style="margin-bottom:16px">' +
+      "  <div><strong>Adesão ao ENARE / ENAMED por Região (26 Estados + DF)</strong></div>" +
+      '  <div class="res-chart-legend">' +
+      '    <span><i class="res-legend-swatch" style="background:var(--ok)"></i>Adesão Total / Majoritária</span>' +
+      '    <span><i class="res-legend-swatch" style="background:var(--warn)"></i>Adesão Mista (ENARE + Estadual)</span>' +
+      '    <span><i class="res-legend-swatch" style="background:var(--primary)"></i>Adesão Parcial (Editais Próprios Dominantes)</span>' +
+      "  </div>" +
+      '  <svg class="res-enare-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico de barras empilhadas mostrando a adesão das 27 UFs ao ENARE por região">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  /* ==================== SUB-SEÇÃO: TENDÊNCIAS POR ESPECIALIDADE EM TABELA ==================== */
+  function renderSpecialtyTrendsSection(obs, compact) {
+    var trends = obs && obs.specialtyDemandTrends2020_2026 ? obs.specialtyDemandTrends2020_2026 : null;
+    if (!trends || !Array.isArray(trends.groups) || trends.groups.length === 0) return "";
+
+    var chipDefs = [
+      { id: "all", label: "Todas as Tendências" },
+      { id: "rising", label: "▲ Em Alta / Disputa Extrema" },
+      { id: "stable", label: "● Procura Estável" },
+      { id: "low_demand", label: "▼ Menor Procura / Ociosidade" }
+    ];
+    var chipsHtml = chipDefs.map(function (c) {
+      return '<button type="button" class="filter-chip ' + (trendFilter === c.id ? "is-active" : "") + '" data-trend-filter="' + esc(c.id) + '">' + esc(c.label) + "</button>";
+    }).join("");
+
+    var flatRows = [];
+    var groups = trends.groups.filter(function (g) {
+      return trendFilter === "all" || g.id === trendFilter;
+    });
+    for (var gi = 0; gi < groups.length; gi++) {
+      var g = groups[gi];
+      var items = Array.isArray(g.items) ? g.items : [];
+      for (var ii = 0; ii < items.length; ii++) {
+        var it = items[ii];
+        flatRows.push(
+          "<tr>" +
+          "  <td><strong>" + esc(it.specialty) + "</strong></td>" +
+          '  <td><span class="res-trend-pill is-' + esc(g.id) + '">' + esc(g.badge) + "</span></td>" +
+          '  <td class="small-txt"><strong>' + esc(it.concurrencyRange || "-") + "</strong></td>" +
+          '  <td class="small-txt">' + esc(it.trendLabel || "-") + "</td>" +
+          '  <td class="small-txt">' + esc(it.vacancyFill || "-") + "</td>" +
+          '  <td class="small-txt muted">' + esc(it.reason || "") + "</td>" +
+          "</tr>"
+        );
+      }
+    }
+
+    var chartHtml = !compact ? renderSpecialtyDemandChartSvg(trends) : "";
+
+    return (
+      '  <section class="panel" id="obs-specialty-trends">' +
+      '    <div class="panel-header">' +
+      "      <div>" +
+      '        <span class="hero-kicker">DEMOGRAFIA MÉDICA &amp; PAINEL CNRM · DEMANDA POR ÁREA (2020–2026)</span>' +
+      "        <h3>" + esc(trends.title || "Evolução do Interesse por Especialidade (2020–2026)") + "</h3>" +
+      (compact ? "" : '        <div class="res-obs-lead">' + formatObsTextHtml(trends.summary || "", "res-prose-p") + "</div>") +
+      "      </div>" +
+      '      <div class="resumo-filter-row" role="group" aria-label="Filtrar tendência por especialidade">' + chipsHtml + "</div>" +
+      "    </div>" +
+      chartHtml +
+      '    <div class="table-wrap">' +
+      '      <table class="data-table">' +
+      "        <thead><tr><th>Especialidade Médica</th><th>Grupo de Demanda</th><th>Faixa Concorr. (c/v)</th><th>Tendência (2020–2026)</th><th>Ocupação de Vagas</th><th>Fatores Estruturais &amp; Raciocínio de Prova</th></tr></thead>" +
+      "        <tbody>" + flatRows.join("") + "</tbody>" +
+      "      </table>" +
+      "    </div>" +
+      "  </section>"
+    );
+  }
+
+  /* ==================== TABELA MONITORAMENTO SEMANAL DE EDITAIS ==================== */
+  function renderLiveEditaisMonitorPanel(obs) {
+    var live = global.ROADMAP_RESIDENCY_LIVE_UPDATES || {};
+    var portals = Array.isArray(live.portals) ? live.portals : [];
+    var openCatalog = Array.isArray(live.openEditaisCatalog) ? live.openEditaisCatalog : [];
+    var hasAny = portals.length > 0 || openCatalog.length > 0;
+    if (!hasAny) return "";
+
+    var rowsHtml = portals.map(function (rp) {
+      var safeUrl = rp.url && /^https?:\/\//i.test(String(rp.url)) ? String(rp.url) : "";
+      var noticesTxt = Array.isArray(rp.notices) && rp.notices.length ? rp.notices.join(" · ") : (rp.pageTitle || "Portal monitorado");
+      var proc = findProcessById(obs, rp.processId);
+      var jumpUf = proc && proc.uf ? proc.uf.split("/")[0] : (rp.uf === "Nacional" ? "DF" : rp.uf);
+      return (
+        "<tr>" +
+        "  <td><strong>" + esc(rp.name || "") + "</strong></td>" +
+        '  <td><span class="res-sphere-badge is-' + esc(rp.sphere || "federal") + '">' + esc(sphereLabel(rp.sphere || "federal")) + "</span></td>" +
+        "  <td>" + esc(rp.uf || "Nacional") + "</td>" +
+        '  <td class="small-txt"><code>' + esc(rp.httpStatus || "-") + "</code> " + esc(rp.portalStatus || "") + "</td>" +
+        '  <td class="small-txt">' + esc(noticesTxt) + "</td>" +
+        '  <td class="small-txt">' + esc(rp.lastCheckedDate || live.lastCheckedDate || "-") + "</td>" +
+        '  <td class="small-txt">' +
+        (safeUrl ? '<a class="res-obs-src-link" href="' + esc(safeUrl) + '" target="_blank" rel="noopener noreferrer">Edital/Portal ↗</a> ' : "") +
+        (rp.processId ? '<button type="button" class="btn btn-ghost btn-sm" data-folder-proc="' + esc(rp.processId) + '" data-folder-uf="' + esc(jumpUf) + '" data-live-open-map="1">Mapa</button>' : "") +
+        "  </td>" +
+        "</tr>"
+      );
+    }).join("");
+
+    var openRowsHtml = openCatalog.slice(0, 12).map(function (oe) {
+      var safeUrl = oe.url && /^https?:\/\//i.test(String(oe.url)) ? String(oe.url) : "";
+      return (
+        "<tr>" +
+        "  <td><strong>" + esc(oe.institution || "") + "</strong></td>" +
+        "  <td>" + esc(oe.uf || "Nacional") + "</td>" +
+        '  <td><span class="badge badge-ok">' + esc(oe.cycle || "2026/2027") + "</span></td>" +
+        '  <td class="small-txt">' + esc(oe.headline || "") + "</td>" +
+        '  <td class="small-txt">' + esc(oe.detectedAt || live.lastCheckedDate || "-") + "</td>" +
+        '  <td class="small-txt">' + (safeUrl ? '<a class="res-obs-src-link" href="' + esc(safeUrl) + '" target="_blank" rel="noopener noreferrer">Abrir ↗</a>' : "-") + "</td>" +
+        "</tr>"
+      );
+    }).join("");
+
+    return (
+      '  <section class="panel" id="obs-live-editais">' +
+      '    <div class="panel-header">' +
+      "      <div>" +
+      '        <span class="hero-kicker">ATUALIZAÇÃO SEMANAL AUTOMÁTICA · PORTAIS OFICIAIS DE RESIDÊNCIA MÉDICA</span>' +
+      "        <h3>Radar Semanal de Editais &amp; Bancas Oficiais (" + esc(portals.length) + " portais · " + esc(live.lastCheckedDate || "-") + ")</h3>" +
+      '        <div class="res-obs-lead">' + formatObsTextHtml("A automação semanal monitora os portais oficiais (ENARE/EBSERH, CNRM/MEC, FUVEST, VUNESP, AREMG, AMRIGS, AMP, SURCE, IAUPE, COREMEs e SMS-SP), atualizando editais detectados e alimentando automaticamente os gráficos quando novos ciclos abrem.", "res-prose-p") + "</div>" +
+      "      </div>" +
+      '      <div><button type="button" class="btn btn-ghost btn-sm" id="obs-open-atualizacoes">Ver Aba Atualizações →</button></div>' +
+      "    </div>" +
+      (openRowsHtml
+        ? '<div class="didactic-sec-title" style="margin-bottom:8px">Editais Acompanhados &amp; Destaques Recentes (2026/2027)</div>' +
+          '<div class="table-wrap" style="margin-bottom:18px"><table class="data-table"><thead><tr><th>Instituição</th><th>UF</th><th>Ciclo</th><th>Edital / Chamada / Aviso Oficial</th><th>Verificado em</th><th>Fonte</th></tr></thead><tbody>' + openRowsHtml + "</tbody></table></div>"
+        : "") +
+      (rowsHtml
+        ? '<div class="didactic-sec-title" style="margin-bottom:8px">Status Individual dos ' + portals.length + " Portais Oficiais Verificados</div>" +
+          '<div class="table-wrap"><table class="data-table"><thead><tr><th>Portal Oficial</th><th>Esfera</th><th>UF</th><th>Verificação</th><th>Publicações &amp; Avisos Extraídos</th><th>Data</th><th>Acesso</th></tr></thead><tbody>' + rowsHtml + "</tbody></table></div>"
+        : "") +
+      "  </section>"
+    );
+  }
+
+  /* ==================== SUB-ABA 1: PANORAMA GERAL ==================== */
   function renderPanoramaTab(obs) {
     var nat = Array.isArray(obs.nationalSeries) ? obs.nationalSeries : [];
     var regs = Array.isArray(obs.regionalDistribution) ? obs.regionalDistribution : [];
     var procs = Array.isArray(obs.processes) ? obs.processes : [];
     var cats = Array.isArray(obs.categories) ? obs.categories : [];
+    var mapData = obs.brazilMap || {};
+    var pins = Array.isArray(mapData.pins) ? mapData.pins : [];
 
     var natRows = nat.map(function (row) {
-      var occStr = row.occupancyPct !== null && row.occupancyPct !== undefined ? (row.occupancyPct.toFixed(1).replace(".", ",") + "%") : "N/D";
-      var idleStr = row.idlePct !== null && row.idlePct !== undefined ? (row.idlePct.toFixed(1).replace(".", ",") + "%") : "N/D";
-      var barW = row.occupancyPct !== null && row.occupancyPct !== undefined ? Math.max(0, Math.min(100, row.occupancyPct)) : 0;
-      var authPrefix = row.year >= 2025 ? "~" : "";
+      var occStr = row.occupancyPct !== null && row.occupancyPct !== undefined ? (Number(row.occupancyPct).toFixed(1).replace(".", ",") + "%") : "N/D";
+      var idleStr = row.idlePct !== null && row.idlePct !== undefined ? (Number(row.idlePct).toFixed(1).replace(".", ",") + "%") : "N/D";
+      var barW = row.occupancyPct !== null && row.occupancyPct !== undefined ? Math.max(0, Math.min(100, Number(row.occupancyPct))) : 0;
+      var authPrefix = Number(row.year) >= 2025 ? "~" : "";
       return (
         "<tr>" +
         "  <td><strong>" + esc(row.year) + "</strong></td>" +
         '  <td><span class="small-txt">' + esc(row.scope) + "</span></td>" +
         "  <td>" + esc(authPrefix + formatInt(row.authorized)) + "</td>" +
-        "  <td>" + (row.occupied !== null ? esc(formatInt(row.occupied)) : '<span class="muted">Em curso (ENAMED)</span>') + "</td>" +
-        "  <td>" + (row.idle !== null ? esc(formatInt(row.idle)) : '<span class="muted">Pós-chamadas</span>') + "</td>" +
+        "  <td>" + (row.occupied !== null && row.occupied !== undefined ? esc(formatInt(row.occupied)) : '<span class="muted">Em curso (ENAMED)</span>') + "</td>" +
+        "  <td>" + (row.idle !== null && row.idle !== undefined ? esc(formatInt(row.idle)) : '<span class="muted">Pós-chamadas</span>') + "</td>" +
         "  <td>" +
         (barW > 0
-          ? '<div class="res-obs-occ-cell"><span>' + esc(occStr) + '</span><span class="muted small-txt">(' + esc(idleStr) + ' ociosa)</span></div>' +
+          ? '<div class="res-obs-occ-cell"><span>' + esc(occStr) + '</span><span class="muted small-txt">(' + esc(idleStr) + " ociosa)</span></div>" +
             '<div class="res-obs-bar-track"><div class="res-obs-bar-fill" style="width:' + barW + '%"></div></div>'
           : '<span class="muted small-txt">Série R1 anual em consolidação CNRM</span>') +
         "  </td>" +
@@ -337,24 +756,76 @@
       );
     }).join("");
 
+    // Tabela de síntese por categoria e esfera
+    var catSummaryRows = cats.filter(function (c) { return c && c.id !== "all"; }).map(function (c) {
+      var list = procs.filter(function (p) { return p && p.category === c.id; });
+      if (!list.length) return "";
+      var peak = -1;
+      var peakName = "-";
+      var boardFreq = {};
+      var domSph = inferProcessSphere(list[0]);
+      for (var i = 0; i < list.length; i++) {
+        var pr = list[i];
+        var sc = parseConcurrencyScore(pr.concorrenciaRecente);
+        if (sc > peak) {
+          peak = sc;
+          peakName = (pr.shortName || pr.name) + " (" + pr.concorrenciaRecente + ")";
+        }
+        var bk = String(pr.bancaAtual || "").split("/")[0].trim();
+        if (bk) boardFreq[bk] = (boardFreq[bk] || 0) + 1;
+      }
+      var topBoards = Object.keys(boardFreq).sort(function (a, b) { return boardFreq[b] - boardFreq[a]; }).slice(0, 3).join(", ");
+      var pctTot = procs.length ? ((list.length / procs.length) * 100).toFixed(1).replace(".", ",") : "0";
+      return (
+        "<tr>" +
+        "  <td><strong>" + esc(c.label) + "</strong></td>" +
+        '  <td><span class="res-sphere-badge is-' + esc(domSph) + '">' + esc(sphereLabel(domSph)) + "</span></td>" +
+        "  <td><strong>" + list.length + "</strong></td>" +
+        "  <td>" + esc(pctTot + "%") + "</td>" +
+        '  <td class="small-txt">' + esc(peakName) + "</td>" +
+        '  <td class="small-txt muted">' + esc(topBoards || "Comissões próprias / ENARE") + "</td>" +
+        '  <td><button type="button" class="btn btn-ghost btn-sm" data-pan-cat-jump="' + esc(c.id) + '">Filtrar →</button></td>' +
+        "</tr>"
+      );
+    }).join("");
+
     var filteredComp = filterProcesses(procs);
     var catOptions = cats.map(function (c) {
       return '<option value="' + esc(c.id) + '" ' + (selectedCategory === c.id ? "selected" : "") + ">" + esc(c.label) + "</option>";
     }).join("");
+    var regOptions = ["all", "Nacional", "Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"].map(function (rg) {
+      return '<option value="' + esc(rg) + '" ' + (selectedRegion === rg ? "selected" : "") + ">" + esc(rg === "all" ? "Todas as Regiões" : rg) + "</option>";
+    }).join("");
 
     var compRows = filteredComp.map(function (p) {
+      var sph = inferProcessSphere(p);
       return (
         "<tr>" +
-        '  <td><strong>' + esc(p.shortName || p.name) + '</strong><div class="small-txt muted">' + esc(categoryLabel(cats, p.category)) + " • " + esc(p.uf) + "</div></td>" +
+        '  <td><strong>' + esc(p.shortName || p.name) + '</strong><div class="small-txt muted">' + esc(categoryLabel(cats, p.category)) + " • " + esc(p.uf) + " (" + esc(p.region) + ')</div></td>' +
+        '  <td><span class="res-sphere-badge is-' + esc(sph) + '">' + esc(sphereLabel(sph)) + "</span></td>" +
         '  <td class="small-txt">' + esc(p.bancaAtual) + "</td>" +
         '  <td class="small-txt">' + esc(p.vagasRecentes) + "</td>" +
         '  <td class="small-txt">' + esc(p.inscritosRecentes) + "</td>" +
         '  <td class="small-txt"><strong>' + esc(p.concorrenciaRecente) + "</strong></td>" +
         '  <td class="small-txt">' + esc(p.ocupacaoResumo) + "</td>" +
+        '  <td class="small-txt muted">' + esc(p.fontes) + "</td>" +
         '  <td><button type="button" class="btn btn-ghost btn-sm" data-obs-jump-proc="' + esc(p.id) + '">2020–2026 →</button></td>' +
         "</tr>"
       );
     }).join("");
+
+    // Contagem de locais mapeados por região para Tabela Regional
+    var statesArr = Array.isArray(mapData.states) ? mapData.states : [];
+    var regByUf = {};
+    var si;
+    for (si = 0; si < statesArr.length; si++) {
+      if (statesArr[si]) regByUf[statesArr[si].uf] = statesArr[si].region;
+    }
+    var pinRegCounts = {};
+    for (si = 0; si < pins.length; si++) {
+      var prg = regByUf[pins[si].uf] || "Outro";
+      pinRegCounts[prg] = (pinRegCounts[prg] || 0) + 1;
+    }
 
     var regRows = regs.map(function (rg) {
       return (
@@ -362,6 +833,7 @@
         "  <td><strong>" + esc(rg.region) + "</strong></td>" +
         "  <td><strong>" + esc(String(rg.specialistsSharePct).replace(".", ",") + "%") + "</strong></td>" +
         "  <td>" + esc(rg.densityPerThousand) + "</td>" +
+        "  <td><strong>" + esc(pinRegCounts[rg.region] || 0) + " locais</strong></td>" +
         '  <td class="small-txt">' + esc(rg.profile) + "</td>" +
         '  <td class="small-txt">' + esc(rg.occupancyBehavior) + "</td>" +
         "</tr>"
@@ -375,13 +847,13 @@
       "      <div>" +
       '        <span class="hero-kicker">SÉRIE HISTÓRICA OFICIAL · CNRM / MEC &amp; DEMOGRAFIA MÉDICA</span>' +
       "        <h3>Evolução Nacional de Vagas, Ocupação e Ociosidade (2020–2026)</h3>" +
-      '        <div class="res-obs-lead">' + formatObsTextHtml("Acompanhamento das vagas autorizadas na porta de entrada (R1, 2020–2024) e do estoque total multi-anual credenciado pela CNRM/MEC (2025–2026).", "res-prose-p") + "</div>" +
+      '        <div class="res-obs-lead">' + formatObsTextHtml("Acompanhamento das vagas autorizadas na porta de entrada (R1, 2020–2024) e do estoque total multi-anual credenciado pela CNRM/MEC (2025–2026), atualizado automaticamente conforme novos dados oficiais entram no observatório.", "res-prose-p") + "</div>" +
       "      </div>" +
       "    </div>" +
       renderNationalOccupancyChartSvg(nat) +
       '    <div class="table-wrap" style="margin-top:16px">' +
       '      <table class="data-table">' +
-      "        <thead><tr><th>Ano</th><th>Recorte</th><th>Autorizadas</th><th>Ocupadas</th><th>Ociosas</th><th>Taxa de Ocupação</th><th>Marco do Ciclo</th></tr></thead>" +
+      "        <thead><tr><th>Ano</th><th>Recorte Oficial</th><th>Autorizadas</th><th>Ocupadas</th><th>Ociosas</th><th>Taxa de Ocupação</th><th>Marco do Ciclo</th></tr></thead>" +
       "        <tbody>" + natRows + "</tbody>" +
       "      </table>" +
       "    </div>" +
@@ -389,12 +861,32 @@
       '  <section class="panel">' +
       '    <div class="panel-header">' +
       "      <div>" +
-      '        <span class="hero-kicker">MAPA GERAL DE PROCESSOS SELETIVOS NO BRASIL</span>' +
+      '        <span class="hero-kicker">ESTRUTURA DO SISTEMA DE RESIDÊNCIA MÉDICA NO BRASIL</span>' +
+      "        <h3>Radiografia Visual &amp; Tabular por Categoria, Esfera e Região (" + procs.length + " certames)</h3>" +
+      "      </div>" +
+      "    </div>" +
+      '    <div class="res-chart-grid-2">' +
+      renderCategorySphereChartSvg(procs, cats) +
+      renderRegionalComparisonChartSvg(regs, procs, mapData) +
+      "    </div>" +
+      '    <div class="table-wrap" style="margin-top:16px">' +
+      '      <table class="data-table">' +
+      "        <thead><tr><th>Categoria de Processo Seletivo</th><th>Esfera Predominante</th><th>Certames</th><th>% da Base</th><th>Maior Disputa Registrada</th><th>Principais Bancas / Portais</th><th>Filtro</th></tr></thead>" +
+      "        <tbody>" + catSummaryRows + "</tbody>" +
+      "      </table>" +
+      "    </div>" +
+      "  </section>" +
+      renderLiveEditaisMonitorPanel(obs) +
+      '  <section class="panel">' +
+      '    <div class="panel-header">' +
+      "      <div>" +
+      '        <span class="hero-kicker">MAPA GERAL DE PROCESSOS SELETIVOS NO BRASIL · FONTES OFICIAIS</span>' +
       "        <h3>Tabela Comparativa Consolidada (" + filteredComp.length + " de " + procs.length + " processos)</h3>" +
-      '        <div class="res-obs-lead">' + formatObsTextHtml("Públicos, privados/filantrópicos, estaduais unificados, associações médicas, Forças Armadas e Sociedades/AMB.", "res-prose-p") + "</div>" +
+      '        <div class="res-obs-lead">' + formatObsTextHtml("Varredura tabular completa reunindo processos nacionais, estaduais unificados, universidades públicas, hospitais privados/filantrópicos, municipais (SMS), associações médicas, Forças Armadas e Sociedades/AMB.", "res-prose-p") + "</div>" +
       "      </div>" +
       '      <div class="filter-row">' +
       '        <select class="input" id="obs-pan-cat" aria-label="Filtrar categoria na tabela">' + catOptions + "</select>" +
+      '        <select class="input" id="obs-pan-reg" aria-label="Filtrar região na tabela">' + regOptions + "</select>" +
       '        <select class="input" id="obs-pan-sort" aria-label="Ordenar tabela">' +
       '          <option value="default" ' + (sortMode === "default" ? "selected" : "") + ">Ordem Curatorial</option>" +
       '          <option value="vagas" ' + (sortMode === "vagas" ? "selected" : "") + ">Maior Oferta de Vagas</option>" +
@@ -404,7 +896,7 @@
       "    </div>" +
       '    <div class="table-wrap">' +
       '      <table class="data-table">' +
-      "        <thead><tr><th>Processo / Instituição</th><th>Banca Atual</th><th>Vagas (Ciclo Recente)</th><th>Inscritos / Inscrições</th><th>Concorrência</th><th>Evolução &amp; Ocupação</th><th>Série 2020–2026</th></tr></thead>" +
+      "        <thead><tr><th>Processo / Instituição</th><th>Esfera</th><th>Banca Atual</th><th>Vagas (Ciclo Recente)</th><th>Inscritos / Inscrições</th><th>Concorrência</th><th>Evolução &amp; Ocupação</th><th>Fontes Oficiais</th><th>Série 2020–2026</th></tr></thead>" +
       "        <tbody>" + compRows + "</tbody>" +
       "      </table>" +
       "    </div>" +
@@ -413,12 +905,12 @@
       '    <div class="panel-header">' +
       "      <div>" +
       '        <span class="hero-kicker">DISTRIBUIÇÃO REGIONAL (DEMOGRAFIA MÉDICA &amp; CNRM)</span>' +
-      "        <h3>Concentração de Especialistas e Comportamento da Ocupação por Região</h3>" +
+      "        <h3>Tabela Regional: Especialistas, Densidade Médica, Locais Mapeados e Ocupação</h3>" +
       "      </div>" +
       "    </div>" +
       '    <div class="table-wrap">' +
       '      <table class="data-table">' +
-      "        <thead><tr><th>Região</th><th>% Especialistas BR</th><th>Densidade Médica</th><th>Principais Portas de Entrada</th><th>Dinâmica de Ocupação e Ociosidade</th></tr></thead>" +
+      "        <thead><tr><th>Região</th><th>% Especialistas BR</th><th>Densidade Médica</th><th>Locais Mapeados</th><th>Principais Portas de Entrada</th><th>Dinâmica de Ocupação e Ociosidade</th></tr></thead>" +
       "        <tbody>" + regRows + "</tbody>" +
       "      </table>" +
       "    </div>" +
@@ -428,6 +920,7 @@
     );
   }
 
+  /* ==================== SUB-ABA 4: PROCESSOS & EDITAIS (TABELA MESTRA + SÉRIES) ==================== */
   function renderProcessosTab(obs) {
     var procs = Array.isArray(obs.processes) ? obs.processes : [];
     var cats = Array.isArray(obs.categories) ? obs.categories : [];
@@ -445,6 +938,26 @@
       var lbl = rg === "all" ? "Todas as Regiões" : rg;
       return '<option value="' + esc(rg) + '" ' + (selectedRegion === rg ? "selected" : "") + ">" + esc(lbl) + "</option>";
     }).join("");
+
+    var masterRowsHtml = filtered.length === 0
+      ? '<tr><td colspan="10" class="muted" style="text-align:center;padding:20px">Nenhum processo encontrado para os filtros selecionados.</td></tr>'
+      : filtered.map(function (p) {
+          var sph = inferProcessSphere(p);
+          return (
+            "<tr>" +
+            '  <td><strong>' + esc(p.shortName || p.name) + '</strong><div class="small-txt muted">' + esc(p.name) + "</div></td>" +
+            '  <td><span class="res-sphere-badge is-' + esc(sph) + '">' + esc(categoryLabel(cats, p.category)) + "</span></td>" +
+            '  <td class="small-txt"><strong>' + esc(p.uf) + "</strong><div class=\"muted\">" + esc(p.region) + "</div></td>" +
+            '  <td class="small-txt">' + (p.statusPRM ? '<span class="res-prm-badge">' + esc(p.statusPRM) + "</span>" : '<span class="muted">PRM Ativo</span>') + "</td>" +
+            '  <td class="small-txt"><strong>' + esc(p.bancaAtual) + '</strong><div class="muted">' + esc(p.bancasHistorico || "") + "</div></td>" +
+            '  <td class="small-txt">' + esc(p.modeloProva || "-") + "</td>" +
+            '  <td class="small-txt">' + esc(p.segundaFase || "-") + "</td>" +
+            '  <td class="small-txt">' + esc(p.vagasRecentes) + ' · <strong>' + esc(p.concorrenciaRecente) + "</strong></td>" +
+            '  <td class="small-txt muted">' + esc(p.fontes) + "</td>" +
+            '  <td><button type="button" class="btn btn-ghost btn-sm" data-obs-jump-proc="' + esc(p.id) + '">Série ↓</button></td>' +
+            "</tr>"
+          );
+        }).join("");
 
     var cardsHtml = filtered.length === 0
       ? '<div class="panel empty-state"><h3>Nenhum processo encontrado para os filtros atuais.</h3><p class="muted">Limpe a busca ou troque a categoria selecionada.</p></div>'
@@ -530,53 +1043,26 @@
       "    </div>" +
       '    <div class="resumo-filter-row" role="group" aria-label="Categorias de processos seletivos">' + catChips + "</div>" +
       "  </section>" +
+      '  <section class="panel">' +
+      '    <div class="panel-header">' +
+      "      <div>" +
+      '        <span class="hero-kicker">VARREDURA INTEGRAL DE TODOS OS PROCESSOS CITADOS (' + filtered.length + " DE " + procs.length + ")</span>" +
+      "        <h3>Tabela Mestra Completa — Bancas, Etapas, Vagas, Concorrência &amp; Fontes Oficiais</h3>" +
+      "      </div>" +
+      "    </div>" +
+      '    <div class="table-wrap">' +
+      '      <table class="data-table">' +
+      "        <thead><tr><th>Processo Seletivo</th><th>Categoria</th><th>UF / Região</th><th>Status PRM</th><th>Banca Atual &amp; Histórico</th><th>Modelo 1ª Fase</th><th>2ª Fase / Currículo</th><th>Vagas &amp; Concorr.</th><th>Fontes Oficiais</th><th>Detalhes</th></tr></thead>" +
+      "        <tbody>" + masterRowsHtml + "</tbody>" +
+      "      </table>" +
+      "    </div>" +
+      "  </section>" +
       '  <div class="res-obs-proc-list">' + cardsHtml + "</div>" +
       "</div>"
     );
   }
 
-  function sphereLabel(sphere) {
-    if (sphere === "federal") return "Federal";
-    if (sphere === "estadual") return "Estadual";
-    if (sphere === "municipal") return "Municipal";
-    if (sphere === "privado") return "Privado / Filantrópico";
-    return "Nacional / Regulação";
-  }
-
-  function inferProcessSphere(proc) {
-    if (!proc) return "estadual";
-    if (proc.category === "municipal") return "municipal";
-    if (proc.category === "privada_filantropica" || proc.category === "associacao") return "privado";
-    if (proc.category === "nacional" || proc.category === "forcas_armadas" || proc.category === "sociedade_amb") return "federal";
-    if (proc.id === "unifesp" || proc.id === "ufrj" || proc.id === "hcpa_ufrgs") return "federal";
-    return "estadual";
-  }
-
-  function parseConcurrencyScore(str) {
-    var s = String(str || "");
-    if (!s || /N\/D|Varia|Pool|Regul|Migrada|Unificadas/i.test(s)) return -1;
-    var nums = s.replace(/\./g, "").match(/\d+(?:,\d+)?/g);
-    if (!nums || !nums.length) return -1;
-    var v = parseFloat(nums[0].replace(",", "."));
-    return isNaN(v) ? -1 : v;
-  }
-
-  function findProcessById(obs, pid) {
-    var procs = Array.isArray(obs && obs.processes) ? obs.processes : [];
-    for (var i = 0; i < procs.length; i++) {
-      if (procs[i] && procs[i].id === pid) return procs[i];
-    }
-    return procs[0] || null;
-  }
-
-  function findPinById(mapData, pinId) {
-    var pins = Array.isArray(mapData && mapData.pins) ? mapData.pins : [];
-    for (var i = 0; i < pins.length; i++) {
-      if (pins[i] && pins[i].id === pinId) return pins[i];
-    }
-    return null;
-  }
-
+  /* ==================== SUB-ABA 2: MAPA INTERATIVO & SUBPASTA ==================== */
   function renderProcessEvolutionChartSvg(tl, sphere, procName) {
     if (!Array.isArray(tl) || !tl.length) {
       return '<div class="panel muted small-txt">Sem série histórica registrada para este processo.</div>';
@@ -731,7 +1217,7 @@
       '    <div class="res-evo-kpi"><span>Ciclo recente (' + esc(lastPt.ano) + ')</span><strong>' + esc(lastPt.label) + "</strong></div>" +
       '    <div class="res-evo-kpi"><span>Tendência na série</span><strong class="' + esc(trendCls) + '">' + esc(trendStr) + "</strong></div>" +
       "  </div>" +
-      '  <svg class="res-evo-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico de evolução da concorrência de ' + esc(procName || "edital") + ' entre 2020 e 2026">' +
+      '  <svg class="res-evo-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico de evolução da concorrência de ' + esc(procName || "edital") + '">' +
       "    <defs>" +
       '      <linearGradient id="' + esc(gradId) + '" x1="0" y1="0" x2="0" y2="1">' +
       '        <stop offset="0%" class="res-evo-stop-start is-' + esc(sph) + '"></stop>' +
@@ -785,7 +1271,6 @@
       );
     }).join("");
 
-    // Gráfico SVG didático de evolução 2020-2026 do processo focado
     var tl = focusedProc && Array.isArray(focusedProc.timeline2020_2026) ? focusedProc.timeline2020_2026 : [];
     var evoChartHtml = renderProcessEvolutionChartSvg(tl, focusedSphere, focusedProc ? (focusedProc.shortName || focusedProc.name) : "Edital");
 
@@ -803,7 +1288,24 @@
       );
     }).join("");
 
-    // Subpasta Nacional: comparativo de concorrência de todos e evolução 2020-2026
+    // Tabela Ficha Técnica do Edital Selecionado
+    var techSpecTableHtml = focusedProc
+      ? '<div class="table-wrap" style="margin-top:16px">' +
+        '  <table class="data-table">' +
+        "    <thead><tr><th>Parâmetro Oficial do Edital</th><th>Detalhamento Auditado</th></tr></thead>" +
+        "    <tbody>" +
+        "      <tr><td><strong>Banca Atual &amp; Histórico</strong></td><td class=\"small-txt\">" + esc(focusedProc.bancaAtual + " · " + (focusedProc.bancasHistorico || "")) + "</td></tr>" +
+        "      <tr><td><strong>Modelo 1ª Fase</strong></td><td class=\"small-txt\">" + esc(focusedProc.modeloProva || "-") + "</td></tr>" +
+        "      <tr><td><strong>2ª Fase / Análise Curricular</strong></td><td class=\"small-txt\">" + esc(focusedProc.segundaFase || "-") + "</td></tr>" +
+        "      <tr><td><strong>Especialidades Mais Disputadas</strong></td><td class=\"small-txt\">" + esc(focusedProc.especialidadesTop || "-") + "</td></tr>" +
+        "      <tr><td><strong>Tendência das Questões</strong></td><td class=\"small-txt\">" + esc(focusedProc.tendenciaQuestoes || "-") + "</td></tr>" +
+        "      <tr><td><strong>Ocupação das Vagas</strong></td><td class=\"small-txt\">" + esc(focusedProc.ocupacaoResumo || "-") + "</td></tr>" +
+        "      <tr><td><strong>Fontes Oficiais de Referência</strong></td><td class=\"small-txt muted\">" + esc(focusedProc.fontes || "-") + "</td></tr>" +
+        "    </tbody>" +
+        "  </table>" +
+        "</div>"
+      : "";
+
     var primaryCityByProc = {};
     for (i = 0; i < allPins.length; i++) {
       var pn = allPins[i];
@@ -817,7 +1319,6 @@
       return inferProcessSphere(pr) === folderSphereFilter;
     });
 
-    // Painel de ranking visual de concorrências mensuradas
     var rankedItems = compList.map(function (pr) {
       var score = parseConcurrencyScore(pr.concorrenciaRecente);
       return { proc: pr, score: score, sphere: inferProcessSphere(pr) };
@@ -860,8 +1361,7 @@
       );
     }).join("");
 
-    // Tabela Matriz Nacional 2020-2026
-    var years = ["2020", "2021", "2022", "2023", "2024", "2025", "2026"];
+    var years = collectTimelineYears(allProcs);
     var matrixRows = compList.map(function (pr) {
       var sph = inferProcessSphere(pr);
       var isFoc = focusedProc && pr.id === focusedProc.id;
@@ -883,6 +1383,10 @@
         '  <td><button type="button" class="btn btn-ghost btn-sm" data-folder-proc="' + esc(pr.id) + '" data-folder-uf="' + esc(jumpUf) + '">Focar</button></td>' +
         "</tr>"
       );
+    }).join("");
+
+    var yearHeadersHtml = years.map(function (yr) {
+      return "<th>" + esc(yr) + "</th>";
     }).join("");
 
     var sphereChips = [
@@ -929,8 +1433,9 @@
           '      <div class="mini-card res-prose-card"><div class="res-prose-card-title">Especialidades Mais Disputadas</div>' + formatObsTextHtml(focusedProc.especialidadesTop, "res-prose-p") + "</div>" +
           '      <div class="mini-card res-prose-card"><div class="res-prose-card-title">Tendência das Questões &amp; Ocupação</div>' + formatObsTextHtml(focusedProc.tendenciaQuestoes, "res-prose-p") + "</div>" +
           "    </div>" +
+          techSpecTableHtml +
           '    <div style="margin-top:22px">' +
-          '      <div class="didactic-sec-title">Evolução da Concorrência deste Edital (2020–2026)</div>' +
+          '      <div class="didactic-sec-title">Evolução da Concorrência deste Edital (2020–2026+)</div>' +
           evoChartHtml +
           "    </div>" +
           '    <div class="table-wrap" style="margin-top:16px">' +
@@ -951,7 +1456,7 @@
       (rankHtml ? '    <div class="res-comp-list">' + rankHtml + "</div>" : "") +
       '    <div class="table-wrap" style="margin-top:18px">' +
       '      <table class="data-table">' +
-      "        <thead><tr><th>Processo (Cidade/UF)</th><th>Esfera</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th><th>Ação</th></tr></thead>" +
+      "        <thead><tr><th>Processo (Cidade/UF)</th><th>Esfera</th>" + yearHeadersHtml + "<th>Ação</th></tr></thead>" +
       "        <tbody>" + matrixRows + "</tbody>" +
       "      </table>" +
       "    </div>" +
@@ -1098,6 +1603,38 @@
       ? (inStateCount + " em " + folderStateUf + " · " + filteredPins.length + " no Brasil")
       : String(filteredPins.length);
 
+    // Tabela Matriz Geográfica Região × Esfera
+    var geoBuckets = {};
+    var regOrder = ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"];
+    for (i = 0; i < regOrder.length; i++) {
+      geoBuckets[regOrder[i]] = { region: regOrder[i], total: 0, federal: 0, estadual: 0, municipal: 0, privado: 0, ufs: {} };
+    }
+    for (i = 0; i < filteredPins.length; i++) {
+      var fp = filteredPins[i];
+      var frg = regByUf[fp.uf] || "Sudeste";
+      if (!geoBuckets[frg]) geoBuckets[frg] = { region: frg, total: 0, federal: 0, estadual: 0, municipal: 0, privado: 0, ufs: {} };
+      geoBuckets[frg].total++;
+      geoBuckets[frg][fp.sphere] = (geoBuckets[frg][fp.sphere] || 0) + 1;
+      geoBuckets[frg].ufs[fp.uf] = true;
+    }
+    var geoRowsHtml = regOrder.map(function (rName) {
+      var bk = geoBuckets[rName];
+      var ufBtns = Object.keys(bk.ufs).sort().map(function (ufCode) {
+        return '<button type="button" class="btn btn-ghost btn-sm" data-map-uf="' + esc(ufCode) + '">' + esc(ufCode) + "</button>";
+      }).join(" ");
+      return (
+        "<tr>" +
+        "  <td><strong>" + esc(rName) + "</strong></td>" +
+        "  <td><strong>" + bk.total + "</strong></td>" +
+        "  <td>" + bk.federal + "</td>" +
+        "  <td>" + bk.estadual + "</td>" +
+        "  <td>" + bk.municipal + "</td>" +
+        "  <td>" + bk.privado + "</td>" +
+        '  <td class="small-txt">' + (ufBtns || '<span class="muted">-</span>') + "</td>" +
+        "</tr>"
+      );
+    }).join("");
+
     var subpastaHtml = hasSelection ? renderSubpastaFolder(obs, mapData) : "";
 
     return (
@@ -1137,18 +1674,40 @@
       '        <div class="small-txt muted" style="text-align:center;margin-top:8px">' + esc(mapData.sourceLabel || "Malha IBGE 27 UFs") + "</div>" +
       "      </div>" +
       '      <div class="res-map-sidebar">' +
-      '        <div class="res-map-sidebar-head"><strong>Cidades &amp; Editais (' + esc(sidebarHeadCount) + ")</strong><span class=\"small-txt muted\">Clique para destacar e abrir</span></div>" +
+      '        <div class="res-map-sidebar-head"><strong>Cidades &amp; Editais (' + esc(sidebarHeadCount) + ')</strong><span class="small-txt muted">Clique para destacar e abrir</span></div>' +
       '        <div class="res-map-pin-list">' + sidebarListHtml + "</div>" +
       "      </div>" +
       "    </div>" +
       "  </section>" +
       subpastaHtml +
+      '  <section class="panel">' +
+      '    <div class="panel-header">' +
+      "      <div>" +
+      '        <span class="hero-kicker">MATRIZ GEOGRÁFICA POR REGIÃO &amp; ESFERA</span>' +
+      "        <h3>Distribuição Tabular dos Locais Mapeados (" + filteredPins.length + " locais no filtro atual)</h3>" +
+      "      </div>" +
+      "    </div>" +
+      '    <div class="table-wrap">' +
+      '      <table class="data-table">' +
+      "        <thead><tr><th>Região</th><th>Total de Locais</th><th>Federal</th><th>Estadual</th><th>Municipal</th><th>Privado / Filantrópico</th><th>UFs (Clique para Abrir Subpasta)</th></tr></thead>" +
+      "        <tbody>" + geoRowsHtml + "</tbody>" +
+      "      </table>" +
+      "    </div>" +
+      "  </section>" +
       "</div>"
     );
   }
 
+  /* ==================== SUB-ABA 3: MAPA 27 UFs (ESTADOS + DF) ==================== */
   function renderEstadosTab(obs) {
     var states = Array.isArray(obs.statesCoverage27) ? obs.statesCoverage27 : [];
+    var pins = Array.isArray(obs.brazilMap && obs.brazilMap.pins) ? obs.brazilMap.pins : [];
+    var pinsByUf = {};
+    var i;
+    for (i = 0; i < pins.length; i++) {
+      if (pins[i] && pins[i].uf) pinsByUf[pins[i].uf] = (pinsByUf[pins[i].uf] || 0) + 1;
+    }
+
     var q = normalizeText(stateQuery.trim());
     var filtered = states.filter(function (st) {
       if (selectedStateRegion !== "all" && st.region !== selectedStateRegion) return false;
@@ -1171,8 +1730,37 @@
       return '<option value="' + esc(en) + '" ' + (selectedEnareFilter === en ? "selected" : "") + ">" + esc(lbl) + "</option>";
     }).join("");
 
+    // Tabela Resumo Regional de Adesão ENARE
+    var regSummaryMap = {};
+    var regList = ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"];
+    for (i = 0; i < regList.length; i++) {
+      regSummaryMap[regList[i]] = { region: regList[i], ufs: 0, total: 0, mista: 0, parcial: 0, locals: 0 };
+    }
+    for (i = 0; i < states.length; i++) {
+      var s = states[i];
+      if (!s || !regSummaryMap[s.region]) continue;
+      regSummaryMap[s.region].ufs++;
+      regSummaryMap[s.region].locals += (pinsByUf[s.uf] || 0);
+      if (s.enareAdhesion === "Total/Majoritária") regSummaryMap[s.region].total++;
+      else if (s.enareAdhesion === "Mista") regSummaryMap[s.region].mista++;
+      else regSummaryMap[s.region].parcial++;
+    }
+    var regSummaryRows = regList.map(function (rg) {
+      var rs = regSummaryMap[rg];
+      return (
+        "<tr>" +
+        "  <td><strong>" + esc(rs.region) + "</strong></td>" +
+        "  <td><strong>" + rs.ufs + "</strong></td>" +
+        '  <td><span class="badge badge-ok">' + rs.total + " UFs</span></td>" +
+        '  <td><span class="badge badge-warn">' + rs.mista + " UFs</span></td>" +
+        '  <td><span class="badge">' + rs.parcial + " UFs</span></td>" +
+        "  <td><strong>" + rs.locals + " locais</strong></td>" +
+        "</tr>"
+      );
+    }).join("");
+
     var rowsHtml = filtered.length === 0
-      ? '<tr><td colspan="8" class="muted" style="text-align:center;padding:24px">Nenhuma UF encontrada para os filtros selecionados.</td></tr>'
+      ? '<tr><td colspan="9" class="muted" style="text-align:center;padding:24px">Nenhuma UF encontrada para os filtros selecionados.</td></tr>'
       : filtered.map(function (st) {
           var adhBadge = st.enareAdhesion === "Total/Majoritária"
             ? "badge-ok"
@@ -1180,6 +1768,7 @@
           return (
             "<tr>" +
             '  <td><span class="res-obs-uf-badge">' + esc(st.uf) + "</span> <strong>" + esc(st.state) + '</strong><div class="small-txt muted">' + esc(st.region) + "</div></td>" +
+            '  <td class="small-txt"><strong>' + (pinsByUf[st.uf] || 0) + "</strong></td>" +
             '  <td class="small-txt">' + esc(st.mainProcesses) + "</td>" +
             '  <td><span class="badge ' + adhBadge + '">' + esc(st.enareAdhesion) + "</span></td>" +
             '  <td class="small-txt"><strong>' + esc(st.currentBoards) + '</strong><div class="muted" style="margin-top:4px">' + esc(st.boardChanges2020_2026) + "</div></td>" +
@@ -1196,8 +1785,23 @@
       '  <section class="panel">' +
       '    <div class="panel-header">' +
       "      <div>" +
+      '        <span class="hero-kicker">SÍNTESE REGIONAL DE ADESÃO AO ENARE / ENAMED (27 UFs)</span>' +
+      "        <h3>Cobertura por Região, Nível de Adesão ao ENARE e Locais Mapeados</h3>" +
+      "      </div>" +
+      "    </div>" +
+      renderEnareAdhesionChartSvg(states) +
+      '    <div class="table-wrap">' +
+      '      <table class="data-table">' +
+      "        <thead><tr><th>Região</th><th>Total UFs</th><th>Total / Majoritária</th><th>Mista</th><th>Parcial</th><th>Locais Mapeados</th></tr></thead>" +
+      "        <tbody>" + regSummaryRows + "</tbody>" +
+      "      </table>" +
+      "    </div>" +
+      "  </section>" +
+      '  <section class="panel">' +
+      '    <div class="panel-header">' +
+      "      <div>" +
       '        <span class="hero-kicker">VARREDURA NACIONAL COMPLETA · 26 ESTADOS + DISTRITO FEDERAL</span>' +
-      "        <h3>Mapa Estadual de Processos, Bancas e Editais (" + filtered.length + " de " + states.length + " UFs)</h3>" +
+      "        <h3>Tabela Completa por Estado: Processos, Bancas e Editais (" + filtered.length + " de " + states.length + " UFs)</h3>" +
       '        <p class="muted small-txt">Mapeamento completo dos processos abertos/fechados (2020–2026), nível de adesão ao ENARE/ENAMED, trocas de banca e mudanças de editais em cada unidade federativa.</p>' +
       "      </div>" +
       "    </div>" +
@@ -1217,7 +1821,7 @@
       "    </div>" +
       '    <div class="table-wrap">' +
       '      <table class="data-table">' +
-      "        <thead><tr><th>UF / Estado</th><th>Principais Processos (2020–2026)</th><th>Adesão ENARE</th><th>Bancas &amp; Trocas (2020–2026)</th><th>Mudanças nos Editais</th><th>Status Ciclos (2020–2026)</th><th>Fontes / Portais</th><th>Mapa</th></tr></thead>" +
+      "        <thead><tr><th>UF / Estado</th><th>Locais</th><th>Principais Processos (2020–2026)</th><th>Adesão ENARE</th><th>Bancas &amp; Trocas (2020–2026)</th><th>Mudanças nos Editais</th><th>Status Ciclos (2020–2026)</th><th>Fontes / Portais Oficiais</th><th>Mapa</th></tr></thead>" +
       "        <tbody>" + rowsHtml + "</tbody>" +
       "      </table>" +
       "    </div>" +
@@ -1226,6 +1830,7 @@
     );
   }
 
+  /* ==================== SUB-ABA 5: EDITAIS, BANCAS & ANULAÇÕES (TUDO EM TABELAS) ==================== */
   function renderBancasTab(obs) {
     var regTimeline = Array.isArray(obs.regulatoryTimeline2020_2026) ? obs.regulatoryTimeline2020_2026 : [];
     var transitions = Array.isArray(obs.boardTransitions) ? obs.boardTransitions : [];
@@ -1257,13 +1862,13 @@
       );
     }).join("");
 
-    var ruleCards = scoringRules.map(function (rl) {
+    var ruleRows = scoringRules.map(function (rl) {
       return (
-        '<div class="mini-card">' +
-        "  <h4>" + esc(rl.title) + "</h4>" +
-        '  <p class="small-txt"><strong>Onde se aplica:</strong> ' + esc(rl.exams) + "</p>" +
-        '  <p class="small-txt muted">' + esc(rl.effect) + "</p>" +
-        "</div>"
+        "<tr>" +
+        "  <td><strong>" + esc(rl.title) + "</strong></td>" +
+        '  <td class="small-txt">' + esc(rl.exams) + "</td>" +
+        '  <td class="small-txt muted">' + esc(rl.effect) + "</td>" +
+        "</tr>"
       );
     }).join("");
 
@@ -1280,41 +1885,33 @@
       );
     }).join("");
 
-    var causesHtml = topCauses.map(function (c) {
-      return "<li>" + esc(c) + "</li>";
+    var causesRows = topCauses.map(function (c, idx) {
+      return (
+        "<tr>" +
+        "  <td><strong>#" + (idx + 1) + "</strong></td>" +
+        '  <td class="small-txt">' + esc(c) + "</td>" +
+        "</tr>"
+      );
     }).join("");
 
-    var cards = boards.map(function (b) {
-      var archHtml = (b.questionArchetypes || []).map(function (item) {
-        return "<li>" + esc(item) + "</li>";
-      }).join("");
+    var boardRows = boards.map(function (b) {
+      var archText = (b.questionArchetypes || []).join(" • ");
       return (
-        '<article class="panel res-obs-board-card">' +
-        '  <div class="res-obs-board-head">' +
-        '    <span class="hero-kicker">PERFIL DE BANCA &amp; COBRANÇA</span>' +
-        "    <h3>" + esc(b.name) + "</h3>" +
-        '    <p class="small-txt muted"><strong>Abrangência:</strong> ' + esc(b.scope) + "</p>" +
-        '    <p class="small-txt muted"><strong>Formato:</strong> ' + esc(b.format) + "</p>" +
-        "  </div>" +
-        '  <div>' +
-        '    <div class="didactic-sec-title">Modelos de Questões Mais Repetidos</div>' +
-        '    <ul class="topic-bullets">' + archHtml + "</ul>" +
-        "  </div>" +
-        '  <div class="callout callout-warn">' +
-        "    <strong>Principal Armadilha da Banca:</strong> " + esc(b.pitfalls) +
-        "  </div>" +
-        '  <div class="callout callout-pearl">' +
-        "    <strong>Conexão com seu 5º Período (Clínica Médica):</strong> " + esc(b.studyAlignment) +
-        "  </div>" +
-        "</article>"
+        "<tr>" +
+        "  <td><strong>" + esc(b.name) + '</strong><div class="small-txt muted">' + esc(b.scope) + "</div></td>" +
+        '  <td class="small-txt">' + esc(b.format) + "</td>" +
+        '  <td class="small-txt">' + esc(archText) + "</td>" +
+        '  <td class="small-txt">' + esc(b.pitfalls) + "</td>" +
+        '  <td class="small-txt muted">' + esc(b.studyAlignment) + "</td>" +
+        "</tr>"
       );
     }).join("");
 
     var dou = obs.douProResidenciaSummary || null;
     var douHtml = "";
     if (dou) {
-      var douList = (dou.highlights || []).map(function (h) {
-        return "<li>" + esc(h) + "</li>";
+      var douRows = (dou.highlights || []).map(function (h, idx) {
+        return "<tr><td><strong>#" + (idx + 1) + '</strong></td><td class="small-txt">' + esc(h) + "</td></tr>";
       }).join("");
       douHtml =
         '  <section class="panel">' +
@@ -1324,8 +1921,10 @@
         "        <h3>" + esc(dou.title) + "</h3>" +
         "      </div>" +
         "    </div>" +
-        '    <div class="didactic-lead res-obs-lead">' + formatObsTextHtml(dou.summary || "") + "</div>" +
-        (douList ? '    <ul class="pearls-list" style="margin-top:12px">' + douList + "</ul>" : "") +
+        '    <div class="didactic-lead res-obs-lead" style="margin-bottom:14px">' + formatObsTextHtml(dou.summary || "") + "</div>" +
+        (douRows
+          ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Marco Oficial DOU / CNRM / Pró-Residência (2020–2026)</th></tr></thead><tbody>' + douRows + "</tbody></table></div>"
+          : "") +
         "  </section>";
     }
 
@@ -1337,10 +1936,10 @@
           '    <div class="panel-header">' +
           "      <div>" +
           '        <span class="hero-kicker">EVOLUÇÃO NORMATIVA DOS EDITAIS · 2020–2026</span>' +
-          "        <h3>Mudanças nos Editais Ano a Ano (CNRM nº 2/2015 → CNRM nº 17/2022 → CNRM nº 3/2025 &amp; nº 4/2026)</h3>" +
+          "        <h3>Tabela Normativa: Mudanças nos Editais Ano a Ano (CNRM nº 2/2015 → CNRM nº 17/2022 → CNRM nº 3/2025 &amp; nº 4/2026)</h3>" +
           "      </div>" +
           "    </div>" +
-          '    <div class="table-wrap"><table class="data-table"><thead><tr><th>Período</th><th>Marco Normativo</th><th>Principais Alterações nos Editais</th></tr></thead><tbody>' + regRows + "</tbody></table></div>" +
+          '    <div class="table-wrap"><table class="data-table"><thead><tr><th>Período</th><th>Marco Normativo Oficial</th><th>Principais Alterações nos Editais</th></tr></thead><tbody>' + regRows + "</tbody></table></div>" +
           "  </section>"
         : "") +
       (transRows
@@ -1348,7 +1947,7 @@
           '    <div class="panel-header">' +
           "      <div>" +
           '        <span class="hero-kicker">TROCAS DE BANCA &amp; MIGRAÇÕES · 2020–2026</span>' +
-          "        <h3>Mudanças de Bancas Organizadoras e Centralização no ENARE/ENAMED</h3>" +
+          "        <h3>Tabela de Mudanças de Bancas Organizadoras e Centralização no ENARE/ENAMED</h3>" +
           "      </div>" +
           "    </div>" +
           '    <div class="table-wrap"><table class="data-table"><thead><tr><th>Certame / Instituição</th><th>2020–2022</th><th>Transição (2023–2025)</th><th>Ciclo Atual (2026/27)</th><th>Impacto Prático na Prova</th></tr></thead><tbody>' + transRows + "</tbody></table></div>" +
@@ -1359,33 +1958,48 @@
           '    <div class="panel-header">' +
           "      <div>" +
           '        <span class="hero-kicker">AUDITORIA DE RECURSOS, ANULAÇÕES &amp; GABARITOS DEFINITIVOS</span>' +
-          "        <h3>Questões Anuladas, Mudanças de Gabarito e Regras TQV/TRI (2022–2026/27)</h3>" +
+          "        <h3>Regras Oficiais (TQV/TRI) &amp; Tabela de Questões Anuladas / Mudanças de Gabarito (2022–2026/27)</h3>" +
           "      </div>" +
           "    </div>" +
-          (ruleCards ? '<div class="res-obs-rules-grid">' + ruleCards + "</div>" : "") +
-          '    <div class="table-wrap" style="margin-top:14px"><table class="data-table"><thead><tr><th>Exame / Banca</th><th>Ciclo</th><th>Anuladas / TRI</th><th>Mudança de Gabarito</th><th>Impacto na Nota</th><th>Observação Auditada</th></tr></thead><tbody>' + recordRows + "</tbody></table></div>" +
-          (causesHtml ? '<div class="callout callout-warn" style="margin-top:14px"><strong>Principais Motivos de Anulação e Alteração de Gabarito:</strong><ul>' + causesHtml + "</ul></div>" : "") +
+          (ruleRows
+            ? '<div class="table-wrap" style="margin-bottom:14px"><table class="data-table"><thead><tr><th>Regra Oficial</th><th>Onde se Aplica</th><th>Efeito no Cálculo da Nota</th></tr></thead><tbody>' + ruleRows + "</tbody></table></div>"
+            : "") +
+          '    <div class="table-wrap"><table class="data-table"><thead><tr><th>Exame / Banca</th><th>Ciclo</th><th>Anuladas / TRI</th><th>Mudança de Gabarito</th><th>Impacto na Nota</th><th>Observação Auditada</th></tr></thead><tbody>' + recordRows + "</tbody></table></div>" +
+          (causesRows
+            ? '<div class="table-wrap" style="margin-top:14px"><table class="data-table"><thead><tr><th>#</th><th>Principais Motivos de Anulação e Alteração de Gabarito em Editais</th></tr></thead><tbody>' + causesRows + "</tbody></table></div>"
+            : "") +
           "  </section>"
         : "") +
-      '  <div class="res-obs-board-grid">' + cards + "</div>" +
+      (boardRows
+        ? '  <section class="panel">' +
+          '    <div class="panel-header">' +
+          "      <div>" +
+          '        <span class="hero-kicker">PERFIL COMPARATIVO DAS BANCAS ORGANIZADORAS (' + boards.length + " PRINCIPAIS BANCAS)</span>" +
+          "        <h3>Matriz Tabular Completa de Bancas, Arquétipos de Questões, Armadilhas &amp; Conexão 5º Período</h3>" +
+          "      </div>" +
+          "    </div>" +
+          '    <div class="table-wrap"><table class="data-table"><thead><tr><th>Banca &amp; Abrangência</th><th>Formato</th><th>Modelos de Questões Mais Repetidos</th><th>Principal Armadilha</th><th>Conexão com seu 5º Período</th></tr></thead><tbody>' + boardRows + "</tbody></table></div>" +
+          "  </section>"
+        : "") +
       "</div>"
     );
   }
 
+  /* ==================== SUB-ABA 6: RELATÓRIO GERAL & META 90% ==================== */
   function renderRelatorioTab(obs) {
     var rep = obs.globalReport || {};
     var meth = obs.methodology || {};
-    var trendsHtml = (rep.trends2020_2026 || []).map(function (t) {
-      return "<li>" + esc(t) + "</li>";
+    var macroRows = (rep.trends2020_2026 || []).map(function (t, idx) {
+      return "<tr><td><strong>#" + (idx + 1) + '</strong></td><td class="small-txt">' + esc(t) + "</td></tr>";
     }).join("");
     var calRows = (rep.annualCalendar || []).map(function (c) {
       return "<tr><td><strong>" + esc(c.period) + "</strong></td><td>" + esc(c.event) + "</td></tr>";
     }).join("");
-    var caveatsHtml = (meth.caveats || []).map(function (c) {
-      return "<li>" + esc(c) + "</li>";
+    var sourcesRows = (meth.sources || []).map(function (s, idx) {
+      return "<tr><td><strong>" + (idx + 1) + '</strong></td><td class="small-txt">' + esc(s) + "</td></tr>";
     }).join("");
-    var sourcesHtml = (meth.sources || []).map(function (s) {
-      return "<li>" + esc(s) + "</li>";
+    var caveatsRows = (meth.caveats || []).map(function (c, idx) {
+      return "<tr><td><strong>" + (idx + 1) + '</strong></td><td class="small-txt">' + esc(c) + "</td></tr>";
     }).join("");
 
     return (
@@ -1401,11 +2015,10 @@
       '        <button type="button" class="btn btn-primary btn-sm" id="obs-back-home">Voltar ao Início</button>' +
       "      </div>" +
       "    </div>" +
-      '    <div class="didactic-lead res-obs-lead">' + formatObsTextHtml(rep.executiveSummary || "") + "</div>" +
-      '    <div class="section-block">' +
-      "      <h3>5 Macro-Tendências Validadas no Ciclo 2020–2026</h3>" +
-      '      <ul class="pearls-list">' + trendsHtml + "</ul>" +
-      "    </div>" +
+      '    <div class="didactic-lead res-obs-lead" style="margin-bottom:14px">' + formatObsTextHtml(rep.executiveSummary || "") + "</div>" +
+      (macroRows
+        ? '<div class="table-wrap" style="margin-bottom:14px"><table class="data-table"><thead><tr><th>#</th><th>5 Macro-Tendências Validadas no Ciclo 2020–2026</th></tr></thead><tbody>' + macroRows + "</tbody></table></div>"
+        : "") +
       '    <div class="callout callout-pearl res-obs-callout">' +
       "      <strong>Aplicação Direta ao Projeto Medicina 1–12 (Meta 85% → 90%)</strong>" + formatObsTextHtml(rep.strategyForProject1_12 || "") +
       "    </div>" +
@@ -1428,26 +2041,34 @@
       '  <section class="panel">' +
       '    <div class="panel-header">' +
       "      <div>" +
-      '        <span class="hero-kicker">TRANSPARÊNCIA METODOLÓGICA</span>' +
-      "        <h3>Notas de Escopo &amp; Fontes Oficiais Consultadas</h3>" +
+      '        <span class="hero-kicker">TRANSPARÊNCIA METODOLÓGICA &amp; FONTES OFICIAIS</span>' +
+      "        <h3>Fontes Institucionais Consultadas &amp; Ressalvas Estatísticas</h3>" +
       "      </div>" +
       "    </div>" +
       '    <p class="small-txt muted">' + esc(meth.summary || "") + "</p>" +
-      '    <div class="res-obs-report-grid">' +
-      '      <div class="mini-card"><h4>Ressalvas de Leitura dos Dados</h4><ul class="refs-list">' + caveatsHtml + "</ul></div>" +
-      '      <div class="mini-card"><h4>Fontes Institucionais &amp; Bancas</h4><ul class="refs-list">' + sourcesHtml + "</ul></div>" +
-      "    </div>" +
+      '    <div class="table-wrap" style="margin-bottom:14px"><table class="data-table"><thead><tr><th>#</th><th>Fontes Institucionais &amp; Bancas Oficiais</th></tr></thead><tbody>' + sourcesRows + "</tbody></table></div>" +
+      '    <div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Ressalvas Metodológicas de Leitura</th></tr></thead><tbody>' + caveatsRows + "</tbody></table></div>" +
       "  </section>" +
       "</div>"
     );
   }
 
+  /* ==================== BINDINGS ==================== */
   function bindEvents(container, api) {
     var i;
     var subBtns = container.querySelectorAll("[data-obs-subtab]");
     for (i = 0; i < subBtns.length; i++) {
       subBtns[i].addEventListener("click", function () {
         activeSubTab = this.getAttribute("data-obs-subtab") || "panorama";
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    var panCatJump = container.querySelectorAll("[data-pan-cat-jump]");
+    for (i = 0; i < panCatJump.length; i++) {
+      panCatJump[i].addEventListener("click", function () {
+        selectedCategory = this.getAttribute("data-pan-cat-jump") || "all";
         saveUiState();
         render(container, api);
       });
@@ -1484,6 +2105,15 @@
     if (panCat) {
       panCat.addEventListener("change", function () {
         selectedCategory = this.value || "all";
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    var panReg = container.querySelector("#obs-pan-reg");
+    if (panReg) {
+      panReg.addEventListener("change", function () {
+        selectedRegion = this.value || "all";
         saveUiState();
         render(container, api);
       });
@@ -1574,6 +2204,15 @@
     if (printBtn) {
       printBtn.addEventListener("click", function () {
         if (typeof global.print === "function") global.print();
+      });
+    }
+
+    var openAtualizBtn = container.querySelector("#obs-open-atualizacoes");
+    if (openAtualizBtn) {
+      openAtualizBtn.addEventListener("click", function () {
+        if (global.StudyEngine && typeof global.StudyEngine.openPlugin === "function") {
+          global.StudyEngine.openPlugin("atualizacoes_referencias");
+        }
       });
     }
 
@@ -1702,27 +2341,14 @@
         if (!targetUf) return;
         openUfInFolder(targetUf);
         var anchor = container.querySelector("#obs-map-anchor");
-        if (anchor && typeof anchor.scrollIntoView === "function") {
-          try {
-            anchor.scrollIntoView({ behavior: "smooth", block: "start" });
-          } catch (e) {
-            anchor.scrollIntoView();
-          }
-        }
+        scrollObsTarget(anchor);
       });
     }
 
     var scrollMapBtn = container.querySelector("#obs-scroll-map");
     if (scrollMapBtn) {
       scrollMapBtn.addEventListener("click", function () {
-        var anchor = container.querySelector("#obs-map-anchor");
-        if (anchor && typeof anchor.scrollIntoView === "function") {
-          try {
-            anchor.scrollIntoView({ behavior: "smooth", block: "start" });
-          } catch (e) {
-            anchor.scrollIntoView();
-          }
-        }
+        scrollObsTarget(container.querySelector("#obs-map-anchor"));
       });
     }
 
@@ -1767,6 +2393,7 @@
       folderProcBtns[i].addEventListener("click", function () {
         var pid = this.getAttribute("data-folder-proc");
         var puf = this.getAttribute("data-folder-uf") || folderStateUf;
+        var openMap = this.getAttribute("data-live-open-map") === "1";
         var pins = Array.isArray(mapDataRef && mapDataRef.pins) ? mapDataRef.pins : [];
         var matchPin = null;
         for (var pi = 0; pi < pins.length; pi++) {
@@ -1778,6 +2405,7 @@
             }
           }
         }
+        if (openMap) activeSubTab = "mapa";
         folderProcessId = pid;
         folderStateUf = matchPin ? matchPin.uf : puf;
         folderPinId = matchPin ? matchPin.id : "";
@@ -1805,11 +2433,12 @@
     }
 
     var procsCount = Array.isArray(obs.processes) ? obs.processes.length : 0;
-    var boardsCount = Array.isArray(obs.boardsAnalysis) ? obs.boardsAnalysis.length : 0;
     var statesCount = Array.isArray(obs.statesCoverage27) ? obs.statesCoverage27.length : 0;
+    var liveInfo = global.ROADMAP_RESIDENCY_LIVE_UPDATES || {};
+    var portalsCount = Array.isArray(liveInfo.portals) ? liveInfo.portals.length : 0;
 
     var subTabsHtml = [
-      { id: "panorama", label: "Panorama Geral (2020–2026)" },
+      { id: "panorama", label: "Panorama & Tabelas (2020–2026)" },
       { id: "mapa", label: "Mapa Interativo BR" },
       { id: "estados", label: "Mapa " + (statesCount || 27) + " UFs (Estados + DF)" },
       { id: "processos", label: "Processos & Editais (" + procsCount + ")" },
@@ -1834,15 +2463,15 @@
       "      <div>" +
       '        <span class="hero-kicker">PROJETO MEDICINA 1–12 · INTELIGÊNCIA DE EDITAIS &amp; PROVAS (2020–2026)</span>' +
       '        <h1 class="home-main-title">' + esc(obs.title) + "</h1>" +
-      '        <p class="muted">' + esc(obs.subtitle) + " — " + esc(obs.updatedLabel) + ".</p>" +
+      '        <p class="muted">' + esc(obs.subtitle) + " — " + esc(obs.updatedLabel) + (portalsCount ? " · Radar semanal ativo (" + portalsCount + " portais)" : "") + ".</p>" +
       "      </div>" +
       '      <div><button type="button" class="btn btn-ghost btn-sm" id="obs-hero-home">← Voltar ao Início</button></div>' +
       "    </div>" +
       '    <div class="kpi-strip home-kpi-strip">' +
-      '      <div class="kpi-card"><div class="kpi-val">' + esc(procsCount) + ' / ' + esc(statesCount || 27) + '</div><div class="kpi-lbl">Certames &amp; Editais em ' + esc(statesCount || 27) + ' UFs (Estados + DF)</div></div>' +
+      '      <div class="kpi-card"><div class="kpi-val">' + esc(procsCount) + " / " + esc(statesCount || 27) + '</div><div class="kpi-lbl">Certames &amp; Editais em ' + esc(statesCount || 27) + " UFs (Estados + DF)</div></div>" +
       '      <div class="kpi-card"><div class="kpi-val">80,8%</div><div class="kpi-lbl">Ocupação R1 CNRM (2024) · ociosidade caiu de 27,8% para 19,2%</div></div>' +
       '      <div class="kpi-card"><div class="kpi-val">98.034</div><div class="kpi-lbl">Inscritos no ENARE/ENAMED 2026 (~8.287 vagas; 11,83 c/v)</div></div>' +
-      '      <div class="kpi-card"><div class="kpi-val">75,4k–80k</div><div class="kpi-lbl">Estoque Total CNRM (R1–R3+; ~27,9% de ociosidade média)</div></div>' +
+      '      <div class="kpi-card"><div class="kpi-val">' + (portalsCount ? esc(portalsCount + " portais") : "75,4k–80k") + '</div><div class="kpi-lbl">' + (portalsCount ? "Monitorados semanalmente (" + esc(liveInfo.lastCheckedDate || "2026") + ")" : "Estoque Total CNRM (R1–R3+; ~27,9% ociosidade)") + "</div></div>" +
       "    </div>" +
       '    <div class="subtabs home-subtabs">' + subTabsHtml + "</div>" +
       "  </div>" +

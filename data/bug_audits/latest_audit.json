@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-14T05:08:37.496Z",
+  "timestamp": "2026-12-14T17:54:18.322Z",
   "passed": true,
   "errorsCount": 0,
   "warningsCount": 0,
   "checks": {
     "static": {
-      "jsFilesChecked": 48,
-      "syntaxCount": 48,
+      "jsFilesChecked": 49,
+      "syntaxCount": 49,
       "btnMissingType": 0,
       "blankNoNoopener": 0,
       "es2017Violations": 0,
@@ -14,7 +14,7 @@
       "typoHits": 0,
       "cssBracesBalanced": true,
       "media960Count": 1,
-      "manifestCount": 38,
+      "manifestCount": 39,
       "missingInSwCount": 0
     },
     "data": {
@@ -31,7 +31,8 @@
       "bug3_weekActionsInsideEstudosHub": true,
       "bug4_resumoFcSyncsHubTab": true,
       "bug5_treinoRapidoWeekScopeAndBtnDanger": true,
-      "bug7_saturdaySimilarDelta": true
+      "bug7_saturdaySimilarDelta": true,
+      "residenciaBrTablesAndCharts": true
     }
   },
   "errors": [],

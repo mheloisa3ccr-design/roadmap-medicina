@@ -28,8 +28,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 AUDIT_DIR = BASE_DIR / "data" / "weekly_audits"
 CHANGELOG_JSON = AUDIT_DIR / "changelog_data.json"
 LATEST_SCAN_JSON = AUDIT_DIR / "latest_scan.json"
+RESIDENCY_LIVE_JSON = AUDIT_DIR / "residency_editais_live.json"
 REFS_MODULE = BASE_DIR / "data" / "modules" / "referencias_bases_atualizadas.js"
 OUT_JS_MODULE = BASE_DIR / "data" / "modules" / "changelog_atualizacoes_semanais.js"
+OUT_RESIDENCY_LIVE_JS = BASE_DIR / "data" / "modules" / "editais_residencia_live_updates.js"
 
 USER_AGENT = "RoadmapMedicinaAudit/1.0 (+https://mheloisa3ccr-design.github.io/roadmap-medicina/)"
 
@@ -67,13 +69,155 @@ UPTODATE_WHATS_NEW_URLS = [
     ("nefrologia", "https://www.uptodate.com/contents/whats-new-in-nephrology-and-hypertension"),
 ]
 
+RESIDENCY_OFFICIAL_PORTALS = [
+    {
+        "id": "portal_enare",
+        "name": "ENARE / EBSERH",
+        "processId": "enare",
+        "uf": "Nacional",
+        "sphere": "federal",
+        "url": "https://enare.ebserh.gov.br/",
+        "fallbackUrl": "https://www.gov.br/ebserh/pt-br/ensino-e-pesquisa/exame-nacional-de-residencia-enare",
+    },
+    {
+        "id": "portal_cnrm_mec",
+        "name": "CNRM / MEC",
+        "processId": "enare",
+        "uf": "Nacional",
+        "sphere": "federal",
+        "url": "https://www.gov.br/mec/pt-br/acesso-a-informacao/institucional/estrutura-organizacional/orgaos-especificos-singulares/secretaria-de-educacao-superior/residencia-medica",
+    },
+    {
+        "id": "portal_fuvest_usp",
+        "name": "FUVEST / USP-SP",
+        "processId": "usp_sp",
+        "uf": "SP",
+        "sphere": "estadual",
+        "url": "https://www.fuvest.br/residencia-medica/",
+    },
+    {
+        "id": "portal_vunesp",
+        "name": "VUNESP (SUS-SP / UNESP / Einstein / Sírio)",
+        "processId": "sus_sp",
+        "uf": "SP",
+        "sphere": "estadual",
+        "url": "https://www.vunesp.com.br/",
+    },
+    {
+        "id": "portal_aremg",
+        "name": "AREMG / PSU-MG",
+        "processId": "psu_mg",
+        "uf": "MG",
+        "sphere": "estadual",
+        "url": "https://www.aremg.org.br/",
+    },
+    {
+        "id": "portal_amrigs",
+        "name": "AMRIGS (RS/SC/MS)",
+        "processId": "amrigs",
+        "uf": "RS",
+        "sphere": "privado",
+        "url": "https://www.amrigs.org.br/",
+    },
+    {
+        "id": "portal_amp",
+        "name": "AMP-PR",
+        "processId": "amp_pr",
+        "uf": "PR",
+        "sphere": "privado",
+        "url": "https://www.amp.org.br/",
+    },
+    {
+        "id": "portal_surce",
+        "name": "SURCE / UFC-CE",
+        "processId": "psu_ce",
+        "uf": "CE",
+        "sphere": "estadual",
+        "url": "https://www.resmedceara.ufc.br/",
+    },
+    {
+        "id": "portal_iaupe",
+        "name": "IAUPE / SES-PE",
+        "processId": "ses_pe",
+        "uf": "PE",
+        "sphere": "estadual",
+        "url": "https://www.upenet.com.br/",
+    },
+    {
+        "id": "portal_unifesp",
+        "name": "UNIFESP COREME",
+        "processId": "unifesp",
+        "uf": "SP",
+        "sphere": "federal",
+        "url": "https://coreme.unifesp.br/",
+    },
+    {
+        "id": "portal_unicamp",
+        "name": "UNICAMP COREME",
+        "processId": "unicamp",
+        "uf": "SP",
+        "sphere": "estadual",
+        "url": "https://www.fcm.unicamp.br/ensino-extensao/residencias-em-saude/residencia-medica",
+    },
+    {
+        "id": "portal_hcpa",
+        "name": "HCPA / UFRGS",
+        "processId": "hcpa_ufrgs",
+        "uf": "RS",
+        "sphere": "federal",
+        "url": "https://www.hcpa.edu.br/ensino/residencias/residencia-medica",
+    },
+    {
+        "id": "portal_einstein",
+        "name": "Albert Einstein",
+        "processId": "albert_einstein",
+        "uf": "SP",
+        "sphere": "privado",
+        "url": "https://ensino.einstein.br/residencia-medica",
+    },
+    {
+        "id": "portal_sirio",
+        "name": "Sírio-Libanês",
+        "processId": "sirio_libanes",
+        "uf": "SP",
+        "sphere": "privado",
+        "url": "https://iep.hospitalsiriolibanes.org.br/",
+    },
+    {
+        "id": "portal_sms_sp",
+        "name": "SMS-SP / COREME",
+        "processId": "sms_sp_sus",
+        "uf": "SP",
+        "sphere": "municipal",
+        "url": "https://www.prefeitura.sp.gov.br/cidade/secretarias/saude/ems/",
+    },
+]
+
+EDITAL_KW_RE = re.compile(
+    r"(edital|resid[eê]ncia|processo\s+seletivo|inscri[cç][aãõ]|convoca[cç][aãõ]|gabarito|resultado|enare|enamed|2026|2027)",
+    re.I,
+)
+
 
 def http_get_text(url: str, timeout: int = 12) -> tuple[int, str]:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json,text/html,*/*"})
     ctx = ssl.create_default_context()
     with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
         raw = resp.read(300000)
-        return resp.status, raw.decode("utf-8", errors="replace")
+        charset = resp.headers.get_content_charset() or ""
+        if not charset:
+            m_cs = re.search(rb"charset\s*=\s*['\"]?([a-zA-Z0-9_-]+)", raw[:4096], re.I)
+            if m_cs:
+                charset = m_cs.group(1).decode("ascii", errors="ignore")
+        if charset:
+            try:
+                return resp.status, raw.decode(charset, errors="replace")
+            except LookupError:
+                pass
+        try:
+            return resp.status, raw.decode("utf-8", errors="strict")
+        except UnicodeDecodeError:
+            return resp.status, raw.decode("cp1252", errors="replace")
 
 
 def load_known_pmids() -> set[str]:
@@ -233,7 +377,244 @@ def scan_public_pages(label: str, pairs: list[tuple[str, str]]) -> dict:
     return {"meta": meta, "pages": notes}
 
 
-def write_outputs(changelog: dict, scan_result: dict, today_str: str, rebuild_only: bool) -> None:
+def extract_edital_notices(html_body: str, limit: int = 4) -> list[str]:
+    notices: list[str] = []
+    seen: set[str] = set()
+    # Look inside headings and anchor texts
+    for m in re.finditer(r"<(?:a|h[1-4]|li|strong)[^>]*>([\s\S]{10,240}?)</(?:a|h[1-4]|li|strong)>", html_body, re.I):
+        clean = html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))
+        clean = re.sub(r"\s+", " ", clean).strip()
+        if len(clean) < 12 or len(clean) > 160:
+            continue
+        if EDITAL_KW_RE.search(clean):
+            key = clean.lower()
+            if key not in seen:
+                seen.add(key)
+                notices.append(clean)
+                if len(notices) >= limit:
+                    break
+    return notices
+
+
+def scan_residency_official_portals(today_str: str) -> dict:
+    meta = {
+        "source": "Portais Oficiais de Residência Médica (Editais & Bancas BR)",
+        "status": "ok",
+        "checkedQueries": 0,
+        "itemsFound": 0,
+        "error": "",
+    }
+    portal_rows: list[dict] = []
+    detected_open: list[dict] = []
+    ok_count = 0
+
+    for spec in RESIDENCY_OFFICIAL_PORTALS:
+        meta["checkedQueries"] += 1
+        target_url = spec["url"]
+        http_status = 0
+        page_title = ""
+        notices: list[str] = []
+        err_msg = ""
+
+        urls_to_try = [target_url]
+        if spec.get("fallbackUrl"):
+            urls_to_try.append(spec["fallbackUrl"])
+
+        for u in urls_to_try:
+            try:
+                st_code, body = http_get_text(u, timeout=10)
+                http_status = st_code
+                target_url = u
+                m_t = re.search(r"<title[^>]*>([\s\S]*?)</title>", body, re.I)
+                page_title = html.unescape(re.sub(r"\s+", " ", m_t.group(1)).strip()) if m_t else spec["name"]
+                notices = extract_edital_notices(body, limit=3)
+                err_msg = ""
+                ok_count += 1
+                if notices:
+                    meta["itemsFound"] += 1
+                break
+            except urllib.error.HTTPError as herr:
+                http_status = herr.code
+                err_msg = f"HTTP {herr.code}"
+            except Exception as exc:
+                err_msg = str(exc)[:110]
+
+        portal_status = "Verificado (HTTP 200)" if http_status == 200 else (f"Protegido ({err_msg})" if http_status in (401, 403) else f"Instável ({err_msg or 'timeout'})")
+        portal_rows.append({
+            "id": spec["id"],
+            "name": spec["name"],
+            "processId": spec["processId"],
+            "uf": spec["uf"],
+            "sphere": spec["sphere"],
+            "url": target_url,
+            "httpStatus": http_status,
+            "portalStatus": portal_status,
+            "pageTitle": page_title[:120] if page_title else spec["name"],
+            "notices": notices,
+            "lastCheckedDate": today_str,
+        })
+        if notices:
+            detected_open.append({
+                "processId": spec["processId"],
+                "institution": spec["name"],
+                "uf": spec["uf"],
+                "sphere": spec["sphere"],
+                "cycle": "2026/2027",
+                "headline": notices[0],
+                "portalStatus": portal_status,
+                "url": target_url,
+                "detectedAt": today_str,
+            })
+
+    if ok_count == 0:
+        meta["status"] = "partial"
+        meta["error"] = "Sem resposta HTTP 200 direta dos portais nesta execução"
+    elif ok_count < len(RESIDENCY_OFFICIAL_PORTALS):
+        meta["status"] = "partial"
+        meta["error"] = f"{ok_count}/{len(RESIDENCY_OFFICIAL_PORTALS)} portais responderam HTTP 200"
+    return {"meta": meta, "portals": portal_rows, "detectedOpen": detected_open}
+
+
+def default_residency_live_state(today_str: str) -> dict:
+    return {
+        "schemaVersion": 1,
+        "scheduleLabel": "Domingos às 21:00 (America/Sao_Paulo)",
+        "lastCheckedIso": "",
+        "lastCheckedDate": today_str,
+        "portals": [],
+        "openEditaisCatalog": [
+            {
+                "processId": "enare",
+                "institution": "ENARE / ENAMED (EBSERH + INEP)",
+                "uf": "Nacional",
+                "sphere": "federal",
+                "cycle": "2026/2027",
+                "headline": "Ciclo 2026/2027 integrado ao ENAMED (TRI): ~8.287 vagas e 98.034 inscritos; acompanhar retificações e chamadas em enare.ebserh.gov.br",
+                "portalStatus": "Monitorado semanalmente",
+                "url": "https://enare.ebserh.gov.br/",
+                "detectedAt": today_str,
+            },
+            {
+                "processId": "usp_sp",
+                "institution": "USP-SP (FUVEST)",
+                "uf": "SP",
+                "sphere": "estadual",
+                "cycle": "2026/2027",
+                "headline": "FUVEST Residência Médica HCFMUSP: acompanhar cronograma de convocações 2026 e pré-edital 2027",
+                "portalStatus": "Monitorado semanalmente",
+                "url": "https://www.fuvest.br/residencia-medica/",
+                "detectedAt": today_str,
+            },
+            {
+                "processId": "sus_sp",
+                "institution": "SUS-SP (VUNESP / SES-SP)",
+                "uf": "SP",
+                "sphere": "estadual",
+                "cycle": "2026/2027",
+                "headline": "SES-SP / VUNESP: 1.500+ vagas (~22.899 inscritos); monitorar editais de vagas remanescentes e leilão de vagas",
+                "portalStatus": "Monitorado semanalmente",
+                "url": "https://www.vunesp.com.br/",
+                "detectedAt": today_str,
+            },
+            {
+                "processId": "psu_mg",
+                "institution": "PSU-MG (AREMG)",
+                "uf": "MG",
+                "sphere": "estadual",
+                "cycle": "2026/2027",
+                "headline": "AREMG PSU-MG: >80 instituições mineiras; acompanhar reaberturas, convocações e calendário unificado",
+                "portalStatus": "Monitorado semanalmente",
+                "url": "https://www.aremg.org.br/",
+                "detectedAt": today_str,
+            },
+            {
+                "processId": "amrigs",
+                "institution": "AMRIGS (RS / SC / MS)",
+                "uf": "RS",
+                "sphere": "privado",
+                "cycle": "2026/2027",
+                "headline": "Exame AMRIGS: ~1.124 vagas; acompanhar lista de hospitais aderentes ao ciclo vigente",
+                "portalStatus": "Monitorado semanalmente",
+                "url": "https://www.amrigs.org.br/",
+                "detectedAt": today_str,
+            },
+            {
+                "processId": "amp_pr",
+                "institution": "AMP-PR (Paraná)",
+                "uf": "PR",
+                "sphere": "privado",
+                "cycle": "2026/2027",
+                "headline": "Associação Médica do Paraná: certame multi-institucional (~600 vagas); monitorar editais e erratas",
+                "portalStatus": "Monitorado semanalmente",
+                "url": "https://www.amp.org.br/",
+                "detectedAt": today_str,
+            },
+        ],
+        "addedProcesses": [],
+        "timelineUpdates": [],
+        "nationalSeriesUpdates": [],
+    }
+
+
+def write_residency_live_outputs(live_data: dict, today_str: str) -> None:
+    AUDIT_DIR.mkdir(parents=True, exist_ok=True)
+    RESIDENCY_LIVE_JSON.write_text(json.dumps(live_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    js_lines = [
+        "// Auto-generated by scripts/09_weekly_reference_audit.py (ES2017 strict)",
+        "(function (global) {",
+        '  "use strict";',
+        "  var payload = " + json.dumps(live_data, ensure_ascii=False, indent=2) + ";",
+        "  global.ROADMAP_RESIDENCY_LIVE_UPDATES = payload;",
+        "  var R = global.StudyRoadmap;",
+        '  if (!R || typeof R.getResidencyObservatory !== "function" || typeof R.registerResidencyObservatory !== "function") return;',
+        "  if (Array.isArray(payload.addedProcesses) && payload.addedProcesses.length) {",
+        "    R.registerResidencyObservatory({ processes: payload.addedProcesses });",
+        "  }",
+        "  var obs = R.getResidencyObservatory();",
+        "  if (!obs) return;",
+        "  if (Array.isArray(payload.nationalSeriesUpdates) && payload.nationalSeriesUpdates.length && Array.isArray(obs.nationalSeries)) {",
+        "    for (var i = 0; i < payload.nationalSeriesUpdates.length; i++) {",
+        "      var ns = payload.nationalSeriesUpdates[i];",
+        "      if (!ns || !ns.year) continue;",
+        "      var foundNs = false;",
+        "      for (var j = 0; j < obs.nationalSeries.length; j++) {",
+        "        if (obs.nationalSeries[j] && Number(obs.nationalSeries[j].year) === Number(ns.year)) {",
+        "          obs.nationalSeries[j] = Object.assign({}, obs.nationalSeries[j], ns);",
+        "          foundNs = true; break;",
+        "        }",
+        "      }",
+        "      if (!foundNs) obs.nationalSeries.push(ns);",
+        "    }",
+        "  }",
+        "  if (Array.isArray(payload.timelineUpdates) && payload.timelineUpdates.length && Array.isArray(obs.processes)) {",
+        "    for (var t = 0; t < payload.timelineUpdates.length; t++) {",
+        "      var upd = payload.timelineUpdates[t];",
+        "      if (!upd || !upd.processId || !upd.row || !upd.row.ano) continue;",
+        "      for (var p = 0; p < obs.processes.length; p++) {",
+        "        var proc = obs.processes[p];",
+        "        if (!proc || proc.id !== upd.processId) continue;",
+        "        if (!Array.isArray(proc.timeline2020_2026)) proc.timeline2020_2026 = [];",
+        "        var replaced = false;",
+        "        for (var r = 0; r < proc.timeline2020_2026.length; r++) {",
+        "          if (proc.timeline2020_2026[r] && String(proc.timeline2020_2026[r].ano) === String(upd.row.ano)) {",
+        "            proc.timeline2020_2026[r] = Object.assign({}, proc.timeline2020_2026[r], upd.row);",
+        "            replaced = true; break;",
+        "          }",
+        "        }",
+        "        if (!replaced) proc.timeline2020_2026.push(upd.row);",
+        "        if (upd.vagasRecentes) proc.vagasRecentes = upd.vagasRecentes;",
+        "        if (upd.concorrenciaRecente) proc.concorrenciaRecente = upd.concorrenciaRecente;",
+        "        if (upd.bancaAtual) proc.bancaAtual = upd.bancaAtual;",
+        "      }",
+        "    }",
+        "  }",
+        "})(window);",
+        "",
+    ]
+    OUT_RESIDENCY_LIVE_JS.write_text("\n".join(js_lines), encoding="utf-8")
+
+
+def write_outputs(changelog: dict, scan_result: dict, residency_live: dict, today_str: str, rebuild_only: bool) -> None:
     AUDIT_DIR.mkdir(parents=True, exist_ok=True)
     LATEST_SCAN_JSON.write_text(json.dumps(scan_result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -282,6 +663,27 @@ def write_outputs(changelog: dict, scan_result: dict, today_str: str, rebuild_on
                 f"- **[{c.get('areaId', '').upper()}]** `{tag}` — **{c.get('title', '')}** ({c.get('journal', '')}, {c.get('pubDate', '')}) · `{c.get('id', '')}` · {c.get('url', '')}"
             )
 
+    res_portals = residency_live.get("portals", [])
+    res_open = residency_live.get("openEditaisCatalog", [])
+    md_lines.extend([
+        "",
+        f"## 4. Monitoramento Semanal de Editais de Residência Médica ({len(res_portals)} portais oficiais)",
+        "",
+        "| Instituição / Portal | Esfera | UF | Status HTTP | Últimos Avisos / Editais | Link Oficial |",
+        "| :--- | :--- | :---: | :---: | :--- | :--- |",
+    ])
+    for rp in res_portals:
+        n_txt = "; ".join(rp.get("notices") or []) or rp.get("pageTitle", "-")
+        md_lines.append(
+            f"| {rp.get('name', '')} | {rp.get('sphere', '')} | {rp.get('uf', '')} | `{rp.get('httpStatus', 0)}` | {n_txt[:110]} | {rp.get('url', '')} |"
+        )
+    if res_open:
+        md_lines.extend(["", f"### Editais Acompanhados / Detectados ({len(res_open)})", ""])
+        for oe in res_open[:25]:
+            md_lines.append(
+                f"- **[{oe.get('uf', '')}] {oe.get('institution', '')}** ({oe.get('cycle', '2026/2027')}): {oe.get('headline', '')} · {oe.get('url', '')}"
+            )
+
     report_path = AUDIT_DIR / f"{today_str}.md"
     report_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 
@@ -301,6 +703,8 @@ def write_outputs(changelog: dict, scan_result: dict, today_str: str, rebuild_on
         "weeklyRuns": changelog.get("weeklyRuns", []),
         "latestSourcesStatus": scan_result.get("sourcesStatus", []),
         "latestCandidates": scan_result.get("newCandidates", [])[:24],
+        "residencyPortalsStatus": res_portals,
+        "residencyOpenEditais": res_open,
     }
     js_txt = (
         "// Auto-generated by scripts/09_weekly_reference_audit.py (ES2017 strict)\n"
@@ -323,6 +727,14 @@ def main() -> None:
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3)))
     today_str = now.strftime("%Y-%m-%d")
 
+    if RESIDENCY_LIVE_JSON.exists():
+        try:
+            residency_live = json.loads(RESIDENCY_LIVE_JSON.read_text(encoding="utf-8"))
+        except Exception:
+            residency_live = default_residency_live_state(today_str)
+    else:
+        residency_live = default_residency_live_state(today_str)
+
     if args.rebuild_only:
         existing = json.loads(LATEST_SCAN_JSON.read_text(encoding="utf-8")) if LATEST_SCAN_JSON.exists() else {}
         scan_result = existing or {
@@ -332,8 +744,9 @@ def main() -> None:
             "publicPages": [],
             "newCandidates": [],
         }
-        write_outputs(changelog, scan_result, today_str, rebuild_only=True)
-        print(json.dumps({"ok": True, "mode": "rebuild-only", "date": today_str, "changes": len(changelog.get("changes", []))}, ensure_ascii=False))
+        write_residency_live_outputs(residency_live, today_str)
+        write_outputs(changelog, scan_result, residency_live, today_str, rebuild_only=True)
+        print(json.dumps({"ok": True, "mode": "rebuild-only", "date": today_str, "changes": len(changelog.get("changes", [])), "residencyPortals": len(residency_live.get("portals", []))}, ensure_ascii=False))
         return
 
     known_pmids = load_known_pmids()
@@ -342,9 +755,25 @@ def main() -> None:
     scielo = scan_scielo_openalex()
     ms = scan_public_pages("Ministério da Saúde / CONITEC / DATASUS", MS_DATASUS_URLS)
     utd = scan_public_pages("UpToDate (What's New público)", UPTODATE_WHATS_NEW_URLS)
+    res_scan = scan_residency_official_portals(today_str)
+
+    # Merge newly detected residency notices with curated open editais ledger without duplicates
+    existing_catalog = [c for c in residency_live.get("openEditaisCatalog", []) if isinstance(c, dict)]
+    cat_by_key = {(c.get("processId", ""), c.get("headline", "")): c for c in existing_catalog}
+    for det in res_scan["detectedOpen"]:
+        k = (det.get("processId", ""), det.get("headline", ""))
+        cat_by_key[k] = det
+    # Keep live detected notices first, followed by remaining monitored entries
+    merged_catalog = list(cat_by_key.values())[:50]
+
+    residency_live["lastCheckedIso"] = now.isoformat()
+    residency_live["lastCheckedDate"] = today_str
+    residency_live["scheduleLabel"] = changelog.get("scheduleLabel", "Domingos às 21:00 (America/Sao_Paulo)")
+    residency_live["portals"] = res_scan["portals"]
+    residency_live["openEditaisCatalog"] = merged_catalog
 
     all_candidates = pm["candidates"] + epmc["candidates"] + scielo["candidates"]
-    sources_status = [pm["meta"], epmc["meta"], scielo["meta"], ms["meta"], utd["meta"]]
+    sources_status = [pm["meta"], epmc["meta"], scielo["meta"], ms["meta"], utd["meta"], res_scan["meta"]]
     new_only_count = sum(1 for c in all_candidates if not c.get("alreadyIndexed"))
 
     scan_result = {
@@ -354,6 +783,7 @@ def main() -> None:
         "sourcesStatus": sources_status,
         "publicPages": ms["pages"] + utd["pages"],
         "newCandidates": all_candidates,
+        "residencyPortals": res_scan["portals"],
     }
 
     runs = list(changelog.get("weeklyRuns", []))
@@ -365,11 +795,13 @@ def main() -> None:
         "candidatesScanned": len(all_candidates),
         "newCandidatesCount": new_only_count,
         "changesLoggedCount": len(changelog.get("changes", [])),
-        "summary": f"Varredura de {len(sources_status)} frentes oficiais: {len(all_candidates)} publicações analisadas ({new_only_count} novas candidatas).",
+        "residencyPortalsChecked": len(res_scan["portals"]),
+        "summary": f"Varredura de {len(sources_status)} frentes oficiais: {len(all_candidates)} publicações ({new_only_count} novas) e {len(res_scan['portals'])} portais de Residência Médica verificados.",
     })
     changelog["weeklyRuns"] = runs[:24]
 
-    write_outputs(changelog, scan_result, today_str, rebuild_only=False)
+    write_residency_live_outputs(residency_live, today_str)
+    write_outputs(changelog, scan_result, residency_live, today_str, rebuild_only=False)
     print(json.dumps({
         "ok": True,
         "mode": "live-scan",
@@ -377,6 +809,7 @@ def main() -> None:
         "sourcesChecked": len(sources_status),
         "candidatesScanned": len(all_candidates),
         "newCandidatesCount": new_only_count,
+        "residencyPortalsChecked": len(res_scan["portals"]),
         "changesCount": len(changelog.get("changes", [])),
     }, ensure_ascii=False))
 
