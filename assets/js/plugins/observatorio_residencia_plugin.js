@@ -190,7 +190,7 @@
           "    <span>" + esc(it.trendLabel || "") + "</span>" +
           "    <span>" + esc(it.vacancyFill || "") + "</span>" +
           "  </div>" +
-          '  <p class="small-txt muted" style="margin:6px 0 0">' + esc(it.reason || "") + "</p>" +
+          '  <div class="res-trend-reason">' + formatObsTextHtml(it.reason || "", "res-prose-p") + "</div>" +
           "</article>"
         );
       }).join("");
@@ -198,7 +198,7 @@
       return (
         '<div class="res-trend-group">' +
         '  <div class="res-trend-group-head">' +
-        "    <div><h4>" + esc(g.label) + '</h4><p class="small-txt muted" style="margin:2px 0 0">' + esc(g.description) + "</p></div>" +
+        '    <div><h4>' + esc(g.label) + '</h4><div class="res-obs-lead" style="margin:6px 0 0">' + formatObsTextHtml(g.description, "res-prose-p") + "</div></div>" +
         '    <span class="res-trend-pill is-' + esc(g.id) + '">' + esc(g.badge) + " (" + items.length + ")</span>" +
         "  </div>" +
         '  <div class="res-trend-grid">' + cardsHtml + "</div>" +
@@ -212,12 +212,99 @@
       "      <div>" +
       '        <span class="hero-kicker">DEMOGRAFIA MÉDICA &amp; PAINEL CNRM · DEMANDA POR ÁREA (2020–2026)</span>' +
       "        <h3>" + esc(trends.title || "Evolução do Interesse por Especialidade (2020–2026)") + "</h3>" +
-      (compact ? "" : '        <p class="muted small-txt">' + esc(trends.summary || "") + "</p>") +
+      (compact ? "" : '        <div class="res-obs-lead">' + formatObsTextHtml(trends.summary || "", "res-prose-p") + "</div>") +
       "      </div>" +
       '      <div class="resumo-filter-row" role="group" aria-label="Filtrar tendência por especialidade">' + chipsHtml + "</div>" +
       "    </div>" +
       groupsHtml +
       "  </section>"
+    );
+  }
+
+  function renderNationalOccupancyChartSvg(nat) {
+    if (!Array.isArray(nat) || !nat.length) return "";
+    var maxAuth = 1;
+    var i;
+    for (i = 0; i < nat.length; i++) {
+      var authVal = Number((nat[i] && nat[i].authorized) || 0);
+      if (authVal > maxAuth) maxAuth = authVal;
+    }
+    var yMax = Math.ceil(maxAuth / 5000) * 5000;
+    if (yMax < 5000) yMax = 5000;
+
+    var W = 740;
+    var H = 264;
+    var padL = 56;
+    var padR = 52;
+    var padT = 28;
+    var padB = 46;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var n = nat.length;
+    var slotW = plotW / Math.max(1, n);
+    var barW = Math.min(44, Math.max(22, slotW * 0.48));
+
+    var gridHtml = "";
+    var ticks = [0, 0.333, 0.666, 1];
+    for (i = 0; i < ticks.length; i++) {
+      var ratio = ticks[i];
+      var gy = (padT + plotH - ratio * plotH).toFixed(1);
+      var kVal = Math.round((ratio * yMax) / 1000) + "k";
+      var pVal = Math.round(ratio * 100) + "%";
+      gridHtml += '<line class="res-svg-grid" x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '"></line>';
+      gridHtml += '<text class="res-svg-axis-lbl" x="' + (padL - 8) + '" y="' + (Number(gy) + 4).toFixed(1) + '" text-anchor="end">' + esc(kVal) + "</text>";
+      gridHtml += '<text class="res-svg-axis-lbl" x="' + (W - padR + 8) + '" y="' + (Number(gy) + 4).toFixed(1) + '" text-anchor="start">' + esc(pVal) + "</text>";
+    }
+
+    var barsHtml = "";
+    var linePts = [];
+    var dotsHtml = "";
+    for (i = 0; i < n; i++) {
+      var row = nat[i];
+      var cx = padL + slotW * (i + 0.5);
+      var bx = (cx - barW / 2).toFixed(1);
+      var auth = Number(row.authorized || 0);
+      var totalH = Math.max(6, (auth / yMax) * plotH);
+      var topY = padT + plotH - totalH;
+      var kTxt = (auth / 1000).toFixed(1).replace(".", ",") + "k";
+
+      if (row.occupied !== null && row.occupied !== undefined && row.idle !== null && row.idle !== undefined) {
+        var occH = (Number(row.occupied) / yMax) * plotH;
+        var idleH = Math.max(0, totalH - occH);
+        var occY = padT + plotH - occH;
+        barsHtml += '<rect class="res-nat-bar-idle" x="' + bx + '" y="' + topY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + idleH.toFixed(1) + '" rx="4"><title>' + esc(row.year) + " · Ociosas: " + esc(formatInt(row.idle)) + "</title></rect>";
+        barsHtml += '<rect class="res-nat-bar-occ" x="' + bx + '" y="' + occY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + occH.toFixed(1) + '" rx="4"><title>' + esc(row.year) + " · Ocupadas: " + esc(formatInt(row.occupied)) + " (" + esc(String(row.occupancyPct).replace(".", ",")) + "%)</title></rect>";
+      } else {
+        barsHtml += '<rect class="res-nat-bar-pending" x="' + bx + '" y="' + topY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + totalH.toFixed(1) + '" rx="4"><title>' + esc(row.year) + " · Autorizadas: ~" + esc(formatInt(auth)) + " (" + esc(row.scope) + ")</title></rect>";
+      }
+
+      barsHtml += '<text class="res-svg-val-muted" x="' + cx.toFixed(1) + '" y="' + (topY - 6).toFixed(1) + '" text-anchor="middle">' + esc((row.year >= 2025 ? "~" : "") + kTxt) + "</text>";
+      barsHtml += '<text class="res-svg-yr-lbl" x="' + cx.toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle">' + esc(row.year) + "</text>";
+      barsHtml += '<text class="res-svg-sub-lbl" x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(row.year >= 2025 ? "CNRM total" : "R1") + "</text>";
+
+      if (row.occupancyPct !== null && row.occupancyPct !== undefined) {
+        var py = padT + plotH - (Math.max(0, Math.min(100, Number(row.occupancyPct))) / 100) * plotH;
+        linePts.push(cx.toFixed(1) + "," + py.toFixed(1));
+        var occLbl = Number(row.occupancyPct).toFixed(1).replace(".", ",") + "%";
+        dotsHtml += '<circle class="res-nat-point" cx="' + cx.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="5.5"><title>' + esc(row.year) + " · Ocupação R1: " + esc(occLbl) + "</title></circle>";
+        dotsHtml += '<text class="res-nat-pct-lbl" x="' + cx.toFixed(1) + '" y="' + (py - 11).toFixed(1) + '" text-anchor="middle">' + esc(occLbl) + "</text>";
+      }
+    }
+
+    var lineHtml = linePts.length >= 2 ? '<polyline class="res-nat-line" points="' + linePts.join(" ") + '"></polyline>' : "";
+
+    return (
+      '<div class="res-nat-chart-wrap">' +
+      '  <div class="res-chart-legend">' +
+      '    <span><i class="res-legend-swatch is-occ"></i>Vagas R1 ocupadas</span>' +
+      '    <span><i class="res-legend-swatch is-idle"></i>Vagas R1 ociosas</span>' +
+      '    <span><i class="res-legend-swatch is-pending"></i>Estoque total CNRM (2025–2026)</span>' +
+      '    <span><i class="res-legend-swatch is-line"></i>Taxa de ocupação R1 (%)</span>' +
+      "  </div>" +
+      '  <svg class="res-nat-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico combinado de vagas ocupadas, ociosas e taxa de ocupação nacional de 2020 a 2026">' +
+      gridHtml + barsHtml + lineHtml + dotsHtml +
+      "  </svg>" +
+      "</div>"
     );
   }
 
@@ -288,10 +375,11 @@
       "      <div>" +
       '        <span class="hero-kicker">SÉRIE HISTÓRICA OFICIAL · CNRM / MEC &amp; DEMOGRAFIA MÉDICA</span>' +
       "        <h3>Evolução Nacional de Vagas, Ocupação e Ociosidade (2020–2026)</h3>" +
-      '        <p class="muted small-txt">Acompanhamento das vagas autorizadas na porta de entrada (R1, 2020–2024) e do estoque total multi-anual credenciado pela CNRM/MEC (2025–2026).</p>' +
+      '        <div class="res-obs-lead">' + formatObsTextHtml("Acompanhamento das vagas autorizadas na porta de entrada (R1, 2020–2024) e do estoque total multi-anual credenciado pela CNRM/MEC (2025–2026).", "res-prose-p") + "</div>" +
       "      </div>" +
       "    </div>" +
-      '    <div class="table-wrap">' +
+      renderNationalOccupancyChartSvg(nat) +
+      '    <div class="table-wrap" style="margin-top:16px">' +
       '      <table class="data-table">' +
       "        <thead><tr><th>Ano</th><th>Recorte</th><th>Autorizadas</th><th>Ocupadas</th><th>Ociosas</th><th>Taxa de Ocupação</th><th>Marco do Ciclo</th></tr></thead>" +
       "        <tbody>" + natRows + "</tbody>" +
@@ -303,7 +391,7 @@
       "      <div>" +
       '        <span class="hero-kicker">MAPA GERAL DE PROCESSOS SELETIVOS NO BRASIL</span>' +
       "        <h3>Tabela Comparativa Consolidada (" + filteredComp.length + " de " + procs.length + " processos)</h3>" +
-      '        <p class="muted small-txt">Públicos, privados/filantrópicos, estaduais unificados, associações médicas, Forças Armadas e Sociedades/AMB.</p>' +
+      '        <div class="res-obs-lead">' + formatObsTextHtml("Públicos, privados/filantrópicos, estaduais unificados, associações médicas, Forças Armadas e Sociedades/AMB.", "res-prose-p") + "</div>" +
       "      </div>" +
       '      <div class="filter-row">' +
       '        <select class="input" id="obs-pan-cat" aria-label="Filtrar categoria na tabela">' + catOptions + "</select>" +
@@ -396,10 +484,10 @@
             "  </summary>" +
             '  <div class="res-obs-proc-body">' +
             '    <div class="res-obs-meta-grid">' +
-            '      <div class="mini-card"><div class="small-txt muted"><strong>Histórico de Bancas (2020–2026)</strong></div><div class="small-txt">' + esc(p.bancasHistorico) + "</div></div>" +
-            '      <div class="mini-card"><div class="small-txt muted"><strong>Formato da 1ª Fase</strong></div><div class="small-txt">' + esc(p.modeloProva) + "</div></div>" +
-            '      <div class="mini-card"><div class="small-txt muted"><strong>2ª Fase / Critérios Finais</strong></div><div class="small-txt">' + esc(p.segundaFase) + "</div></div>" +
-            '      <div class="mini-card"><div class="small-txt muted"><strong>Especialidades Mais Disputadas</strong></div><div class="small-txt">' + esc(p.especialidadesTop) + "</div></div>" +
+            '      <div class="mini-card res-prose-card"><div class="res-prose-card-title">Histórico de Bancas (2020–2026)</div>' + formatObsTextHtml(p.bancasHistorico, "res-prose-p") + "</div>" +
+            '      <div class="mini-card res-prose-card"><div class="res-prose-card-title">Formato da 1ª Fase</div>' + formatObsTextHtml(p.modeloProva, "res-prose-p") + "</div>" +
+            '      <div class="mini-card res-prose-card"><div class="res-prose-card-title">2ª Fase / Critérios Finais</div>' + formatObsTextHtml(p.segundaFase, "res-prose-p") + "</div>" +
+            '      <div class="mini-card res-prose-card"><div class="res-prose-card-title">Especialidades Mais Disputadas</div>' + formatObsTextHtml(p.especialidadesTop, "res-prose-p") + "</div>" +
             "    </div>" +
             '    <div class="callout callout-practice res-obs-callout">' +
             "      <strong>Tendência das Questões &amp; Estilo da Prova</strong>" + formatObsTextHtml(p.tendenciaQuestoes) +
@@ -489,6 +577,178 @@
     return null;
   }
 
+  function renderProcessEvolutionChartSvg(tl, sphere, procName) {
+    if (!Array.isArray(tl) || !tl.length) {
+      return '<div class="panel muted small-txt">Sem série histórica registrada para este processo.</div>';
+    }
+    var sph = sphere || "estadual";
+    var points = [];
+    var numericPts = [];
+    var i;
+    for (i = 0; i < tl.length; i++) {
+      var row = tl[i] || {};
+      var val = parseConcurrencyScore(row.concorrencia);
+      var pt = {
+        idx: i,
+        ano: String(row.ano || ""),
+        val: val,
+        label: String(row.concorrencia || "N/D"),
+        vagas: String(row.vagas || ""),
+        banca: String(row.banca || ""),
+        ocupacao: String(row.ocupacao || "")
+      };
+      points.push(pt);
+      if (val > 0) numericPts.push(pt);
+    }
+
+    if (!numericPts.length) {
+      var stepCards = points.map(function (pt) {
+        return (
+          '<div class="res-timeline-step">' +
+          '  <div class="res-timeline-yr">' + esc(pt.ano) + "</div>" +
+          '  <div class="small-txt"><strong>' + esc(pt.banca || "Edital vigente") + "</strong></div>" +
+          '  <div class="small-txt muted">' + esc(pt.vagas || "Vagas por ciclo") + "</div>" +
+          '  <span class="badge">' + esc(pt.label) + "</span>" +
+          "</div>"
+        );
+      }).join("");
+      return (
+        '<div class="res-evo-wrap">' +
+        '  <div class="res-obs-lead" style="margin:0 0 12px">' + formatObsTextHtml("Este processo não divulga concorrência numérica única em todas as especialidades; acompanhe abaixo a linha do tempo dos editais e vagas entre 2020 e 2026.", "res-prose-p") + "</div>" +
+        '  <div class="res-timeline-stepper">' + stepCards + "</div>" +
+        "</div>"
+      );
+    }
+
+    var firstPt = numericPts[0];
+    var lastPt = numericPts[numericPts.length - 1];
+    var peakPt = numericPts[0];
+    var sumVal = 0;
+    for (i = 0; i < numericPts.length; i++) {
+      sumVal += numericPts[i].val;
+      if (numericPts[i].val > peakPt.val) peakPt = numericPts[i];
+    }
+    var avgVal = sumVal / numericPts.length;
+    var avgStr = avgVal.toFixed(1).replace(".", ",") + " c/v";
+
+    var trendStr = "Série pontual";
+    var trendCls = "";
+    if (numericPts.length >= 2 && firstPt.val > 0) {
+      var deltaPct = Math.round(((lastPt.val - firstPt.val) / firstPt.val) * 100);
+      if (deltaPct >= 4) {
+        trendStr = "+" + deltaPct + "% desde " + firstPt.ano;
+        trendCls = "is-up";
+      } else if (deltaPct <= -4) {
+        trendStr = deltaPct + "% desde " + firstPt.ano;
+        trendCls = "is-down";
+      } else {
+        trendStr = "Estável (" + (deltaPct >= 0 ? "+" : "") + deltaPct + "%)";
+      }
+    }
+
+    var rawMax = Math.max(peakPt.val * 1.18, 4);
+    var yMax = rawMax <= 10 ? Math.ceil(rawMax) : Math.ceil(rawMax / 5) * 5;
+
+    var W = 720;
+    var H = 262;
+    var padL = 52;
+    var padR = 26;
+    var padT = 30;
+    var padB = 50;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var n = points.length;
+
+    function xFor(idx) {
+      if (n <= 1) return padL + plotW / 2;
+      return padL + (idx / (n - 1)) * plotW;
+    }
+    function yFor(v) {
+      return padT + plotH - (Math.max(0, v) / yMax) * plotH;
+    }
+
+    var gradId = "resEvoGrad_" + sph;
+    var gridHtml = "";
+    var yTicks = [0, 0.333, 0.666, 1];
+    for (i = 0; i < yTicks.length; i++) {
+      var r = yTicks[i];
+      var gy = yFor(r * yMax).toFixed(1);
+      var lblV = Math.round(r * yMax) + " c/v";
+      gridHtml += '<line class="res-svg-grid" x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '"></line>';
+      gridHtml += '<text class="res-svg-axis-lbl" x="' + (padL - 8) + '" y="' + (Number(gy) + 4).toFixed(1) + '" text-anchor="end">' + esc(lblV) + "</text>";
+    }
+
+    var avgY = yFor(avgVal).toFixed(1);
+    var avgLineHtml =
+      '<line class="res-evo-avg-line" x1="' + padL + '" y1="' + avgY + '" x2="' + (W - padR) + '" y2="' + avgY + '"></line>' +
+      '<text class="res-evo-avg-lbl" x="' + (W - padR) + '" y="' + (Number(avgY) - 6).toFixed(1) + '" text-anchor="end">Média: ' + esc(avgStr) + "</text>";
+
+    var polyCoords = [];
+    for (i = 0; i < numericPts.length; i++) {
+      var np = numericPts[i];
+      polyCoords.push({ x: xFor(np.idx), y: yFor(np.val), pt: np });
+    }
+
+    var areaHtml = "";
+    var lineHtml = "";
+    if (polyCoords.length >= 2) {
+      var ptsStr = polyCoords.map(function (c) { return c.x.toFixed(1) + "," + c.y.toFixed(1); }).join(" ");
+      var baseY = (padT + plotH).toFixed(1);
+      var areaPts = polyCoords[0].x.toFixed(1) + "," + baseY + " " + ptsStr + " " + polyCoords[polyCoords.length - 1].x.toFixed(1) + "," + baseY;
+      areaHtml = '<polygon class="res-evo-area is-' + esc(sph) + '" points="' + areaPts + '" fill="url(#' + esc(gradId) + ')"></polygon>';
+      lineHtml = '<polyline class="res-evo-line is-' + esc(sph) + '" points="' + ptsStr + '"></polyline>';
+    }
+
+    var nodesHtml = "";
+    for (i = 0; i < points.length; i++) {
+      var p = points[i];
+      var px = xFor(i);
+      var shortVagas = p.vagas.length > 16 ? p.vagas.slice(0, 15) + "…" : p.vagas;
+      nodesHtml += '<text class="res-svg-yr-lbl" x="' + px.toFixed(1) + '" y="' + (H - 24) + '" text-anchor="middle">' + esc(p.ano) + "</text>";
+      nodesHtml += '<text class="res-svg-sub-lbl" x="' + px.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(shortVagas) + "</text>";
+
+      if (p.val > 0) {
+        var py = yFor(p.val);
+        var isPeak = p.idx === peakPt.idx;
+        var tip = p.ano + " · " + p.label + " · Vagas: " + p.vagas + " · Banca: " + p.banca + (p.ocupacao ? " · Ocupação: " + p.ocupacao : "");
+        if (isPeak) {
+          nodesHtml += '<circle class="res-evo-peak-ring is-' + esc(sph) + '" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="10.5"></circle>';
+        }
+        nodesHtml += '<circle class="res-evo-dot is-' + esc(sph) + (isPeak ? " is-peak" : "") + '" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (isPeak ? "6.5" : "5.5") + '"><title>' + esc(tip) + "</title></circle>";
+        nodesHtml += '<text class="res-evo-val-lbl' + (isPeak ? " is-peak" : "") + '" x="' + px.toFixed(1) + '" y="' + (py - (isPeak ? 15 : 12)).toFixed(1) + '" text-anchor="middle">' + esc(p.label) + "</text>";
+      } else {
+        var ndY = padT + plotH - 8;
+        nodesHtml += '<circle class="res-evo-dot is-nd" cx="' + px.toFixed(1) + '" cy="' + ndY.toFixed(1) + '" r="4"><title>' + esc(p.ano) + " · " + esc(p.label) + "</title></circle>";
+        nodesHtml += '<text class="res-svg-val-muted" x="' + px.toFixed(1) + '" y="' + (ndY - 10).toFixed(1) + '" text-anchor="middle">N/D</text>';
+      }
+    }
+
+    return (
+      '<div class="res-evo-wrap">' +
+      '  <div class="res-evo-kpis">' +
+      '    <div class="res-evo-kpi"><span>Início (' + esc(firstPt.ano) + ')</span><strong>' + esc(firstPt.label) + "</strong></div>" +
+      '    <div class="res-evo-kpi"><span>Pico (' + esc(peakPt.ano) + ')</span><strong>' + esc(peakPt.label) + "</strong></div>" +
+      '    <div class="res-evo-kpi"><span>Ciclo recente (' + esc(lastPt.ano) + ')</span><strong>' + esc(lastPt.label) + "</strong></div>" +
+      '    <div class="res-evo-kpi"><span>Tendência na série</span><strong class="' + esc(trendCls) + '">' + esc(trendStr) + "</strong></div>" +
+      "  </div>" +
+      '  <svg class="res-evo-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico de evolução da concorrência de ' + esc(procName || "edital") + ' entre 2020 e 2026">' +
+      "    <defs>" +
+      '      <linearGradient id="' + esc(gradId) + '" x1="0" y1="0" x2="0" y2="1">' +
+      '        <stop offset="0%" class="res-evo-stop-start is-' + esc(sph) + '"></stop>' +
+      '        <stop offset="100%" class="res-evo-stop-end"></stop>' +
+      "      </linearGradient>" +
+      "    </defs>" +
+      gridHtml + avgLineHtml + areaHtml + lineHtml + nodesHtml +
+      "  </svg>" +
+      '  <div class="res-evo-legend small-txt muted">' +
+      '    <span><i class="res-legend-dot is-' + esc(sph) + '"></i>Concorrência por ciclo (c/v)</span>' +
+      '    <span><i class="res-legend-ring"></i>Pico da série histórica</span>' +
+      '    <span><i class="res-legend-dash"></i>Média histórica (' + esc(avgStr) + ")</span>" +
+      "  </div>" +
+      "</div>"
+    );
+  }
+
   function renderSubpastaFolder(obs, mapData) {
     var allPins = Array.isArray(mapData && mapData.pins) ? mapData.pins : [];
     var allProcs = Array.isArray(obs && obs.processes) ? obs.processes : [];
@@ -525,26 +785,9 @@
       );
     }).join("");
 
-    // Gráfico de evolução 2020-2026 do processo focado
+    // Gráfico SVG didático de evolução 2020-2026 do processo focado
     var tl = focusedProc && Array.isArray(focusedProc.timeline2020_2026) ? focusedProc.timeline2020_2026 : [];
-    var maxConc = 1;
-    for (i = 0; i < tl.length; i++) {
-      var val = parseConcurrencyScore(tl[i].concorrencia);
-      if (val > maxConc) maxConc = val;
-    }
-    var chartBarsHtml = tl.map(function (row) {
-      var sc = parseConcurrencyScore(row.concorrencia);
-      var pctH = sc > 0 ? Math.max(10, Math.round((sc / maxConc) * 100)) : 8;
-      var cls = sc > 0 ? "is-" + esc(focusedSphere) : "is-nd";
-      return (
-        '<div class="res-folder-bar-col">' +
-        '  <div class="res-folder-bar-val small-txt">' + esc(row.concorrencia) + "</div>" +
-        '  <div class="res-folder-bar-well"><div class="res-folder-bar-fill ' + cls + '" style="height:' + pctH + '%"></div></div>' +
-        '  <div class="res-folder-bar-yr">' + esc(row.ano) + "</div>" +
-        '  <div class="small-txt muted" title="' + esc(row.vagas) + '">' + esc(row.vagas) + "</div>" +
-        "</div>"
-      );
-    }).join("");
+    var evoChartHtml = renderProcessEvolutionChartSvg(tl, focusedSphere, focusedProc ? (focusedProc.shortName || focusedProc.name) : "Edital");
 
     var procRowsHtml = tl.map(function (t) {
       return (
@@ -584,16 +827,31 @@
       return b.score - a.score;
     });
     var topScore = rankedItems.length ? rankedItems[0].score : 1;
+    var medianScore = 0;
+    if (rankedItems.length) {
+      var midIdx = Math.floor(rankedItems.length / 2);
+      medianScore = rankedItems.length % 2 === 1
+        ? rankedItems[midIdx].score
+        : (rankedItems[midIdx - 1].score + rankedItems[midIdx].score) / 2;
+    }
+    var medianBarHtml = rankedItems.length
+      ? '<div class="res-comp-median-bar small-txt">' +
+        '  <span>Processos com série numérica: <strong>' + rankedItems.length + "</strong></span>" +
+        '  <span>Mediana da esfera: <strong>' + esc(medianScore.toFixed(1).replace(".", ",")) + " c/v</strong></span>" +
+        '  <span>Maior disputa: <strong>' + esc(rankedItems[0].proc.shortName || rankedItems[0].proc.name) + " (" + esc(rankedItems[0].proc.concorrenciaRecente) + ")</strong></span>" +
+        "</div>"
+      : "";
 
-    var rankHtml = rankedItems.map(function (it) {
+    var rankHtml = rankedItems.map(function (it, rIdx) {
       var wPct = Math.max(6, Math.round((it.score / topScore) * 100));
       var isFoc = focusedProc && it.proc.id === focusedProc.id;
       var locStr = primaryCityByProc[it.proc.id] || it.proc.uf || "Nacional";
       return (
         '<button type="button" class="res-comp-row ' + (isFoc ? "is-focused" : "") + '" data-folder-proc="' + esc(it.proc.id) + '" data-folder-uf="' + esc(it.proc.uf || folderStateUf) + '">' +
         '  <div class="res-comp-lbl">' +
+        '    <span class="res-comp-rank-num">#' + (rIdx + 1) + "</span>" +
         '    <span class="res-sphere-dot is-' + esc(it.sphere) + '"></span>' +
-        '    <strong>' + esc(it.proc.shortName || it.proc.name) + "</strong>" +
+        "    <strong>" + esc(it.proc.shortName || it.proc.name) + "</strong>" +
         '    <span class="small-txt muted">(' + esc(locStr) + ")</span>" +
         "  </div>" +
         '  <div class="res-comp-bar-wrap"><div class="res-comp-bar-fill is-' + esc(it.sphere) + '" style="width:' + wPct + '%"></div></div>' +
@@ -649,7 +907,9 @@
       (focusedProc && focusedProc.statusPRM ? '          <span class="res-prm-badge">' + esc(focusedProc.statusPRM) + "</span>" : "") +
       "        </div>" +
       '        <h2 style="margin:6px 0 4px">Subpasta · ' + esc(focusedProc ? focusedProc.name : (stateInfo ? stateInfo.state : folderStateUf)) + "</h2>" +
-      (stateInfo ? '        <p class="muted small-txt">' + esc(stateInfo.state) + " (" + esc(stateInfo.region) + ") — Adesão ENARE: " + esc(stateInfo.enareAdhesion) + " · " + esc(stateInfo.editalChanges2020_2026) + "</p>" : "") +
+      (stateInfo
+        ? '        <div class="res-obs-lead">' + formatObsTextHtml(stateInfo.state + " (" + stateInfo.region + ") — Adesão ENARE: " + stateInfo.enareAdhesion + ". " + stateInfo.editalChanges2020_2026, "res-prose-p") + "</div>"
+        : "") +
       "      </div>" +
       '      <div class="res-obs-actions">' +
       '        <button type="button" class="btn btn-ghost btn-sm" id="obs-scroll-map">↑ Ver no Mapa</button>' +
@@ -663,17 +923,17 @@
           "    </div>"
         : "") +
       (focusedProc
-        ? '    <div class="res-obs-meta-grid" style="margin-top:16px">' +
-          '      <div class="mini-card"><div class="small-txt muted"><strong>Banca Atual &amp; Histórico</strong></div><div class="small-txt">' + esc(focusedProc.bancaAtual) + " · " + esc(focusedProc.bancasHistorico) + "</div></div>" +
-          '      <div class="mini-card"><div class="small-txt muted"><strong>Formato &amp; 2ª Fase</strong></div><div class="small-txt">' + esc(focusedProc.modeloProva) + " | 2ª fase: " + esc(focusedProc.segundaFase) + "</div></div>" +
-          '      <div class="mini-card"><div class="small-txt muted"><strong>Especialidades Mais Disputadas</strong></div><div class="small-txt">' + esc(focusedProc.especialidadesTop) + "</div></div>" +
-          '      <div class="mini-card"><div class="small-txt muted"><strong>Tendência das Questões &amp; Ocupação</strong></div><div class="small-txt">' + esc(focusedProc.tendenciaQuestoes) + "</div></div>" +
+        ? '    <div class="res-obs-meta-grid" style="margin-top:18px">' +
+          '      <div class="mini-card res-prose-card"><div class="res-prose-card-title">Banca Atual &amp; Histórico</div>' + formatObsTextHtml(focusedProc.bancaAtual + " · " + focusedProc.bancasHistorico, "res-prose-p") + "</div>" +
+          '      <div class="mini-card res-prose-card"><div class="res-prose-card-title">Formato &amp; 2ª Fase</div>' + formatObsTextHtml(focusedProc.modeloProva + " | 2ª fase: " + focusedProc.segundaFase, "res-prose-p") + "</div>" +
+          '      <div class="mini-card res-prose-card"><div class="res-prose-card-title">Especialidades Mais Disputadas</div>' + formatObsTextHtml(focusedProc.especialidadesTop, "res-prose-p") + "</div>" +
+          '      <div class="mini-card res-prose-card"><div class="res-prose-card-title">Tendência das Questões &amp; Ocupação</div>' + formatObsTextHtml(focusedProc.tendenciaQuestoes, "res-prose-p") + "</div>" +
           "    </div>" +
-          '    <div style="margin-top:18px">' +
+          '    <div style="margin-top:22px">' +
           '      <div class="didactic-sec-title">Evolução da Concorrência deste Edital (2020–2026)</div>' +
-          '      <div class="res-folder-chart">' + chartBarsHtml + "</div>" +
+          evoChartHtml +
           "    </div>" +
-          '    <div class="table-wrap" style="margin-top:14px">' +
+          '    <div class="table-wrap" style="margin-top:16px">' +
           '      <table class="data-table"><thead><tr><th>Ano</th><th>Banca</th><th>Vagas</th><th>Inscritos / Inscrições</th><th>Concorrência</th><th>Ocupação</th><th>Destaque</th></tr></thead><tbody>' + procRowsHtml + "</tbody></table>" +
           "    </div>"
         : "") +
@@ -683,10 +943,11 @@
       "      <div>" +
       '        <span class="hero-kicker">SUBPASTA NACIONAL · COMPARATIVO DE CONCORRÊNCIAS NO BRASIL</span>' +
       "        <h3>Concorrências de Todos os Processos &amp; Evolução (2020–2026)</h3>" +
-      '        <p class="muted small-txt">Referência nacional CNRM/MEC (R1): ocupação subiu de 75,4% (2020) e 72,2% (2021) para 80,8% (2024). Compare abaixo o edital aberto em destaque com todas as instituições.</p>' +
+      '        <div class="res-obs-lead">' + formatObsTextHtml("Referência nacional CNRM/MEC (R1): ocupação subiu de 75,4% (2020) e 72,2% (2021) para 80,8% (2024). Compare abaixo o edital aberto em destaque com todas as instituições.", "res-prose-p") + "</div>" +
       "      </div>" +
       '      <div class="resumo-filter-row">' + sphereChips + "</div>" +
       "    </div>" +
+      medianBarHtml +
       (rankHtml ? '    <div class="res-comp-list">' + rankHtml + "</div>" : "") +
       '    <div class="table-wrap" style="margin-top:18px">' +
       '      <table class="data-table">' +

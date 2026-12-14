@@ -142,11 +142,44 @@
       }
       flushList();
       var sents = splitIntoSentences(blk);
-      if (sents.length <= 2) {
+      var expanded = [];
+      for (var s = 0; s < sents.length; s++) {
+        var one = sents[s];
+        if (one.length > 260 && one.indexOf("; ") !== -1) {
+          var semiParts = one.split(/;\s+/);
+          var longEnough = 0;
+          for (var sp = 0; sp < semiParts.length; sp++) {
+            if (semiParts[sp].trim().length >= 45) longEnough++;
+          }
+          if (longEnough >= 2) {
+            for (var sp2 = 0; sp2 < semiParts.length; sp2++) {
+              var piece = semiParts[sp2].trim();
+              if (!piece) continue;
+              if (sp2 < semiParts.length - 1 && !/[.!?;:]$/.test(piece)) piece += ";";
+              expanded.push(piece);
+            }
+            continue;
+          }
+        }
+        expanded.push(one);
+      }
+      if (!expanded.length) {
         outHtml += "<p" + clsAttr + ">" + formatDidacticHtml(blk) + "</p>";
       } else {
-        for (var k = 0; k < sents.length; k += 2) {
-          outHtml += "<p" + clsAttr + ">" + formatDidacticHtml(sents.slice(k, k + 2).join(" ")) + "</p>";
+        var buf = "";
+        for (var k = 0; k < expanded.length; k++) {
+          var seg = expanded[k];
+          if (!buf) {
+            buf = seg;
+          } else if (buf.length < 165 && (buf.length + 1 + seg.length) <= 220) {
+            buf += " " + seg;
+          } else {
+            outHtml += "<p" + clsAttr + ">" + formatDidacticHtml(buf) + "</p>";
+            buf = seg;
+          }
+        }
+        if (buf) {
+          outHtml += "<p" + clsAttr + ">" + formatDidacticHtml(buf) + "</p>";
         }
       }
     }
