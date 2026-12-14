@@ -409,6 +409,10 @@ body.is-focus-mode #tools-dropdown,
 body.is-focus-mode #cloud-auth-btn,
 body.is-focus-mode .sidebar,
 body.is-focus-mode .sidebar-backdrop,
+body.is-focus-mode .resumo-top-row,
+body.is-focus-mode .resumo-day-bar,
+body.is-focus-mode .resumo-reading-bar,
+body.is-focus-mode .resumo-sat-banner,
 body.is-focus-mode .resumo-weekday-intro,
 body.is-focus-mode .resumo-card-actions,
 body.is-focus-mode .resumo-refs-drawer,
@@ -419,6 +423,36 @@ body.is-focus-mode .week-actions-bar,
 body.is-focus-mode .audit-box {
   display: none !important;
 }
+.resumo-focus-context {
+  display: none;
+}
+body.is-focus-mode .resumo-controls {
+  gap: 0;
+  padding-bottom: 4px;
+}
+body.is-focus-mode .resumo-focus-context {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  align-self: flex-start;
+}
+.resumo-focus-pill {
+  color: var(--primary);
+  font-weight: 700;
+}
+.resumo-focus-sep {
+  color: var(--muted);
+}
+.resumo-focus-day {
+  color: var(--text-soft);
+}
 body.is-focus-mode .layout {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -426,10 +460,6 @@ body.is-focus-mode .main-content {
   max-width: 820px;
   margin: 0 auto;
   padding-top: 22px;
-}
-body.is-focus-mode .didactic-sec p,
-body.is-focus-mode .resumo-body p {
-  line-height: 1.76;
 }
 body.is-focus-mode .quiz-shell {
   max-width: 780px;
@@ -1721,34 +1751,6 @@ body.is-focus-mode .fc-container {
   background: var(--primary-soft);
   border-color: var(--primary);
   color: var(--primary);
-}
-.resumo-format-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-.resumo-format-lbl {
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--muted);
-  margin-right: 4px;
-}
-.fmt-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 34px;
-}
-.resumo-fmt-status {
-  margin-left: auto;
-  font-size: 0.78rem;
 }
 .user-fmt-bold {
   font-weight: 800;
@@ -3973,9 +3975,6 @@ p.topic-summary:last-child { margin-bottom: 0; }
   .didactic-case { padding: 16px 15px; }
   .session-report-grid, .tr-preset-grid, .tr-area-grid, .tr-custom-grid { grid-template-columns: 1fr; }
   .session-report-actions { width: 100%; }
-  .resumo-format-bar { gap: 6px; padding: 10px 12px; }
-  .resumo-fmt-status { width: 100%; margin-left: 0; }
-  .fmt-btn { min-height: 40px; }
   .didactic-lead { padding: 16px 18px; font-size: 0.97rem; }
   .didactic-sec p, p.topic-summary { font-size: 0.98rem; line-height: 1.92; margin-bottom: 18px; }
   .resumo-day-progress { flex-wrap: wrap; max-width: 100%; }
@@ -4273,7 +4272,7 @@ p.topic-summary:last-child { margin-bottom: 0; }
   body { background: #ffffff !important; color: #0f172a !important; }
   .topbar, .sidebar, .breadcrumb-bar, .week-actions-bar, .subtabs, .topics-toolbar, .lightbox, #tools-dropdown, .cloud-auth-btn, .focus-mode-toggle,
   .focus-read-progress, .focus-study-strip, .focus-timer-wrap,
-  .resumo-controls, .resumo-reading-bar, .resumo-format-bar, .resumo-filter-row, .resumo-card-actions, .resumo-sat-cta, .resumo-anchor-row,
+  .resumo-controls, .resumo-reading-bar, .resumo-focus-context, .resumo-filter-row, .resumo-card-actions, .resumo-sat-cta, .resumo-anchor-row,
   .sidebar-backdrop, .sb-mobile-head, .sb-mobile-nav,
   .home-sched-bar, .home-next-actions, .schedule-slot-actions {
     display: none !important;

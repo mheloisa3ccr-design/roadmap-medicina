@@ -52,11 +52,6 @@
   var expandAllLayers = false;
   var satExpandAll = false;
   var PREF_KEY = "clinmed_resumos_ui_v1";
-  var MARKS_KEY = "clinmed_resumo_marks_v1";
-  var lastSelectionDraft = null;
-  var activeAnnotContainer = null;
-  var selectionBound = false;
-  var fmtStatusMessage = "Selecione um trecho do texto abaixo para marcar em negrito, sublinhado ou destaque.";
 
   function loadSavedUiState() {
     try {
@@ -92,101 +87,6 @@
   }
 
   loadSavedUiState();
-
-  function loadSavedMarks() {
-    try {
-      if (!global.localStorage) return [];
-      var raw = global.localStorage.getItem(MARKS_KEY);
-      if (!raw) return [];
-      var parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function saveMarks(list) {
-    try {
-      if (!global.localStorage) return;
-      global.localStorage.setItem(MARKS_KEY, JSON.stringify(list || []));
-      if (typeof global.CustomEvent === "function" && typeof global.dispatchEvent === "function") {
-        global.dispatchEvent(new global.CustomEvent("clinmed:marks-changed", { detail: list || [] }));
-      }
-    } catch (e) {}
-  }
-
-  function findAnnotTopicId(node, boundaryEl) {
-    var cur = node;
-    while (cur && cur !== boundaryEl) {
-      if (cur.nodeType === 1 && typeof cur.getAttribute === "function") {
-        var tid = cur.getAttribute("data-annot-topic");
-        if (tid) return tid;
-      }
-      cur = cur.parentNode;
-    }
-    return "";
-  }
-
-  function captureSelectionDraft(container) {
-    try {
-      if (typeof global.getSelection !== "function" || !container) return null;
-      var sel = global.getSelection();
-      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
-      var txt = String(sel.toString() || "").replace(/\s+/g, " ").trim();
-      if (txt.length < 2 || txt.length > 260) return null;
-      var tid = findAnnotTopicId(sel.anchorNode, container);
-      if (!tid) return null;
-      lastSelectionDraft = { topicId: tid, text: txt };
-      return lastSelectionDraft;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function applySavedMarks(container) {
-    try {
-      if (!container || typeof container.querySelectorAll !== "function") return;
-      if (typeof document === "undefined" || typeof document.createTreeWalker !== "function" || typeof NodeFilter === "undefined") return;
-      var marks = loadSavedMarks();
-      if (!marks.length) return;
-      var roots = container.querySelectorAll("[data-annot-topic]");
-      var rootById = {};
-      var i;
-      for (i = 0; i < roots.length; i++) {
-        var idAttr = roots[i].getAttribute("data-annot-topic");
-        if (idAttr) rootById[idAttr] = roots[i];
-      }
-      for (i = 0; i < marks.length; i++) {
-        var mk = marks[i];
-        if (!mk || !mk.topicId || !mk.text) continue;
-        var root = rootById[mk.topicId];
-        if (!root) continue;
-        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-        var textNode;
-        while ((textNode = walker.nextNode())) {
-          var parentEl = textNode.parentNode;
-          if (!parentEl || parentEl.nodeType !== 1) continue;
-          var pTag = String(parentEl.tagName || "").toUpperCase();
-          if (pTag === "BUTTON" || pTag === "SUMMARY" || pTag === "INPUT" || pTag === "SCRIPT" || pTag === "STYLE" || pTag === "A") continue;
-          var val = textNode.nodeValue || "";
-          var idx = val.indexOf(mk.text);
-          if (idx === -1) continue;
-          var targetNode = idx > 0 ? textNode.splitText(idx) : textNode;
-          if (targetNode.nodeValue.length > mk.text.length) {
-            targetNode.splitText(mk.text.length);
-          }
-          var wrapperTag = mk.style === "bold" ? "strong" : (mk.style === "underline" ? "u" : "mark");
-          var wrapperCls = mk.style === "bold" ? "user-fmt-bold" : (mk.style === "underline" ? "user-fmt-underline" : "user-fmt-mark");
-          var wrapEl = document.createElement(wrapperTag);
-          wrapEl.className = wrapperCls;
-          wrapEl.setAttribute("data-user-mark", "1");
-          targetNode.parentNode.replaceChild(wrapEl, targetNode);
-          wrapEl.appendChild(targetNode);
-          break;
-        }
-      }
-    } catch (e) {}
-  }
 
   function esc(str) {
     if (global.StudyFormatters && typeof global.StudyFormatters.esc === "function") {
@@ -1187,158 +1087,10 @@
         }
       });
     }
-
-    // Study Formatting Toolbar (Bold / Underline / Highlight / Clear)
-    activeAnnotContainer = container;
-    if (!selectionBound && typeof document !== "undefined" && typeof document.addEventListener === "function") {
-      selectionBound = true;
-      document.addEventListener("selectionchange", function () {
-        if (activeAnnotContainer) captureSelectionDraft(activeAnnotContainer);
-      });
-    }
-    var fmtBtns = container.querySelectorAll("[data-fmt-action]");
-    for (i = 0; i < fmtBtns.length; i++) {
-      fmtBtns[i].addEventListener("mousedown", function (ev) {
-        captureSelectionDraft(container);
-        if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
-      });
-      fmtBtns[i].addEventListener("click", function () {
-        var action = this.getAttribute("data-fmt-action") || "";
-        var statusEl = container.querySelector("#resumo-fmt-status");
-        if (action === "clear") {
-          var visibleEls = container.querySelectorAll("[data-annot-topic]");
-          var visibleSet = {};
-          var v;
-          for (v = 0; v < visibleEls.length; v++) {
-            var vt = visibleEls[v].getAttribute("data-annot-topic");
-            if (vt) visibleSet[vt] = true;
-          }
-          var existing = loadSavedMarks();
-          var remaining = existing.filter(function (item) {
-            return !(item && visibleSet[item.topicId]);
-          });
-          saveMarks(remaining);
-          lastSelectionDraft = null;
-          fmtStatusMessage = "Marcações dos tópicos visíveis removidas.";
-          render(container, api);
-          return;
-        }
-        var draft = captureSelectionDraft(container) || lastSelectionDraft;
-        if (!draft || !draft.topicId || !draft.text) {
-          fmtStatusMessage = "Selecione primeiro uma palavra ou frase dentro do resumo.";
-          if (statusEl) statusEl.textContent = fmtStatusMessage;
-          return;
-        }
-        var list = loadSavedMarks().filter(function (item) {
-          return !(item && item.topicId === draft.topicId && item.text === draft.text);
-        });
-        list.push({ topicId: draft.topicId, text: draft.text, style: action });
-        saveMarks(list);
-        var styleLabel = action === "bold" ? "Negrito" : (action === "underline" ? "Sublinhado" : "Destaque");
-        fmtStatusMessage = styleLabel + ' aplicado em: "' + (draft.text.length > 44 ? draft.text.slice(0, 44) + "..." : draft.text) + '"';
-        lastSelectionDraft = null;
-        render(container, api);
-      });
-    }
   }
 
   function render(container, api) {
     loadSavedUiState();
-
-  function loadSavedMarks() {
-    try {
-      if (!global.localStorage) return [];
-      var raw = global.localStorage.getItem(MARKS_KEY);
-      if (!raw) return [];
-      var parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function saveMarks(list) {
-    try {
-      if (!global.localStorage) return;
-      global.localStorage.setItem(MARKS_KEY, JSON.stringify(list || []));
-      if (typeof global.CustomEvent === "function" && typeof global.dispatchEvent === "function") {
-        global.dispatchEvent(new global.CustomEvent("clinmed:marks-changed", { detail: list || [] }));
-      }
-    } catch (e) {}
-  }
-
-  function findAnnotTopicId(node, boundaryEl) {
-    var cur = node;
-    while (cur && cur !== boundaryEl) {
-      if (cur.nodeType === 1 && typeof cur.getAttribute === "function") {
-        var tid = cur.getAttribute("data-annot-topic");
-        if (tid) return tid;
-      }
-      cur = cur.parentNode;
-    }
-    return "";
-  }
-
-  function captureSelectionDraft(container) {
-    try {
-      if (typeof global.getSelection !== "function" || !container) return null;
-      var sel = global.getSelection();
-      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
-      var txt = String(sel.toString() || "").replace(/\s+/g, " ").trim();
-      if (txt.length < 2 || txt.length > 260) return null;
-      var tid = findAnnotTopicId(sel.anchorNode, container);
-      if (!tid) return null;
-      lastSelectionDraft = { topicId: tid, text: txt };
-      return lastSelectionDraft;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function applySavedMarks(container) {
-    try {
-      if (!container || typeof container.querySelectorAll !== "function") return;
-      if (typeof document === "undefined" || typeof document.createTreeWalker !== "function" || typeof NodeFilter === "undefined") return;
-      var marks = loadSavedMarks();
-      if (!marks.length) return;
-      var roots = container.querySelectorAll("[data-annot-topic]");
-      var rootById = {};
-      var i;
-      for (i = 0; i < roots.length; i++) {
-        var idAttr = roots[i].getAttribute("data-annot-topic");
-        if (idAttr) rootById[idAttr] = roots[i];
-      }
-      for (i = 0; i < marks.length; i++) {
-        var mk = marks[i];
-        if (!mk || !mk.topicId || !mk.text) continue;
-        var root = rootById[mk.topicId];
-        if (!root) continue;
-        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-        var textNode;
-        while ((textNode = walker.nextNode())) {
-          var parentEl = textNode.parentNode;
-          if (!parentEl || parentEl.nodeType !== 1) continue;
-          var pTag = String(parentEl.tagName || "").toUpperCase();
-          if (pTag === "BUTTON" || pTag === "SUMMARY" || pTag === "INPUT" || pTag === "SCRIPT" || pTag === "STYLE" || pTag === "A") continue;
-          var val = textNode.nodeValue || "";
-          var idx = val.indexOf(mk.text);
-          if (idx === -1) continue;
-          var targetNode = idx > 0 ? textNode.splitText(idx) : textNode;
-          if (targetNode.nodeValue.length > mk.text.length) {
-            targetNode.splitText(mk.text.length);
-          }
-          var wrapperTag = mk.style === "bold" ? "strong" : (mk.style === "underline" ? "u" : "mark");
-          var wrapperCls = mk.style === "bold" ? "user-fmt-bold" : (mk.style === "underline" ? "user-fmt-underline" : "user-fmt-mark");
-          var wrapEl = document.createElement(wrapperTag);
-          wrapEl.className = wrapperCls;
-          wrapEl.setAttribute("data-user-mark", "1");
-          targetNode.parentNode.replaceChild(wrapEl, targetNode);
-          wrapEl.appendChild(targetNode);
-          break;
-        }
-      }
-    } catch (e) {}
-  }
     var orderedAreas = getOrderedAreas(api);
 
     var weekSegHtml = [1, 2, 3, 4].map(function (w) {
@@ -1391,10 +1143,22 @@
       "</div>";
 
     var pageReadingCls = "resumo-page is-fs-" + esc(readingFontSize) + " is-sp-" + esc(readingSpacing) + " is-font-" + esc(readingFontFamily);
+    var activeDayObj = { fullLabel: "Segunda-feira" };
+    for (var di = 0; di < DAYS.length; di++) {
+      if (DAYS[di].id === selectedDay) {
+        activeDayObj = DAYS[di];
+        break;
+      }
+    }
 
     container.innerHTML =
       '<div class="' + pageReadingCls + '">' +
       '  <div class="resumo-controls">' +
+      '    <div class="resumo-focus-context" aria-label="Dia e semana em foco">' +
+      '      <span class="resumo-focus-pill">Semana ' + selectedWeek + "</span>" +
+      '      <span class="resumo-focus-sep" aria-hidden="true">·</span>' +
+      '      <span class="resumo-focus-day">' + esc(activeDayObj.fullLabel) + "</span>" +
+      "    </div>" +
       '    <div class="resumo-top-row">' +
       '      <h2 class="resumo-main-title">Resumos de Estudo <span class="resumo-week-label">· Semana ' + selectedWeek + "</span></h2>" +
       '      <div class="resumo-head-tools">' +
@@ -1407,19 +1171,10 @@
       dayBarHtml +
       "    </div>" +
       readingBarHtml +
-      '    <div class="resumo-format-bar" role="toolbar" aria-label="Formatação de estudo no resumo">' +
-      '      <span class="resumo-format-lbl">Anotar seleção:</span>' +
-      '      <button type="button" class="btn btn-sm btn-ghost fmt-btn" data-fmt-action="bold" title="Aplicar negrito ao trecho selecionado"><strong>B</strong> Negrito</button>' +
-      '      <button type="button" class="btn btn-sm btn-ghost fmt-btn" data-fmt-action="underline" title="Aplicar sublinhado ao trecho selecionado"><u>U</u> Sublinhado</button>' +
-      '      <button type="button" class="btn btn-sm btn-ghost fmt-btn" data-fmt-action="highlight" title="Destacar trecho selecionado">✦ Destacar</button>' +
-      '      <button type="button" class="btn btn-sm btn-ghost fmt-btn" data-fmt-action="clear" title="Limpar marcações nos tópicos visíveis">↺ Limpar marcações</button>' +
-      '      <span class="small-txt muted resumo-fmt-status" id="resumo-fmt-status">' + esc(fmtStatusMessage) + "</span>" +
-      "    </div>" +
       "  </div>" +
       bodyHtml +
       "</div>";
 
-    applySavedMarks(container);
     bindEvents(container, api);
   }
 
