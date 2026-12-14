@@ -399,16 +399,25 @@
     var txt = String(rawExample || "");
     var splitMatch = /\s+(?=(?:Raciocínio:|Conduta\b|Diagnóstico:|Prescrição\b|Qual\s+(?:é|deve|a\s+)|Após\s+excluir|Calculando\b))/.exec(txt);
     if (!splitMatch || splitMatch.index < 40 || txt.length - splitMatch.index < 30) {
-      return '<div class="didactic-case">' + formatParagraphsHtml(txt) + "</div>";
+      return (
+        '<div class="didactic-case">' +
+        '  <div class="case-block-label">Cenário Clínico</div>' +
+        formatParagraphsHtml(txt, "case-vignette") +
+        "</div>"
+      );
     }
     var vignette = txt.slice(0, splitMatch.index).trim();
     var answer = txt.slice(splitMatch.index).trim();
     return (
       '<div class="didactic-case">' +
+      '  <div class="case-block-label">Cenário Clínico</div>' +
       formatParagraphsHtml(vignette, "case-vignette") +
       '  <details class="case-reveal">' +
       '    <summary class="case-reveal-btn">Revelar Raciocínio &amp; Conduta</summary>' +
-      '    <div class="case-answer">' + formatParagraphsHtml(answer) + "</div>" +
+      '    <div class="case-answer">' +
+      '      <div class="case-block-label is-answer">Raciocínio &amp; Conduta</div>' +
+      formatParagraphsHtml(answer) +
+      "    </div>" +
       "  </details>" +
       "</div>"
     );
@@ -494,17 +503,19 @@
         "</div>"
       : "";
 
+    var layerOpenAttr = expandAllLayers ? " open" : "";
+
     var semiologyDrawer = guide.semiology
-      ? '<details class="didactic-drawer">' +
-        '  <summary>Na Beira do Leito (Semiologia &amp; Exames)</summary>' +
-        '  <div class="didactic-drawer-body">' + formatParagraphsHtml(guide.semiology) + "</div>" +
+      ? '<details class="didactic-layer-drawer"' + layerOpenAttr + ">" +
+        '  <summary class="didactic-layer-summary"><span class="didactic-layer-kicker">Camada 4</span><span>Na Beira do Leito (Semiologia &amp; Exames)</span><span class="resumo-acc-chevron" aria-hidden="true">▾</span></summary>' +
+        '  <div class="didactic-layer-body"><div class="didactic-sec">' + formatParagraphsHtml(guide.semiology) + "</div></div>" +
         "</details>"
       : "";
 
     var caseDrawer = guide.clinicalExample
-      ? '<details class="didactic-drawer">' +
-        '  <summary>Mini-Caso Clínico Guiado (Prática Ativa)</summary>' +
-        '  <div class="didactic-drawer-body">' + renderClinicalCaseHtml(guide.clinicalExample) + "</div>" +
+      ? '<details class="didactic-layer-drawer"' + layerOpenAttr + ">" +
+        '  <summary class="didactic-layer-summary"><span class="didactic-layer-kicker is-practice">Prática Ativa</span><span>Mini-Caso Clínico Guiado (Prática Ativa)</span><span class="resumo-acc-chevron" aria-hidden="true">▾</span></summary>' +
+        '  <div class="didactic-layer-body">' + renderClinicalCaseHtml(guide.clinicalExample) + "</div>" +
         "</details>"
       : "";
 
@@ -526,7 +537,6 @@
         "</details>"
       : "";
 
-    var layerOpenAttr = expandAllLayers ? " open" : "";
     var conceptSection = guide.concept
       ? '<div class="didactic-sec"><h5 class="didactic-sec-title">Entendendo do Zero</h5>' + formatParagraphsHtml(guide.concept) + "</div>"
       : "";

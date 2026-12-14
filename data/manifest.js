@@ -17,6 +17,7 @@ window.ROADMAP_MANIFEST = [
   "data/modules/varredura_estados_editais_anulacoes_2020_2026.js",
   "data/modules/quizzes_bloco1_cardio_pneumo.js",
   "data/modules/quizzes_bloco2_endo_nefro.js",
+  "data/modules/quizzes_expansao_2020_2026.js",
   "data/modules/referencias_bases_atualizadas.js",
   "data/modules/resumos_didaticos_cardiologia.js",
   "data/modules/resumos_didaticos_endocrinologia.js",
@@ -25,6 +26,7 @@ window.ROADMAP_MANIFEST = [
   "data/modules/roteiro_objetivos_semanais.js",
   "data/modules/changelog_atualizacoes_semanais.js",
   "data/simulados/bancas_residencia_expansao.js",
+  "data/simulados/bancas_residencia_2020_2026_v2.js",
   "data/simulados/residencia_2020_plus.js",
   "data/simulados/revalida_extracted_module.js",
   "assets/js/plugins/clinical_calculators_plugin.js",
@@ -33,5 +35,6 @@ window.ROADMAP_MANIFEST = [
   "assets/js/plugins/observatorio_residencia_plugin.js",
   "assets/js/plugins/atualizacoes_plugin.js",
   "assets/js/plugins/painel_semanal_plugin.js",
-  "assets/js/plugins/resumos_diarios_plugin.js"
+  "assets/js/plugins/resumos_diarios_plugin.js",
+  "assets/js/plugins/treino_rapido_plugin.js"
 ];

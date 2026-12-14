@@ -22,6 +22,7 @@
   let focusMode = false;
   const FOCUS_STUDY_VIEWS = {
     "plugin:resumos_diarios": true,
+    "plugin:treino_rapido": true,
     week: true,
     flashcards: true,
     quizzes: true,
@@ -1027,16 +1028,25 @@
     const txt = String(rawExample || "");
     const splitMatch = /\s+(?=(?:Raciocínio:|Conduta\b|Diagnóstico:|Prescrição\b|Qual\s+(?:é|deve|a\s+)|Após\s+excluir|Calculando\b))/.exec(txt);
     if (!splitMatch || splitMatch.index < 40 || txt.length - splitMatch.index < 30) {
-      return `<div class="didactic-case">${formatParagraphsHtml(txt)}</div>`;
+      return `
+        <div class="didactic-case">
+          <div class="case-block-label">Cenário Clínico</div>
+          ${formatParagraphsHtml(txt, "case-vignette")}
+        </div>
+      `;
     }
     const vignette = txt.slice(0, splitMatch.index).trim();
     const answer = txt.slice(splitMatch.index).trim();
     return `
       <div class="didactic-case">
+        <div class="case-block-label">Cenário Clínico</div>
         ${formatParagraphsHtml(vignette, "case-vignette")}
         <details class="case-reveal">
           <summary class="case-reveal-btn">Revelar Raciocínio &amp; Conduta</summary>
-          <div class="case-answer">${formatParagraphsHtml(answer)}</div>
+          <div class="case-answer">
+            <div class="case-block-label is-answer">Raciocínio &amp; Conduta</div>
+            ${formatParagraphsHtml(answer)}
+          </div>
         </details>
       </div>
     `;
@@ -1074,10 +1084,10 @@
             .join("")}</div></div>`
         : "";
     const semiologyDrawer = guide.semiology
-      ? `<details class="didactic-drawer"><summary>Semiologia &amp; Beira do Leito</summary><div class="didactic-drawer-body">${formatParagraphsHtml(guide.semiology)}</div></details>`
+      ? `<details class="didactic-layer-drawer"><summary class="didactic-layer-summary"><span class="didactic-layer-kicker">Camada 4</span><span>Na Beira do Leito (Semiologia &amp; Exames)</span><span class="resumo-acc-chevron" aria-hidden="true">▾</span></summary><div class="didactic-layer-body"><div class="didactic-sec">${formatParagraphsHtml(guide.semiology)}</div></div></details>`
       : "";
     const caseDrawer = guide.clinicalExample
-      ? `<details class="didactic-drawer"><summary>Mini-Caso Clínico Guiado (Prática Ativa)</summary><div class="didactic-drawer-body">${renderClinicalCaseBody(guide.clinicalExample)}</div></details>`
+      ? `<details class="didactic-layer-drawer"><summary class="didactic-layer-summary"><span class="didactic-layer-kicker is-practice">Prática Ativa</span><span>Mini-Caso Clínico Guiado (Prática Ativa)</span><span class="resumo-acc-chevron" aria-hidden="true">▾</span></summary><div class="didactic-layer-body">${renderClinicalCaseBody(guide.clinicalExample)}</div></details>`
       : "";
     const glossaryDrawer =
       Array.isArray(guide.glossary) && guide.glossary.length

@@ -353,11 +353,57 @@
       return correct;
     }
 
+    function formatExplanationHtml(txt) {
+      if (global.StudyFormatters && typeof global.StudyFormatters.formatParagraphsHtml === "function") {
+        return global.StudyFormatters.formatParagraphsHtml(txt);
+      }
+      var clean = String(txt || "").trim();
+      return clean ? `<p>${escapeHtml(clean)}</p>` : "";
+    }
+
+    function buildSessionReportMarkdown(summary) {
+      const letters = ["A", "B", "C", "D", "E"];
+      const lines = [
+        `# Relatório da Bateria — ${config.title}`,
+        `- **Data:** ${new Date().toLocaleString("pt-BR")}`,
+        `- **Modalidade:** ${config.modeLabel || "Bateria de Questões"}`,
+        `- **Aproveitamento:** ${summary.pct}% (${summary.correctCount}/${questions.length}) — ${summary.pct >= 85 ? "Meta ≥ 85% atingida" : `Faltam +${85 - summary.pct} p.p. para 85%`}`,
+        `- **Tempo total:** ${formatDuration(summary.finalElapsed)} (${summary.avgSec}s/questão · ${summary.paceLabel})`,
+        "",
+        "## Desempenho por Especialidade",
+        ...summary.byArea.map((a) => `- **${a.name}:** ${a.pct}% (${a.correct}/${a.total})${a.pct < 85 ? " — Revisar" : ""}`),
+        "",
+        "## Plano de Ação — O Que Revisar Agora",
+      ];
+      if (summary.weakTopics.length) {
+        summary.weakTopics.forEach((wt) => {
+          const pri = wt.pct < 70 ? "Crítico (< 70%)" : "Atenção (70–84%)";
+          lines.push(`- **${wt.areaName} · Semana ${wt.week || "-"}${wt.weekTitle ? ` (${wt.weekTitle})` : ""}:** ${wt.pct}% (${wt.correct}/${wt.total}) [${pri}]`);
+        });
+      } else {
+        lines.push("- Excelente desempenho! Todos os blocos desta bateria ficaram em ≥ 85%.");
+      }
+      if (summary.missedQuestions.length) {
+        lines.push("", `## Questões Erradas / Em Branco (${summary.missedQuestions.length})`);
+        summary.missedQuestions.forEach((q, idx) => {
+          const chosen = answers[q.id];
+          lines.push(
+            `### ${idx + 1}. ${q.institution ? `${q.institution} (${q.year || "-"})` : (q.source || "Quiz")} — ${q.areaId || "geral"} · Semana ${q.week || "-"}`,
+            q.stem,
+            `- **Sua resposta:** ${chosen !== undefined ? letters[chosen] : "Em branco"} | **Gabarito:** ${letters[q.answerIndex]} (${q.options[q.answerIndex]})`,
+            `- **Comentário:** ${q.explanation}`,
+            ""
+          );
+        });
+      }
+      return lines.join("\n");
+    }
+
     function finishSession() {
       stopTimer();
       finished = true;
       const correct = computeScore();
-      const elapsed = Math.round((Date.now() - startMs) / 1000);
+      const finalElapsed = Math.max(1, Math.round((Date.now() - startMs) / 1000));
       const breakdown = {};
       const areaBreakdown = {};
 
@@ -392,75 +438,346 @@
         week: config.week ? Number(config.week) : null,
         score: correct,
         total: questions.length,
-        durationSec: elapsed,
+        durationSec: finalElapsed,
         breakdown,
         areaBreakdown,
       });
 
-      renderSummary();
+      renderSummary(finalElapsed);
     }
 
-    function renderSummary() {
-      const correct = computeScore();
-      const pct = questions.length ? Math.round((correct / questions.length) * 100) : 0;
-      const elapsed = Math.round((Date.now() - startMs) / 1000);
+    function renderSummary(finalElapsedSec) {
+      const finalElapsed = Math.max(1, Number(finalElapsedSec || Math.round((Date.now() - startMs) / 1000)));
+      const letters = ["A", "B", "C", "D", "E"];
+      let reviewFilter = "all";
+
+      const correctCount = computeScore();
+      let blankCount = 0;
+      let wrongAnsweredCount = 0;
+      const missedQuestions = [];
+      const areaMap = {};
+      const topicWeekMap = {};
+      const instMap = {};
+
+      questions.forEach((q) => {
+        const chosen = answers[q.id];
+        const isOk = chosen === q.answerIndex;
+        if (chosen === undefined) blankCount++;
+        else if (!isOk) wrongAnsweredCount++;
+        if (!isOk) missedQuestions.push(q);
+
+        const aId = q.areaId || "geral";
+        const areaObj = global.StudyRoadmap.getArea(aId);
+        const areaName = areaObj ? areaObj.name : aId;
+        const areaColor = areaObj && areaObj.color ? areaObj.color : "#7ab8b2";
+        if (!areaMap[aId]) areaMap[aId] = { areaId: aId, name: areaName, color: areaColor, correct: 0, total: 0, pct: 0 };
+        areaMap[aId].total++;
+        if (isOk) areaMap[aId].correct++;
+
+        const wkNum = q.week ? Number(q.week) : 0;
+        const twKey = `${aId}::${wkNum}`;
+        if (!topicWeekMap[twKey]) {
+          const wkObj = wkNum && global.StudyRoadmap.getWeek ? global.StudyRoadmap.getWeek(aId, wkNum) : null;
+          topicWeekMap[twKey] = {
+            key: twKey,
+            areaId: aId,
+            areaName,
+            week: wkNum,
+            weekTitle: wkObj ? wkObj.title : "",
+            correct: 0,
+            total: 0,
+            pct: 0,
+          };
+        }
+        topicWeekMap[twKey].total++;
+        if (isOk) topicWeekMap[twKey].correct++;
+
+        const srcLabel = q.institution ? `${q.institution}${q.year ? ` (${q.year})` : ""}` : (q.source || "Quiz Temático");
+        if (!instMap[srcLabel]) instMap[srcLabel] = { label: srcLabel, correct: 0, total: 0, pct: 0 };
+        instMap[srcLabel].total++;
+        if (isOk) instMap[srcLabel].correct++;
+      });
+
+      const byArea = Object.values(areaMap)
+        .map((a) => {
+          a.pct = Math.round((a.correct / Math.max(1, a.total)) * 100);
+          return a;
+        })
+        .sort((a, b) => a.pct - b.pct);
+
+      const byTopicWeek = Object.values(topicWeekMap)
+        .map((t) => {
+          t.pct = Math.round((t.correct / Math.max(1, t.total)) * 100);
+          return t;
+        })
+        .sort((a, b) => a.pct - b.pct);
+
+      const byInstitution = Object.values(instMap)
+        .map((b) => {
+          b.pct = Math.round((b.correct / Math.max(1, b.total)) * 100);
+          return b;
+        })
+        .sort((a, b) => a.pct - b.pct);
+
+      const weakTopics = byTopicWeek.filter((t) => t.pct < 85);
+      const pct = questions.length ? Math.round((correctCount / questions.length) * 100) : 0;
+      const avgSec = Math.round(finalElapsed / Math.max(1, questions.length));
+      const paceLabel = avgSec <= 90 ? "Ágil" : (avgSec <= 180 ? "Ritmo de prova" : "Lento");
       const gap85 = 85 - pct;
       const metaBanner = pct >= 85
-        ? `<div class="callout info" style="margin:0 0 16px"><strong>✓ Meta semanal ≥ 85% atingida (${pct}%)!</strong> Excelente consolidação. Siga revisando os flashcards espaçados para manter a retenção.</div>`
-        : `<div class="callout callout-warn" style="margin:0 0 16px"><strong>⚠ Abaixo da meta de 85% (faltam +${gap85} p.p.).</strong> Revise as questões erradas abaixo e consulte o plano de melhoria na aba <strong>Início → Relatório &amp; Meta 85%</strong>.</div>`;
+        ? `<div class="callout info" style="margin:0 0 18px"><strong>✓ Meta semanal ≥ 85% atingida (${pct}%)!</strong> Consolidação sólida. Use os flashcards espaçados e mantenha o ritmo nos simulados de domingo.</div>`
+        : `<div class="callout callout-warn" style="margin:0 0 18px"><strong>⚠ Abaixo da meta de 85% (faltam +${gap85} p.p.).</strong> Foque primeiro nos temas sinalizados no plano de ação abaixo e refaça as ${missedQuestions.length} questões erradas desta bateria.</div>`;
 
-      container.innerHTML = `
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Resultado — ${escapeHtml(config.title)}</h2>
-              <p class="muted">Tempo total: ${formatDuration(elapsed)} • Aproveitamento: <strong>${pct}%</strong> (${correct}/${questions.length})</p>
+      const summaryObj = {
+        finalElapsed,
+        correctCount,
+        blankCount,
+        wrongAnsweredCount,
+        missedQuestions,
+        pct,
+        avgSec,
+        paceLabel,
+        byArea,
+        byTopicWeek,
+        byInstitution,
+        weakTopics,
+      };
+
+      function getStatusCls(valPct) {
+        if (valPct >= 85) return "is-ok";
+        if (valPct >= 70) return "is-warn";
+        return "is-crit";
+      }
+
+      function drawSummary() {
+        const filteredReview = questions
+          .map((q, i) => ({ q, i }))
+          .filter((item) => {
+            const isOk = answers[item.q.id] === item.q.answerIndex;
+            if (reviewFilter === "wrong") return !isOk;
+            if (reviewFilter === "ok") return isOk;
+            return true;
+          });
+
+        container.innerHTML = `
+          <div class="panel session-report-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Relatório da Bateria — ${escapeHtml(config.title)}</h2>
+                <p class="muted">
+                  ${escapeHtml(config.modeLabel || "Bateria")} • ${new Date().toLocaleDateString("pt-BR")} •
+                  Tempo total: <strong>${formatDuration(finalElapsed)}</strong> (${avgSec}s/questão · ${paceLabel})
+                </p>
+              </div>
+              <div class="session-report-actions">
+                ${missedQuestions.length > 0 ? `<button type="button" class="btn btn-primary btn-sm" id="qs-retry-wrong">Refazer só Erradas (${missedQuestions.length})</button>` : ""}
+                <button type="button" class="btn btn-ghost btn-sm" id="qs-copy-md">Copiar Relatório</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="qs-download-md">Baixar Relatório (.md)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="qs-back">${escapeHtml(config.backLabel || "Voltar aos Filtros")}</button>
+              </div>
             </div>
-            <button type="button" class="btn btn-primary" id="qs-back">${escapeHtml(config.backLabel || "Voltar aos Filtros")}</button>
+            <div class="small-txt muted" id="qs-report-status" aria-live="polite" style="margin:-8px 0 12px"></div>
+
+            ${metaBanner}
+
+            <div class="kpi-strip">
+              <div class="kpi-card"><div class="kpi-val">${correctCount}/${questions.length}</div><div class="kpi-lbl">Acertos</div></div>
+              <div class="kpi-card"><div class="kpi-val">${wrongAnsweredCount + blankCount}</div><div class="kpi-lbl">Erros (${wrongAnsweredCount}) · Branco (${blankCount})</div></div>
+              <div class="kpi-card"><div class="kpi-val">${pct}%</div><div class="kpi-lbl">Aproveitamento</div></div>
+              <div class="kpi-card"><div class="kpi-val">${formatDuration(finalElapsed)}</div><div class="kpi-lbl">Tempo Total</div></div>
+              <div class="kpi-card"><div class="kpi-val">${avgSec}s/q</div><div class="kpi-lbl">Ritmo · ${paceLabel}</div></div>
+            </div>
+
+            <div class="session-report-grid">
+              <div class="session-report-section">
+                <h3>Desempenho por Especialidade</h3>
+                <div class="session-area-list">
+                  ${byArea
+                    .map((a) => {
+                      const cls = getStatusCls(a.pct);
+                      return `
+                        <div class="session-area-row">
+                          <div class="session-area-top">
+                            <strong style="color:var(--area-${escapeHtml(a.areaId)}, ${escapeHtml(a.color)})">${escapeHtml(a.name)}</strong>
+                            <span><strong>${a.pct}%</strong> (${a.correct}/${a.total})</span>
+                          </div>
+                          <div class="target85-track" aria-label="${escapeHtml(a.name)}: ${a.pct}%">
+                            <div class="target85-fill ${cls}" style="width:${Math.min(100, Math.max(4, a.pct))}%"></div>
+                            <div class="target85-marker" style="left:85%"><span>85%</span></div>
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join("")}
+                </div>
+              </div>
+
+              <div class="session-report-section">
+                <h3>O Que Revisar Agora (Plano de Ação)</h3>
+                ${
+                  weakTopics.length > 0
+                    ? `<div class="session-weak-list">
+                        ${weakTopics
+                          .map((wt) => {
+                            const priCls = wt.pct < 70 ? "badge-err" : "badge-warn";
+                            const priLbl = wt.pct < 70 ? "Crítico (<70%)" : "Atenção (<85%)";
+                            return `
+                              <div class="session-weak-item ${wt.pct < 70 ? "is-crit" : "is-warn"}">
+                                <div>
+                                  <div class="session-weak-head">
+                                    <strong>${escapeHtml(wt.areaName)}${wt.week ? ` · Semana ${wt.week}` : ""}</strong>
+                                    <span class="badge ${priCls}">${priLbl} · ${wt.pct}% (${wt.correct}/${wt.total})</span>
+                                  </div>
+                                  ${wt.weekTitle ? `<div class="muted small-txt">${escapeHtml(wt.weekTitle)}</div>` : ""}
+                                </div>
+                                ${
+                                  wt.week
+                                    ? `<button type="button" class="btn btn-ghost btn-sm" data-open-resumo-area="${escapeHtml(wt.areaId)}" data-open-resumo-week="${wt.week}">Abrir Resumo</button>`
+                                    : ""
+                                }
+                              </div>
+                            `;
+                          })
+                          .join("")}
+                      </div>`
+                    : `<div class="callout info" style="margin:0">
+                         <strong>Parabéns!</strong> Todos os tópicos e semanas avaliados nesta bateria ficaram em <strong>≥ 85%</strong>.
+                         Recomendação: consolidar via Flashcards SRS ou ampliar desafio no Treino Rápido.
+                       </div>`
+                }
+              </div>
+            </div>
+
+            ${
+              byInstitution.length >= 2
+                ? `<div class="session-report-section" style="margin-top:16px">
+                     <h3>Desempenho por Banca / Fonte (${byInstitution.length})</h3>
+                     <div class="session-banca-grid">
+                       ${byInstitution
+                         .map(
+                           (b) => `
+                             <div class="session-banca-chip">
+                               <span class="session-banca-name">${escapeHtml(b.label)}</span>
+                               <strong class="${b.pct >= 85 ? "text-ok" : (b.pct < 70 ? "text-err" : "")}">${b.pct}% (${b.correct}/${b.total})</strong>
+                             </div>
+                           `
+                         )
+                         .join("")}
+                     </div>
+                   </div>`
+                : ""
+            }
+
+            <div class="review-filter-bar" role="group" aria-label="Filtrar revisão comentada">
+              <strong>Revisão Comentada</strong>
+              <div class="review-filter-pills">
+                <button type="button" class="read-ctrl-btn ${reviewFilter === "all" ? "is-active" : ""}" data-review-filter="all">Todas (${questions.length})</button>
+                <button type="button" class="read-ctrl-btn ${reviewFilter === "wrong" ? "is-active" : ""}" data-review-filter="wrong">Somente Erradas (${missedQuestions.length})</button>
+                <button type="button" class="read-ctrl-btn ${reviewFilter === "ok" ? "is-active" : ""}" data-review-filter="ok">Somente Certas (${correctCount})</button>
+              </div>
+            </div>
+
+            <div class="review-list">
+              ${
+                filteredReview.length === 0
+                  ? `<div class="empty-state muted panel">Nenhuma questão nesta categoria de filtro.</div>`
+                  : filteredReview
+                      .map(({ q, i }) => {
+                        const chosen = answers[q.id];
+                        const isOk = chosen === q.answerIndex;
+                        return `
+                          <div class="review-item ${isOk ? "is-ok" : "is-wrong"}">
+                            <div class="review-head">
+                              <strong>Questão ${i + 1}</strong>
+                              <span class="badge">${escapeHtml(q.institution ? `${q.institution} ${q.year}` : (q.source || `Semana ${q.week}`))}</span>
+                              <span class="badge ${isOk ? "badge-ok" : "badge-err"}">${isOk ? "Acertou" : (chosen === undefined ? "Em branco" : "Errou")}</span>
+                            </div>
+                            <p class="review-stem">${escapeHtml(q.stem)}</p>
+                            <p class="muted">
+                              Sua resposta: <strong>${chosen !== undefined ? letters[chosen] : "Em branco"}</strong> •
+                              Gabarito: <strong>${letters[q.answerIndex]}</strong> (${escapeHtml(q.options[q.answerIndex])})
+                            </p>
+                            <div class="explanation-box">
+                              <strong>Comentário:</strong>
+                              ${formatExplanationHtml(q.explanation)}
+                              ${q.guidelineNote ? `<div class="muted" style="margin-top:8px"><em>Validação Diretriz Atual:</em> ${escapeHtml(q.guidelineNote)}</div>` : ""}
+                            </div>
+                          </div>
+                        `;
+                      })
+                      .join("")
+              }
+            </div>
           </div>
+        `;
 
-          ${metaBanner}
+        on(container.querySelector("#qs-back"), "click", () => {
+          if (config.onExit) config.onExit();
+        });
+        on(container.querySelector("#qs-retry-wrong"), "click", () => {
+          runQuestionSession(
+            container,
+            shuffle(missedQuestions),
+            Object.assign({}, config, {
+              title: `Revisão de Erros — ${config.title}`,
+              modeLabel: "Refazer Erradas",
+              immediateFeedback: true,
+            })
+          );
+        });
+        on(container.querySelector("#qs-copy-md"), "click", () => {
+          const mdText = buildSessionReportMarkdown(summaryObj);
+          const statusEl = container.querySelector("#qs-report-status");
+          if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(mdText).then(() => {
+              if (statusEl) statusEl.textContent = "✓ Relatório copiado para a área de transferência (Markdown).";
+            }).catch(() => {
+              if (statusEl) statusEl.textContent = "Não foi possível copiar automaticamente — use 'Baixar Relatório (.md)'.";
+            });
+          } else if (statusEl) {
+            statusEl.textContent = "Use o botão 'Baixar Relatório (.md)' para salvar o arquivo completo.";
+          }
+        });
+        on(container.querySelector("#qs-download-md"), "click", () => {
+          const mdText = buildSessionReportMarkdown(summaryObj);
+          const statusEl = container.querySelector("#qs-report-status");
+          try {
+            if (typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+              const blob = new Blob([mdText], { type: "text/markdown;charset=utf-8" });
+              const href = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = href;
+              a.download = `relatorio-bateria-${new Date().toISOString().slice(0, 10)}.md`;
+              if (document.body && typeof document.body.appendChild === "function") document.body.appendChild(a);
+              if (typeof a.click === "function") a.click();
+              if (a.parentNode && typeof a.parentNode.removeChild === "function") a.parentNode.removeChild(a);
+              setTimeout(() => {
+                try { URL.revokeObjectURL(href); } catch (_e) {}
+              }, 800);
+              if (statusEl) statusEl.textContent = "✓ Download do arquivo .md iniciado.";
+            }
+          } catch (_err) {
+            if (statusEl) statusEl.textContent = "Não foi possível gerar download neste ambiente.";
+          }
+        });
+        container.querySelectorAll("[data-open-resumo-area]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const areaId = btn.dataset.openResumoArea;
+            const wk = Number(btn.dataset.openResumoWeek || 1);
+            if (global.StudyEngine && typeof global.StudyEngine.openResumos === "function") {
+              global.StudyEngine.openResumos(wk, "d1", areaId);
+            }
+          });
+        });
+        container.querySelectorAll("[data-review-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            reviewFilter = btn.dataset.reviewFilter || "all";
+            drawSummary();
+          });
+        });
+      }
 
-          <div class="kpi-strip">
-            <div class="kpi-card"><div class="kpi-val">${correct}</div><div class="kpi-lbl">Acertos</div></div>
-            <div class="kpi-card"><div class="kpi-val">${questions.length - correct}</div><div class="kpi-lbl">Erros / Em branco</div></div>
-            <div class="kpi-card"><div class="kpi-val">${pct}%</div><div class="kpi-lbl">Desempenho</div></div>
-            <div class="kpi-card"><div class="kpi-val">${formatDuration(elapsed)}</div><div class="kpi-lbl">Duração</div></div>
-          </div>
-
-          <div class="review-list">
-            ${questions
-              .map((q, i) => {
-                const chosen = answers[q.id];
-                const isOk = chosen === q.answerIndex;
-                const letters = ["A", "B", "C", "D", "E"];
-                return `
-                  <div class="review-item ${isOk ? "is-ok" : "is-wrong"}">
-                    <div class="review-head">
-                      <strong>Questão ${i + 1}</strong>
-                      <span class="badge">${escapeHtml(q.institution ? `${q.institution} ${q.year}` : `Semana ${q.week}`)}</span>
-                      <span class="badge ${isOk ? "badge-ok" : "badge-err"}">${isOk ? "Acertou" : "Errou"}</span>
-                    </div>
-                    <p class="review-stem">${escapeHtml(q.stem)}</p>
-                    <p class="muted">
-                      Sua resposta: <strong>${chosen !== undefined ? letters[chosen] : "Não respondida"}</strong> •
-                      Gabarito: <strong>${letters[q.answerIndex]}</strong> (${escapeHtml(q.options[q.answerIndex])})
-                    </p>
-                    <div class="explanation-box">
-                      <strong>Comentário:</strong> ${escapeHtml(q.explanation)}
-                      ${q.guidelineNote ? `<div class="muted" style="margin-top:6px"><em>Validação Diretriz Atual:</em> ${escapeHtml(q.guidelineNote)}</div>` : ""}
-                    </div>
-                  </div>
-                `;
-              })
-              .join("")}
-          </div>
-        </div>
-      `;
-
-      on(container.querySelector("#qs-back"), "click", () => {
-        if (config.onExit) config.onExit();
-      });
+      drawSummary();
     }
 
     function renderQuestion() {
