@@ -6,7 +6,7 @@
   "title": "Observatório de Atualizações Clínicas (Antes × Depois)",
   "subtitle": "Auditoria semanal automatizada de diretrizes, condutas, farmacoterapia e vigilância SUS nas 4 áreas da Clínica Médica.",
   "scheduleLabel": "Domingos às 21:00 (America/Sao_Paulo)",
-  "lastAuditIso": "2026-12-13T22:46:00.229977-03:00",
+  "lastAuditIso": "2026-12-13T23:04:21.898097-03:00",
   "lastAuditDate": "2026-12-13",
   "latestReportPath": "data/weekly_audits/2026-12-13.md",
   "sources": [
@@ -190,12 +190,12 @@
   "weeklyRuns": [
     {
       "date": "2026-12-13",
-      "ranAtIso": "2026-12-13T22:46:00.229977-03:00",
+      "ranAtIso": "2026-12-13T23:04:21.898097-03:00",
       "sourcesChecked": 5,
-      "candidatesScanned": 22,
-      "newCandidatesCount": 21,
+      "candidatesScanned": 25,
+      "newCandidatesCount": 24,
       "changesLoggedCount": 12,
-      "summary": "Varredura de 5 frentes oficiais: 22 publicações analisadas (21 novas candidatas)."
+      "summary": "Varredura de 5 frentes oficiais: 25 publicações analisadas (24 novas candidatas)."
     }
   ],
   "latestSourcesStatus": [
@@ -209,9 +209,9 @@
     {
       "source": "Europe PMC (Open Access)",
       "status": "partial",
-      "checkedQueries": 1,
-      "itemsFound": 3,
-      "error": "The read operation timed out"
+      "checkedQueries": 2,
+      "itemsFound": 6,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     {
       "source": "SciELO / OpenAlex (Periódicos BR)",
@@ -398,6 +398,36 @@
     },
     {
       "source": "Europe PMC (Open Access)",
+      "areaId": "endocrinologia",
+      "id": "PMCID:PMC13844990",
+      "alreadyIndexed": false,
+      "title": "Spanish national multidisciplinary GRADE-informed Delphi consensus on acquired hypothalamic obesity: clinical recommendations and care pathway across the lifespan.",
+      "journal": "Pituitary",
+      "pubDate": "2026-12-07",
+      "url": "https://europepmc.org/article/MED/43147456"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "endocrinologia",
+      "id": "PMCID:PMC13843555",
+      "alreadyIndexed": false,
+      "title": "2026 ETA consensus statement on the interpretation and management of calcitonin levels in patients with thyroid nodules.",
+      "journal": "Eur Thyroid J",
+      "pubDate": "2026-12-01",
+      "url": "https://europepmc.org/article/MED/43023873"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "endocrinologia",
+      "id": "PMCID:PMC13782395",
+      "alreadyIndexed": false,
+      "title": "Defining the Role of DSMES Nurses in Advanced Diabetes Technologies: An Expert Consensus Study with External Professional Assessment.",
+      "journal": "Diabetes Ther",
+      "pubDate": "2026-11-04",
+      "url": "https://europepmc.org/article/MED/42980925"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
       "areaId": "nefrologia",
       "id": "PMCID:PMC13347847",
       "alreadyIndexed": false,
@@ -428,33 +458,23 @@
     },
     {
       "source": "SciELO / OpenAlex",
-      "areaId": "cardiologia",
-      "id": "DOI:10.56238/iimedcientifica-185",
+      "areaId": "endocrinologia",
+      "id": "DOI:10.55905/rdelosv19.n88-064",
       "alreadyIndexed": false,
-      "title": "FIBRILAÇÃO ATRIAL DE INÍCIO RECENTE: CONTROLE DE FREQUÊNCIA VERSUS CONTROLE DE RITMO EM PACIENTES ESTÁVEIS",
-      "journal": "Periódico Open Access",
-      "pubDate": "2026-12-09",
-      "url": "https://doi.org/10.56238/iimedcientifica-185"
+      "title": "El riesgo del uso de análogos de GLP-1 en individuos con trastornos alimentarios",
+      "journal": "DELOS Desarrollo Local Sostenible",
+      "pubDate": "2026-11-24",
+      "url": "https://doi.org/10.55905/rdelosv19.n88-064"
     },
     {
       "source": "SciELO / OpenAlex",
-      "areaId": "cardiologia",
-      "id": "DOI:10.54899/dcs.v23i102.141",
+      "areaId": "endocrinologia",
+      "id": "https://openalex.org/W7221582482",
       "alreadyIndexed": false,
-      "title": "FLUTTER ATRIAL: DIAGNÓSTICO E MANEJO CLÍNICO",
-      "journal": "Derecho y cambio social",
-      "pubDate": "2026-12-09",
-      "url": "https://doi.org/10.54899/dcs.v23i102.141"
-    },
-    {
-      "source": "SciELO / OpenAlex",
-      "areaId": "cardiologia",
-      "id": "DOI:10.56238/sevened2026.038-093",
-      "alreadyIndexed": false,
-      "title": "FIBRILAÇÃO ATRIAL DE INÍCIO RECENTE: CONTROLE DE FREQUÊNCIA VERSUS CONTROLE DE RITMO EM PACIENTES ESTÁVEIS",
-      "journal": "Seven Editora eBooks",
-      "pubDate": "2026-12-09",
-      "url": "https://doi.org/10.56238/sevened2026.038-093"
+      "title": "Prospecção in silico da associação entre obesidade e câncer de mama: Identificação do SLC27A2 como potencial alvo terapêutico",
+      "journal": "Revista brasileira de obesidade, nutrição e emagrecimento",
+      "pubDate": "2026-10-11",
+      "url": "https://www.rbone.com.br/index.php/rbone/article/view/3325"
     }
   ]
 };

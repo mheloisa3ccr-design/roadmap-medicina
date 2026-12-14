@@ -184,12 +184,12 @@
   "weeklyRuns": [
     {
       "date": "2026-12-13",
-      "ranAtIso": "2026-12-13T22:46:00.229977-03:00",
+      "ranAtIso": "2026-12-13T23:04:21.898097-03:00",
       "sourcesChecked": 5,
-      "candidatesScanned": 22,
-      "newCandidatesCount": 21,
+      "candidatesScanned": 25,
+      "newCandidatesCount": 24,
       "changesLoggedCount": 12,
-      "summary": "Varredura de 5 frentes oficiais: 22 publicações analisadas (21 novas candidatas)."
+      "summary": "Varredura de 5 frentes oficiais: 25 publicações analisadas (24 novas candidatas)."
     }
   ]
 }
