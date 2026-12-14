@@ -21,6 +21,9 @@
     quizHistory: [],          // { id, date, mode, kind, areaId, week, score, total, durationSec, breakdown, areaBreakdown }
     wrongQuestionIds: {},     // questionId -> count
     questionStats: {},        // questionId -> { areaId, week, attempts, correct, wrong, lastCorrect, lastAt, mode }
+    sundayCarryoverQuestions: {},   // qId -> { id, areaId, week, dayId, addedAt, source }
+    sundayCarryoverFlashcards: {},  // fcId -> { id, areaId, week, dayId, addedAt, source }
+    saturdaySimilarQuestions: {},   // simQId -> { id, fromWrongId, areaId, week, addedAt }
     notes: {},                // "area::week" -> string
     customExtensions: [],     // array of user JSON extension bundles
   };
@@ -128,6 +131,9 @@
     out.wrongQuestionIds = sanitizeCountMap(p.wrongQuestionIds);
     out.srsCards = sanitizePlainObjectMap(p.srsCards);
     out.questionStats = sanitizePlainObjectMap(p.questionStats);
+    out.sundayCarryoverQuestions = sanitizePlainObjectMap(p.sundayCarryoverQuestions);
+    out.sundayCarryoverFlashcards = sanitizePlainObjectMap(p.sundayCarryoverFlashcards);
+    out.saturdaySimilarQuestions = sanitizePlainObjectMap(p.saturdaySimilarQuestions);
     out.notes = sanitizeNotesMap(p.notes);
     out.quizHistory = Array.isArray(p.quizHistory)
       ? p.quizHistory.filter(function (h) { return h && typeof h === "object" && !Array.isArray(h); }).slice(0, 200)
@@ -275,6 +281,9 @@
         lastRating: rating,
         lastAt: new Date().toISOString(),
       };
+      if (state.sundayCarryoverFlashcards && state.sundayCarryoverFlashcards[cardId]) {
+        delete state.sundayCarryoverFlashcards[cardId];
+      }
       saveState();
       return state.srsCards[cardId];
     },
@@ -301,10 +310,33 @@
     markQuestionOutcome(questionId, isCorrect, meta) {
       if (!state.wrongQuestionIds) state.wrongQuestionIds = {};
       if (!state.questionStats) state.questionStats = {};
+      if (!state.sundayCarryoverQuestions) state.sundayCarryoverQuestions = {};
+      if (!state.saturdaySimilarQuestions) state.saturdaySimilarQuestions = {};
+      if (state.sundayCarryoverQuestions[questionId]) {
+        delete state.sundayCarryoverQuestions[questionId];
+      }
       if (isCorrect) {
         delete state.wrongQuestionIds[questionId];
+        if (state.saturdaySimilarQuestions[questionId]) {
+          delete state.saturdaySimilarQuestions[questionId];
+        }
       } else {
         state.wrongQuestionIds[questionId] = (state.wrongQuestionIds[questionId] || 0) + 1;
+        if (global.StudyRoadmap && typeof global.StudyRoadmap.findSimilarQuestions === "function") {
+          const excludeIds = [questionId].concat(Object.keys(state.saturdaySimilarQuestions));
+          const similars = global.StudyRoadmap.findSimilarQuestions(questionId, excludeIds, 2);
+          for (let sIdx = 0; sIdx < similars.length; sIdx++) {
+            const sim = similars[sIdx];
+            if (!sim || !isSafeKey(sim.id)) continue;
+            state.saturdaySimilarQuestions[sim.id] = {
+              id: sim.id,
+              fromWrongId: questionId,
+              areaId: sim.areaId || (meta && meta.areaId) || "",
+              week: sim.week ? Number(sim.week) : ((meta && meta.week) ? Number(meta.week) : null),
+              addedAt: new Date().toISOString(),
+            };
+          }
+        }
       }
       const prev = state.questionStats[questionId] || {
         areaId: "",
@@ -325,6 +357,110 @@
         mode: m.mode || prev.mode || "",
       };
       saveState();
+    },
+
+    addSundayCarryoverQuestions(items) {
+      if (!Array.isArray(items) || !items.length) return;
+      if (!state.sundayCarryoverQuestions) state.sundayCarryoverQuestions = {};
+      let changed = false;
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        if (!it || !isSafeKey(it.id)) continue;
+        state.sundayCarryoverQuestions[it.id] = {
+          id: it.id,
+          areaId: it.areaId || "",
+          week: it.week ? Number(it.week) : null,
+          dayId: it.dayId || "",
+          addedAt: it.addedAt || new Date().toISOString(),
+          source: it.source || "Estudo Rápido",
+        };
+        changed = true;
+      }
+      if (changed) saveState();
+    },
+
+    resolveSundayCarryoverQuestion(qId) {
+      if (state.sundayCarryoverQuestions && state.sundayCarryoverQuestions[qId]) {
+        delete state.sundayCarryoverQuestions[qId];
+        saveState();
+      }
+    },
+
+    getSundayCarryoverQuestions(weekFilter) {
+      const map = state.sundayCarryoverQuestions || {};
+      const wk = weekFilter && weekFilter !== "all" ? Number(weekFilter) : null;
+      return Object.keys(map)
+        .map((k) => map[k])
+        .filter((it) => it && it.id && (!wk || Number(it.week) === wk));
+    },
+
+    addSundayCarryoverFlashcards(items) {
+      if (!Array.isArray(items) || !items.length) return;
+      if (!state.sundayCarryoverFlashcards) state.sundayCarryoverFlashcards = {};
+      let changed = false;
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        if (!it || !isSafeKey(it.id)) continue;
+        state.sundayCarryoverFlashcards[it.id] = {
+          id: it.id,
+          areaId: it.areaId || "",
+          week: it.week ? Number(it.week) : null,
+          dayId: it.dayId || "",
+          addedAt: it.addedAt || new Date().toISOString(),
+          source: it.source || "Estudo Rápido",
+        };
+        changed = true;
+      }
+      if (changed) saveState();
+    },
+
+    resolveSundayCarryoverFlashcard(fcId) {
+      if (state.sundayCarryoverFlashcards && state.sundayCarryoverFlashcards[fcId]) {
+        delete state.sundayCarryoverFlashcards[fcId];
+        saveState();
+      }
+    },
+
+    getSundayCarryoverFlashcards(weekFilter) {
+      const map = state.sundayCarryoverFlashcards || {};
+      const wk = weekFilter && weekFilter !== "all" ? Number(weekFilter) : null;
+      return Object.keys(map)
+        .map((k) => map[k])
+        .filter((it) => it && it.id && (!wk || Number(it.week) === wk));
+    },
+
+    addSaturdaySimilarQuestions(items) {
+      if (!Array.isArray(items) || !items.length) return;
+      if (!state.saturdaySimilarQuestions) state.saturdaySimilarQuestions = {};
+      let changed = false;
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        if (!it || !isSafeKey(it.id)) continue;
+        state.saturdaySimilarQuestions[it.id] = {
+          id: it.id,
+          fromWrongId: it.fromWrongId || "",
+          areaId: it.areaId || "",
+          week: it.week ? Number(it.week) : null,
+          addedAt: it.addedAt || new Date().toISOString(),
+        };
+        changed = true;
+      }
+      if (changed) saveState();
+    },
+
+    resolveSaturdaySimilarQuestion(qId) {
+      if (state.saturdaySimilarQuestions && state.saturdaySimilarQuestions[qId]) {
+        delete state.saturdaySimilarQuestions[qId];
+        saveState();
+      }
+    },
+
+    getSaturdaySimilarQuestions(weekFilter) {
+      const map = state.saturdaySimilarQuestions || {};
+      const wk = weekFilter && weekFilter !== "all" ? Number(weekFilter) : null;
+      return Object.keys(map)
+        .map((k) => map[k])
+        .filter((it) => it && it.id && (!wk || Number(it.week) === wk));
     },
 
     addCustomExtension(bundle) {

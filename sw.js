@@ -4,7 +4,7 @@
  */
 "use strict";
 
-var CACHE_NAME = "clinmed-roadmap-v38";
+var CACHE_NAME = "clinmed-roadmap-v39";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -30,6 +30,7 @@ var CORE_ASSETS = [
   "./data/modules/resumos_didaticos_endocrinologia.js",
   "./data/modules/resumos_didaticos_nefrologia.js",
   "./data/modules/flashcards_diarios_expansao.js",
+  "./data/modules/flashcards_estudo_rapido.js",
   "./data/modules/jornada_medicina_1_12.js",
   "./data/modules/observatorio_residencia_2020_2026.js",
   "./data/modules/editais_municipais_filantropia_2020_2026.js",

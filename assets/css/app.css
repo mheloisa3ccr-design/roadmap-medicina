@@ -419,6 +419,7 @@ body.is-focus-mode .resumo-refs-drawer,
 body.is-focus-mode .resumo-refs,
 body.is-focus-mode .resumo-sat-cta,
 body.is-focus-mode .breadcrumb-bar,
+body.is-focus-mode .estudos-hub-bar,
 body.is-focus-mode .week-actions-bar,
 body.is-focus-mode .audit-box {
   display: none !important;
@@ -3817,6 +3818,133 @@ p.topic-summary:last-child { margin-bottom: 0; }
   font-size: 0.88rem;
 }
 
+/* ==================== HUB UNIFICADO ESTUDOS & ESTUDO RÁPIDO (FLASHCARDS + DIA/SEMANA) ==================== */
+.estudos-hub-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.estudos-hub-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.estudos-hub-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.estudos-hub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.estudos-hub-body {
+  min-width: 0;
+}
+
+.tr-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tr-queue-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+}
+.tr-scope-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.tr-scope-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tr-day-syllabus {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+.qfc-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.qfc-card-box {
+  padding: 26px 24px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.qfc-front {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.65;
+}
+.qfc-back {
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.98rem;
+  color: var(--text-soft);
+  line-height: 1.78;
+}
+.qfc-missed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+.qfc-missed-item {
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--err);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.qfc-missed-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 @media (max-width: 960px) {
   .topbar {
     height: auto;
@@ -3975,6 +4103,7 @@ p.topic-summary:last-child { margin-bottom: 0; }
   .didactic-case { padding: 16px 15px; }
   .session-report-grid, .tr-preset-grid, .tr-area-grid, .tr-custom-grid { grid-template-columns: 1fr; }
   .session-report-actions { width: 100%; }
+  .estudos-hub-bar, .tr-scope-box, .tr-queue-banner { flex-direction: column; align-items: flex-start; }
   .didactic-lead { padding: 16px 18px; font-size: 0.97rem; }
   .didactic-sec p, p.topic-summary { font-size: 0.98rem; line-height: 1.92; margin-bottom: 18px; }
   .resumo-day-progress { flex-wrap: wrap; max-width: 100%; }

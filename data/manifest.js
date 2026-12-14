@@ -9,6 +9,7 @@ window.ROADMAP_MANIFEST = [
   "data/modules/extracted_guidelines_overlay.js",
   "data/modules/figuras_integradas_resumos.js",
   "data/modules/flashcards_diarios_expansao.js",
+  "data/modules/flashcards_estudo_rapido.js",
   "data/modules/jornada_medicina_1_12.js",
   "data/modules/observatorio_residencia_2020_2026.js",
   "data/modules/editais_municipais_filantropia_2020_2026.js",

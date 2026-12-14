@@ -13,6 +13,7 @@
   const _blocks = new Map();      // id -> blockSpec { id, title, subtitle, areaIds[] }
   const _weeks = new Map();       // `${areaId}::${weekNumber}` -> weekSpec
   const _flashcards = [];         // { id, areaId, week, front, back, tag, source }
+  const _quickFlashcards = [];    // Exclusive Estudo Rápido flashcards (no overlap with _flashcards)
   const _quizQuestions = [];      // { id, areaId, week, stem, options, answerIndex, explanation, source, tag }
   const _examQuestions = [];      // Residency 2020+ curated questions
   const _discardedLog = [];       // Audit log of annulled / guideline-outdated questions
@@ -206,6 +207,31 @@
       });
     },
 
+    registerQuickFlashcards(areaId, weekNumber, cards) {
+      if (!Array.isArray(cards)) return;
+      cards.forEach((c, idx) => {
+        if (!c) return;
+        const entry = {
+          id: c.id || `${areaId}_w${weekNumber}_qfc_${_quickFlashcards.length + idx + 1}`,
+          areaId: c.areaId || areaId,
+          week: Number(c.week || weekNumber),
+          dayId: c.dayId || "",
+          front: c.front,
+          back: c.back,
+          tag: c.tag || "Estudo Rápido",
+          source: c.source || "",
+        };
+        if (c.id) {
+          const exIdx = _quickFlashcards.findIndex((item) => item.id === c.id);
+          if (exIdx >= 0) {
+            _quickFlashcards[exIdx] = entry;
+            return;
+          }
+        }
+        _quickFlashcards.push(entry);
+      });
+    },
+
     registerJourney(spec) {
       if (!spec || typeof spec !== "object") return;
       _journeyProfile = Object.assign({}, _journeyProfile || {}, spec);
@@ -296,6 +322,62 @@
         }
         return c.dayId === normDay;
       });
+    },
+    getQuickFlashcards: (areaId = null, week = null, dayId = null) => {
+      const normArea = areaId && areaId !== "all" ? areaId : null;
+      const normWeek = week && week !== "all" ? Number(week) : null;
+      const normDay = dayId && dayId !== "all" && dayId !== "week" ? dayId : null;
+      return _quickFlashcards.filter((c) => {
+        if (normArea && c.areaId !== normArea) return false;
+        if (normWeek && Number(c.week) !== normWeek) return false;
+        if (!normDay) return true;
+        return c.dayId === normDay;
+      });
+    },
+    findSimilarQuestions: (sourceOrId, excludeIds = [], limit = 2) => {
+      const unified = [..._quizQuestions, ..._examQuestions];
+      let source = null;
+      if (sourceOrId && typeof sourceOrId === "object") {
+        source = sourceOrId;
+      } else if (typeof sourceOrId === "string" && sourceOrId) {
+        source = unified.find((item) => item && item.id === sourceOrId) || null;
+      }
+      if (!source) return [];
+      const excl = new Set(Array.isArray(excludeIds) ? excludeIds : []);
+      if (source.id) excl.add(source.id);
+
+      const normToks = (str) => {
+        const s = String(str || "").toLowerCase();
+        const plain = typeof s.normalize === "function" ? s.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : s;
+        return plain
+          .replace(/[^a-z0-9]+/g, " ")
+          .split(/\s+/)
+          .filter((t) => t && t.length >= 4);
+      };
+      const srcToks = new Set(normToks(`${source.stem || ""} ${source.explanation || ""}`));
+      const sameWeekPool = unified.filter(
+        (c) => c && c.id && !excl.has(c.id) && c.areaId === source.areaId && (!source.week || Number(c.week) === Number(source.week))
+      );
+      const areaFallbackPool = sameWeekPool.length >= limit
+        ? sameWeekPool
+        : unified.filter((c) => c && c.id && !excl.has(c.id) && c.areaId === source.areaId);
+
+      const ranked = areaFallbackPool.map((cand, idx) => {
+        const candToks = normToks(`${cand.stem || ""} ${cand.explanation || ""}`);
+        let overlap = 0;
+        const seenTok = new Set();
+        for (let i = 0; i < candToks.length; i++) {
+          const tk = candToks[i];
+          if (srcToks.has(tk) && !seenTok.has(tk)) {
+            seenTok.add(tk);
+            overlap++;
+          }
+        }
+        const weekBonus = source.week && Number(cand.week) === Number(source.week) ? 100 : 0;
+        return { cand, score: weekBonus + overlap, idx };
+      });
+      ranked.sort((a, b) => (b.score !== a.score ? b.score - a.score : a.idx - b.idx));
+      return ranked.slice(0, limit).map((r) => r.cand);
     },
     getQuizQuestions: (areaId = null, week = null) =>
       _quizQuestions.filter(

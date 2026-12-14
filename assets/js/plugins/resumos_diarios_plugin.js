@@ -707,6 +707,17 @@
     var satFcCount = typeof api.getFlashcards === "function"
       ? api.getFlashcards(null, selectedWeek, "sab").length
       : 0;
+    var satSimListWeek = (global.StudyState && typeof global.StudyState.getSaturdaySimilarQuestions === "function")
+      ? global.StudyState.getSaturdaySimilarQuestions(selectedWeek)
+      : [];
+    var satSimListAll = (global.StudyState && typeof global.StudyState.getSaturdaySimilarQuestions === "function")
+      ? global.StudyState.getSaturdaySimilarQuestions(null)
+      : [];
+    var satSimCount = satSimListWeek.length > 0 ? satSimListWeek.length : satSimListAll.length;
+    var satSimScopeWeek = satSimListWeek.length > 0 ? selectedWeek : null;
+    var satSimBtnHtml = satSimCount > 0
+      ? '<button type="button" class="btn btn-sm btn-primary" data-sat-similar="' + (satSimScopeWeek ? String(satSimScopeWeek) : "all") + '">Questões Semelhantes dos Erros (' + satSimCount + ")</button>"
+      : "";
 
     var bannerHtml = (
       '<div class="panel resumo-sat-banner">' +
@@ -719,6 +730,7 @@
       '    <div class="resumo-sat-cta">' +
       '      <button type="button" class="btn btn-sm btn-ghost" data-sat-toggle-all="1">' + (satExpandAll ? "Recolher tópicos" : "Expandir todos os tópicos") + "</button>" +
       '      <button type="button" class="btn btn-sm btn-primary" data-sat-flashcards="1">Flashcards SRS da Semana (' + satFcCount + ")</button>" +
+      satSimBtnHtml +
       '      <button type="button" class="btn btn-sm btn-ghost" data-resumo-print="1">Imprimir PDF</button>' +
       "    </div>" +
       "  </div>" +
@@ -1087,6 +1099,20 @@
         }
       });
     }
+
+    // Saturday Similar Questions (from previous misses)
+    var satSimBtn = container.querySelector("[data-sat-similar]");
+    if (satSimBtn) {
+      satSimBtn.addEventListener("click", function () {
+        var wkArg = this.getAttribute("data-sat-similar");
+        var wkVal = wkArg && wkArg !== "all" ? Number(wkArg) : null;
+        if (global.QuizEngine && typeof global.QuizEngine.launchSaturdaySimilarSession === "function") {
+          global.QuizEngine.launchSaturdaySimilarSession(container, wkVal, function () {
+            render(container, api);
+          }, "Voltar ao Caderno de Sábado");
+        }
+      });
+    }
   }
 
   function render(container, api) {
@@ -1181,7 +1207,8 @@
   R.registerTabPlugin({
     id: "resumos_diarios",
     label: "Resumos",
-    primary: true,
+    primary: false,
+    embeddedInHub: true,
     render: render
   });
 })(window);

@@ -10,7 +10,8 @@
   const sidebarEl = () => document.getElementById("app-sidebar");
   const toolsMenuEl = () => document.getElementById("tools-menu");
 
-  let currentView = "plugin:resumos_diarios"; // plugin:resumos_diarios | roadmap | area | week | flashcards | quizzes | simulados | sources | extend | plugin:<id>
+  let currentView = "plugin:painel_semanal"; // plugin:painel_semanal | roadmap | estudos | plugin:resumos_diarios | area | week | flashcards | quizzes | simulados | sources | extend | plugin:<id>
+  let estudosSubTab = "resumos"; // resumos | flashcards | quizzes | simulados
   let currentAreaId = "cardiologia";
   let currentWeekNum = 1;
   let weekSubTab = "topics"; // topics | daily | atlas | notes
@@ -21,6 +22,7 @@
   let mobileDrawerOpen = false;
   let focusMode = false;
   const FOCUS_STUDY_VIEWS = {
+    estudos: true,
     "plugin:resumos_diarios": true,
     "plugin:treino_rapido": true,
     week: true,
@@ -150,7 +152,12 @@
     const strip = document.getElementById("focus-study-strip");
     if (!strip) return;
     strip.hidden = !focusMode;
-    const stripTarget = currentView === "week" ? "plugin:resumos_diarios" : currentView;
+    const stripTarget =
+      currentView === "week" || (currentView === "estudos" && estudosSubTab === "resumos")
+        ? "plugin:resumos_diarios"
+        : currentView === "estudos"
+          ? estudosSubTab
+          : currentView;
     const btns = strip.querySelectorAll("[data-focus-view]");
     if (btns && typeof btns.length === "number") {
       for (let i = 0; i < btns.length; i++) {
@@ -378,7 +385,8 @@
         global.localStorage.setItem("clinmed_resumos_ui_v1", JSON.stringify(next));
       }
     } catch (_e) {}
-    currentView = "plugin:resumos_diarios";
+    estudosSubTab = "resumos";
+    currentView = "estudos";
     hasBooted = true;
     renderAll();
     updateFocusReadProgress();
@@ -391,43 +399,101 @@
     }
     cleanupQuizSession();
     if (isMobileViewport()) mobileDrawerOpen = false;
+    estudosSubTab = "flashcards";
     currentView = "flashcards";
     renderNav();
     renderSidebar();
-    global.QuizEngine.renderFlashcardsView(mainEl(), areaId || "", weekNum || "", dayId || "");
+    renderEstudosHub("flashcards", { areaId: areaId || "", weekNum: weekNum || "", dayId: dayId || "" });
   }
 
   function openSimulados() {
     cleanupQuizSession();
     if (isMobileViewport()) mobileDrawerOpen = false;
+    estudosSubTab = "simulados";
     currentView = "simulados";
     hasBooted = true;
     renderAll();
     updateFocusReadProgress();
   }
 
+  function openEstudos(subTab, opts) {
+    cleanupQuizSession();
+    if (isMobileViewport()) mobileDrawerOpen = false;
+    estudosSubTab = subTab || "resumos";
+    currentView = "estudos";
+    hasBooted = true;
+    renderNav();
+    renderSidebar();
+    renderEstudosHub(estudosSubTab, opts || {});
+    updateFocusReadProgress();
+  }
+
+  function openQuickStudy(subTab) {
+    cleanupQuizSession();
+    if (isMobileViewport()) mobileDrawerOpen = false;
+    try {
+      if (subTab && global.localStorage) {
+        const raw = global.localStorage.getItem("clinmed_treino_rapido_v1");
+        const prev = raw ? JSON.parse(raw) : {};
+        prev.tab = subTab;
+        global.localStorage.setItem("clinmed_treino_rapido_v1", JSON.stringify(prev));
+      }
+    } catch (_e) {}
+    currentView = "plugin:treino_rapido";
+    hasBooted = true;
+    renderAll();
+    updateFocusReadProgress();
+  }
+
+  function isEstudosActiveView(view) {
+    return (
+      view === "estudos" ||
+      view === "plugin:resumos_diarios" ||
+      view === "flashcards" ||
+      view === "quizzes" ||
+      view === "simulados"
+    );
+  }
+
+  function getOrderedTopTabs() {
+    const plugins = global.StudyRoadmap.getTabPlugins();
+    const byId = {};
+    plugins.forEach((p) => {
+      if (p && p.id) byId[p.id] = p;
+    });
+    const tabs = [];
+    if (byId.painel_semanal) tabs.push({ id: "plugin:painel_semanal", label: byId.painel_semanal.label });
+    tabs.push({ id: "roadmap", label: "Roadmap" });
+    tabs.push({ id: "estudos", label: "Estudos" });
+    if (byId.treino_rapido) tabs.push({ id: "plugin:treino_rapido", label: byId.treino_rapido.label });
+    if (byId.observatorio_residencia) tabs.push({ id: "plugin:observatorio_residencia", label: byId.observatorio_residencia.label });
+
+    const handled = {
+      painel_semanal: true,
+      resumos_diarios: true,
+      treino_rapido: true,
+      observatorio_residencia: true,
+    };
+    plugins
+      .filter((p) => p.primary === true && p.embeddedInHub !== true && !handled[p.id])
+      .sort((a, b) => (a.order || 50) - (b.order || 50))
+      .forEach((p) => {
+        tabs.push({ id: `plugin:${p.id}`, label: p.label });
+      });
+    return { tabs, plugins };
+  }
+
   /* ======================= TOPBAR NAV & TOOLS DROPDOWN ======================= */
   function renderNav() {
-    const plugins = global.StudyRoadmap.getTabPlugins();
-    const primaryPluginTabs = plugins
-      .filter((p) => p.primary === true)
-      .sort((a, b) => (a.order || 50) - (b.order || 50))
-      .map((p) => ({ id: `plugin:${p.id}`, label: p.label }));
-    const secondaryPlugins = plugins.filter((p) => p.primary !== true);
-
-    const primaryTabs = [
-      ...primaryPluginTabs,
-      { id: "roadmap", label: "Roadmap" },
-      { id: "flashcards", label: "Flashcards" },
-      { id: "quizzes", label: "Quizzes" },
-      { id: "simulados", label: "Simulados" },
-    ];
+    const { tabs: primaryTabs, plugins } = getOrderedTopTabs();
+    const secondaryPlugins = plugins.filter((p) => p.primary !== true && p.embeddedInHub !== true);
 
     navEl().innerHTML = primaryTabs
       .map((t) => {
         const active =
           currentView === t.id ||
-          (t.id === "roadmap" && (currentView === "area" || currentView === "week"));
+          (t.id === "roadmap" && (currentView === "area" || currentView === "week")) ||
+          (t.id === "estudos" && isEstudosActiveView(currentView));
         return `<button type="button" class="nav-tab ${active ? "is-active" : ""}" data-nav="${esc(t.id)}"${active ? ' aria-current="page"' : ""}>${esc(t.label)}</button>`;
       })
       .join("");
@@ -500,18 +566,7 @@
       }
     }
 
-    const plugins = global.StudyRoadmap.getTabPlugins();
-    const primaryPluginTabs = plugins
-      .filter((p) => p.primary === true)
-      .sort((a, b) => (a.order || 50) - (b.order || 50))
-      .map((p) => ({ id: `plugin:${p.id}`, label: p.label }));
-    const mobileNavTabs = [
-      ...primaryPluginTabs,
-      { id: "roadmap", label: "Roadmap" },
-      { id: "flashcards", label: "Flashcards" },
-      { id: "quizzes", label: "Quizzes" },
-      { id: "simulados", label: "Simulados" },
-    ];
+    const mobileNavTabs = getOrderedTopTabs().tabs;
 
     const blocks = global.StudyRoadmap.getBlocks();
     const areas = global.StudyRoadmap.getAreas();
@@ -1692,6 +1747,58 @@
     updateFocusReadProgress();
   }
 
+  function renderEstudosHub(subTab, opts) {
+    estudosSubTab = subTab || estudosSubTab || "resumos";
+    const options = opts && typeof opts === "object" ? opts : {};
+    const hubItems = [
+      { id: "resumos", label: "Resumos" },
+      { id: "flashcards", label: "Flashcards" },
+      { id: "quizzes", label: "Quizzes" },
+      { id: "simulados", label: "Simulados" },
+    ];
+    mainEl().innerHTML = `
+      <div class="estudos-hub-page">
+        <div class="estudos-hub-bar" role="tablist" aria-label="Módulos de Estudos">
+          <div class="estudos-hub-title-wrap">
+            <span class="hero-kicker">ESTUDOS COMPLETOS</span>
+            <span class="muted small-txt">Teoria didática, flashcards espaçados, quizzes e simulados completos.</span>
+          </div>
+          <div class="estudos-hub-tabs">
+            ${hubItems
+              .map(
+                (it) =>
+                  `<button type="button" role="tab" aria-selected="${estudosSubTab === it.id ? "true" : "false"}" class="subtab ${estudosSubTab === it.id ? "is-active" : ""}" data-estudos-subtab="${esc(it.id)}">${esc(it.label)}</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+        <div id="estudos-hub-body" class="estudos-hub-body"></div>
+      </div>
+    `;
+
+    const bodyEl = mainEl().querySelector("#estudos-hub-body");
+    if (estudosSubTab === "flashcards") {
+      global.QuizEngine.renderFlashcardsView(bodyEl, options.areaId || "", options.weekNum || "", options.dayId || "");
+    } else if (estudosSubTab === "quizzes") {
+      global.QuizEngine.renderQuizzesView(bodyEl, options.areaId || "", options.weekNum || "");
+    } else if (estudosSubTab === "simulados") {
+      global.QuizEngine.renderSimuladosView(bodyEl);
+    } else {
+      const resPlugin = global.StudyRoadmap.getTabPlugins().find((p) => p.id === "resumos_diarios");
+      if (resPlugin) resPlugin.render(bodyEl, global.StudyRoadmap);
+      else renderRoadmapHome();
+    }
+
+    mainEl().querySelectorAll("[data-estudos-subtab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextSub = btn.dataset.estudosSubtab || "resumos";
+        estudosSubTab = nextSub;
+        currentView = nextSub === "resumos" ? "estudos" : nextSub;
+        renderAll();
+      });
+    });
+  }
+
   function renderAll() {
     if (searchTimer) {
       clearTimeout(searchTimer);
@@ -1708,10 +1815,17 @@
     if (currentView === "roadmap") renderRoadmapHome();
     else if (currentView === "area") renderAreaView(currentAreaId);
     else if (currentView === "week") renderWeekView(currentAreaId, currentWeekNum);
-    else if (currentView === "flashcards") global.QuizEngine.renderFlashcardsView(mainEl());
-    else if (currentView === "quizzes") global.QuizEngine.renderQuizzesView(mainEl());
-    else if (currentView === "simulados") global.QuizEngine.renderSimuladosView(mainEl());
-    else if (currentView === "sources") renderSourcesView();
+    else if (currentView === "estudos" || currentView === "plugin:resumos_diarios") renderEstudosHub(currentView === "plugin:resumos_diarios" ? "resumos" : estudosSubTab);
+    else if (currentView === "flashcards") {
+      estudosSubTab = "flashcards";
+      renderEstudosHub("flashcards");
+    } else if (currentView === "quizzes") {
+      estudosSubTab = "quizzes";
+      renderEstudosHub("quizzes");
+    } else if (currentView === "simulados") {
+      estudosSubTab = "simulados";
+      renderEstudosHub("simulados");
+    } else if (currentView === "sources") renderSourcesView();
     else if (currentView === "extend") renderExtendOcpView();
     else if (currentView.startsWith("plugin:")) {
       const pid = currentView.slice(7);
@@ -1913,6 +2027,8 @@
     renderAll,
     openWeek,
     openResumos,
+    openEstudos,
+    openQuickStudy,
     openFlashcards,
     openSimulados,
     openPlugin,

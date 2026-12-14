@@ -466,10 +466,20 @@
       });
       var satErrActions = [];
       var errCounts = getWrongCounts(api, weekNum);
+      var satSimListWeek = (global.StudyState && typeof global.StudyState.getSaturdaySimilarQuestions === "function")
+        ? global.StudyState.getSaturdaySimilarQuestions(weekNum)
+        : [];
+      var satSimListAll = (global.StudyState && typeof global.StudyState.getSaturdaySimilarQuestions === "function")
+        ? global.StudyState.getSaturdaySimilarQuestions(null)
+        : [];
+      var satSimCount = satSimListWeek.length > 0 ? satSimListWeek.length : satSimListAll.length;
       if (errCounts.week > 0) {
         satErrActions.push({ label: "Refazer Erros da Semana (" + errCounts.week + ")", type: "wrong", areaId: "" });
       } else if (errCounts.total > 0) {
         satErrActions.push({ label: "Refazer Caderno de Erros (" + errCounts.total + ")", type: "wrong_all" });
+      }
+      if (satSimCount > 0) {
+        satErrActions.push({ label: "Questões Semelhantes dos Erros (" + satSimCount + ")", type: "sat_similar", weekArg: satSimListWeek.length > 0 ? String(weekNum) : "all" });
       }
       satErrActions.push({ label: "Abrir Relatório 85%", type: "subtab", targetSubTab: "relatorio" });
       slots.push({
@@ -477,8 +487,10 @@
         time: "16:30 – 18:30",
         mins: 120,
         isBreak: false,
-        title: "Caderno de Erros & Reforço nas Áreas < 85%",
-        subtitle: "Refazer questões erradas nos treinos diários da semana antes do simulado de domingo.",
+        title: "Caderno de Erros & Questões Semelhantes (< 85%)",
+        subtitle: satSimCount > 0
+          ? "Refazer questões erradas + " + satSimCount + " questão(ões) semelhante(s) programada(s) para sábado antes do simulado."
+          : "Refazer questões erradas nos treinos diários da semana (e questões semelhantes geradas pelos seus erros).",
         taskIds: ["painel_sab_err_w" + weekNum],
         topicIds: [],
         actions: satErrActions
@@ -550,16 +562,33 @@
       fallbackTaskId: "painel_dom_corr_w" + weekNum,
       actions: domCorrActions
     });
+    var sunCarryQ = (global.StudyState && typeof global.StudyState.getSundayCarryoverQuestions === "function")
+      ? global.StudyState.getSundayCarryoverQuestions(null)
+      : [];
+    var sunCarryFc = (global.StudyState && typeof global.StudyState.getSundayCarryoverFlashcards === "function")
+      ? global.StudyState.getSundayCarryoverFlashcards(null)
+      : [];
+    var domRefActions = [];
+    if (sunCarryQ.length > 0) {
+      domRefActions.push({ label: "Pendências Estudo Rápido · Questões (" + sunCarryQ.length + ")", type: "sun_carry_q" });
+    }
+    if (sunCarryFc.length > 0) {
+      domRefActions.push({ label: "Pendências Estudo Rápido · Flashcards (" + sunCarryFc.length + ")", type: "sun_carry_fc" });
+    }
+    domRefActions.push({ label: "Abrir Relatório Completo", type: "subtab", targetSubTab: "relatorio" });
+    var sunPendingTotal = sunCarryQ.length + sunCarryFc.length;
     slots.push({
       id: "w" + weekNum + "_dom_ref",
       time: "17:00 – 19:00",
       mins: 120,
       isBreak: false,
-      title: "Reforço Dirigido nas Áreas < 85%",
-      subtitle: "Analisar o Relatório Completo para atacar imediatamente os temas abaixo da meta de 85%.",
+      title: "Reforço Dirigido & Pendências do Estudo Rápido",
+      subtitle: sunPendingTotal > 0
+        ? "Concluir " + sunCarryQ.length + " questão(ões) e " + sunCarryFc.length + " flashcard(s) não finalizados no Estudo Rápido do dia, além dos temas < 85%."
+        : "Analisar o Relatório Completo para atacar imediatamente os temas abaixo da meta de 85%.",
       taskIds: ["painel_dom_ref_w" + weekNum],
       topicIds: [],
-      actions: [{ label: "Abrir Relatório Completo", type: "subtab", targetSubTab: "relatorio" }]
+      actions: domRefActions
     });
     slots.push({
       id: "w" + weekNum + "_dom_plan",
@@ -642,6 +671,15 @@
         }
         if (act.type === "wrong_all") {
           return '<button type="button" class="btn btn-ghost btn-sm" data-home-wrong-all="1">' + esc(act.label) + "</button>";
+        }
+        if (act.type === "sat_similar") {
+          return '<button type="button" class="btn btn-primary btn-sm" data-home-sat-similar="' + esc(act.weekArg || "all") + '">' + esc(act.label) + "</button>";
+        }
+        if (act.type === "sun_carry_q") {
+          return '<button type="button" class="btn btn-primary btn-sm" data-home-sun-q="1">' + esc(act.label) + "</button>";
+        }
+        if (act.type === "sun_carry_fc") {
+          return '<button type="button" class="btn btn-primary btn-sm" data-home-sun-fc="1">' + esc(act.label) + "</button>";
         }
         if (act.type === "simulado120") {
           return '<button type="button" class="btn btn-primary btn-sm" data-home-sim120="1">' + esc(act.label) + "</button>";
@@ -1683,6 +1721,41 @@
       sim120Btns[i].addEventListener("click", function () {
         if (global.QuizEngine && typeof global.QuizEngine.launchSunday120Simulado === "function") {
           global.QuizEngine.launchSunday120Simulado(container, function () {
+            render(container, api);
+          }, "Voltar ao Início");
+        }
+      });
+    }
+
+    var satSimBtns = container.querySelectorAll("[data-home-sat-similar]");
+    for (i = 0; i < satSimBtns.length; i++) {
+      satSimBtns[i].addEventListener("click", function () {
+        var wkArg = this.getAttribute("data-home-sat-similar");
+        var wkVal = wkArg && wkArg !== "all" ? Number(wkArg) : null;
+        if (global.QuizEngine && typeof global.QuizEngine.launchSaturdaySimilarSession === "function") {
+          global.QuizEngine.launchSaturdaySimilarSession(container, wkVal, function () {
+            render(container, api);
+          }, "Voltar ao Início");
+        }
+      });
+    }
+
+    var sunQBtns = container.querySelectorAll("[data-home-sun-q]");
+    for (i = 0; i < sunQBtns.length; i++) {
+      sunQBtns[i].addEventListener("click", function () {
+        if (global.QuizEngine && typeof global.QuizEngine.launchSundayCarryoverQuestions === "function") {
+          global.QuizEngine.launchSundayCarryoverQuestions(container, null, function () {
+            render(container, api);
+          }, "Voltar ao Início");
+        }
+      });
+    }
+
+    var sunFcBtns = container.querySelectorAll("[data-home-sun-fc]");
+    for (i = 0; i < sunFcBtns.length; i++) {
+      sunFcBtns[i].addEventListener("click", function () {
+        if (global.QuickStudyFlashcards && typeof global.QuickStudyFlashcards.launchSundayCarryoverFlashcards === "function") {
+          global.QuickStudyFlashcards.launchSundayCarryoverFlashcards(container, null, function () {
             render(container, api);
           }, "Voltar ao Início");
         }

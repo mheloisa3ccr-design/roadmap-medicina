@@ -399,6 +399,24 @@
       return lines.join("\n");
     }
 
+    function queueUnansweredToSunday() {
+      if (!config.trackIncompleteToSunday || !global.StudyState || typeof global.StudyState.addSundayCarryoverQuestions !== "function") {
+        return 0;
+      }
+      const unanswered = questions.filter((q) => q && q.id && answers[q.id] === undefined);
+      if (!unanswered.length) return 0;
+      global.StudyState.addSundayCarryoverQuestions(
+        unanswered.map((q) => ({
+          id: q.id,
+          areaId: q.areaId || "geral",
+          week: q.week ? Number(q.week) : null,
+          dayId: config.dayId || "",
+          source: config.modeLabel || "Estudo Rápido",
+        }))
+      );
+      return unanswered.length;
+    }
+
     function finishSession() {
       stopTimer();
       finished = true;
@@ -406,6 +424,8 @@
       const finalElapsed = Math.max(1, Math.round((Date.now() - startMs) / 1000));
       const breakdown = {};
       const areaBreakdown = {};
+      const satMapBefore = (global.StudyState.get && global.StudyState.get().saturdaySimilarQuestions) || {};
+      const satBeforeCount = Object.keys(satMapBefore).length;
 
       questions.forEach((q) => {
         const aId = q.areaId || "geral";
@@ -430,6 +450,10 @@
         }
       });
 
+      const queuedSundayCount = queueUnansweredToSunday();
+      const satMapAfter = (global.StudyState.get && global.StudyState.get().saturdaySimilarQuestions) || {};
+      const queuedSaturdayDelta = Math.max(0, Object.keys(satMapAfter).length - satBeforeCount);
+
       global.StudyState.recordQuizResult({
         id: `sess_${Date.now()}`,
         mode: config.modeLabel,
@@ -443,10 +467,11 @@
         areaBreakdown,
       });
 
-      renderSummary(finalElapsed);
+      renderSummary(finalElapsed, { queuedSundayCount, queuedSaturdayDelta });
     }
 
-    function renderSummary(finalElapsedSec) {
+    function renderSummary(finalElapsedSec, queueMeta) {
+      const qMeta = queueMeta && typeof queueMeta === "object" ? queueMeta : {};
       const finalElapsed = Math.max(1, Number(finalElapsedSec || Math.round((Date.now() - startMs) / 1000)));
       const letters = ["A", "B", "C", "D", "E"];
       let reviewFilter = "all";
@@ -642,11 +667,21 @@
                       </div>`
                     : `<div class="callout info" style="margin:0">
                          <strong>Parabéns!</strong> Todos os tópicos e semanas avaliados nesta bateria ficaram em <strong>≥ 85%</strong>.
-                         Recomendação: consolidar via Flashcards SRS ou ampliar desafio no Treino Rápido.
+                         Recomendação: consolidar via Flashcards SRS ou ampliar desafio no Estudo Rápido.
                        </div>`
                 }
               </div>
             </div>
+
+            ${
+              (qMeta.queuedSaturdayDelta > 0 || qMeta.queuedSundayCount > 0)
+                ? `<div class="callout info" style="margin:14px 0 0">
+                     <strong>Programação Automática de Revisão Atualizada:</strong>
+                     ${qMeta.queuedSaturdayDelta > 0 ? `<div>• <strong>Sábado (${qMeta.queuedSaturdayDelta} questão(ões) semelhante(s)):</strong> questões semelhantes aos seus erros foram agendadas na <strong>Revisão Programada de Sábado</strong>.</div>` : ""}
+                     ${qMeta.queuedSundayCount > 0 ? `<div>• <strong>Domingo (${qMeta.queuedSundayCount} questão(ões) pendente(s)):</strong> questões não respondidas deste treino foram movidas para a <strong>Revisão de Domingo</strong>.</div>` : ""}
+                   </div>`
+                : ""
+            }
 
             ${
               byInstitution.length >= 2
@@ -908,6 +943,7 @@
       on(container.querySelector("#qs-finish"), "click", finishSession);
       on(container.querySelector("#qs-exit"), "click", () => {
         stopTimer();
+        queueUnansweredToSunday();
         if (config.onExit) config.onExit();
       });
 
@@ -1299,6 +1335,71 @@
     });
   }
 
+  function getUnifiedQuestionPool() {
+    const combined = [
+      ...global.StudyRoadmap.getQuizQuestions(),
+      ...global.StudyRoadmap.getExamQuestions(),
+    ];
+    const seen = new Set();
+    const out = [];
+    combined.forEach((q) => {
+      if (q && q.id && !seen.has(q.id)) {
+        seen.add(q.id);
+        out.push(q);
+      }
+    });
+    return out;
+  }
+
+  function launchSaturdaySimilarSession(container, weekNum, onExit, backLabel) {
+    if (!global.StudyState || typeof global.StudyState.getSaturdaySimilarQuestions !== "function") {
+      if (onExit) onExit();
+      return;
+    }
+    const items = global.StudyState.getSaturdaySimilarQuestions(weekNum || null);
+    const ids = new Set(items.map((it) => it.id));
+    const pool = getUnifiedQuestionPool().filter((q) => ids.has(q.id));
+    if (!pool.length) {
+      if (onExit) onExit();
+      return;
+    }
+    runQuestionSession(container, shuffle(pool), {
+      title: `Revisão Programada de Sábado · Questões Semelhantes${weekNum ? ` (Semana ${weekNum})` : ""}`,
+      modeLabel: "Semelhantes de Sábado",
+      kind: "saturday_similar",
+      week: weekNum ? Number(weekNum) : null,
+      areaLabel: "4 áreas",
+      backLabel: backLabel || "Voltar",
+      immediateFeedback: true,
+      onExit,
+    });
+  }
+
+  function launchSundayCarryoverQuestions(container, weekNum, onExit, backLabel) {
+    if (!global.StudyState || typeof global.StudyState.getSundayCarryoverQuestions !== "function") {
+      if (onExit) onExit();
+      return;
+    }
+    const items = global.StudyState.getSundayCarryoverQuestions(weekNum || null);
+    const ids = new Set(items.map((it) => it.id));
+    const pool = getUnifiedQuestionPool().filter((q) => ids.has(q.id));
+    if (!pool.length) {
+      if (onExit) onExit();
+      return;
+    }
+    runQuestionSession(container, shuffle(pool), {
+      title: `Revisão de Domingo · Questões Pendentes do Estudo Rápido${weekNum ? ` (Semana ${weekNum})` : ""}`,
+      modeLabel: "Pendências de Domingo",
+      kind: "sunday_carryover",
+      week: weekNum ? Number(weekNum) : null,
+      areaLabel: "4 áreas",
+      backLabel: backLabel || "Voltar",
+      immediateFeedback: true,
+      trackIncompleteToSunday: true,
+      onExit,
+    });
+  }
+
   global.QuizEngine = {
     cleanupActiveSession,
     renderFlashcardsView,
@@ -1308,5 +1409,7 @@
     launchDaily10Quiz,
     launchWrongQuestionsSession,
     launchSunday120Simulado,
+    launchSaturdaySimilarSession,
+    launchSundayCarryoverQuestions,
   };
 })(window);
