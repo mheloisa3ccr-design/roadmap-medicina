@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body>
+  <div class="focus-read-progress" id="focus-read-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#app-main">Pular para o conteúdo principal</a>
   <div id="app-live-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <header class="topbar">
@@ -35,10 +36,22 @@
 
     <nav class="top-nav" id="app-nav" aria-label="Navegação principal"></nav>
 
+    <nav class="focus-study-strip" id="focus-study-strip" aria-label="Modos de estudo em foco" hidden>
+      <button type="button" class="focus-strip-btn" data-focus-view="plugin:resumos_diarios">Resumos</button>
+      <button type="button" class="focus-strip-btn" data-focus-view="flashcards">Flashcards</button>
+      <button type="button" class="focus-strip-btn" data-focus-view="quizzes">Quizzes</button>
+      <button type="button" class="focus-strip-btn" data-focus-view="simulados">Simulados</button>
+    </nav>
+
     <div class="top-actions">
-      <label class="focus-mode-toggle" for="focus-mode-cb" title="Ativar/desativar Modo Foco (remove distratores da tela)">
+      <div class="focus-timer-wrap" id="focus-timer-wrap" hidden>
+        <button type="button" class="btn btn-ghost btn-sm focus-timer-btn" id="focus-timer-btn" title="Iniciar ou pausar sessão Pomodoro de 25 min" aria-label="Cronômetro de foco 25 minutos">⏱ 25:00</button>
+        <button type="button" class="icon-btn focus-timer-reset" id="focus-timer-reset" title="Reiniciar cronômetro de foco" aria-label="Reiniciar cronômetro" hidden>↺</button>
+      </div>
+      <label class="focus-mode-toggle" for="focus-mode-cb" title="Alternar Modo Foco (Alt+F · Esc para sair)">
         <input type="checkbox" id="focus-mode-cb" aria-label="Alternar Modo Foco" />
-        <span>Foco</span>
+        <span class="focus-switch-track" aria-hidden="true"><span class="focus-switch-thumb"></span></span>
+        <span class="focus-toggle-label">Foco</span>
       </label>
       <div class="dropdown" id="tools-dropdown">
         <button type="button" class="btn btn-ghost btn-sm" id="tools-toggle" aria-haspopup="menu" aria-controls="tools-menu" aria-expanded="false">Ferramentas ▾</button>

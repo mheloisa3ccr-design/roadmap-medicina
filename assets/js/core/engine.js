@@ -20,6 +20,18 @@
   let sidebarCollapsed = false;
   let mobileDrawerOpen = false;
   let focusMode = false;
+  const FOCUS_STUDY_VIEWS = {
+    "plugin:resumos_diarios": true,
+    week: true,
+    flashcards: true,
+    quizzes: true,
+    simulados: true,
+  };
+  const FOCUS_POMODORO_SECONDS = 25 * 60;
+  let focusTimerSeconds = FOCUS_POMODORO_SECONDS;
+  let focusTimerRunning = false;
+  let focusTimerInterval = null;
+  let hasBooted = false;
   let resizeTimer = null;
   let roadmapGrouping = "blocks"; // "blocks" | "week_matrix"
   let searchQuery = "";
@@ -64,8 +76,113 @@
     }
   }
 
-  function applyFocusMode(enabled) {
+  function isFocusStudyView(view) {
+    return !!FOCUS_STUDY_VIEWS[view];
+  }
+
+  function formatFocusTimer(sec) {
+    const sTotal = Math.max(0, Math.floor(sec || 0));
+    const mm = Math.floor(sTotal / 60);
+    const ss = sTotal % 60;
+    return (mm < 10 ? "0" + mm : String(mm)) + ":" + (ss < 10 ? "0" + ss : String(ss));
+  }
+
+  function syncFocusTimerUi() {
+    if (typeof document === "undefined") return;
+    const wrap = document.getElementById("focus-timer-wrap");
+    const btn = document.getElementById("focus-timer-btn");
+    const resetBtn = document.getElementById("focus-timer-reset");
+    if (wrap) wrap.hidden = !focusMode;
+    if (btn) {
+      btn.classList.toggle("is-running", focusTimerRunning);
+      if (focusTimerRunning) {
+        btn.textContent = "⏸ " + formatFocusTimer(focusTimerSeconds);
+      } else if (focusTimerSeconds <= 0) {
+        btn.textContent = "✓ 00:00";
+      } else {
+        btn.textContent = "⏱ " + formatFocusTimer(focusTimerSeconds);
+      }
+    }
+    if (resetBtn) {
+      resetBtn.hidden = focusTimerSeconds === FOCUS_POMODORO_SECONDS && !focusTimerRunning;
+    }
+  }
+
+  function stopFocusTimer(reset) {
+    if (focusTimerInterval) {
+      clearInterval(focusTimerInterval);
+      focusTimerInterval = null;
+    }
+    focusTimerRunning = false;
+    if (reset) {
+      focusTimerSeconds = FOCUS_POMODORO_SECONDS;
+    }
+    syncFocusTimerUi();
+  }
+
+  function toggleFocusTimer() {
+    if (focusTimerRunning) {
+      stopFocusTimer(false);
+      announceStatus("Cronômetro de foco pausado.");
+      return;
+    }
+    if (focusTimerSeconds <= 0) {
+      focusTimerSeconds = FOCUS_POMODORO_SECONDS;
+    }
+    focusTimerRunning = true;
+    syncFocusTimerUi();
+    announceStatus("Sessão de foco iniciada (" + formatFocusTimer(focusTimerSeconds) + ").");
+    focusTimerInterval = setInterval(function () {
+      focusTimerSeconds -= 1;
+      if (focusTimerSeconds <= 0) {
+        focusTimerSeconds = 0;
+        stopFocusTimer(false);
+        announceStatus("Sessão de foco de 25 minutos concluída! Faça uma pausa breve.");
+      } else {
+        syncFocusTimerUi();
+      }
+    }, 1000);
+  }
+
+  function syncFocusStrip() {
+    if (typeof document === "undefined") return;
+    const strip = document.getElementById("focus-study-strip");
+    if (!strip) return;
+    strip.hidden = !focusMode;
+    const stripTarget = currentView === "week" ? "plugin:resumos_diarios" : currentView;
+    const btns = strip.querySelectorAll("[data-focus-view]");
+    if (btns && typeof btns.length === "number") {
+      for (let i = 0; i < btns.length; i++) {
+        const b = btns[i];
+        const v = b.getAttribute("data-focus-view");
+        const active = v === stripTarget;
+        if (b.classList) b.classList.toggle("is-active", active);
+        if (active) b.setAttribute("aria-current", "page");
+        else if (typeof b.removeAttribute === "function") b.removeAttribute("aria-current");
+      }
+    }
+  }
+
+  function updateFocusReadProgress() {
+    if (typeof document === "undefined") return;
+    const bar = document.getElementById("focus-read-progress");
+    if (!bar || !bar.style) return;
+    if (!focusMode) {
+      bar.style.width = "0%";
+      return;
+    }
+    const docEl = document.documentElement;
+    const scrollTop = (typeof window !== "undefined" ? (window.pageYOffset || window.scrollY || 0) : 0) || (docEl && docEl.scrollTop) || 0;
+    const scrollH = (docEl && docEl.scrollHeight) || 0;
+    const clientH = (typeof window !== "undefined" ? window.innerHeight : 0) || (docEl && docEl.clientHeight) || 0;
+    const maxScroll = scrollH - clientH;
+    const pct = maxScroll > 20 ? Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100))) : 0;
+    bar.style.width = pct + "%";
+  }
+
+  function applyFocusMode(enabled, opts) {
     focusMode = !!enabled;
+    const options = opts && typeof opts === "object" ? opts : {};
     if (typeof document !== "undefined") {
       if (document.body && document.body.classList) {
         document.body.classList.toggle("is-focus-mode", focusMode);
@@ -74,12 +191,42 @@
       if (cb) {
         cb.checked = focusMode;
         const lbl = typeof cb.closest === "function" ? cb.closest(".focus-mode-toggle") : null;
-        if (lbl && lbl.classList) lbl.classList.toggle("is-active", focusMode);
+        if (lbl) {
+          if (lbl.classList) lbl.classList.toggle("is-active", focusMode);
+          lbl.setAttribute("title", focusMode ? "Modo Foco ativo (Esc ou Alt+F para sair)" : "Alternar Modo Foco (Alt+F · Esc para sair)");
+        }
+      }
+      const toolsMenu = document.getElementById("tools-menu");
+      const toolsToggle = document.getElementById("tools-toggle");
+      if (focusMode && toolsMenu && !toolsMenu.hidden) {
+        toolsMenu.hidden = true;
+        if (toolsToggle) toolsToggle.setAttribute("aria-expanded", "false");
       }
     }
     if (focusMode && isMobileViewport() && mobileDrawerOpen) {
       mobileDrawerOpen = false;
       renderSidebar();
+    }
+    let routed = false;
+    if (focusMode && options.autoRoute !== false && !isFocusStudyView(currentView)) {
+      currentView = "plugin:resumos_diarios";
+      routed = true;
+    }
+    if (!focusMode && focusTimerRunning) {
+      stopFocusTimer(false);
+    }
+    syncFocusStrip();
+    syncFocusTimerUi();
+    updateFocusReadProgress();
+    if (routed && hasBooted) {
+      renderAll();
+      if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
+        try {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (_e) {
+          window.scrollTo(0, 0);
+        }
+      }
     }
   }
 
@@ -231,7 +378,9 @@
       }
     } catch (_e) {}
     currentView = "plugin:resumos_diarios";
+    hasBooted = true;
     renderAll();
+    updateFocusReadProgress();
   }
 
   function openFlashcards(areaId, weekNum, dayId) {
@@ -251,7 +400,9 @@
     cleanupQuizSession();
     if (isMobileViewport()) mobileDrawerOpen = false;
     currentView = "simulados";
+    hasBooted = true;
     renderAll();
+    updateFocusReadProgress();
   }
 
   /* ======================= TOPBAR NAV & TOOLS DROPDOWN ======================= */
@@ -314,6 +465,7 @@
         });
       });
     }
+    syncFocusStrip();
   }
 
   /* ======================= ACCORDION SIDEBAR ======================= */
@@ -1525,7 +1677,9 @@
     cleanupQuizSession();
     if (isMobileViewport()) mobileDrawerOpen = false;
     currentView = "plugin:" + String(pluginId || "");
+    hasBooted = true;
     renderAll();
+    updateFocusReadProgress();
   }
 
   function renderAll() {
@@ -1563,20 +1717,48 @@
     sidebarCollapsed = !!global.StudyState.getPreference("sidebarCollapsed", isMobileViewport());
     roadmapGrouping = global.StudyState.getPreference("roadmapGrouping", "blocks");
     focusMode = !!global.StudyState.getPreference("focusMode", false);
-    applyFocusMode(focusMode);
-
-    const focusCb = document.getElementById("focus-mode-cb");
-    on(focusCb, "change", () => {
-      applyFocusMode(!!focusCb.checked);
-      global.StudyState.setPreference("focusMode", focusMode);
-      announceStatus(focusMode ? "Modo Foco ativado." : "Modo Foco desativado.");
-    });
 
     (global.StudyState.getCustomExtensions() || []).forEach((b) => {
       global.StudyRoadmap.applyExtensionBundle(b);
     });
     rebuildSearchIndex();
     currentView = getDefaultLandingView();
+    applyFocusMode(focusMode, { autoRoute: true });
+
+    const focusCb = document.getElementById("focus-mode-cb");
+    on(focusCb, "change", () => {
+      applyFocusMode(!!focusCb.checked, { autoRoute: true });
+      global.StudyState.setPreference("focusMode", focusMode);
+      announceStatus(focusMode ? "Modo Foco ativado." : "Modo Foco desativado.");
+    });
+
+    const focusStrip = document.getElementById("focus-study-strip");
+    if (focusStrip && typeof focusStrip.querySelectorAll === "function") {
+      focusStrip.querySelectorAll("[data-focus-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetView = btn.getAttribute("data-focus-view");
+          if (!targetView) return;
+          currentView = targetView;
+          renderAll();
+          updateFocusReadProgress();
+          if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
+            try {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            } catch (_e) {
+              window.scrollTo(0, 0);
+            }
+          }
+        });
+      });
+    }
+    on(document.getElementById("focus-timer-btn"), "click", toggleFocusTimer);
+    on(document.getElementById("focus-timer-reset"), "click", () => {
+      stopFocusTimer(true);
+      announceStatus("Cronômetro de foco reiniciado para 25:00.");
+    });
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("scroll", updateFocusReadProgress, { passive: true });
+    }
 
     on(document.getElementById("theme-toggle"), "click", () => {
       const cur = document.documentElement.getAttribute("data-theme") || "dark";
@@ -1652,12 +1834,32 @@
             toolsToggle.setAttribute("aria-expanded", "false");
             toolsToggle.focus();
           }
+          return;
+        }
+        if (focusMode) {
+          applyFocusMode(false, { autoRoute: false });
+          global.StudyState.setPreference("focusMode", false);
+          announceStatus("Modo Foco desativado.");
+          const fCb = document.getElementById("focus-mode-cb");
+          if (fCb && typeof fCb.focus === "function") {
+            try {
+              fCb.focus();
+            } catch (_e) {}
+          }
         }
         return;
       }
       const isCtrlK = (e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === "k";
       const activeEl = document.activeElement;
       const tag = activeEl ? activeEl.tagName : "";
+      const isAltF = e.altKey && !e.ctrlKey && !e.metaKey && String(e.key).toLowerCase() === "f";
+      if (isAltF && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+        e.preventDefault();
+        applyFocusMode(!focusMode, { autoRoute: true });
+        global.StudyState.setPreference("focusMode", focusMode);
+        announceStatus(focusMode ? "Modo Foco ativado." : "Modo Foco desativado.");
+        return;
+      }
       const isSlash = e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT";
       if (isCtrlK || isSlash) {
         e.preventDefault();
@@ -1691,7 +1893,9 @@
       }
     });
 
+    hasBooted = true;
     renderAll();
+    updateFocusReadProgress();
   }
 
   global.StudyEngine = {
