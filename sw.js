@@ -4,7 +4,7 @@
  */
 "use strict";
 
-var CACHE_NAME = "clinmed-roadmap-v31";
+var CACHE_NAME = "clinmed-roadmap-v32";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -37,6 +37,7 @@ var CORE_ASSETS = [
   "./data/modules/mapa_brasil_editais_residencia.js",
   "./data/modules/varredura_estados_editais_anulacoes_2020_2026.js",
   "./data/modules/roteiro_objetivos_semanais.js",
+  "./data/modules/changelog_atualizacoes_semanais.js",
   "./data/modules/quizzes_bloco1_cardio_pneumo.js",
   "./data/modules/quizzes_bloco2_endo_nefro.js",
   "./data/modules/referencias_bases_atualizadas.js",
@@ -47,6 +48,7 @@ var CORE_ASSETS = [
   "./assets/js/plugins/cloud_sync_plugin.js",
   "./assets/js/plugins/export_hub_plugin.js",
   "./assets/js/plugins/observatorio_residencia_plugin.js",
+  "./assets/js/plugins/atualizacoes_plugin.js",
   "./assets/js/plugins/resumos_diarios_plugin.js",
   "./assets/js/plugins/painel_semanal_plugin.js",
   "./assets/icons/apple-touch-icon-180.png",

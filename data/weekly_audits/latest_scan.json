@@ -1,0 +1,308 @@
+{
+  "generatedAtIso": "2026-12-13T22:46:00.229977-03:00",
+  "date": "2026-12-13",
+  "knownPmidsCount": 17,
+  "sourcesStatus": [
+    {
+      "source": "PubMed / MEDLINE",
+      "status": "ok",
+      "checkedQueries": 4,
+      "itemsFound": 16,
+      "error": ""
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "status": "partial",
+      "checkedQueries": 1,
+      "itemsFound": 3,
+      "error": "The read operation timed out"
+    },
+    {
+      "source": "SciELO / OpenAlex (Periódicos BR)",
+      "status": "partial",
+      "checkedQueries": 1,
+      "itemsFound": 3,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "source": "Ministério da Saúde / CONITEC / DATASUS",
+      "status": "ok",
+      "checkedQueries": 3,
+      "itemsFound": 3,
+      "error": ""
+    },
+    {
+      "source": "UpToDate (What's New público)",
+      "status": "ok",
+      "checkedQueries": 4,
+      "itemsFound": 4,
+      "error": ""
+    }
+  ],
+  "publicPages": [
+    {
+      "label": "MS / CONITEC PCDTs",
+      "httpStatus": 200,
+      "title": "Protocolos Clínicos e Diretrizes Terapêuticas",
+      "url": "https://www.gov.br/conitec/pt-br/assuntos/avaliacao-de-tecnologias-em-saude/protocolos-clinicos-e-diretrizes-terapeuticas"
+    },
+    {
+      "label": "MS / Vigitel",
+      "httpStatus": 200,
+      "title": "Vigitel — Ministério da Saúde",
+      "url": "https://www.gov.br/saude/pt-br/composicao/svsa/inqueritos-de-saude/vigitel"
+    },
+    {
+      "label": "DATASUS TABNET",
+      "httpStatus": 200,
+      "title": "Informações de Saúde (TABNET) – DATASUS",
+      "url": "https://datasus.saude.gov.br/informacoes-de-saude-tabnet/"
+    },
+    {
+      "label": "cardiologia",
+      "httpStatus": 200,
+      "title": "UpToDate",
+      "url": "https://www.uptodate.com/contents/whats-new-in-cardiovascular-medicine"
+    },
+    {
+      "label": "pneumologia",
+      "httpStatus": 200,
+      "title": "UpToDate",
+      "url": "https://www.uptodate.com/contents/whats-new-in-pulmonary-and-critical-care-medicine"
+    },
+    {
+      "label": "endocrinologia",
+      "httpStatus": 200,
+      "title": "UpToDate",
+      "url": "https://www.uptodate.com/contents/whats-new-in-endocrinology-and-diabetes-mellitus"
+    },
+    {
+      "label": "nefrologia",
+      "httpStatus": 200,
+      "title": "UpToDate",
+      "url": "https://www.uptodate.com/contents/whats-new-in-nephrology-and-hypertension"
+    }
+  ],
+  "newCandidates": [
+    {
+      "source": "PubMed",
+      "areaId": "cardiologia",
+      "id": "PMID:42822640",
+      "alreadyIndexed": false,
+      "title": "2026 iCARDIO Alliance Global Implementation Guidelines on Heart Failure.",
+      "journal": "J Card Fail",
+      "pubDate": "2027 Oct 13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42822640/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "cardiologia",
+      "id": "PMID:42705705",
+      "alreadyIndexed": false,
+      "title": "European Respiratory Society clinical practice guidelines update for the treatment of pulmonary arterial hypertension.",
+      "journal": "Eur Respir J",
+      "pubDate": "2026 Nov",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42705705/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "cardiologia",
+      "id": "PMID:42848488",
+      "alreadyIndexed": false,
+      "title": "Correction to: Implementation of guideline-directed medical therapy in patients with heart failure and obesity: European Journal of Heart Failure expert consensus document.",
+      "journal": "Eur J Heart Fail",
+      "pubDate": "2026 Dec 2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42848488/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "cardiologia",
+      "id": "PMID:43114790",
+      "alreadyIndexed": false,
+      "title": "Expert consensus on best practice for prior authorization in pulmonary arterial hypertension using a modified Delphi method.",
+      "journal": "J Manag Care Spec Pharm",
+      "pubDate": "2026 Dec",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43114790/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "pneumologia",
+      "id": "PMID:43141040",
+      "alreadyIndexed": false,
+      "title": "Double aortic arch mimicking refractory asthma and cow's milk protein allergy in a young child: A multimodality imaging case report.",
+      "journal": "Radiol Case Rep",
+      "pubDate": "2027 Jan-Feb",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43141040/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "pneumologia",
+      "id": "PMID:43144860",
+      "alreadyIndexed": false,
+      "title": "[Management of community-acquired pneumonia in adults: 2026 clinical practice guidelines by the Chinese Thoracic Society].",
+      "journal": "Zhonghua Jie He He Hu Xi Za Zhi",
+      "pubDate": "2026 Dec 12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43144860/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "pneumologia",
+      "id": "PMID:43144858",
+      "alreadyIndexed": false,
+      "title": "[Key updates to the management of community-acquired pneumonia in adults: 2026 clinical practice guidelines by the Chinese Thoracic Society].",
+      "journal": "Zhonghua Jie He He Hu Xi Za Zhi",
+      "pubDate": "2026 Dec 12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43144858/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "pneumologia",
+      "id": "PMID:43172494",
+      "alreadyIndexed": false,
+      "title": "Concomitant Pulmonary Cryptococcosis and Tuberculosis Presenting as a Pleural-Based Lung Mass in an Apparently Immunocompetent Patient: A Case Report.",
+      "journal": "Indian J Med Microbiol",
+      "pubDate": "2026 Dec 11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43172494/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "endocrinologia",
+      "id": "PMID:43117146",
+      "alreadyIndexed": false,
+      "title": "Explicit Criteria for Assessing Deintensification of Cardiovascular and Diabetes Medication in Deprescribing Research: A Mixed-Methods Structured Consensus Study.",
+      "journal": "Basic Clin Pharmacol Toxicol",
+      "pubDate": "2027 Jan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43117146/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "endocrinologia",
+      "id": "PMID:42955083",
+      "alreadyIndexed": false,
+      "title": "Correction: Management of type 2 diabetes, 2026. A consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD).",
+      "journal": "Diabetologia",
+      "pubDate": "2027 Jan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42955083/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "endocrinologia",
+      "id": "PMID:42825923",
+      "alreadyIndexed": true,
+      "title": "Management of type 2 diabetes, 2026. A consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD).",
+      "journal": "Diabetologia",
+      "pubDate": "2027 Jan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42825923/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "endocrinologia",
+      "id": "PMID:42814152",
+      "alreadyIndexed": false,
+      "title": "Correction: The management of type 1 diabetes in adults. The updated 2026 consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD).",
+      "journal": "Diabetologia",
+      "pubDate": "2027 Jan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42814152/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "nefrologia",
+      "id": "PMID:42530571",
+      "alreadyIndexed": false,
+      "title": "Comparison of KDIGO and nRIFLE criteria for acute kidney injury in neonates with hypoxic-ischemic encephalopathy.",
+      "journal": "Pediatr Nephrol",
+      "pubDate": "2027 Jan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42530571/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "nefrologia",
+      "id": "PMID:43137051",
+      "alreadyIndexed": false,
+      "title": "KDIGO chronic kidney disease risk categories in IgA nephropathy: a post hoc analysis of J-IGACS.",
+      "journal": "J Nephrol",
+      "pubDate": "2026 Dec 4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43137051/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "nefrologia",
+      "id": "PMID:42410341",
+      "alreadyIndexed": false,
+      "title": "ICU-acquired acute kidney injury in critically ill adults: a retrospective cohort study of risk factors and KDIGO stage dynamics in a Brazilian ICU.",
+      "journal": "Ren Fail",
+      "pubDate": "2026 Dec",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42410341/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "nefrologia",
+      "id": "PMID:41803650",
+      "alreadyIndexed": false,
+      "title": "MedFusion-gP-AKI: development and multicenter validation of a machine learning fusion model for early prediction of KDIGO stage 3 acute kidney injury in critically ill traumatic cervicothoracic spinal cord injury patients.",
+      "journal": "Ren Fail",
+      "pubDate": "2026 Dec",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41803650/"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "nefrologia",
+      "id": "PMCID:PMC13347847",
+      "alreadyIndexed": false,
+      "title": "ICU-acquired acute kidney injury in critically ill adults: a retrospective cohort study of risk factors and KDIGO stage dynamics in a Brazilian ICU.",
+      "journal": "Ren Fail",
+      "pubDate": "2026-07-06",
+      "url": "https://europepmc.org/article/MED/42410341"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "nefrologia",
+      "id": "PMCID:PMC12978183",
+      "alreadyIndexed": false,
+      "title": "MedFusion-gP-AKI: development and multicenter validation of a machine learning fusion model for early prediction of KDIGO stage 3 acute kidney injury in critically ill traumatic cervicothoracic spinal cord injury patients.",
+      "journal": "Ren Fail",
+      "pubDate": "2026-03-09",
+      "url": "https://europepmc.org/article/MED/41803650"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "nefrologia",
+      "id": "PMCID:PMC13723086",
+      "alreadyIndexed": false,
+      "title": "Factors associated with KDIGO stage 3 acute kidney injury in pediatric leptospirosis.",
+      "journal": "BMC Nephrol",
+      "pubDate": "2026-10-13",
+      "url": "https://europepmc.org/article/MED/42963733"
+    },
+    {
+      "source": "SciELO / OpenAlex",
+      "areaId": "cardiologia",
+      "id": "DOI:10.56238/iimedcientifica-185",
+      "alreadyIndexed": false,
+      "title": "FIBRILAÇÃO ATRIAL DE INÍCIO RECENTE: CONTROLE DE FREQUÊNCIA VERSUS CONTROLE DE RITMO EM PACIENTES ESTÁVEIS",
+      "journal": "Periódico Open Access",
+      "pubDate": "2026-12-09",
+      "url": "https://doi.org/10.56238/iimedcientifica-185"
+    },
+    {
+      "source": "SciELO / OpenAlex",
+      "areaId": "cardiologia",
+      "id": "DOI:10.54899/dcs.v23i102.141",
+      "alreadyIndexed": false,
+      "title": "FLUTTER ATRIAL: DIAGNÓSTICO E MANEJO CLÍNICO",
+      "journal": "Derecho y cambio social",
+      "pubDate": "2026-12-09",
+      "url": "https://doi.org/10.54899/dcs.v23i102.141"
+    },
+    {
+      "source": "SciELO / OpenAlex",
+      "areaId": "cardiologia",
+      "id": "DOI:10.56238/sevened2026.038-093",
+      "alreadyIndexed": false,
+      "title": "FIBRILAÇÃO ATRIAL DE INÍCIO RECENTE: CONTROLE DE FREQUÊNCIA VERSUS CONTROLE DE RITMO EM PACIENTES ESTÁVEIS",
+      "journal": "Seven Editora eBooks",
+      "pubDate": "2026-12-09",
+      "url": "https://doi.org/10.56238/sevened2026.038-093"
+    }
+  ]
+}

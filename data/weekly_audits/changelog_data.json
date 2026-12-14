@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "title": "Observatório de Atualizações Clínicas (Antes × Depois)",
+  "subtitle": "Auditoria semanal automatizada de diretrizes, condutas, farmacoterapia e vigilância SUS nas 4 áreas da Clínica Médica.",
+  "scheduleLabel": "Domingos às 21:00 (America/Sao_Paulo)",
+  "sources": [
+    {
+      "id": "pubmed",
+      "name": "PubMed / MEDLINE & PMC",
+      "scope": "Diretrizes, consensos e ensaios clínicos (NIH/NLM) com PMID verificável"
+    },
+    {
+      "id": "europepmc",
+      "name": "Europe PMC (Open Access)",
+      "scope": "Artigos em texto completo aberto (PMCID/DOI) substituindo acesso não oficial"
+    },
+    {
+      "id": "scielo",
+      "name": "SciELO / OpenAlex Periódicos BR",
+      "scope": "Literatura brasileira indexada (ABC Cardiol, J Bras Pneumol, Arch Endocrinol Metab, BJN)"
+    },
+    {
+      "id": "ms_datasus",
+      "name": "Ministério da Saúde / CONITEC / DATASUS",
+      "scope": "PCDTs vigentes, Vigitel, SINAN, SIH/SUS, SIA/SUS e boletins epidemiológicos"
+    },
+    {
+      "id": "sociedades",
+      "name": "Sociedades Médicas Oficiais",
+      "scope": "SBC, SBPT, SBD, SBEM, SBN, AHA/ACC, ESC, GINA, GOLD, ATS, ADA, ATA, KDIGO e OMS"
+    },
+    {
+      "id": "uptodate_public",
+      "name": "UpToDate (What's New público)",
+      "scope": "Verificação pública de cabeçalhos de novidades clínicas, sem contorno de assinatura"
+    }
+  ],
+  "changes": [
+    {
+      "id": "chg_cardio_s1_has_2025",
+      "date": "2026-12-13",
+      "areaId": "cardiologia",
+      "week": 1,
+      "category": "Diretriz",
+      "title": "Hipertensão Arterial: escore PREVENT e meta pressórica <130/80 mmHg",
+      "before": "Estimativa de risco baseada principalmente nas equações Pooled Cohort Equations (ASCVD) de 2013 e limiares menos uniformes para metas <130/80 mmHg.",
+      "after": "Diretriz AHA/ACC 2025 adota o escore PREVENT (integrando risco cardiovascular, renal e metabólico a partir dos 30 anos) e reforça meta <130/80 mmHg na maioria dos adultos hipertensos.",
+      "practicalImpact": "Na avaliação ambulatorial de HAS, incluir função renal/albuminúria na estratificação e iniciar terapia combinada mais precocemente quando risco PREVENT elevado.",
+      "source": "AHA/ACC High Blood Pressure Guideline 2025 (PMID: 40811516) & Vigitel Brasil/e-SUS APS"
+    },
+    {
+      "id": "chg_cardio_s3_sca_2025",
+      "date": "2026-12-13",
+      "areaId": "cardiologia",
+      "week": 3,
+      "category": "Conduta",
+      "title": "Síndrome Coronariana Aguda: convergência ACC/AHA 2025 e ESC 2023/2024",
+      "before": "Fluxos fragmentados entre IAMCSST/IAMSSST (ACC/AHA 2013/2014) e doença arterial coronariana crônica estável com menor ênfase em imagem intravascular e estratégias abreviadas de DAPT.",
+      "after": "Diretriz ACC/AHA/ACEP/NAEMSP/SCAI 2025 de SCA unifica manejo agudo, valoriza troponina ultrassensível seriada (0h/1h ou 0h/2h), DAPT ajustada ao risco hemorrágico e abordagem conjunta com Síndromes Coronarianas Crônicas (ESC 2024).",
+      "practicalImpact": "Em provas e pronto-socorro: dominar ECG em <=10 min, estratégia invasiva imediata vs. precoce no IAMSSST e duração individualizada de P2Y12.",
+      "source": "2025 ACC/AHA ACS Guideline (PMID: 40013746); 2024 ESC CCS (PMID: 39210710); 2023 ESC ACS (PMID: 37622654)"
+    },
+    {
+      "id": "chg_cardio_s4_ic_2026",
+      "date": "2026-12-13",
+      "areaId": "cardiologia",
+      "week": 4,
+      "category": "Farmacoterapia",
+      "title": "Insuficiência Cardíaca: 4 pilares simultâneos na ICFEr e iSGLT2 na ICFElr/ICFEp",
+      "before": "Escalonamento sequencial lento (IECA primeiro, depois betabloqueador e ARM, aguardando meses até ajustar classes) e poucas opções com benefício em desfecho duro na ICFEp.",
+      "after": "Diretriz ESC 2026 consolida implementação rápida dos 4 pilares na ICFEr (ARNI/IECA + betabloqueador + ARM + iSGLT2 em baixas doses desde a alta/início) e estende iSGLT2 como base transversal para ICFElr e ICFEp.",
+      "practicalImpact": "A questão clássica de prova hoje cobra iniciar os 4 pilares precocemente na ICFEr e lembrar do iSGLT2 independentemente de diabetes na ICFEp.",
+      "source": "2026 ESC Guidelines for Heart Failure (PMID: 42661420) & DATASUS SIH-SUS (CID-10 I50)"
+    },
+    {
+      "id": "chg_pneumo_s1_asma_gina_2025",
+      "date": "2026-12-13",
+      "areaId": "pneumologia",
+      "week": 1,
+      "category": "Farmacoterapia",
+      "title": "Asma no adulto e adolescente: Track 1 com CI-formoterol desde o Step 1",
+      "before": "Uso isolado de SABA de resgate (salbutamol isolado) como etapa inicial da asma leve intermitente antes de introduzir corticoide inalatório (CI).",
+      "after": "GINA 2025 recomenda preferencialmente a Via 1 (Track 1): CI-formoterol em dose baixa como aliviador de resgate nos Steps 1–2 e como manutenção + resgate (MART) nos Steps 3–5, evitando SABA isolado.",
+      "practicalImpact": "Em ambulatório e residência médica, prescrever resgate anti-inflamatório com CI-formoterol reduz exacerbações graves e orientar fenótipos T2 (alérgico/eosinofílico) vs. não-T2.",
+      "source": "GINA 2025 Global Strategy (PMID: 40582369) & PCDT Asma / Farmácia Popular MS"
+    },
+    {
+      "id": "chg_pneumo_s2_dpoc_gold_2025",
+      "date": "2026-12-13",
+      "areaId": "pneumologia",
+      "week": 2,
+      "category": "Diretriz",
+      "title": "DPOC (GOLD 2025): classificação ABE, LABA+LAMA e atenção a eosinófilos",
+      "before": "Classificação ABCD (grupos C e D separados apenas por sintomas/exacerbações) e uso mais frequente de LABA + CI sem LAMA ou contagem eosinofílica.",
+      "after": "GOLD 2025 mantém grupos A, B e E (unificando exacerbadores em E), prioriza LABA + LAMA como broncodilatação dupla no grupo E/B sintomático e reserva terapia tripla (LABA+LAMA+CI) quando eosinófilos >=300 cél/µL (ou >=100 com exacerbações).",
+      "practicalImpact": "Diferenciar espirometria pós-BD na DPOC (VEF1/CVF < 0,70 persistente) vs. asma, checar técnica inalatória em toda consulta e evitar CI rotineiro sem indicação eosinofílica.",
+      "source": "GOLD 2025 Report (PMID: 39647487) & DATASUS Vigitel / PCDT DPOC MS"
+    },
+    {
+      "id": "chg_pneumo_s3_pac_ats_2026",
+      "date": "2026-12-13",
+      "areaId": "pneumologia",
+      "week": 3,
+      "category": "Conduta",
+      "title": "Pneumonia Adquirida na Comunidade (PAC): atualização ATS e decisão ambulatorial",
+      "before": "Critérios baseados exclusivamente em ATS/IDSA 2019 sem as reavaliações recentes sobre duração curta de antibiótico e uso seletivo de corticoide em PAC grave.",
+      "after": "Diretriz ATS 2026 atualiza estratificação clínica (CURB-65 / PSI), reforça não internar PAC leve sem critério de gravidade/hipoxemia e refina antibiótico empírico precoce, biomarcadores e descalonamento seguro.",
+      "practicalImpact": "Justificar decisão entre tratamento ambulatorial vs. enfermaria vs. UTI usando escores clínicos, saturação e comorbidades descompensadas.",
+      "source": "ATS CAP Clinical Practice Guideline 2026 (PMID: 40679934; atualiza PMID: 31573350)"
+    },
+    {
+      "id": "chg_pneumo_s4_tb_oms_2025",
+      "date": "2026-12-13",
+      "areaId": "pneumologia",
+      "week": 4,
+      "category": "Epidemiologia SUS",
+      "title": "Tuberculose: consolidação OMS 2025 e cenário SINAN Brasil 2025–2026",
+      "before": "Menor cobertura de diagnóstico molecular rápido (TRM-TB) em municípios e referências anteriores da OMS antes do Módulo 4 consolidado de 2025.",
+      "after": "Boletim MS/DATASUS 2025–2026 registra >85 mil casos novos/ano (~40/100 mil hab.), cobertura de TRM-TB >63% e foco no Programa Brasil Saudável; OMS 2025 (Módulo 4) atualiza esquemas sensíveis e resistentes.",
+      "practicalImpact": "Manter esquema básico RIPE (2RHZE/4RH) na TB sensível no SUS, solicitar TRM-TB/cultura sempre que disponível e rastrear contatos com IGRA/PPD + Rx.",
+      "source": "WHO TB Guidelines Module 4 2025 (NBK387622) & DATASUS / SINAN Boletim TB MS 2025–2026"
+    },
+    {
+      "id": "chg_endo_s1_dm2_ada_2026",
+      "date": "2026-12-13",
+      "areaId": "endocrinologia",
+      "week": 1,
+      "category": "Farmacoterapia",
+      "title": "DM2 (ADA 2026 / Vigitel 12,9%): escolha guiada por proteção cardiorrenal",
+      "before": "Abordagem centrada apenas em redução sequencial de HbA1c com metformina + sulfonilureia antes de avaliar risco cardiovascular ou renal.",
+      "after": "ADA Standards of Care 2026 e Consenso ADA/EASD 2026 priorizam iSGLT2 e/ou agonistas de GLP-1 com benefício cardiorrenal comprovado independentemente da HbA1c basal em pacientes com DAC, IC ou DRC; Vigitel aponta diabetes em 12,9% nas capitais.",
+      "practicalImpact": "Em toda questão de DM2 com DRC ou IC associada, iSGLT2 entra como pilar obrigatório mesmo com HbA1c controlada.",
+      "source": "ADA Standards of Care 2026 (PMID: 41358883; PMID: 41358900) & ADA/EASD 2026 (PMID: 42825923)"
+    },
+    {
+      "id": "chg_endo_s2_cad_2024_2026",
+      "date": "2026-12-13",
+      "areaId": "endocrinologia",
+      "week": 2,
+      "category": "Conduta",
+      "title": "Crises Hiperglicêmicas (CAD / EHH): consenso internacional ADA/EASD/JBDS",
+      "before": "Critérios diagnósticos de CAD exigiam tradicionalmente glicemia >250 mg/dL, o que atrasava o reconhecimento de CAD euglicêmica em usuários de iSGLT2.",
+      "after": "Consenso Umpierrez et al. (ADA/EASD/JBDS 2024) incorporado às diretrizes 2026 fixa glicemia >=200 mg/dL (ou história prévia de diabetes, cobrindo CAD euglicêmica) associada a cetonemia >=3,0 mmol/L e pH <7,3 / HCO3- <=18 mEq/L, mantendo reposição de K+ antes da insulina se K+ <3,5.",
+      "practicalImpact": "Atenção redobrada à CAD euglicêmica induzida por iSGLT2 e ao bloqueio rigoroso de insulina IV se K+ inicial <3,5 mEq/L.",
+      "source": "Umpierrez et al. Consensus Report (PMID: 39052901) & ADA 2026 (PMID: 41358883)"
+    },
+    {
+      "id": "chg_endo_s3_tireoide_ata_2025",
+      "date": "2026-12-13",
+      "areaId": "endocrinologia",
+      "week": 3,
+      "category": "Diagnóstico",
+      "title": "Nódulos e Câncer Diferenciado de Tireoide: diretriz ATA 2025 + Vigitel Obesidade",
+      "before": "Referências cirúrgicas e de PAAF seguiam principalmente a diretriz ATA 2015, com indicações mais amplas de tireoidectomia total e radioiodoterapia adjuvante.",
+      "after": "ATA 2025 atualiza estratificação ultrassonográfica de nódulos, amplia vigilância ativa e lobectomia em baixo risco, refinando supressão de TSH; na Semana 4, Comissão Lancet 2025 redefine obesidade clínica (prevalência brasileira Vigitel 2024 em 25,7%).",
+      "practicalImpact": "Distinguir critério de PAAF por tamanho + padrão ecográfico e aplicar critérios funcionais (não apenas IMC isolado) na obesidade clínica.",
+      "source": "ATA 2025 Guidelines (PMID: 40844370) & Lancet Clinical Obesity Commission 2025 (PMID: 39824205)"
+    },
+    {
+      "id": "chg_nefro_s1_ab_dhe_kdigo",
+      "date": "2026-12-13",
+      "areaId": "nefrologia",
+      "week": 1,
+      "category": "Conduta",
+      "title": "Distúrbios do Sódio e Potássio: limites rigorosos de correção e quelantes",
+      "before": "Metas mais permissivas de correção de natremia (>10–12 mEq/L em 24h) e uso predominante de resinas antigas na hipercalemia crônica.",
+      "after": "Diretrizes europeias de hiponatremia integradas às rotinas KDIGO/UpToDate reforçam teto rigoroso de elevação de Na+ (<=8 mEq/L em 24h em alto risco de desmielinização osmótica, máx. 10) e estabilização com gluconato de cálcio + medidas de shift + eliminação na hipercalemia aguda.",
+      "practicalImpact": "Em provas de Nefrologia, o erro mais cobrado continua sendo hipercorreção de hiponatremia crônica causando mielinólise pontina.",
+      "source": "KDIGO 2024 Care Integration (PMID: 38490803) & UpToDate / DATASUS SIH-SUS (CID-10 E86–E87)"
+    },
+    {
+      "id": "chg_nefro_s3_drc_kdigo_2024",
+      "date": "2026-12-13",
+      "areaId": "nefrologia",
+      "week": 3,
+      "category": "Farmacoterapia",
+      "title": "Doença Renal Crônica (KDIGO 2024): matriz CGA e quádrupla nefroproteção",
+      "before": "Nefroproteção farmacológica centrada quase exclusivamente em IECA/BRA isolados para proteinúria e estadiamento frequentemente discutido só por TFG.",
+      "after": "KDIGO 2024 (CKD) exige matriz completa CGA (Causa + TFG G1–G5 + Albuminúria A1–A3 usando CKD-EPI 2021 sem raça), combina IECA/BRA + iSGLT2 (início até TFG >=20) + finerenona (em DM2 com albuminúria) e atualiza metas de anemia/DMO.",
+      "practicalImpact": "Sempre classificar DRC pelos eixos G + A com RAC em amostra isolada e indicar iSGLT2 + bloqueio do SRAA quando há indicação.",
+      "source": "KDIGO 2024 CKD Guideline (PMID: 38490803) & KDIGO Lupus Nephritis (PMID: 38182286)"
+    }
+  ],
+  "weeklyRuns": [
+    {
+      "date": "2026-12-13",
+      "ranAtIso": "2026-12-13T22:46:00.229977-03:00",
+      "sourcesChecked": 5,
+      "candidatesScanned": 22,
+      "newCandidatesCount": 21,
+      "changesLoggedCount": 12,
+      "summary": "Varredura de 5 frentes oficiais: 22 publicações analisadas (21 novas candidatas)."
+    }
+  ]
+}

@@ -23,6 +23,7 @@ window.ROADMAP_MANIFEST = [
   "data/modules/resumos_didaticos_nefrologia.js",
   "data/modules/resumos_didaticos_pneumologia.js",
   "data/modules/roteiro_objetivos_semanais.js",
+  "data/modules/changelog_atualizacoes_semanais.js",
   "data/simulados/bancas_residencia_expansao.js",
   "data/simulados/residencia_2020_plus.js",
   "data/simulados/revalida_extracted_module.js",
@@ -30,6 +31,7 @@ window.ROADMAP_MANIFEST = [
   "assets/js/plugins/cloud_sync_plugin.js",
   "assets/js/plugins/export_hub_plugin.js",
   "assets/js/plugins/observatorio_residencia_plugin.js",
+  "assets/js/plugins/atualizacoes_plugin.js",
   "assets/js/plugins/painel_semanal_plugin.js",
   "assets/js/plugins/resumos_diarios_plugin.js"
 ];

@@ -3225,7 +3225,7 @@ p.topic-summary:last-child { margin-bottom: 0; }
   .journey-phases-grid { grid-template-columns: 1fr; }
   .journey-footer { flex-direction: column; align-items: flex-start; }
   .res-obs-proc-summary { flex-direction: column; align-items: flex-start; }
-  .res-obs-meta-grid, .res-obs-board-grid, .res-obs-report-grid, .res-obs-rules-grid, .res-trend-grid, .cloud-auth-grid, .cloud-metrics-row { grid-template-columns: 1fr; }
+  .res-obs-meta-grid, .res-obs-board-grid, .res-obs-report-grid, .res-obs-rules-grid, .res-trend-grid, .cloud-auth-grid, .cloud-metrics-row, .audit-diff-grid, .audit-hero-metrics { grid-template-columns: 1fr; }
   .cloud-account-meta { flex-direction: column; align-items: flex-start; }
   .res-map-layout { grid-template-columns: 1fr; }
   .res-map-sidebar { max-height: 360px; }
@@ -3407,6 +3407,96 @@ p.topic-summary:last-child { margin-bottom: 0; }
   padding: 12px 14px;
 }
 .cloud-metrics-row .mini-card strong { font-size: 1.25rem; color: var(--primary); }
+
+/* ==================== AUDITORIA SEMANAL (ANTES x DEPOIS) ==================== */
+.audit-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.audit-hero-metrics .mini-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+}
+.audit-hero-metrics .mini-card strong { font-size: 1.12rem; color: var(--primary); }
+.audit-diff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.audit-diff-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.audit-diff-head h3 {
+  margin: 8px 0 0;
+  font-size: 1.04rem;
+  color: var(--text);
+}
+.audit-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.audit-col {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.audit-col p {
+  margin: 6px 0 0;
+  line-height: 1.62;
+  color: var(--text-soft);
+}
+.audit-col-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.audit-col-before {
+  border-left: 3px solid var(--err);
+  background: rgba(216, 140, 140, 0.06);
+}
+.audit-col-before .audit-col-label { color: var(--err); }
+.audit-col-after {
+  border-left: 3px solid var(--ok);
+  background: rgba(126, 196, 155, 0.07);
+}
+.audit-col-after .audit-col-label { color: var(--ok); }
+.audit-impact-row {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.audit-run-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.audit-run-table th, .audit-run-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.audit-status-list, .audit-candidates-list {
+  margin: 8px 0 14px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.5;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
