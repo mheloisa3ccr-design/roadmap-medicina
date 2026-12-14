@@ -64,7 +64,7 @@
     var out = esc(str);
     out = out.replace(/\*\*([^*\n]{2,120})\*\*/g, "<strong>$1</strong>");
     out = out.replace(/__([^_\n]{2,120})__/g, '<u class="user-fmt-underline">$1</u>');
-    out = replaceOutsideTags(out, CLIN_TERM_RE, '<u class="clin-term">$1</u>');
+    out = replaceOutsideTags(out, CLIN_TERM_RE, '<strong class="clin-term">$1</strong>');
     out = replaceOutsideTags(out, DIDACTIC_TOKEN_RE, function (match, warnGrp, valGrp, refGrp) {
       if (warnGrp) return '<strong class="clin-warn">' + match + "</strong>";
       if (valGrp) return '<strong class="clin-val">' + match + "</strong>";
@@ -89,7 +89,8 @@
       var lastWordMatch = /([A-Za-zÀ-ÖØ-öø-ÿ]+)$/.exec(before);
       var lastWord = lastWordMatch ? lastWordMatch[1] : "";
       if (ch === ".") {
-        if (lastWord.length <= 1 && !/^(?:I|V|X)$/.test(lastWord)) continue;
+        var prevChar = i > 0 ? clean[i - 1] : "";
+        if (/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(prevChar) && lastWord.length === 1 && !/^(?:I|V|X)$/.test(lastWord)) continue;
         if (ABBREV_END_RE.test(lastWord)) continue;
         if (i > 0 && /\d/.test(clean[i - 1]) && /\d/.test(nextChar)) continue;
       }
@@ -115,6 +116,23 @@
     return "<li>" + formatDidacticHtml(item) + "</li>";
   }
 
+  function formatProseParaHtml(rawPara, clsAttr) {
+    var cleanPara = String(rawPara || "").trim();
+    if (!cleanPara) return "";
+    if (!/^(?:\*\*|__)/.test(cleanPara)) {
+      var anchorMatch = /^([^:.!?]{3,48}):\s+([\s\S]+)$/.exec(cleanPara);
+      if (anchorMatch) {
+        return "<p" + clsAttr + '><strong class="prose-lead-anchor">' + esc(anchorMatch[1].trim()) + ":</strong> " + formatDidacticHtml(anchorMatch[2].trim()) + "</p>";
+      }
+    }
+    return "<p" + clsAttr + ">" + formatDidacticHtml(cleanPara) + "</p>";
+  }
+
+  function renderInlineEnumListHtml(items) {
+    if (!items || !items.length) return "";
+    return '<ul class="didactic-inline-list">' + items.map(renderInlineListItemHtml).join("") + "</ul>";
+  }
+
   function formatParagraphsHtml(rawStr, pClass) {
     var txt = String(rawStr || "").trim();
     if (!txt) return "";
@@ -129,7 +147,7 @@
 
     function flushList() {
       if (!listBuffer.length) return;
-      outHtml += '<ul class="didactic-inline-list">' + listBuffer.map(renderInlineListItemHtml).join("") + "</ul>";
+      outHtml += renderInlineEnumListHtml(listBuffer);
       listBuffer = [];
     }
 
@@ -142,44 +160,55 @@
       }
       flushList();
       var sents = splitIntoSentences(blk);
-      var expanded = [];
-      for (var s = 0; s < sents.length; s++) {
-        var one = sents[s];
-        if (one.length > 260 && one.indexOf("; ") !== -1) {
-          var semiParts = one.split(/;\s+/);
-          var longEnough = 0;
-          for (var sp = 0; sp < semiParts.length; sp++) {
-            if (semiParts[sp].trim().length >= 45) longEnough++;
-          }
-          if (longEnough >= 2) {
-            for (var sp2 = 0; sp2 < semiParts.length; sp2++) {
-              var piece = semiParts[sp2].trim();
-              if (!piece) continue;
-              if (sp2 < semiParts.length - 1 && !/[.!?;:]$/.test(piece)) piece += ";";
-              expanded.push(piece);
-            }
-            continue;
-          }
-        }
-        expanded.push(one);
-      }
-      if (!expanded.length) {
-        outHtml += "<p" + clsAttr + ">" + formatDidacticHtml(blk) + "</p>";
+      if (!sents.length) {
+        outHtml += formatProseParaHtml(blk, clsAttr);
       } else {
         var buf = "";
-        for (var k = 0; k < expanded.length; k++) {
-          var seg = expanded[k];
+        for (var s = 0; s < sents.length; s++) {
+          var one = sents[s];
+          var convertedEnum = false;
+          if (one.length >= 180 && one.indexOf("; ") !== -1) {
+            var semiParts = one.split(/;\s+/);
+            var validParts = [];
+            for (var sp = 0; sp < semiParts.length; sp++) {
+              var trimmed = semiParts[sp].trim();
+              if (trimmed) validParts.push(trimmed);
+            }
+            var longCount = 0;
+            for (var lc = 0; lc < validParts.length; lc++) {
+              if (validParts[lc].length >= 30) longCount++;
+            }
+            if (validParts.length >= 2 && longCount >= 2) {
+              if (buf) {
+                outHtml += formatProseParaHtml(buf, clsAttr);
+                buf = "";
+              }
+              var firstPart = validParts[0];
+              var colonIdx = firstPart.indexOf(": ");
+              var listItems = validParts;
+              if (colonIdx !== -1 && colonIdx <= 140) {
+                var introTxt = firstPart.slice(0, colonIdx + 1).trim();
+                var afterColon = firstPart.slice(colonIdx + 2).trim();
+                if (introTxt) outHtml += formatProseParaHtml(introTxt, clsAttr);
+                listItems = afterColon ? [afterColon].concat(validParts.slice(1)) : validParts.slice(1);
+              }
+              outHtml += renderInlineEnumListHtml(listItems);
+              convertedEnum = true;
+            }
+          }
+          if (convertedEnum) continue;
+
           if (!buf) {
-            buf = seg;
-          } else if (buf.length < 165 && (buf.length + 1 + seg.length) <= 220) {
-            buf += " " + seg;
+            buf = one;
+          } else if (buf.length < 120 && (buf.length + 1 + one.length) <= 195) {
+            buf += " " + one;
           } else {
-            outHtml += "<p" + clsAttr + ">" + formatDidacticHtml(buf) + "</p>";
-            buf = seg;
+            outHtml += formatProseParaHtml(buf, clsAttr);
+            buf = one;
           }
         }
         if (buf) {
-          outHtml += "<p" + clsAttr + ">" + formatDidacticHtml(buf) + "</p>";
+          outHtml += formatProseParaHtml(buf, clsAttr);
         }
       }
     }

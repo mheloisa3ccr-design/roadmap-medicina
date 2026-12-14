@@ -46,6 +46,10 @@
   var selectedDay = "d1";
   var selectedAreaFilter = "all";
   var selectedDepth = "completo";
+  var readingFontSize = "md";   // sm | md | lg
+  var readingSpacing = "amplo"; // normal | amplo
+  var readingFontFamily = "sans"; // sans | serif
+  var expandAllLayers = false;
   var satExpandAll = false;
   var PREF_KEY = "clinmed_resumos_ui_v1";
   var MARKS_KEY = "clinmed_resumo_marks_v1";
@@ -64,6 +68,10 @@
       if (parsed && DAYS.some(function (item) { return item.id === parsed.d; })) selectedDay = parsed.d;
       if (parsed && parsed.f) selectedAreaFilter = parsed.f;
       if (parsed && (parsed.dp === "completo" || parsed.dp === "rapido")) selectedDepth = parsed.dp;
+      if (parsed && (parsed.fs === "sm" || parsed.fs === "md" || parsed.fs === "lg")) readingFontSize = parsed.fs;
+      if (parsed && (parsed.sp === "normal" || parsed.sp === "amplo")) readingSpacing = parsed.sp;
+      if (parsed && (parsed.ff === "sans" || parsed.ff === "serif")) readingFontFamily = parsed.ff;
+      if (parsed && typeof parsed.el === "boolean") expandAllLayers = parsed.el;
     } catch (e) {}
   }
 
@@ -74,7 +82,11 @@
         w: selectedWeek,
         d: selectedDay,
         f: selectedAreaFilter,
-        dp: selectedDepth
+        dp: selectedDepth,
+        fs: readingFontSize,
+        sp: readingSpacing,
+        ff: readingFontFamily,
+        el: expandAllLayers
       }));
     } catch (e) {}
   }
@@ -514,18 +526,33 @@
         "</details>"
       : "";
 
+    var layerOpenAttr = expandAllLayers ? " open" : "";
+    var conceptSection = guide.concept
+      ? '<div class="didactic-sec"><h5 class="didactic-sec-title">Entendendo do Zero</h5>' + formatParagraphsHtml(guide.concept) + "</div>"
+      : "";
+    var physContent = (guide.physiology
+      ? '<div class="didactic-sec"><h5 class="didactic-sec-title">Fisiopatologia Passo a Passo</h5>' + formatParagraphsHtml(guide.physiology) + "</div>"
+      : "") + figAfterPhys.map(renderInlineFigureHtml).join("");
+    var physLayer = physContent
+      ? '<details class="didactic-layer-drawer"' + layerOpenAttr + ">" +
+        '  <summary class="didactic-layer-summary"><span class="didactic-layer-kicker">Camada 2</span><span>Fisiopatologia Passo a Passo</span><span class="resumo-acc-chevron" aria-hidden="true">▾</span></summary>' +
+        '  <div class="didactic-layer-body">' + physContent + "</div>" +
+        "</details>"
+      : "";
+    var reasonContent = stepsHtml + figAfterReason.map(renderInlineFigureHtml).join("");
+    var reasonLayer = reasonContent
+      ? '<details class="didactic-layer-drawer"' + layerOpenAttr + ">" +
+        '  <summary class="didactic-layer-summary"><span class="didactic-layer-kicker">Camada 3</span><span>Raciocínio Clínico Passo a Passo</span><span class="resumo-acc-chevron" aria-hidden="true">▾</span></summary>' +
+        '  <div class="didactic-layer-body">' + reasonContent + "</div>" +
+        "</details>"
+      : "";
+
     return (
       '<div class="didactic-guide">' +
-      (guide.concept
-        ? '<div class="didactic-sec"><h5 class="didactic-sec-title">Entendendo do Zero</h5>' + formatParagraphsHtml(guide.concept) + "</div>"
-        : "") +
+      conceptSection +
       figAfterConcept.map(renderInlineFigureHtml).join("") +
-      (guide.physiology
-        ? '<div class="didactic-sec"><h5 class="didactic-sec-title">Fisiopatologia Passo a Passo</h5>' + formatParagraphsHtml(guide.physiology) + "</div>"
-        : "") +
-      figAfterPhys.map(renderInlineFigureHtml).join("") +
-      stepsHtml +
-      figAfterReason.map(renderInlineFigureHtml).join("") +
+      physLayer +
+      reasonLayer +
       semiologyDrawer +
       caseDrawer +
       glossaryDrawer +
@@ -563,13 +590,21 @@
       var leadHtml = topic.summary
         ? '<div class="didactic-lead">' + formatParagraphsHtml(topic.summary) + "</div>"
         : "";
+      var keyPointsBox = hasBullets
+        ? '<div class="resumo-key-box">' +
+          '  <div class="resumo-key-box-title">Ideia-chave em 3 pontos</div>' +
+          '  <ul class="resumo-key-list">' +
+          topic.bullets.slice(0, 3).map(function (b) { return "<li>" + formatDidacticHtml(b) + "</li>"; }).join("") +
+          "  </ul>" +
+          "</div>"
+        : "";
       var bulletsDrawer = hasBullets
         ? '<details class="didactic-drawer">' +
           "  <summary>Pontos-Chave &amp; Diretrizes (" + topic.bullets.length + " itens)</summary>" +
           '  <div class="didactic-drawer-body">' + bulletsList + "</div>" +
           "</details>"
         : "";
-      bodyContent = leadHtml + renderDidacticGuideHtml(guide, fallbackImgs, seenFigSrcs) + bulletsDrawer + alertHtml;
+      bodyContent = leadHtml + keyPointsBox + renderDidacticGuideHtml(guide, fallbackImgs, seenFigSrcs) + bulletsDrawer + alertHtml;
     } else {
       var summaryBlock = topic.summary ? formatParagraphsHtml(topic.summary, "topic-summary") : "";
       var peekGuide = guide
@@ -917,6 +952,49 @@
     for (i = 0; i < depthBtns.length; i++) {
       depthBtns[i].addEventListener("click", function () {
         selectedDepth = this.getAttribute("data-resumo-depth") || "completo";
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    // Kindle-like reading controls (Fonte A-/A+, Espaçamento, Sans/Serifa e Camadas)
+    var fsBtns = container.querySelectorAll("[data-read-fs]");
+    for (i = 0; i < fsBtns.length; i++) {
+      fsBtns[i].addEventListener("click", function () {
+        var fs = this.getAttribute("data-read-fs");
+        if (fs === "sm" || fs === "md" || fs === "lg") {
+          readingFontSize = fs;
+          saveUiState();
+          render(container, api);
+        }
+      });
+    }
+    var spBtns = container.querySelectorAll("[data-read-sp]");
+    for (i = 0; i < spBtns.length; i++) {
+      spBtns[i].addEventListener("click", function () {
+        var sp = this.getAttribute("data-read-sp");
+        if (sp === "normal" || sp === "amplo") {
+          readingSpacing = sp;
+          saveUiState();
+          render(container, api);
+        }
+      });
+    }
+    var ffBtns = container.querySelectorAll("[data-read-ff]");
+    for (i = 0; i < ffBtns.length; i++) {
+      ffBtns[i].addEventListener("click", function () {
+        var ff = this.getAttribute("data-read-ff");
+        if (ff === "sans" || ff === "serif") {
+          readingFontFamily = ff;
+          saveUiState();
+          render(container, api);
+        }
+      });
+    }
+    var layerBtns = container.querySelectorAll("[data-read-layers]");
+    for (i = 0; i < layerBtns.length; i++) {
+      layerBtns[i].addEventListener("click", function () {
+        expandAllLayers = !expandAllLayers;
         saveUiState();
         render(container, api);
       });
@@ -1279,8 +1357,33 @@
       ? renderSaturdayView(container, api, orderedAreas)
       : renderWeekdayView(container, api, orderedAreas);
 
+    var readingBarHtml =
+      '<div class="resumo-reading-bar" role="toolbar" aria-label="Preferências visuais de leitura">' +
+      '  <div class="read-ctrl-group">' +
+      '    <span class="small-txt muted">Texto:</span>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingFontSize === "sm" ? "is-active" : "") + '" data-read-fs="sm" aria-pressed="' + (readingFontSize === "sm" ? "true" : "false") + '" title="Fonte compacta">A-</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingFontSize === "md" ? "is-active" : "") + '" data-read-fs="md" aria-pressed="' + (readingFontSize === "md" ? "true" : "false") + '" title="Fonte padrão confortável">A</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingFontSize === "lg" ? "is-active" : "") + '" data-read-fs="lg" aria-pressed="' + (readingFontSize === "lg" ? "true" : "false") + '" title="Fonte ampliada">A+</button>' +
+      "  </div>" +
+      '  <div class="read-ctrl-group">' +
+      '    <span class="small-txt muted">Espaço:</span>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingSpacing === "normal" ? "is-active" : "") + '" data-read-sp="normal" aria-pressed="' + (readingSpacing === "normal" ? "true" : "false") + '">Padrão</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingSpacing === "amplo" ? "is-active" : "") + '" data-read-sp="amplo" aria-pressed="' + (readingSpacing === "amplo" ? "true" : "false") + '">Amplo</button>' +
+      "  </div>" +
+      '  <div class="read-ctrl-group">' +
+      '    <span class="small-txt muted">Fonte:</span>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingFontFamily === "sans" ? "is-active" : "") + '" data-read-ff="sans" aria-pressed="' + (readingFontFamily === "sans" ? "true" : "false") + '">Sans</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingFontFamily === "serif" ? "is-active" : "") + '" data-read-ff="serif" aria-pressed="' + (readingFontFamily === "serif" ? "true" : "false") + '">Serifa</button>' +
+      "  </div>" +
+      '  <div class="read-ctrl-group">' +
+      '    <button type="button" class="read-ctrl-btn ' + (expandAllLayers ? "is-active" : "") + '" data-read-layers="toggle" aria-pressed="' + (expandAllLayers ? "true" : "false") + '">' + (expandAllLayers ? "▾ Camadas abertas" : "▸ Abrir todas camadas") + "</button>" +
+      "  </div>" +
+      "</div>";
+
+    var pageReadingCls = "resumo-page is-fs-" + esc(readingFontSize) + " is-sp-" + esc(readingSpacing) + " is-font-" + esc(readingFontFamily);
+
     container.innerHTML =
-      '<div class="resumo-page">' +
+      '<div class="' + pageReadingCls + '">' +
       '  <div class="resumo-controls">' +
       '    <div class="resumo-top-row">' +
       '      <h2 class="resumo-main-title">Resumos de Estudo <span class="resumo-week-label">· Semana ' + selectedWeek + "</span></h2>" +
@@ -1293,6 +1396,7 @@
       '    <div class="resumo-day-bar" role="tablist" aria-label="Dias de estudo">' +
       dayBarHtml +
       "    </div>" +
+      readingBarHtml +
       '    <div class="resumo-format-bar" role="toolbar" aria-label="Formatação de estudo no resumo">' +
       '      <span class="resumo-format-lbl">Anotar seleção:</span>' +
       '      <button type="button" class="btn btn-sm btn-ghost fmt-btn" data-fmt-action="bold" title="Aplicar negrito ao trecho selecionado"><strong>B</strong> Negrito</button>' +

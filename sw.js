@@ -4,7 +4,7 @@
  */
 "use strict";
 
-var CACHE_NAME = "clinmed-roadmap-v35";
+var CACHE_NAME = "clinmed-roadmap-v36";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -112,21 +112,42 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  event.respondWith(
-    caches.match(req).then(function (cached) {
-      var networkFetch = fetch(req).then(function (res) {
-        if (res && res.ok && res.type === "basic") {
-          var copy = res.clone();
-          caches.open(CACHE_NAME).then(function (cache) {
-            cache.put(req, copy);
-          });
-        }
-        return res;
-      }).catch(function () {
-        return cached;
-      });
+  var isStaticMedia =
+    url.pathname.indexOf("/assets/images/") !== -1 ||
+    url.pathname.indexOf("/assets/icons/") !== -1;
 
-      return cached || networkFetch;
+  if (isStaticMedia) {
+    event.respondWith(
+      caches.match(req).then(function (cached) {
+        var networkFetch = fetch(req).then(function (res) {
+          if (res && res.ok && res.type === "basic") {
+            var copy = res.clone();
+            caches.open(CACHE_NAME).then(function (cache) {
+              cache.put(req, copy);
+            });
+          }
+          return res;
+        }).catch(function () {
+          return cached;
+        });
+        return cached || networkFetch;
+      })
+    );
+    return;
+  }
+
+  // HTML / CSS / JS / Manifest: Network-First para refletir atualizações imediatamente, com fallback offline
+  event.respondWith(
+    fetch(req).then(function (res) {
+      if (res && res.ok && res.type === "basic") {
+        var copy = res.clone();
+        caches.open(CACHE_NAME).then(function (cache) {
+          cache.put(req, copy);
+        });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req);
     })
   );
 });
