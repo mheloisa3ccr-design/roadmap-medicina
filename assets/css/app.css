@@ -3137,7 +3137,8 @@ p.topic-summary:last-child { margin-bottom: 0; }
   .journey-phases-grid { grid-template-columns: 1fr; }
   .journey-footer { flex-direction: column; align-items: flex-start; }
   .res-obs-proc-summary { flex-direction: column; align-items: flex-start; }
-  .res-obs-meta-grid, .res-obs-board-grid, .res-obs-report-grid, .res-obs-rules-grid, .res-trend-grid { grid-template-columns: 1fr; }
+  .res-obs-meta-grid, .res-obs-board-grid, .res-obs-report-grid, .res-obs-rules-grid, .res-trend-grid, .cloud-auth-grid, .cloud-metrics-row { grid-template-columns: 1fr; }
+  .cloud-account-meta { flex-direction: column; align-items: flex-start; }
   .res-map-layout { grid-template-columns: 1fr; }
   .res-map-sidebar { max-height: 360px; }
   .res-folder-chart { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -3216,6 +3217,109 @@ p.topic-summary:last-child { margin-bottom: 0; }
   color: var(--text-soft);
 }
 
+/* ==================== SINCRONIZACAO EM NUVEM (FIREBASE) ==================== */
+.cloud-auth-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.cloud-auth-btn.is-synced {
+  color: var(--ok);
+  border-color: rgba(126, 196, 155, 0.35);
+}
+.cloud-auth-btn.is-syncing {
+  color: var(--primary);
+  border-color: var(--primary-border);
+}
+.cloud-auth-btn.is-offline {
+  color: var(--warn);
+}
+.cloud-auth-btn.is-error {
+  color: var(--err);
+}
+.cloud-sync-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.cloud-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.cloud-status-pill.is-synced {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: rgba(126, 196, 155, 0.3);
+}
+.cloud-status-pill.is-syncing {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary-border);
+}
+.cloud-status-pill.is-offline {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: rgba(217, 181, 120, 0.3);
+}
+.cloud-status-pill.is-error {
+  background: var(--err-soft);
+  color: var(--err);
+  border-color: rgba(216, 140, 140, 0.3);
+}
+.cloud-auth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.cloud-auth-col,
+.cloud-account-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cloud-auth-col h4 { margin: 0; font-size: 1rem; }
+.cloud-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cloud-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cloud-account-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.cloud-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.cloud-metrics-row .mini-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+}
+.cloud-metrics-row .mini-card strong { font-size: 1.25rem; color: var(--primary); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -3227,7 +3331,7 @@ p.topic-summary:last-child { margin-bottom: 0; }
 
 @media print {
   body { background: #ffffff !important; color: #0f172a !important; }
-  .topbar, .sidebar, .breadcrumb-bar, .week-actions-bar, .subtabs, .topics-toolbar, .lightbox, #tools-dropdown,
+  .topbar, .sidebar, .breadcrumb-bar, .week-actions-bar, .subtabs, .topics-toolbar, .lightbox, #tools-dropdown, .cloud-auth-btn,
   .resumo-controls, .resumo-format-bar, .resumo-filter-row, .resumo-card-actions, .resumo-sat-cta, .resumo-anchor-row,
   .sidebar-backdrop, .sb-mobile-head, .sb-mobile-nav,
   .home-sched-bar, .home-next-actions, .schedule-slot-actions {

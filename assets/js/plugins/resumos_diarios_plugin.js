@@ -97,6 +97,9 @@
     try {
       if (!global.localStorage) return;
       global.localStorage.setItem(MARKS_KEY, JSON.stringify(list || []));
+      if (typeof global.CustomEvent === "function" && typeof global.dispatchEvent === "function") {
+        global.dispatchEvent(new global.CustomEvent("clinmed:marks-changed", { detail: list || [] }));
+      }
     } catch (e) {}
   }
 
@@ -1283,6 +1286,9 @@
     try {
       if (!global.localStorage) return;
       global.localStorage.setItem(MARKS_KEY, JSON.stringify(list || []));
+      if (typeof global.CustomEvent === "function" && typeof global.dispatchEvent === "function") {
+        global.dispatchEvent(new global.CustomEvent("clinmed:marks-changed", { detail: list || [] }));
+      }
     } catch (e) {}
   }
 

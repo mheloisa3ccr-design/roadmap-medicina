@@ -5,6 +5,8 @@
   "use strict";
 
   const STORAGE_KEY = "clinmed_roadmap_state_v1";
+  const MARKS_KEY = "clinmed_resumo_marks_v1";
+  const listeners = [];
 
   const defaultState = {
     theme: "dark",
@@ -60,11 +62,18 @@
 
   let state = loadState();
 
-  function saveState() {
+  function saveState(silent) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
       console.warn("Could not persist state:", e);
+    }
+    if (!silent) {
+      listeners.slice().forEach(function (fn) {
+        try {
+          fn(state);
+        } catch (_e) {}
+      });
     }
   }
 
@@ -233,7 +242,13 @@
     },
 
     exportAll() {
-      return JSON.stringify(state, null, 2);
+      var marks = [];
+      try {
+        var rawMarks = localStorage.getItem(MARKS_KEY);
+        var parsedMarks = rawMarks ? JSON.parse(rawMarks) : [];
+        if (Array.isArray(parsedMarks)) marks = parsedMarks;
+      } catch (_e) {}
+      return JSON.stringify(Object.assign({}, state, { resumoMarks: marks }), null, 2);
     },
 
     importAll(jsonStr) {
@@ -241,8 +256,32 @@
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
         throw new Error("Backup JSON deve ser um objeto válido.");
       }
+      if (Array.isArray(parsed.resumoMarks)) {
+        try {
+          localStorage.setItem(MARKS_KEY, JSON.stringify(parsed.resumoMarks));
+        } catch (_e) {}
+      }
       state = normalizeState(parsed);
       saveState();
+      return state;
+    },
+
+    subscribe(fn) {
+      if (typeof fn !== "function") return function () {};
+      listeners.push(fn);
+      return function () {
+        var idx = listeners.indexOf(fn);
+        if (idx !== -1) listeners.splice(idx, 1);
+      };
+    },
+
+    replaceFromCloud(parsedState) {
+      state = normalizeState(parsedState);
+      if (typeof document !== "undefined" && document.documentElement) {
+        document.documentElement.setAttribute("data-theme", state.theme || "dark");
+        syncThemeColorMeta(state.theme || "dark");
+      }
+      saveState(true);
       return state;
     },
 

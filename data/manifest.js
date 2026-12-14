@@ -27,6 +27,7 @@ window.ROADMAP_MANIFEST = [
   "data/simulados/residencia_2020_plus.js",
   "data/simulados/revalida_extracted_module.js",
   "assets/js/plugins/clinical_calculators_plugin.js",
+  "assets/js/plugins/cloud_sync_plugin.js",
   "assets/js/plugins/export_hub_plugin.js",
   "assets/js/plugins/observatorio_residencia_plugin.js",
   "assets/js/plugins/painel_semanal_plugin.js",

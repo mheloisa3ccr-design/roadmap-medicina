@@ -1,0 +1,21 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json",
+    "location": "southamerica-east1"
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Roadmap Clínica Médica",
+        "supportEmail": "mheloisa3ccr@gmail.com",
+        "authorizedRedirectUris": [
+          "https://roadmap-medicina.firebaseapp.com/__/auth/handler",
+          "https://mheloisa3ccr-design.github.io/roadmap-medicina/",
+          "http://localhost:8080"
+        ]
+      }
+    }
+  }
+}

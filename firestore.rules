@@ -1,0 +1,99 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // This security rules file assumes the following data structure:
+    //
+    // Collection Path: users/{userId}/roadmap
+    // Document ID: progress_v1 (single fixed document per authenticated user)
+    // Fields:
+    //   - uid: string (required, immutable, must equal userId) - Owner Firebase Auth UID
+    //   - schemaVersion: int (required, must equal 1) - Progress payload schema version
+    //   - stateJson: string (required, max 700000 chars) - Serialized StudyState JSON
+    //   - resumoMarksJson: string (required, max 200000 chars) - Serialized resumo annotations JSON
+    //   - updatedAtMs: int (required, > 0) - Client-side millisecond timestamp for conflict resolution
+    //   - updatedAt: timestamp (optional, must be Firestore timestamp) - Server timestamp
+    //
+    // All other paths (including /users, /users/{userId}, and any other
+    // documents or subcollections) are explicitly denied by default.
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if authenticated user owns the target userId path
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Validate that the document contains only allowed keys
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required keys exist on the resulting document
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    // Validate progress_v1 document schema, types, ownership, and DoS size bounds
+    function isValidProgressDoc(data, userId) {
+      return hasOnlyAllowedFields(
+               data,
+               ['uid', 'schemaVersion', 'stateJson', 'resumoMarksJson', 'updatedAtMs', 'updatedAt']
+             ) &&
+             hasRequiredFields(
+               data,
+               ['uid', 'schemaVersion', 'stateJson', 'resumoMarksJson', 'updatedAtMs']
+             ) &&
+             data.uid is string &&
+             data.uid == userId &&
+             data.schemaVersion is int &&
+             data.schemaVersion == 1 &&
+             data.stateJson is string &&
+             data.stateJson.size() <= 700000 &&
+             data.resumoMarksJson is string &&
+             data.resumoMarksJson.size() <= 200000 &&
+             data.updatedAtMs is int &&
+             data.updatedAtMs > 0 &&
+             (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // ===============================================================
+    // Collection & Document Rules
+    // ===============================================================
+
+    // Exclusively allow the authenticated owner to get, create, update, or delete
+    // their own /users/{userId}/roadmap/progress_v1 document. Listing is denied.
+    match /users/{userId}/roadmap/progress_v1 {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidProgressDoc(request.resource.data, userId);
+      allow update: if isOwner(userId) &&
+                       isValidProgressDoc(request.resource.data, userId) &&
+                       (!('uid' in resource.data) || request.resource.data.uid == resource.data.uid);
+      allow delete: if isOwner(userId);
+    }
+
+    // Default deny for all other paths in the database
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
