@@ -680,10 +680,44 @@ function createDomHarness() {
     checkObsTab("estados", ["res-enare-svg", "Distrito Federal", "Adesão ao ENARE"]);
     checkObsTab("processos", ["Tabela Mestra Completa", "res-prm-badge", "Instituições Públicas, Privadas/Filantrópicas"]);
     checkObsTab("bancas", ["Matriz Tabular Completa de Bancas", "Marco Oficial DOU", "TQV"]);
+    checkObsTab("especialidades", ["Perfis Anuais Individuais", "Neurocirurgia", "50,50 c/v", "47,50 c/v", "51,5%", "24 e 29 anos", "res-dossier-p"]);
     checkObsTab("relatorio", ["5 Macro-Tendências", "Fontes Institucionais"]);
 
-    // Feature check: 230+ institutions catalog across 27 UFs+BR, 200+ pins, 100% pin->institution correlation, 0 orphans & 7 dossier tables
+    // Feature check: 63 individual specialty & R+ annual profiles across all 6 categories
     const obsData = R.getResidencyObservatory();
+    const specCatalog = Array.isArray(obsData && obsData.specialtyProfilesCatalog) ? obsData.specialtyProfilesCatalog : [];
+    const reqSpecCats = ["ad_clinica", "ad_cirurgica", "ad_pediatria", "r_plus_clinica", "r_plus_cirurgica", "r_plus_pediatria"];
+    if (specCatalog.length < 63) {
+      errors.push(`Expected >= 63 specialtyProfilesCatalog entries, got ${specCatalog.length}`);
+    }
+    for (const reqCat of reqSpecCats) {
+      if (!specCatalog.some((sp) => sp && sp.category === reqCat)) {
+        errors.push(`Missing specialty category in specialtyProfilesCatalog: ${reqCat}`);
+      }
+    }
+    const invalidSpecs = specCatalog.filter((sp) => {
+      return !sp || !sp.id || !sp.name || !sp.demographics || !sp.demographics.timeToPass || !sp.demographics.ageProfile ||
+        !Array.isArray(sp.nationalAnnual2020_2026) || sp.nationalAnnual2020_2026.length < 7 ||
+        !Array.isArray(sp.stateRegionalProfile) || sp.stateRegionalProfile.length < 5 ||
+        !Array.isArray(sp.byMajorProcess) || !sp.byMajorProcess.length;
+    });
+    if (invalidSpecs.length) {
+      errors.push(`Found ${invalidSpecs.length} incomplete specialty profile entries in specialtyProfilesCatalog`);
+    }
+
+    store["clinmed_res_obs_ui_v1"] = JSON.stringify({
+      tab: "especialidades", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all",
+      mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all",
+      spcat: "r_plus_clinica", spid: "cardiologia", spq: ""
+    });
+    E.openPlugin("observatorio_residencia");
+    E.boot();
+    const restoredSpecHtml = appMain.innerHTML || "";
+    if (!restoredSpecHtml.includes("Cardiologia") || !restoredSpecHtml.includes("R+ · Clínicas") || /\bundefined\b/.test(restoredSpecHtml) || /\bNaN\b/.test(restoredSpecHtml)) {
+      errors.push("Specialty tab persistence failed on reload for Cardiologia (r_plus_clinica)");
+    }
+
+    // Feature check: 230+ institutions catalog across 27 UFs+BR, 200+ pins, 100% pin->institution correlation, 0 orphans & 7 dossier tables
     const instCat = Array.isArray(obsData && obsData.institutionsCatalog) ? obsData.institutionsCatalog : [];
     const mapPins = Array.isArray(obsData && obsData.brazilMap && obsData.brazilMap.pins) ? obsData.brazilMap.pins : [];
     const procIds = new Set((obsData && obsData.processes ? obsData.processes : []).map((p) => p.id));
@@ -796,6 +830,7 @@ function createDomHarness() {
     bug5_treinoRapidoWeekScopeAndBtnDanger: true,
     bug7_saturdaySimilarDelta: true,
     residenciaBrTablesAndCharts: true,
+    specialtyProfiles63Catalog: true,
   };
 })();
 

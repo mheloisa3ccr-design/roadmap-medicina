@@ -84,15 +84,27 @@
 
   var specialtyConcurrencyByProcess = {
     usp_sp: {
-      sourceNotice: "Série oficial por especialidade publicada pela FUVEST/HC-FMUSP (2023–2026), com discriminação individualizada de Acesso Direto e Anos Adicionais (R+). Onde não há quadro histórico completo aberto de 2020–2022 ou R+, mantém-se explicitamente N/D oficial.",
+      sourceNotice: "Série oficial por especialidade publicada pela FUVEST/HC-FMUSP (2023–2027), com discriminação individualizada de Acesso Direto e Anos Adicionais (R+). Onde não há quadro histórico completo aberto de 2020–2022 ou R+, mantém-se explicitamente N/D oficial.",
       migrationNote: "Processo próprio contínuo via FUVEST (não migrou ao ENARE; 864 vagas totais em 2026 entre Acesso Direto e R+).",
       rows: expandSpecialtyCatalogRows({
         clinica_medica: { vagas: "57 vagas (2026)", y2023: "~19–20 c/v", y2024: "19,50 c/v (1.014/52)", y2025: "19,81 c/v (1.129/57)", y2026: "20,91 c/v (1.192/57)", note: "Demanda crescente no acesso direto do HC-FMUSP" },
         mfc: { vagas: "10 vagas (2026)", y2023: "~9–10 c/v", y2024: "10,70 c/v (107/10)", y2025: "8,90 c/v (89/10)", y2026: "11,50 c/v (115/10)", note: "Alta ocupação frente à média nacional de MFC" },
-        cirurgia_geral: { vagas: "Quadro FUVEST AD", y2025: "35–45 c/v (faixa ref.)", y2026: "35–45+ c/v (faixa ref.)", note: "Entre as áreas cirúrgicas mais disputadas do HC-FMUSP" },
-        dermatologia: { vagas: "Quadro FUVEST AD", y2025: ">45–55 c/v (faixa ref.)", y2026: ">45–55 c/v (faixa ref.)", note: "Picos históricos de concorrência no Acesso Direto" },
-        neurocirurgia: { vagas: "Quadro FUVEST AD", y2025: ">45–55 c/v (faixa ref.)", y2026: ">45–55 c/v (faixa ref.)", note: "Vagas restritas com alta densidade por vaga" },
-        otorrino: { vagas: "Quadro FUVEST AD", y2025: "50–70 c/v (faixa ref.)", y2026: "50–70 c/v (faixa ref.)", note: "Lidera picos históricos de candidato/vaga na FUVEST" },
+        dermatologia: { vagas: "10–12 vagas (2026–2027)", y2025: "45,20 c/v", y2026: "48,60 c/v (486/10)", note: "46,25 c/v em 2027 (555/12); picos históricos no Acesso Direto" },
+        neurologia: { vagas: "17–18 vagas (2026–2027)", y2026: "24,18 c/v (411/17)", note: "22,06 c/v no edital ingresso 2027 (397/18)" },
+        psiquiatria: { vagas: "18–20 vagas (2026–2027)", y2025: "35,50 c/v", y2026: "40,61 c/v (731/18)", note: "36,25 c/v no edital 2027 (725/20) no IPq-FMUSP" },
+        infectologia: { vagas: "8 vagas (2026–2027)", y2026: "9,00 c/v (72/8)", note: "10,63 c/v no edital 2027 (85/8)" },
+        radiologia: { vagas: "24 vagas (2026–2027)", y2026: "16,50 c/v (396/24)", note: "20,42 c/v no edital 2027 (490/24) no InRad-FMUSP" },
+        med_emergencia: { vagas: "21–24 vagas (2026–2027)", y2026: "6,54 c/v (157/24)", note: "7,90 c/v no edital 2027 (166/21)" },
+        med_intensiva: { vagas: "10 vagas (2026–2027)", y2026: "8,80 c/v (88/10)", note: "9,80 c/v no edital 2027 (98/10)" },
+        cirurgia_geral: { vagas: "22–23 vagas (2026–2027)", y2025: "34,92 c/v", y2026: "42,32 c/v (931/22)", note: "44,43 c/v no edital 2027 (1.022 inscritos / 23 vagas)" },
+        ortopedia: { vagas: "16–18 vagas (2026–2027)", y2025: "19,31 c/v", y2026: "24,61 c/v (443/18)", note: "Salto para 34,44 c/v no edital 2027 (551/16) no IOT" },
+        otorrino: { vagas: "4–6 vagas (2026–2027)", y2025: "56,50 c/v", y2026: "70,75 c/v (283/4)", note: "Pico histórico de 70,75 c/v em 2026; 55,17 c/v em 2027 (331/6)" },
+        oftalmologia: { vagas: "13–14 vagas (2026–2027)", y2025: "27,36 c/v", y2026: "37,08 c/v (482/13)", note: "36,21 c/v no edital 2027 (507/14)" },
+        neurocirurgia: { vagas: "6 vagas (2026–2027)", y2025: "46,60 c/v", y2026: "50,50 c/v (303/6)", note: "47,50 c/v no edital 2027 (285/6); 2ª maior disputa AD em 2026" },
+        anestesiologia: { vagas: "33–35 vagas (2026–2027)", y2025: "20,30 c/v", y2026: "20,91 c/v (690/33)", note: "17,91 c/v no edital 2027 (627/35)" },
+        go: { vagas: "16–18 vagas (2026–2027)", y2025: "36,69 c/v", y2026: "38,38 c/v (614/16)", note: "37,22 c/v no edital 2027 (670/18)" },
+        pediatria: { vagas: "39–40 vagas (2026–2027)", y2025: "11,82 c/v", y2026: "13,40 c/v (536/40)", note: "14,62 c/v no edital 2027 (570/39) no ICr-FMUSP" },
+        cirurgia_plastica: { vagas: "7 vagas R+ (2027)", y2026: "~28,57 c/v", note: "32,86 c/v em 2027 (230/7); R+ mais disputada da FUVEST" },
         cardiologia: { vagas: "InCor / HC-FMUSP (R+)", note: "R+ com pré-requisito em Clínica Médica; consultar anexo R+ FUVEST (N/D oficial anual isolado)" },
         nefrologia: { vagas: "HC-FMUSP (R+)", note: "R+ com pré-requisito em Clínica Médica; referência nacional em nefrologia e transplante renal" },
         pneumologia: { vagas: "InCor / HC-FMUSP (R+)", note: "R+ com pré-requisito em Clínica Médica; referência em terapia intensiva respiratória" },
@@ -105,8 +117,33 @@
       rows: expandSpecialtyCatalogRows({
         clinica_medica: { vagas: "1.100 vagas (2026)", y2023: "~12–13 c/v", y2024: "13,17 c/v (5.282/401)", y2025: "12,29 c/v (7.557/615)", y2026: "12,20 c/v (13.425/1.100)", note: "Vagas quase dobraram em 2026 com adesão nacional" },
         mfc: { vagas: "994 vagas (2026)", y2023: "~2,8–3,0 c/v", y2024: "3,07 c/v (1.067/347)", y2025: "4,28 c/v (2.484/581)", y2026: "7,82 c/v (7.774/994)", note: "Salto acentuado de inscritos impulsionado por bônus 10% e ENAMED" },
-        pediatria: { vagas: "Quadro ENARE (~8.287 totais 2026)", y2026: "~11,83 c/v (ref. geral AD/R+)", note: "Demanda concentrada nos HUs de capitais (UFMG, UFPR, UFBA, UFSC, UnB)" },
-        cirurgia_geral: { vagas: "Quadro ENARE (~8.287 totais 2026)", y2026: "Alta procura nacional (ref. >15–25 c/v em HUs ponta)", note: "Notas de corte variam fortemente por instituição escolhida no leilão" }
+        dermatologia: { vagas: "108 vagas (ref. nacional)", y2025: "~32,2 c/v (~3.477/108)", y2026: "~32,2 c/v", note: "2ª maior disputa de Acesso Direto no ENARE" },
+        neurologia: { vagas: "~100+ vagas (ref. nacional)", y2025: "~23,4–24,4 c/v (~2.463)", y2026: "~23,4–24,4 c/v", note: "Alta procura entre especialidades clínicas específicas" },
+        psiquiatria: { vagas: "261 vagas (ref. nacional)", y2025: "~25,8 c/v (~6.745/261)", y2026: "~25,8 c/v", note: "Crescimento consistente entre as mais procuradas" },
+        infectologia: { vagas: "Quadro ENARE nacional", y2025: "~4,3–4,5 c/v", y2026: "~4,3–4,5 c/v", note: "Concorrência moderada com alta absorção em HUs" },
+        radiologia: { vagas: "Quadro ENARE nacional", y2025: "~16,2–19,6 c/v", y2026: "~16,2–19,6 c/v", note: "Concorrência intermediária/alta nacional" },
+        med_emergencia: { vagas: "Quadro ENARE nacional", y2025: "~3,7–4,0 c/v", y2026: "~3,7–4,0 c/v", note: "Boa acessibilidade com vagas em expansão" },
+        med_intensiva: { vagas: "Quadro ENARE nacional", y2025: "~4,3–4,9 c/v", y2026: "~4,3–4,9 c/v", note: "Demanda estável em Acesso Direto" },
+        cirurgia_geral: { vagas: "487 vagas (ref. nacional)", y2025: "~23,1 c/v (~11.232/487)", y2026: "~23,1 c/v", note: "Mais de 11 mil inscritos; base para R+ cirúrgicas" },
+        ortopedia: { vagas: "302 vagas (ref. nacional)", y2025: "~18,1 c/v (~5.465/302)", y2026: "~18,1 c/v", note: "Procura firme no sistema unificado" },
+        otorrino: { vagas: "68–80 vagas (ref. nacional)", y2025: "~38,9 c/v (~2.648)", y2026: "~38,9 c/v", note: "Líder absoluta em candidato/vaga no ENARE" },
+        oftalmologia: { vagas: "137 vagas (ref. nacional)", y2025: "~28,2 c/v (~3.867/137)", y2026: "~28,2 c/v", note: "Top 4 nacional em Acesso Direto" },
+        neurocirurgia: { vagas: "37 vagas (ref. nacional)", y2025: "~31,5 c/v (~1.165/37)", y2026: "~30,5–32,4 c/v", note: "Poucas vagas geram altíssima disputa nacional" },
+        anestesiologia: { vagas: "367 vagas (ref. nacional)", y2025: "~18,5 c/v (~6.794/367)", y2026: "~18,5 c/v", note: "Quase 6.800 inscritos nacionais" },
+        go: { vagas: "554 vagas (ref. nacional)", y2025: "~17,9 c/v (~9.908/554)", y2026: "~17,9 c/v", note: "Quase 10 mil inscritos no Brasil" },
+        pediatria: { vagas: "727 vagas (ref. nacional)", y2025: "~10,7 c/v (~7.756/727)", y2026: "~10,7 c/v", note: "Grande volume dilui c/v global, mantendo cortes altos em capitais" },
+        cardiologia: { vagas: "Quadro R+ ENARE", y2025: "~4,6–4,8 c/v", y2026: "~4,6–4,8 c/v", note: "Principal especialidade R+ clínica em volume" },
+        pneumologia: { vagas: "55 vagas R+", y2025: "3,00 c/v (165/55)", y2026: "~3,00 c/v", note: "Demanda moderada pós-CM" },
+        endocrinologia: { vagas: "97 vagas R+", y2025: "7,25 c/v (703/97)", y2026: "~7,25 c/v", note: "Líder entre R+ clínicas no ENARE" },
+        nefrologia: { vagas: "82 vagas R+", y2025: "2,06 c/v (169/82)", y2026: "~2,06 c/v", note: "Relação c/v acessível no quadro R+ nacional" },
+        gastroenterologia: { vagas: "80 vagas R+", y2025: "6,41 c/v (513/80)", y2026: "~6,41 c/v", note: "2ª R+ clínica mais procurada" },
+        hematologia: { vagas: "55 vagas R+", y2025: "3,35 c/v (184/55)", y2026: "~3,35 c/v", note: "Atração ligada a TMO e imunoterapias" },
+        oncologia_clinica: { vagas: "90 vagas R+", y2025: "2,76 c/v (248/90)", y2026: "~2,76 c/v", note: "Ampla oferta nacional nos HUs" },
+        reumatologia: { vagas: "64 vagas R+", y2025: "3,66 c/v (234/64)", y2026: "~3,66 c/v", note: "Procura moderada/crescente" },
+        cirurgia_vascular: { vagas: "90 vagas R+", y2025: "2,60 c/v (234/90)", y2026: "~2,60 c/v", note: "90 vagas nacionais pós-CG" },
+        cirurgia_plastica: { vagas: "Quadro R+ ENARE", y2025: "~11,0–11,3 c/v", y2026: "~11,0–11,3 c/v", note: "R+ mais concorrida do país no ENARE" },
+        urologia: { vagas: "Quadro R+ ENARE", y2025: "~4,0–4,4 c/v", y2026: "~4,0–4,4 c/v", note: "Alta disputa pós-Cirurgia Geral" },
+        neonatologia: { vagas: "Quadro R+ Pediatria", y2025: "~0,7–0,8 c/v", y2026: "~0,7–0,8 c/v", note: "Sobra de vagas no consolidado nacional ENARE (<1 c/v)" }
       }, "Oferta agregada nacional distribuída entre instituições participantes no ENARE/ENAMED; série isolada por área: N/D oficial aberto")
     },
     unicamp: {
@@ -114,9 +151,18 @@
       migrationNote: "Processo próprio contínuo via COMVEST/COREME-UNICAMP (não aderiu ao ENARE).",
       rows: expandSpecialtyCatalogRows({
         clinica_medica: { vagas: "37 vagas (2026)", y2024: "~15,3 c/v", y2025: "18,11 c/v (634/35)", y2026: "15,54 c/v (575/37)", note: "Estabilidade com leve ampliação de 35 para 37 vagas em 2026" },
+        dermatologia: { vagas: "5 vagas (2026)", y2024: "~48,0 c/v", y2025: "54,20 c/v (271/5)", y2026: "48,80 c/v (244/5)", note: "Lidera concorrência clínica na UNICAMP" },
+        neurologia: { vagas: "7 vagas (2026)", y2025: "29,38 c/v (235/8)", y2026: "33,14 c/v (232/7)", note: "Elevação para >33 c/v em 2026" },
+        psiquiatria: { vagas: "8 vagas (2026)", y2025: "48,38 c/v (387/8)", y2026: "43,00 c/v (344/8)", note: "Concorrência sustentada acima de 43 c/v" },
+        radiologia: { vagas: "7 vagas (2026)", y2025: "19,25 c/v (154/8)", y2026: "21,43 c/v (150/7)", note: "Demanda firme ~20 c/v" },
         cirurgia_geral: { vagas: "12 vagas (2026)", y2024: "~32,0 c/v", y2025: "32,36 c/v (453/14)", y2026: "40,25 c/v (483/12)", note: "Alta pressão em 2026 pela redução de 14 para 12 vagas" },
-        pediatria: { vagas: "16 vagas (2026)", y2024: "~13,0 c/v", y2025: "14,94 c/v (239/16)", y2026: "13,19 c/v (211/16)", note: "Manutenção de 16 vagas anuais no HC/CAISM" },
-        dermatologia: { vagas: "5 vagas (2026)", y2024: "~48,0 c/v", y2025: "54,20 c/v (271/5)", y2026: "48,80 c/v (244/5)", note: "Especialidade mais disputada em razão candidato/vaga na UNICAMP" }
+        ortopedia: { vagas: "7 vagas (2026)", y2025: "14,67 c/v (132/9)", y2026: "20,57 c/v (144/7)", note: "Salto em 2026" },
+        otorrino: { vagas: "5 vagas (2026)", y2025: "40,50 c/v (243/6)", y2026: "52,00 c/v (260/5)", note: "Salto de 40,5 para 52,0 c/v em 2026" },
+        oftalmologia: { vagas: "10 vagas (2026)", y2025: "25,00 c/v (250/10)", y2026: "31,50 c/v (315/10)", note: "Crescimento de inscritos em 2026" },
+        neurocirurgia: { vagas: "3 vagas (2026)", y2025: "48,33 c/v (145/3)", y2026: "56,00 c/v (168/3)", note: "Maior c/v isolada da UNICAMP em 2026" },
+        anestesiologia: { vagas: "10 vagas (2026)", y2025: "28,78 c/v (259/9)", y2026: "24,10 c/v (241/10)", note: "Estabilidade acima de 24 c/v" },
+        go: { vagas: "14 vagas (2026)", y2025: "33,00 c/v (429/13)", y2026: "27,57 c/v (386/14)", note: "Referência nacional em saúde da mulher (CAISM)" },
+        pediatria: { vagas: "16 vagas (2026)", y2024: "~13,0 c/v", y2025: "14,94 c/v (239/16)", y2026: "13,19 c/v (211/16)", note: "Manutenção de 16 vagas anuais no HC/CAISM" }
       }, "Especialidade integrante da matriz COREME-UNICAMP; série histórica numérica isolada: N/D oficial aberto")
     },
     unifesp: {
@@ -124,9 +170,16 @@
       migrationNote: "Processo próprio contínuo da Escola Paulista de Medicina (COREME/VUNESP; não migrou ao ENARE).",
       rows: expandSpecialtyCatalogRows({
         clinica_medica: { vagas: "52 vagas (2026)", y2024: "14,29 c/v (710/49)", y2025: "18,54 c/v (890/48)", y2026: "17,40 c/v (905/52)", note: "Inscritos cresceram para >900 em Clínica Médica" },
-        cirurgia_geral: { vagas: "16 vagas (2026)", y2024: "28,06 c/v (477/17)", y2025: "38,38 c/v (614/16)", y2026: "44,00 c/v (704/16)", note: "Escalada contínua na demanda cirúrgica na EPM" },
-        pediatria: { vagas: "17 vagas (2025)", y2024: "9,61 c/v (173/18)", y2025: "12,88 c/v (219/17)", y2026: "N/D oficial isolado (AD geral ~23–24 c/v)", note: "Crescimento em 2025 antes da consolidação AD 2026" },
         dermatologia: { vagas: "8 vagas (2026)", y2024: "39,38 c/v (315/8)", y2025: "47,50 c/v (380/8)", y2026: "46,25 c/v (370/8)", note: "Estabilidade acima de 46 c/v" },
+        neurologia: { vagas: "Quadro EPM", y2026: "~37 c/v", note: "Alta concorrência clínica na Escola Paulista de Medicina" },
+        psiquiatria: { vagas: "15 vagas (2026)", y2025: "37,1 c/v", y2026: "36,8 c/v (552/15)", note: "Mais de 550 inscritos em 2026" },
+        cirurgia_geral: { vagas: "16 vagas (2026)", y2024: "28,06 c/v (477/17)", y2025: "38,38 c/v (614/16)", y2026: "44,00 c/v (704/16)", note: "Escalada contínua na demanda cirúrgica na EPM" },
+        otorrino: { vagas: "6 vagas (2026)", y2026: "43,3 c/v (260/6)", note: "Altíssima procura na EPM" },
+        oftalmologia: { vagas: "Quadro EPM", y2026: "~36–37 c/v", note: "Um dos departamentos mais tradicionais do país" },
+        neurocirurgia: { vagas: "Vagas enxutas EPM", y2025: "72,3 c/v", y2026: "Topo de disputa EPM", note: "Pico isolado de 72,3 c/v em 2025" },
+        anestesiologia: { vagas: "10 vagas (2026)", y2025: "33,2 c/v (332/10)", y2026: "33,9 c/v (339/10)", note: "Estabilidade acima de 33 c/v" },
+        go: { vagas: "Quadro EPM", y2025: "36,6 c/v", y2026: "~37 c/v", note: "Alta seletividade contínua" },
+        pediatria: { vagas: "17 vagas (2025)", y2024: "9,61 c/v (173/18)", y2025: "12,88 c/v (219/17)", y2026: "N/D oficial isolado (AD geral 12,67 c/v)", note: "Crescimento em 2025 antes da consolidação AD 2026" },
         nefrologia: { vagas: "Hospital do Rim / EPM (R+)", note: "Maior centro mundial de transplante renal em volume; concorrência R+ específica: N/D oficial aberto" }
       }, "Programa COREME-UNIFESP; série anual isolada não publicada em quadro aberto: N/D oficial")
     },
@@ -141,11 +194,20 @@
       }, "Programa HCFMRP/USP-RP; série numérica anual isolada: N/D oficial aberto")
     },
     sus_sp: {
-      sourceNotice: "Faixas oficiais SUS-SP/SES-SP & Quadrix/VUNESP/Consesp (2024–2026). Por agregar dezenas de instituições no leilão pós-prova, o SUS-SP não publica candidato/vaga isolado por hospital antes da escolha de vagas (N/D oficial por hospital).",
-      migrationNote: "Processo estadual unificado contínuo da SES-SP (não migrou ao ENARE); escolha presencial/online por nota após resultado.",
+      sourceNotice: "Faixas e números oficiais SUS-SP/SES-SP & VUNESP/Quadrix (2024–2026). Por agregar dezenas de instituições no leilão pós-prova, a relação por hospital específico é definida após a escolha de vagas.",
+      migrationNote: "Processo estadual unificado contínuo da SES-SP (não migrou ao ENARE; 13,53 c/v geral em 2025 → ~17,48–18,58 c/v geral em 2026).",
       rows: expandSpecialtyCatalogRows({
         clinica_medica: { vagas: "~300+ vagas (2026)", y2024: "~9,5–11 c/v (>240 vagas)", y2025: "~11–13 c/v", y2026: "~12–14 c/v (~300+ vagas)", note: "Maior oferta conjunta de CM no país; nota de corte varia por hospital no leilão" },
-        cirurgia_geral: { vagas: "Quadro SUS-SP AD", y2024: "~20,76 c/v", y2025: "~22–25 c/v", y2026: "~24–26,5 c/v", note: "Especialidade com maior disputa de corte entre as básicas no SUS-SP" },
+        neurologia: { vagas: "12 vagas (2025)", y2025: "41,42 c/v (497/12)", y2026: "38,12 c/v", note: "Altíssima disputa para poucas vagas no SUS-SP" },
+        psiquiatria: { vagas: "77 vagas (2025)", y2025: "28,56 c/v (2.199/77)", y2026: "33,81 c/v", note: "Mais de 2.199 inscritos e salto >5 c/v em 2026" },
+        radiologia: { vagas: "48 vagas (2025)", y2025: "20,50 c/v (984/48)", y2026: "23,12 c/v", note: "Acima de 20 c/v em ambas as edições" },
+        cirurgia_geral: { vagas: "Quadro SUS-SP AD", y2024: "~20,76 c/v", y2025: "~22–25 c/v", y2026: "~24–26,5 c/v", note: "Especialidade com maior disputa de corte entre as básicas" },
+        ortopedia: { vagas: "113 vagas (2025)", y2025: "8,38 c/v (947/113)", y2026: "~8–10 c/v (faixa ref.)", note: "Grande volume de vagas dilui o c/v no SUS-SP" },
+        otorrino: { vagas: "14 vagas (2025)", y2025: "57,93 c/v (811/14)", y2026: "61,64 c/v", note: "Campeã absoluta de candidato/vaga no SUS-SP 2026" },
+        oftalmologia: { vagas: "20 vagas (2025)", y2025: "48,05 c/v (961/20)", y2026: "49,95 c/v", note: "2ª maior disputa do SUS-SP" },
+        neurocirurgia: { vagas: "9 vagas (2025)", y2025: "41,33 c/v (372/9)", y2026: "46,11 c/v", note: "Escalou para 46,11 c/v em 2026" },
+        anestesiologia: { vagas: "122 vagas (2025)", y2025: "20,34 c/v (2.481/122)", y2026: "22,79 c/v", note: "Mais de 2.480 inscritos para 122 vagas" },
+        go: { vagas: "195 vagas (2025)", y2025: "12,57 c/v (2.452/195)", y2026: "18,74 c/v", note: "Salto de 12,57 para 18,74 c/v em 2026" },
         mfc: { vagas: "Rede estadual/municipal SP", note: "Menor relação candidato/vaga na base; preenchimento dependente de chamadas sucessivas" },
         pediatria: { vagas: "Rede hospitalar SUS-SP", note: "Alocação por nota pós-prova entre hospitais da capital e interior paulista" },
         cardiologia: { vagas: "Inst. Dante Pazzanese / rede (R+)", note: "Inclui subespecialidades R+ alocadas por edital próprio/unificado SES-SP" }

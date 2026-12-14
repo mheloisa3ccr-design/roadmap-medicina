@@ -15,6 +15,7 @@ window.ROADMAP_MANIFEST = [
   "data/modules/editais_municipais_filantropia_2020_2026.js",
   "data/modules/ies_privadas_expansao_nacional_2020_2026.js",
   "data/modules/perfis_dossies_instituicoes_2020_2026.js",
+  "data/modules/perfis_especialidades_anuais_2020_2026.js",
   "data/modules/instituicoes_publicas_nacionais_2020_2026.js",
   "data/modules/mapa_brasil_editais_residencia.js",
   "data/modules/varredura_estados_editais_anulacoes_2020_2026.js",

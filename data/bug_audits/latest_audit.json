@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-14T20:07:00.816Z",
+  "timestamp": "2026-12-14T20:47:33.884Z",
   "passed": true,
   "errorsCount": 0,
   "warningsCount": 0,
   "checks": {
     "static": {
-      "jsFilesChecked": 51,
-      "syntaxCount": 51,
+      "jsFilesChecked": 52,
+      "syntaxCount": 52,
       "btnMissingType": 0,
       "blankNoNoopener": 0,
       "es2017Violations": 0,
@@ -14,7 +14,7 @@
       "typoHits": 0,
       "cssBracesBalanced": true,
       "media960Count": 1,
-      "manifestCount": 41,
+      "manifestCount": 42,
       "missingInSwCount": 0
     },
     "data": {
@@ -32,7 +32,8 @@
       "bug4_resumoFcSyncsHubTab": true,
       "bug5_treinoRapidoWeekScopeAndBtnDanger": true,
       "bug7_saturdaySimilarDelta": true,
-      "residenciaBrTablesAndCharts": true
+      "residenciaBrTablesAndCharts": true,
+      "specialtyProfiles63Catalog": true
     }
   },
   "errors": [],

@@ -41,6 +41,9 @@
   var sortMode = "default"; // default | name | vagas
   var trendFilter = "all"; // all | rising | stable | low_demand
   var specGroupFilter = "all"; // all | ad_clinica | ad_cirurgica | ad_pediatria | r_plus_clinica | r_plus_cirurgica | r_plus_pediatria
+  var specCatFilter = "all";
+  var selectedSpecialtyId = "neurocirurgia";
+  var specialtySearchQuery = "";
 
   function loadUiState() {
     try {
@@ -48,7 +51,7 @@
       var raw = global.localStorage.getItem(PREF_KEY);
       if (!raw) return;
       var p = JSON.parse(raw);
-      if (p && (p.tab === "panorama" || p.tab === "mapa" || p.tab === "estados" || p.tab === "processos" || p.tab === "bancas" || p.tab === "relatorio")) {
+      if (p && (p.tab === "panorama" || p.tab === "mapa" || p.tab === "estados" || p.tab === "processos" || p.tab === "bancas" || p.tab === "especialidades" || p.tab === "relatorio")) {
         activeSubTab = p.tab;
       }
       if (p && typeof p.cat === "string") selectedCategory = p.cat;
@@ -73,6 +76,9 @@
         trendFilter = p.tr;
       }
       if (p && typeof p.spg === "string") specGroupFilter = p.spg;
+      if (p && typeof p.spcat === "string") specCatFilter = p.spcat;
+      if (p && typeof p.spid === "string" && p.spid) selectedSpecialtyId = p.spid;
+      if (p && typeof p.spq === "string") specialtySearchQuery = p.spq;
     } catch (e) {}
   }
 
@@ -100,7 +106,10 @@
         mq: mapSearch,
         sort: sortMode,
         tr: trendFilter,
-        spg: specGroupFilter
+        spg: specGroupFilter,
+        spcat: specCatFilter,
+        spid: selectedSpecialtyId,
+        spq: specialtySearchQuery
       }));
     } catch (e) {}
   }
@@ -2841,14 +2850,15 @@
       });
     }
 
-    var instSearchEl = container.querySelector("#obs-inst-search");
-    if (instSearchEl) {
-      instSearchEl.addEventListener("input", function () {
-        instCatalogQuery = this.value || "";
+    function bindCaretSearch(selector, setter) {
+      var inputEl = container.querySelector(selector);
+      if (!inputEl) return;
+      inputEl.addEventListener("input", function () {
+        setter(this.value || "");
         var pos = this.selectionStart;
         saveUiState();
         render(container, api);
-        var nextInput = container.querySelector("#obs-inst-search");
+        var nextInput = container.querySelector(selector);
         if (nextInput && typeof nextInput.focus === "function") {
           nextInput.focus();
           if (typeof nextInput.setSelectionRange === "function" && typeof pos === "number") {
@@ -2859,6 +2869,8 @@
         }
       });
     }
+
+    bindCaretSearch("#obs-inst-search", function (val) { instCatalogQuery = val; });
 
     var pinTriggers = container.querySelectorAll("[data-map-pin]");
     for (i = 0; i < pinTriggers.length; i++) {
@@ -2948,24 +2960,7 @@
       });
     }
 
-    var mapSearchEl = container.querySelector("#obs-map-search");
-    if (mapSearchEl) {
-      mapSearchEl.addEventListener("input", function () {
-        mapSearch = this.value || "";
-        var pos = this.selectionStart;
-        saveUiState();
-        render(container, api);
-        var nextInput = container.querySelector("#obs-map-search");
-        if (nextInput && typeof nextInput.focus === "function") {
-          nextInput.focus();
-          if (typeof nextInput.setSelectionRange === "function" && typeof pos === "number") {
-            try {
-              nextInput.setSelectionRange(pos, pos);
-            } catch (e) {}
-          }
-        }
-      });
-    }
+    bindCaretSearch("#obs-map-search", function (val) { mapSearch = val; });
 
     var resetMapSelection = function () {
       folderStateUf = "";
@@ -3039,6 +3034,231 @@
         render(container, api);
       });
     }
+
+    var spCatBtns = container.querySelectorAll("[data-sp-cat]");
+    for (i = 0; i < spCatBtns.length; i++) {
+      spCatBtns[i].addEventListener("click", function () {
+        specCatFilter = this.getAttribute("data-sp-cat") || "all";
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    var spItemBtns = container.querySelectorAll("[data-select-spec]");
+    for (i = 0; i < spItemBtns.length; i++) {
+      spItemBtns[i].addEventListener("click", function () {
+        var spid = this.getAttribute("data-select-spec") || "";
+        if (spid) selectedSpecialtyId = spid;
+        saveUiState();
+        render(container, api);
+        scrollObsTarget(container.querySelector("#obs-spec-detail"));
+      });
+    }
+
+    var spSelectEl = container.querySelector("#obs-sp-select");
+    if (spSelectEl) {
+      spSelectEl.addEventListener("change", function () {
+        if (this.value) selectedSpecialtyId = this.value;
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    bindCaretSearch("#obs-sp-search", function (val) { specialtySearchQuery = val; });
+  }
+
+  function renderEspecialidadesTab(obs) {
+    var catalog = Array.isArray(obs && obs.specialtyProfilesCatalog) ? obs.specialtyProfilesCatalog : [];
+    var meta = (obs && obs.specialtyDemographicsMeta) || {};
+    if (!catalog.length) {
+      return '<div class="panel empty-state"><h3>Catálogo de Especialidades &amp; R+ indisponível.</h3><p class="muted">Verifique se perfis_especialidades_anuais_2020_2026.js está carregado em data/manifest.js.</p></div>';
+    }
+
+    var catDefs = [
+      { id: "all", label: "Todas" },
+      { id: "ad_clinica", label: "AD · Clínicas & Diagnósticas" },
+      { id: "ad_cirurgica", label: "AD · Cirúrgicas" },
+      { id: "ad_pediatria", label: "AD · Pediatria" },
+      { id: "r_plus_clinica", label: "R+ · Clínicas" },
+      { id: "r_plus_cirurgica", label: "R+ · Cirúrgicas" },
+      { id: "r_plus_pediatria", label: "R+ · Pediátricas" }
+    ];
+
+    var countsByCat = { all: catalog.length };
+    var i;
+    for (i = 0; i < catalog.length; i++) {
+      var itemCat = catalog[i].category || "outro";
+      countsByCat[itemCat] = (countsByCat[itemCat] || 0) + 1;
+    }
+
+    var normQ = String(specialtySearchQuery || "").trim().toLowerCase();
+    var filtered = catalog.filter(function (sp) {
+      if (specCatFilter !== "all" && sp.category !== specCatFilter) return false;
+      if (!normQ) return true;
+      var hay = [sp.name, sp.categoryLabel, sp.modality, sp.prerequisite, sp.id].join(" ").toLowerCase();
+      return hay.indexOf(normQ) !== -1;
+    });
+
+    var activeSpec = null;
+    for (i = 0; i < filtered.length; i++) {
+      if (filtered[i].id === selectedSpecialtyId) {
+        activeSpec = filtered[i];
+        break;
+      }
+    }
+    if (!activeSpec && filtered.length) activeSpec = filtered[0];
+    if (!activeSpec) {
+      for (i = 0; i < catalog.length; i++) {
+        if (catalog[i].id === selectedSpecialtyId) {
+          activeSpec = catalog[i];
+          break;
+        }
+      }
+    }
+    if (!activeSpec) activeSpec = catalog[0];
+
+    var catButtonsHtml = catDefs.map(function (c) {
+      var cnt = countsByCat[c.id] || 0;
+      return '<button type="button" class="chip-btn ' + (specCatFilter === c.id ? "is-active" : "") + '" data-sp-cat="' + esc(c.id) + '">' + esc(c.label) + " (" + cnt + ")</button>";
+    }).join("");
+
+    var optionsHtml = catalog.map(function (sp) {
+      var isSel = activeSpec && sp.id === activeSpec.id;
+      return '<option value="' + esc(sp.id) + '"' + (isSel ? " selected" : "") + ">" + esc(sp.name) + " — " + esc(sp.categoryLabel) + "</option>";
+    }).join("");
+
+    var gridHtml = filtered.length
+      ? filtered.map(function (sp) {
+        var isSel = activeSpec && sp.id === activeSpec.id;
+        return '<button type="button" class="res-spec-pill-card' + (isSel ? " is-active" : "") + '" data-select-spec="' + esc(sp.id) + '">' +
+          '<span class="res-spec-pill-title">' + esc(sp.name) + "</span>" +
+          '<span class="res-spec-pill-meta">' + esc(sp.categoryLabel) + " · " + esc(sp.duration) + "</span>" +
+        "</button>";
+      }).join("")
+      : '<p class="muted">Nenhuma especialidade encontrada para "' + esc(specialtySearchQuery) + '".</p>';
+
+    var demo = (activeSpec && activeSpec.demographics) || {};
+    var natRows = Array.isArray(activeSpec && activeSpec.nationalAnnual2020_2026) ? activeSpec.nationalAnnual2020_2026 : [];
+    var regRows = Array.isArray(activeSpec && activeSpec.stateRegionalProfile) ? activeSpec.stateRegionalProfile : [];
+    var procRows = Array.isArray(activeSpec && activeSpec.byMajorProcess) ? activeSpec.byMajorProcess : [];
+
+    var natHtml = natRows.map(function (r) {
+      return "<tr>" +
+        "<td><strong>" + esc(r.ano) + "</strong></td>" +
+        "<td>" + esc(r.panorama) + "</td>" +
+        "<td><strong>" + esc(r.vagasConcorrencia) + "</strong></td>" +
+        "<td>" + esc(r.tendencia) + "</td>" +
+      "</tr>";
+    }).join("");
+
+    var regHtml = regRows.map(function (r) {
+      return "<tr>" +
+        "<td><strong>" + esc(r.regiao) + "</strong></td>" +
+        "<td>" + esc(r.oferta) + "</td>" +
+        "<td>" + esc(r.padrao) + "</td>" +
+        "<td>" + esc(r.obs) + "</td>" +
+      "</tr>";
+    }).join("");
+
+    var procHtml = procRows.map(function (r) {
+      return "<tr>" +
+        "<td><strong>" + esc(r.processo) + "</strong></td>" +
+        "<td>" + esc(r.abrangencia) + "</td>" +
+        "<td>" + esc(r.y2020_2023) + "</td>" +
+        "<td>" + esc(r.y2024) + "</td>" +
+        "<td>" + esc(r.y2025) + "</td>" +
+        "<td><strong>" + esc(r.y2026) + "</strong></td>" +
+        "<td>" + esc(r.y2027) + "</td>" +
+        "<td>" + esc(r.vagasObs) + "</td>" +
+      "</tr>";
+    }).join("");
+
+    return '' +
+      '<div class="panel res-obs-panel">' +
+      '  <div class="res-panel-head">' +
+      "    <div>" +
+      "      <h2>Perfis Anuais Individuais — Todas as 55 Especialidades (CFM) + 8 Áreas Pediátricas R+</h2>" +
+      '      <p class="muted">Fonte demográfica oficial: ' + esc(meta.source || "Demografia Médica no Brasil (FMUSP/AMB/MS 2023–2025) & CNRM/MEC") + ". Campos sem divulgação oficial isolada por área são sinalizados explicitamente como <strong>N/D oficial</strong>.</p>" +
+      "    </div>" +
+      '    <span class="res-spec-mod-badge">' + esc(catalog.length) + " perfis completos (AD + R+)</span>" +
+      "  </div>" +
+      '  <div class="kpi-strip">' +
+      '    <div class="kpi-card"><div class="kpi-val">' + esc(meta.totalProfiles || catalog.length) + '</div><div class="kpi-lbl">' + esc(meta.cfmRecognizedSpecialtiesCount || 55) + " especialidades CFM + " + esc(meta.pediatricExpertiseAreasCount || 8) + " áreas R+ Ped.</div></div>" +
+      '    <div class="kpi-card"><div class="kpi-val">51,5% ≤ 1 ano</div><div class="kpi-lbl">Tempo até R1 (DMB): 22,1% ≤2a · 12,5% ≤3a · 9,2% ≤5a · 4,7% >5a</div></div>' +
+      '    <div class="kpi-card"><div class="kpi-val">24–29 anos</div><div class="kpi-lbl">Faixa R1 Acesso Direto (média R1–R5: 29–31a · médicos BR: 44,5–44,8a)</div></div>' +
+      '    <div class="kpi-card"><div class="kpi-val">63,7% RM</div><div class="kpi-lbl">Titulação nacional: 63,7% Residência Médica vs 36,3% Sociedades/AMB</div></div>' +
+      "  </div>" +
+      '  <div class="res-spec-filter-bar">' +
+      '    <div class="chip-row">' + catButtonsHtml + "</div>" +
+      '    <div class="res-spec-controls-row">' +
+      '      <input type="search" id="obs-sp-search" class="res-input" placeholder="Filtrar especialidade ou área R+ (ex.: Neurocirurgia, Otorrino, Cardiopatia...)" value="' + esc(specialtySearchQuery) + '" />' +
+      '      <select id="obs-sp-select" class="res-select" aria-label="Selecionar especialidade">' + optionsHtml + "</select>" +
+      "    </div>" +
+      "  </div>" +
+      '  <div class="res-spec-dir-grid">' + gridHtml + "</div>" +
+      "</div>" +
+      '<div class="panel res-obs-panel" id="obs-spec-detail">' +
+      '  <div class="res-panel-head">' +
+      "    <div>" +
+      "      <h2>" + esc(activeSpec.name) + "</h2>" +
+      '      <div class="res-spec-header-meta">' +
+      '        <span class="res-spec-mod-badge">' + esc(activeSpec.categoryLabel) + "</span>" +
+      '        <span class="res-spec-mod-badge">Ingresso: ' + esc(activeSpec.modality) + "</span>" +
+      '        <span class="res-spec-mod-badge">Duração: ' + esc(activeSpec.duration) + "</span>" +
+      '        <span class="res-spec-mod-badge">Pré-requisito: ' + esc(activeSpec.prerequisite) + "</span>" +
+      "      </div>" +
+      "    </div>" +
+      "  </div>" +
+      '  <div class="res-dossier-section">' +
+      "    <h3>1. Demografia, Tempo Médio para Aprovação &amp; Faixa Etária</h3>" +
+      '    <div class="res-dossier-grid-2">' +
+      '      <div class="res-dossier-card">' +
+      "        <h4>Tempo Médio de Formatura até a Aprovação</h4>" +
+      '        <div class="res-dossier-paragraphs">' + formatDossierParagraphsHtml(demo.timeToPass) + "</div>" +
+      "      </div>" +
+      '      <div class="res-dossier-card">' +
+      "        <h4>Faixa Etária de Ingresso &amp; Perfil Etário</h4>" +
+      '        <div class="res-dossier-paragraphs">' + formatDossierParagraphsHtml(demo.ageProfile) + "</div>" +
+      "      </div>" +
+      "    </div>" +
+      '    <div class="res-dossier-grid-3">' +
+      '      <div class="res-dossier-card"><h4>Composição por Sexo (DMB)</h4><p class="res-dossier-p">' + esc(demo.genderShare || "N/D oficial") + "</p></div>" +
+      '      <div class="res-dossier-card"><h4>Ocupação &amp; Ociosidade CNRM</h4><p class="res-dossier-p">' + esc(demo.occupancyAndIdleness || "N/D oficial") + "</p></div>" +
+      '      <div class="res-dossier-card"><h4>Via de Titulação (RM vs AMB)</h4><p class="res-dossier-p">' + esc(demo.titulationShare || "63,7% RM / 36,3% AMB") + "</p></div>" +
+      "    </div>" +
+      "  </div>" +
+      '  <div class="res-dossier-section">' +
+      "    <h3>2. Perfil Nacional Anual da Área (2020–2027)</h3>" +
+      '    <div class="res-table-wrap">' +
+      '      <table class="res-table">' +
+      "        <thead><tr><th>Ano</th><th>Panorama Nacional &amp; Marco Regulatório</th><th>Vagas / Concorrência Nacional</th><th>Tendência &amp; Ocupação</th></tr></thead>" +
+      "        <tbody>" + natHtml + "</tbody>" +
+      "      </table>" +
+      "    </div>" +
+      "  </div>" +
+      '  <div class="res-dossier-section">' +
+      "    <h3>3. Perfil Estadual &amp; Regional por Macrorregião</h3>" +
+      '    <div class="res-table-wrap">' +
+      '      <table class="res-table">' +
+      "        <thead><tr><th>Macrorregião</th><th>Oferta &amp; Concentração de Vagas</th><th>Padrão de Ocupação &amp; Competitividade</th><th>Observações Oficiais</th></tr></thead>" +
+      "        <tbody>" + regHtml + "</tbody>" +
+      "      </table>" +
+      "    </div>" +
+      "  </div>" +
+      '  <div class="res-dossier-section">' +
+      "    <h3>4. Comparativo por Grande Processo Seletivo (ENARE, Unificados Estaduais &amp; Mais Concorridos · 2020–2027)</h3>" +
+      '    <div class="res-table-wrap">' +
+      '      <table class="res-table">' +
+      "        <thead><tr><th>Processo Seletivo</th><th>Abrangência</th><th>2020–2023</th><th>2024</th><th>2025</th><th>2026</th><th>2027</th><th>Vagas &amp; Observações Oficiais</th></tr></thead>" +
+      "        <tbody>" + procHtml + "</tbody>" +
+      "      </table>" +
+      "    </div>" +
+      "  </div>" +
+      '  <div class="res-dossier-section">' +
+      "    <h3>5. Leitura Estratégica, Risco de Ociosidade &amp; Fontes Oficiais</h3>" +
+      '    <div class="res-dossier-card res-dossier-paragraphs">' + formatDossierParagraphsHtml(activeSpec.strategicSummary) + "</div>" +
+      "  </div>" +
+      "</div>";
   }
 
   function render(container, api) {
@@ -3054,12 +3274,14 @@
     var liveInfo = global.ROADMAP_RESIDENCY_LIVE_UPDATES || {};
     var portalsCount = Array.isArray(liveInfo.portals) ? liveInfo.portals.length : 0;
 
+    var specCatalogCount = Array.isArray(obs.specialtyProfilesCatalog) ? obs.specialtyProfilesCatalog.length : 63;
     var subTabsHtml = [
       { id: "panorama", label: "Panorama & Tabelas (2020–2026)" },
       { id: "mapa", label: "Mapa Interativo BR" },
       { id: "estados", label: "Mapa " + (statesCount || 27) + " UFs (Estados + DF)" },
       { id: "processos", label: "Processos & Editais (" + procsCount + ")" },
       { id: "bancas", label: "Editais, Bancas & Anulações" },
+      { id: "especialidades", label: "Perfis por Área (" + specCatalogCount + " · Esp. & R+)" },
       { id: "relatorio", label: "Relatório Geral & Meta 90%" }
     ].map(function (st) {
       return '<button type="button" class="subtab ' + (activeSubTab === st.id ? "is-active" : "") + '" data-obs-subtab="' + esc(st.id) + '">' + esc(st.label) + "</button>";
@@ -3070,6 +3292,7 @@
     else if (activeSubTab === "estados") bodyHtml = renderEstadosTab(obs);
     else if (activeSubTab === "processos") bodyHtml = renderProcessosTab(obs);
     else if (activeSubTab === "bancas") bodyHtml = renderBancasTab(obs);
+    else if (activeSubTab === "especialidades") bodyHtml = renderEspecialidadesTab(obs);
     else if (activeSubTab === "relatorio") bodyHtml = renderRelatorioTab(obs);
     else bodyHtml = renderPanoramaTab(obs);
 
