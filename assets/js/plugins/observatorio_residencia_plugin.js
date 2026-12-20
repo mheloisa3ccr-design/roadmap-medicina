@@ -188,6 +188,11 @@
     return String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   }
 
+  function formatDecPt(n, dec) {
+    var v = Number(n);
+    return isNaN(v) ? "N/D" : v.toFixed(dec === undefined ? 1 : dec).replace(".", ",");
+  }
+
   function categoryLabel(categories, id) {
     for (var i = 0; i < categories.length; i++) {
       if (categories[i] && categories[i].id === id) return categories[i].label;
@@ -2352,6 +2357,57 @@
       "      </table>" +
       "    </div>" +
       "  </section>" +
+      (function () {
+        var cfmUfs = Array.isArray(obs.cfm2026ByUf) ? obs.cfm2026ByUf : [];
+        if (!cfmUfs.length) return "";
+        var qUf = String(stateQuery || "").trim().toLowerCase();
+        var filteredCfm = cfmUfs.filter(function (u) {
+          if (selectedStateRegion !== "all" && u.region !== selectedStateRegion) return false;
+          if (!qUf) return true;
+          var hay = (u.uf + " " + u.name + " " + u.region).toLowerCase();
+          return hay.indexOf(qUf) !== -1;
+        });
+        var cfmMeta = obs.specialtyDemographicsMeta || {};
+        var fmtPtDec = formatDecPt;
+        var cfmRows = filteredCfm.map(function (u) {
+          return (
+            "<tr>" +
+            '  <td><span class="res-obs-uf-badge">' + esc(u.uf) + "</span> <strong>" + esc(u.name) + '</strong><div class="small-txt muted">' + esc(u.region) + "</div></td>" +
+            '  <td class="small-txt">' + esc(formatInt(u.totalMedicos)) + "</td>" +
+            '  <td class="small-txt"><strong>' + esc(formatInt(u.totalEspecialistas)) + "</strong> (" + esc(u.pctEspecialistas) + "%)</td>" +
+            '  <td class="small-txt">' + esc(fmtPtDec(u.densityPer100k, 1)) + "</td>" +
+            '  <td class="small-txt">' + esc(u.capitalsPct) + "%</td>" +
+            '  <td class="small-txt">' + esc(fmtPtDec(u.meanAge, 1)) + " anos</td>" +
+            '  <td class="small-txt">' + esc(fmtPtDec(u.meanYearsGraduated, 1)) + " anos</td>" +
+            '  <td class="small-txt">' + esc(fmtPtDec(u.meanLinks, 1)) + "</td>" +
+            '  <td class="small-txt">' + esc(fmtPtDec(u.femalePct, 1)) + "% F / " + esc(fmtPtDec(u.malePct, 1)) + "% M</td>" +
+            "</tr>"
+          );
+        }).join("");
+        if (!cfmRows) {
+          cfmRows = '<tr><td colspan="9" class="muted">Nenhuma UF encontrada para o filtro atual.</td></tr>';
+        }
+        return (
+          '  <section class="panel">' +
+          '    <div class="panel-header">' +
+          "      <div>" +
+          '        <span class="hero-kicker">DEMOGRAFIA MÉDICA CFM 2026 · EDIÇÃO 30 (15/12/2026)</span>' +
+          "        <h3>Demografia Médica CFM 2026 por Unidade da Federação (" + filteredCfm.length + " de " + cfmUfs.length + " UFs)</h3>" +
+          '        <p class="muted small-txt">Total Brasil: <strong>' + esc(formatInt(cfmMeta.totalMedicos || 607386)) + " médicos</strong> · <strong>" + esc(formatInt(cfmMeta.totalEspecialistas || 324387)) + " especialistas (" + esc(cfmMeta.pctEspecialistas || 53) + "%)</strong> · Densidade: " + esc(cfmMeta.densityTotalPer1000 || "2,85") + "/1.000 hab · Idade média: " + esc(cfmMeta.meanAgeEspecialistas || "49,0") + " anos · Vínculos (CNES jun/2025): " + esc(cfmMeta.meanLinksTotal || "1,6") + ".</p>" +
+          "      </div>" +
+          (cfmMeta.cfm2026Url
+            ? '<a class="btn btn-ghost btn-sm" href="' + esc(cfmMeta.cfm2026Url) + '" target="_blank" rel="noopener noreferrer">Abrir Edição 30 (CFM) ↗</a>'
+            : "") +
+          "    </div>" +
+          '    <div class="table-wrap">' +
+          '      <table class="data-table">' +
+          "        <thead><tr><th>UF / Estado</th><th>Total Médicos</th><th>Especialistas RQE (%)</th><th>Dens./100 mil hab</th><th>% Capital</th><th>Idade Média</th><th>Tempo Formado</th><th>Média Vínculos</th><th>Sexo (F / M)</th></tr></thead>" +
+          "        <tbody>" + cfmRows + "</tbody>" +
+          "      </table>" +
+          "    </div>" +
+          "  </section>"
+        );
+      })() +
       "</div>"
     );
   }
@@ -3173,20 +3229,122 @@
       "</tr>";
     }).join("");
 
+    var fmtDecPt = formatDecPt;
+
+    var cfm = (activeSpec && activeSpec.cfm2026) || null;
+    var cfmStripHtml = "";
+    var pyramidHtml = "";
+    var ufDrawerHtml = "";
+
+    if (cfm && cfm.isSubspecialtyArea) {
+      var bp = cfm.basePediatria || {};
+      cfmStripHtml =
+        '<div class="res-dossier-card res-spec-sub-note">' +
+        "  <h4>Demografia Médica CFM 2026 — Área de Atuação Pediátrica R+</h4>" +
+        '  <p class="res-dossier-p">' + esc(cfm.note || "Dados isolados N/D oficial no CFM 2026.") + "</p>" +
+        '  <div class="res-spec-header-meta">' +
+        '    <span class="res-spec-mod-badge">Pediatria (base): ' + esc(formatInt(bp.totalSpecialists)) + " RQE</span>" +
+        '    <span class="res-spec-mod-badge">Densidade: ' + esc(fmtDecPt(bp.densityPer100k, 1)) + "/100 mil hab</span>" +
+        '    <span class="res-spec-mod-badge">Idade média: ' + esc(fmtDecPt(bp.meanAge, 1)) + " anos</span>" +
+        '    <span class="res-spec-mod-badge">Sexo: ' + esc(fmtDecPt(bp.femalePct, 1)) + "% F / " + esc(fmtDecPt(bp.malePct, 1)) + "% M</span>" +
+        '    <span class="res-spec-mod-badge">Capitais: ' + esc(bp.capitalsPct) + "%</span>" +
+        '    <span class="res-spec-mod-badge">Vínculos: ' + esc(fmtDecPt(bp.meanLinks, 1)) + "</span>" +
+        "  </div>" +
+        "</div>";
+    } else if (cfm && cfm.totalSpecialists) {
+      cfmStripHtml =
+        '<div class="kpi-strip res-spec-cfm-strip">' +
+        '  <div class="kpi-card"><div class="kpi-val">' + esc(formatInt(cfm.totalSpecialists)) + '</div><div class="kpi-lbl">Especialistas RQE no Brasil (CFM 2026)</div></div>' +
+        '  <div class="kpi-card"><div class="kpi-val">' + esc(fmtDecPt(cfm.densityPer100k, 1)) + '</div><div class="kpi-lbl">Densidade por 100 mil habitantes</div></div>' +
+        '  <div class="kpi-card"><div class="kpi-val">' + esc(fmtDecPt(cfm.meanAge, 1)) + ' anos</div><div class="kpi-lbl">Idade média (' + esc(fmtDecPt(cfm.meanYearsGraduated, 1)) + " anos de formado)</div></div>" +
+        '  <div class="kpi-card"><div class="kpi-val">' + esc(fmtDecPt(cfm.femalePct, 1)) + "% F / " + esc(fmtDecPt(cfm.malePct, 1)) + '% M</div><div class="kpi-lbl">' + esc(formatInt(cfm.femaleCount)) + " mulheres · " + esc(formatInt(cfm.maleCount)) + " homens</div></div>" +
+        '  <div class="kpi-card"><div class="kpi-val">' + esc(cfm.capitalsPct) + '%</div><div class="kpi-lbl">Nas capitais (F: ' + esc(cfm.capitalsFemalePct) + "% · M: " + esc(cfm.capitalsMalePct) + "%)</div></div>" +
+        '  <div class="kpi-card"><div class="kpi-val">' + esc(fmtDecPt(cfm.meanLinks, 1)) + '</div><div class="kpi-lbl">Vínculos médios (máx. F: ' + esc(cfm.maxLinksFemale) + " · M: " + esc(cfm.maxLinksMale) + ")</div></div>" +
+        "</div>";
+
+      if (Array.isArray(cfm.ageBrackets) && cfm.ageBrackets.length) {
+        var maxBracketTotal = 1;
+        for (i = 0; i < cfm.ageBrackets.length; i++) {
+          if (cfm.ageBrackets[i].total > maxBracketTotal) maxBracketTotal = cfm.ageBrackets[i].total;
+        }
+        var pyrRows = cfm.ageBrackets.map(function (b) {
+          var fW = Math.round((b.female / maxBracketTotal) * 100);
+          var mW = Math.round((b.male / maxBracketTotal) * 100);
+          return (
+            "<tr>" +
+            "  <td><strong>" + esc(b.label) + "</strong></td>" +
+            '  <td class="small-txt">' + esc(formatInt(b.female)) + "</td>" +
+            '  <td class="small-txt">' + esc(formatInt(b.male)) + "</td>" +
+            '  <td class="small-txt"><strong>' + esc(formatInt(b.total)) + "</strong> (" + esc(fmtDecPt(b.pct, 1)) + "%)</td>" +
+            '  <td><div class="res-age-bar-track">' +
+            '    <span class="res-age-bar-f" style="width:' + fW + '%" title="Feminino: ' + esc(formatInt(b.female)) + '"></span>' +
+            '    <span class="res-age-bar-m" style="width:' + mW + '%" title="Masculino: ' + esc(formatInt(b.male)) + '"></span>' +
+            "  </div></td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        pyramidHtml =
+          '<div class="res-dossier-card res-age-pyramid-wrap">' +
+          '  <div class="res-panel-head">' +
+          "    <h4>Pirâmide Etária Oficial (Demografia Médica CFM 2026 — 11 faixas etárias por sexo)</h4>" +
+          '    <span class="res-spec-mod-badge">Jovens ≤34 anos: ' + esc(formatInt(cfm.youngUpTo34Count)) + " (" + esc(fmtDecPt(cfm.youngUpTo34Pct, 1)) + "%) · ≥60 anos: " + esc(fmtDecPt(cfm.senior60PlusPct, 1)) + "%</span>" +
+          "  </div>" +
+          '  <div class="res-table-wrap">' +
+          '    <table class="res-table">' +
+          '      <thead><tr><th>Faixa Etária</th><th>Feminino</th><th>Masculino</th><th>Total (% da área)</th><th>Distribuição Proporcional (<span class="res-leg-f">■ F</span> / <span class="res-leg-m">■ M</span>)</th></tr></thead>' +
+          "      <tbody>" + pyrRows + "</tbody>" +
+          "    </table>" +
+          "  </div>" +
+          "</div>";
+      }
+
+      if (Array.isArray(cfm.byUf) && cfm.byUf.length) {
+        var ufRowsHtml = cfm.byUf.map(function (u, idx) {
+          return (
+            "<tr>" +
+            "  <td>" + (idx + 1) + "º</td>" +
+            '  <td><span class="res-obs-uf-badge">' + esc(u.uf) + "</span> <strong>" + esc(u.name) + "</strong></td>" +
+            '  <td class="small-txt">' + esc(u.region) + "</td>" +
+            '  <td class="small-txt"><strong>' + esc(formatInt(u.count)) + "</strong></td>" +
+            '  <td class="small-txt">' + esc(fmtDecPt(u.pct, 1)) + "%</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        ufDrawerHtml =
+          '<details class="didactic-drawer res-spec-uf-drawer">' +
+          "  <summary>Ver distribuição completa nas 27 UFs (Demografia Médica CFM 2026 — " + esc(formatInt(cfm.ufRegistrationsTotal || cfm.totalSpecialists)) + " registros por UF)</summary>" +
+          '  <p class="small-txt muted" style="margin:6px 0 10px">Nota metodológica CFM: a soma por UF pode superar o total único nacional pois um mesmo médico especialista pode manter inscrição secundária em mais de um estado.</p>' +
+          '  <div class="res-table-wrap">' +
+          '    <table class="res-table">' +
+          "      <thead><tr><th>#</th><th>UF / Estado</th><th>Região</th><th>Especialistas RQE</th><th>% sobre total nacional</th></tr></thead>" +
+          "      <tbody>" + ufRowsHtml + "</tbody>" +
+          "    </table>" +
+          "  </div>" +
+          "</details>";
+      }
+    }
+
     return '' +
       '<div class="panel res-obs-panel">' +
       '  <div class="res-panel-head">' +
       "    <div>" +
       "      <h2>Perfis Anuais Individuais — Todas as 55 Especialidades (CFM) + 8 Áreas Pediátricas R+</h2>" +
-      '      <p class="muted">Fonte demográfica oficial: ' + esc(meta.source || "Demografia Médica no Brasil (FMUSP/AMB/MS 2023–2025) & CNRM/MEC") + ". Campos sem divulgação oficial isolada por área são sinalizados explicitamente como <strong>N/D oficial</strong>.</p>" +
+      '      <p class="muted">Fonte demográfica oficial: ' + esc(meta.source || "Demografia Médica CFM 2026 (Ed. 30 · 15/12/2026)") + ". Campos sem divulgação oficial isolada por área são sinalizados explicitamente como <strong>N/D oficial</strong>.</p>" +
       "    </div>" +
-      '    <span class="res-spec-mod-badge">' + esc(catalog.length) + " perfis completos (AD + R+)</span>" +
+      '    <div class="res-spec-header-meta">' +
+      '      <span class="res-spec-mod-badge">' + esc(catalog.length) + " perfis completos (AD + R+)</span>" +
+      (meta.cfm2026Url
+        ? '<a class="btn btn-ghost btn-sm" href="' + esc(meta.cfm2026Url) + '" target="_blank" rel="noopener noreferrer">Fonte: CFM Edição 30 ↗</a>'
+        : "") +
+      "    </div>" +
       "  </div>" +
       '  <div class="kpi-strip">' +
-      '    <div class="kpi-card"><div class="kpi-val">' + esc(meta.totalProfiles || catalog.length) + '</div><div class="kpi-lbl">' + esc(meta.cfmRecognizedSpecialtiesCount || 55) + " especialidades CFM + " + esc(meta.pediatricExpertiseAreasCount || 8) + " áreas R+ Ped.</div></div>" +
+      '    <div class="kpi-card"><div class="kpi-val">' + esc(formatInt(meta.totalMedicos || 607386)) + '</div><div class="kpi-lbl">Médicos no Brasil · ' + esc(formatInt(meta.totalEspecialistas || 324387)) + " especialistas (" + esc(meta.pctEspecialistas || 53) + "%)</div></div>" +
+      '    <div class="kpi-card"><div class="kpi-val">' + esc(meta.meanAgeEspecialistas || "49,0") + ' anos</div><div class="kpi-lbl">Idade média RQE (' + esc(meta.meanYearsGraduated || "23,8") + "a formado · CFM 2026)</div></div>" +
+      '    <div class="kpi-card"><div class="kpi-val">' + esc(meta.capitalsTotalPct || 57) + '% capitais</div><div class="kpi-lbl">Densidade: ' + esc(meta.densityTotalPer1000 || "2,85") + "/mil hab · " + esc(meta.meanLinksTotal || "1,6") + " vínculos médios</div></div>" +
       '    <div class="kpi-card"><div class="kpi-val">51,5% ≤ 1 ano</div><div class="kpi-lbl">Tempo até R1 (DMB): 22,1% ≤2a · 12,5% ≤3a · 9,2% ≤5a · 4,7% >5a</div></div>' +
-      '    <div class="kpi-card"><div class="kpi-val">24–29 anos</div><div class="kpi-lbl">Faixa R1 Acesso Direto (média R1–R5: 29–31a · médicos BR: 44,5–44,8a)</div></div>' +
-      '    <div class="kpi-card"><div class="kpi-val">63,7% RM</div><div class="kpi-lbl">Titulação nacional: 63,7% Residência Médica vs 36,3% Sociedades/AMB</div></div>' +
       "  </div>" +
       '  <div class="res-spec-filter-bar">' +
       '    <div class="chip-row">' + catButtonsHtml + "</div>" +
@@ -3209,8 +3367,9 @@
       "      </div>" +
       "    </div>" +
       "  </div>" +
+      cfmStripHtml +
       '  <div class="res-dossier-section">' +
-      "    <h3>1. Demografia, Tempo Médio para Aprovação &amp; Faixa Etária</h3>" +
+      "    <h3>1. Demografia, Tempo Médio para Aprovação, Faixa Etária &amp; Mercado (CFM 2026)</h3>" +
       '    <div class="res-dossier-grid-2">' +
       '      <div class="res-dossier-card">' +
       "        <h4>Tempo Médio de Formatura até a Aprovação</h4>" +
@@ -3221,11 +3380,13 @@
       '        <div class="res-dossier-paragraphs">' + formatDossierParagraphsHtml(demo.ageProfile) + "</div>" +
       "      </div>" +
       "    </div>" +
-      '    <div class="res-dossier-grid-3">' +
-      '      <div class="res-dossier-card"><h4>Composição por Sexo (DMB)</h4><p class="res-dossier-p">' + esc(demo.genderShare || "N/D oficial") + "</p></div>" +
+      '    <div class="res-dossier-grid-4">' +
+      '      <div class="res-dossier-card"><h4>Composição por Sexo (CFM 2026)</h4><p class="res-dossier-p">' + esc(demo.genderShare || "N/D oficial") + "</p></div>" +
+      '      <div class="res-dossier-card"><h4>Vínculos &amp; Capitais (CFM 2026)</h4><p class="res-dossier-p">' + esc(demo.workLinksAndCapitals || "N/D oficial") + "</p></div>" +
       '      <div class="res-dossier-card"><h4>Ocupação &amp; Ociosidade CNRM</h4><p class="res-dossier-p">' + esc(demo.occupancyAndIdleness || "N/D oficial") + "</p></div>" +
       '      <div class="res-dossier-card"><h4>Via de Titulação (RM vs AMB)</h4><p class="res-dossier-p">' + esc(demo.titulationShare || "63,7% RM / 36,3% AMB") + "</p></div>" +
       "    </div>" +
+      pyramidHtml +
       "  </div>" +
       '  <div class="res-dossier-section">' +
       "    <h3>2. Perfil Nacional Anual da Área (2020–2027)</h3>" +
@@ -3244,6 +3405,7 @@
       "        <tbody>" + regHtml + "</tbody>" +
       "      </table>" +
       "    </div>" +
+      ufDrawerHtml +
       "  </div>" +
       '  <div class="res-dossier-section">' +
       "    <h3>4. Comparativo por Grande Processo Seletivo (ENARE, Unificados Estaduais &amp; Mais Concorridos · 2020–2027)</h3>" +

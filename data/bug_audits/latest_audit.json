@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-14T21:11:00.134Z",
+  "timestamp": "2026-12-20T16:29:50.573Z",
   "passed": true,
   "errorsCount": 0,
   "warningsCount": 0,
@@ -34,7 +34,8 @@
       "bug7_saturdaySimilarDelta": true,
       "residenciaBrTablesAndCharts": true,
       "specialtyProfiles63Catalog": true,
-      "homeHideSemestersToggle": true
+      "homeHideSemestersToggle": true,
+      "cfm2026DemografiaProfiles": true
     }
   },
   "errors": [],

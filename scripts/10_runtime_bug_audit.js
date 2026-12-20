@@ -677,10 +677,10 @@ function createDomHarness() {
     if ((appMain.innerHTML || "").includes("MATRIZ GEOGRÁFICA")) {
       errors.push("Residencia BR mapa tab still renders removed MATRIZ GEOGRÁFICA POR REGIÃO & ESFERA");
     }
-    checkObsTab("estados", ["res-enare-svg", "Distrito Federal", "Adesão ao ENARE"]);
+    checkObsTab("estados", ["res-enare-svg", "Distrito Federal", "Adesão ao ENARE", "Demografia Médica CFM 2026 por Unidade da Federação", "89.080"]);
     checkObsTab("processos", ["Tabela Mestra Completa", "res-prm-badge", "Instituições Públicas, Privadas/Filantrópicas"]);
     checkObsTab("bancas", ["Matriz Tabular Completa de Bancas", "Marco Oficial DOU", "TQV"]);
-    checkObsTab("especialidades", ["Perfis Anuais Individuais", "Neurocirurgia", "50,50 c/v", "47,50 c/v", "51,5%", "24 e 29 anos", "res-dossier-p"]);
+    checkObsTab("especialidades", ["Perfis Anuais Individuais", "Demografia Médica CFM 2026", "Pirâmide Etária", "distribuição completa nas 27 UFs", "Neurocirurgia", "50,5 anos", "25,9 anos", "2,1", "50,50 c/v", "47,50 c/v", "51,5%", "24 e 29 anos", "res-dossier-p"]);
     checkObsTab("relatorio", ["5 Macro-Tendências", "Fontes Institucionais"]);
 
     // Feature check: 63 individual specialty & R+ annual profiles across all 6 categories
@@ -703,6 +703,32 @@ function createDomHarness() {
     });
     if (invalidSpecs.length) {
       errors.push(`Found ${invalidSpecs.length} incomplete specialty profile entries in specialtyProfilesCatalog`);
+    }
+
+    // Feature check: CFM 2026 Demografia Médica (Ed. 30, 15/12/2026) 27 UFs + 55 specialty panels + 8 R+ Ped areas
+    const cfmByUf = Array.isArray(obsData && obsData.cfm2026ByUf) ? obsData.cfm2026ByUf : [];
+    const specMeta = (obsData && obsData.specialtyDemographicsMeta) || {};
+    if (cfmByUf.length !== 27) {
+      errors.push(`Expected 27 UFs in cfm2026ByUf, got ${cfmByUf.length}`);
+    }
+    if (specMeta.totalMedicos !== 607386 || specMeta.totalEspecialistas !== 324387) {
+      errors.push(`Unexpected CFM 2026 totals in specialtyDemographicsMeta: ${specMeta.totalMedicos} / ${specMeta.totalEspecialistas}`);
+    }
+    const cfmMainSpecs = specCatalog.filter((sp) => sp && sp.cfm2026 && !sp.cfm2026.isSubspecialtyArea);
+    const cfmSubSpecs = specCatalog.filter((sp) => sp && sp.cfm2026 && sp.cfm2026.isSubspecialtyArea === true);
+    if (cfmMainSpecs.length !== 55) {
+      errors.push(`Expected 55 specialties with full CFM 2026 panel, got ${cfmMainSpecs.length}`);
+    }
+    if (cfmSubSpecs.length !== 8) {
+      errors.push(`Expected 8 pediatric R+ areas flagged isSubspecialtyArea, got ${cfmSubSpecs.length}`);
+    }
+    const badCfmPanels = cfmMainSpecs.filter((sp) => {
+      const c = sp.cfm2026;
+      return !c || !(c.totalSpecialists > 0) || !Array.isArray(c.ageBrackets) || c.ageBrackets.length !== 11 ||
+        !Array.isArray(c.byRegion) || c.byRegion.length !== 5 || !Array.isArray(c.byUf) || c.byUf.length !== 27;
+    });
+    if (badCfmPanels.length) {
+      errors.push(`Found ${badCfmPanels.length} invalid CFM 2026 specialty panels`);
     }
 
     store["clinmed_res_obs_ui_v1"] = JSON.stringify({
@@ -848,6 +874,7 @@ function createDomHarness() {
     residenciaBrTablesAndCharts: true,
     specialtyProfiles63Catalog: true,
     homeHideSemestersToggle: true,
+    cfm2026DemografiaProfiles: true,
   };
 })();
 

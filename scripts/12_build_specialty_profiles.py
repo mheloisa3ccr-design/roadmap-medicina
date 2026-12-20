@@ -23,6 +23,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_PATH = ROOT / "data" / "modules" / "perfis_especialidades_anuais_2020_2026.js"
+CFM_2026_PATH = ROOT / "data" / "extracted" / "cfm_demografia_2026.json"
+
+
+def fmt_pt_int(val):
+    return f"{int(val):,}".replace(",", ".")
+
+
+def fmt_pt_dec(val, dec=1):
+    return f"{float(val):.{dec}f}".replace(".", ",")
+
+
+def load_cfm_2026():
+    if not CFM_2026_PATH.exists():
+        raise FileNotFoundError("CFM 2026 JSON not found: " + str(CFM_2026_PATH))
+    return json.loads(CFM_2026_PATH.read_text(encoding="utf-8"))
 
 # Referências oficiais verificadas:
 DMB_TIME_TO_PASS_AD = (
@@ -560,7 +575,7 @@ SPECIALTIES = [
 ]
 
 
-def build_national_annual(sp_id, modality, metrics, occ_note):
+def build_national_annual(sp_id, modality, metrics, occ_note, cfm_spec=None):
     en = metrics.get("enare", {})
     fv = metrics.get("fuvest", {})
     en_24 = en.get("y24", "N/D oficial isolado")
@@ -568,6 +583,23 @@ def build_national_annual(sp_id, modality, metrics, occ_note):
     en_26 = en.get("y26", "N/D oficial isolado")
     fv_26 = fv.get("y26", "N/D oficial isolado")
     fv_27 = fv.get("y27", "N/D oficial isolado")
+
+    if cfm_spec:
+        cfm_2025_note = (
+            "Demografia Médica CFM 2026 (base 2025): "
+            + fmt_pt_int(cfm_spec["totalSpecialists"]) + " especialistas com RQE no Brasil ("
+            + fmt_pt_dec(cfm_spec["densityPer100k"]) + "/100 mil hab; idade média "
+            + fmt_pt_dec(cfm_spec["meanAge"]) + " anos; "
+            + str(cfm_spec["capitalsPct"]) + "% nas capitais)."
+        )
+        cfm_2026_tend = (
+            "CFM 2026: " + fmt_pt_int(cfm_spec["totalSpecialists"]) + " RQE · "
+            + fmt_pt_dec(cfm_spec["meanLinks"]) + " vínculos médios · "
+            + fmt_pt_dec(cfm_spec["youngUpTo34Pct"]) + "% com ≤34 anos. " + occ_note
+        )
+    else:
+        cfm_2025_note = "DMB/FMUSP 2025 aponta >635 mil médicos ativos; CFM 2026 (Ed. 30): 607.386 médicos (324.387 com RQE; 53%)."
+        cfm_2026_tend = occ_note
 
     return [
         {
@@ -602,53 +634,68 @@ def build_national_annual(sp_id, modality, metrics, occ_note):
         },
         {
             "ano": "2025",
-            "panorama": "DMB/FMUSP 2025 aponta >635 mil médicos ativos; transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+            "panorama": cfm_2025_note + " Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
             "vagasConcorrencia": "ENARE: " + en_25 + ("; USP-SP: " + fv.get("y25") if fv.get("y25") else ""),
             "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
         },
         {
             "ano": "2026–2027",
-            "panorama": "ENARE/ENAMED atinge 98.034 inscritos (~8.287 vagas; 11,83 c/v geral); editais 2026/2027 (FUVEST, UNICAMP, UNIFESP, SUS-SP).",
+            "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
             "vagasConcorrencia": "ENARE: " + en_26 + (" | USP-SP 2026: " + fv_26 if fv_26 != "N/D oficial isolado" else "") + (" | USP-SP 2027: " + fv_27 if fv_27 != "N/D oficial isolado" else ""),
-            "tendencia": occ_note
+            "tendencia": cfm_2026_tend
         }
     ]
 
 
-def build_regional_profile(sp_id, modality, category):
+def build_regional_profile(sp_id, modality, category, cfm_spec=None):
     is_r_plus = modality != "Acesso Direto"
     is_mfc = sp_id == "mfc"
     is_high_comp = sp_id in ("neurocirurgia", "otorrinolaringologia", "dermatologia", "oftalmologia", "psiquiatria", "cirurgia_geral", "cirurgia_plastica")
+    reg_map = {}
+    if cfm_spec and cfm_spec.get("byRegion"):
+        for r in cfm_spec["byRegion"]:
+            reg_map[r["region"]] = r
+
+    def cfm_reg_prefix(reg_key, fallback):
+        r = reg_map.get(reg_key)
+        if not r:
+            return fallback
+        tops = ", ".join(r.get("topUfs", [])[:4])
+        return (
+            "CFM 2026: " + fmt_pt_int(r["count"]) + " especialistas (" + fmt_pt_dec(r["pct"]) + "% dos registros por UF) — "
+            + tops + ". " + fallback
+        )
+
     return [
         {
             "regiao": "Sudeste (SP, RJ, MG, ES)",
-            "oferta": ">60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
+            "oferta": cfm_reg_prefix("Sudeste", ">60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram)."),
             "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
             "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
         },
         {
             "regiao": "Sul (PR, SC, RS)",
             "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-            "oferta": "2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
-            "obs": "Enchentes do RS em 2024 geraram adaptações pontuais; baixa ociosidade em especialidades hospitalares."
+            "oferta": cfm_reg_prefix("Sul", "2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis."),
+            "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
         },
         {
             "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-            "oferta": "Polos consolidados em Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (UFC/Messejana via ENARE), João Pessoa/Campina Grande, Natal e São Luís.",
+            "oferta": cfm_reg_prefix("Nordeste", "Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís."),
             "padrao": "Alta disputa nas capitais; " + ("vagas remanescentes eventuais no interior/sertão após reopções." if not is_high_comp else "ocupação elevada mesmo em polos do interior."),
-            "obs": "Migração de processos como o SURCE (CE) e parte das federais para o ENARE ampliou concorrência interestadual."
+            "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
         },
         {
             "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-            "oferta": "Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá, Campo Grande e Dourados.",
-            "padrao": ("Programas específicos de alta complexidade concentrados em DF e Goiânia." if is_r_plus else "Disputa acirrada no DF/GO e ociosidade regional variável (até ~35%+ no estoque geral fora das capitais)."),
-            "obs": "SES-DF (IADES) e PSU-GO (AREMG) mantêm seleções próprias fortes ao lado do ENARE."
+            "oferta": cfm_reg_prefix("Centro-Oeste", "Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande."),
+            "padrao": ("Programas específicos de alta complexidade concentrados em DF e Goiânia." if is_r_plus else "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais."),
+            "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
         },
         {
             "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-            "oferta": "Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+            "oferta": cfm_reg_prefix("Norte", "Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE)."),
             "padrao": ("Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE)." if is_r_plus else ("Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade)." if not is_mfc else "MFC apresenta vagas recorrentes de incentivo em Palmas/Manaus/Belém.")),
-            "obs": "Adesão ao ENARE ampliou a visibilidade nacional das vagas da Região Norte."
+            "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
         }
     ]
 
@@ -702,6 +749,21 @@ def build_by_process(sp_id, modality, metrics):
 
 
 def main():
+    cfm = load_cfm_2026()
+    cfm_meta = cfm["meta"]
+    cfm_specs = cfm["specialties"]
+    ped_base = cfm_specs["pediatria"]
+    ped_summary = {
+        "totalSpecialists": ped_base["totalSpecialists"],
+        "densityPer100k": ped_base["densityPer100k"],
+        "meanAge": ped_base["meanAge"],
+        "meanYearsGraduated": ped_base["meanYearsGraduated"],
+        "femalePct": ped_base["femalePct"],
+        "malePct": ped_base["malePct"],
+        "capitalsPct": ped_base["capitalsPct"],
+        "meanLinks": ped_base["meanLinks"],
+    }
+
     seen = set()
     profiles = []
     for sp in SPECIALTIES:
@@ -710,16 +772,74 @@ def main():
             raise ValueError("Duplicate specialty id: " + sp_id)
         seen.add(sp_id)
 
+        cfm_spec = cfm_specs.get(sp_id)
         m = PROCESS_METRICS.get(sp_id, {})
-        if mod != "Acesso Direto":
-            t_pass = DMB_TIME_TO_PASS_R_PLUS
-            age_p = DMB_AGE_R_PLUS + "\n\nCaracterística demográfica da área: " + age_obs
-        elif sp_id in ("neurocirurgia", "otorrinolaringologia", "dermatologia", "oftalmologia", "psiquiatria", "cirurgia_geral"):
-            t_pass = DMB_TIME_TO_PASS_HIGH_COMP
-            age_p = DMB_AGE_AD_STANDARD + "\n\nPerfil etário da área: " + age_obs
+
+        if cfm_spec:
+            cfm_time_line = (
+                "\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): "
+                + fmt_pt_dec(cfm_spec["meanYearsGraduated"]) + " anos (média nacional de todos os especialistas: "
+                + fmt_pt_dec(cfm_meta["meanYearsGraduated"]) + " anos)."
+            )
+            cfm_age_line = (
+                "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): "
+                + fmt_pt_dec(cfm_spec["meanAge"]) + " anos (média nacional: "
+                + fmt_pt_dec(cfm_meta["meanAge"]) + " anos). "
+                + "Jovens com ≤34 anos: " + fmt_pt_int(cfm_spec["youngUpTo34Count"]) + " ("
+                + fmt_pt_dec(cfm_spec["youngUpTo34Pct"]) + "%), sendo "
+                + fmt_pt_int(cfm_spec["youngUpTo29Count"]) + " com ≤29 anos. "
+                + "Profissionais com ≥60 anos: " + fmt_pt_int(cfm_spec["senior60PlusCount"])
+                + " (" + fmt_pt_dec(cfm_spec["senior60PlusPct"]) + "%).\n\n"
+            )
+            gender_out = (
+                fmt_pt_dec(cfm_spec["femalePct"]) + "% mulheres (" + fmt_pt_int(cfm_spec["femaleCount"]) + ") · "
+                + fmt_pt_dec(cfm_spec["malePct"]) + "% homens (" + fmt_pt_int(cfm_spec["maleCount"]) + ") — Demografia Médica CFM 2026"
+            )
+            links_cap_out = (
+                "Vínculos (CNES/MS jun/2025 · CFM 2026): média de " + fmt_pt_dec(cfm_spec["meanLinks"])
+                + " vínculo(s) [F: " + fmt_pt_dec(cfm_spec["meanLinksFemale"]) + " (máx. " + str(cfm_spec["maxLinksFemale"]) + ")"
+                + " | M: " + fmt_pt_dec(cfm_spec["meanLinksMale"]) + " (máx. " + str(cfm_spec["maxLinksMale"]) + ")]. "
+                + "Atuação nas capitais: " + str(cfm_spec["capitalsPct"]) + "% "
+                + "[F: " + str(cfm_spec["capitalsFemalePct"]) + "% | M: " + str(cfm_spec["capitalsMalePct"]) + "%]."
+            )
+            cfm_payload = cfm_spec
         else:
-            t_pass = DMB_TIME_TO_PASS_AD
-            age_p = DMB_AGE_AD_STANDARD + "\n\nPerfil etário da área: " + age_obs
+            cfm_time_line = (
+                "\n\nCFM 2026 (base 2025): esta Área de Atuação Pediátrica R+ não possui painel isolado na Edição 30 "
+                "(N/D oficial isolado). Referência do pré-requisito Pediatria: "
+                + fmt_pt_dec(ped_base["meanYearsGraduated"]) + " anos de formado em média."
+            )
+            cfm_age_line = (
+                "CFM 2026 (Ed. 30): não há recorte etário isolado para esta área de atuação R+ (N/D oficial isolado). "
+                "Base do pré-requisito Pediatria (" + fmt_pt_int(ped_base["totalSpecialists"]) + " especialistas): idade média de "
+                + fmt_pt_dec(ped_base["meanAge"]) + " anos.\n\n"
+            )
+            gender_out = gender_sh + " (Base Pediatria CFM 2026: " + fmt_pt_dec(ped_base["femalePct"]) + "% F / " + fmt_pt_dec(ped_base["malePct"]) + "% M; área R+ isolada: N/D oficial)"
+            links_cap_out = (
+                "Área de atuação R+ isolada: N/D oficial no CFM 2026. "
+                "Referência Pediatria (CFM 2026): média de " + fmt_pt_dec(ped_base["meanLinks"])
+                + " vínculos · " + str(ped_base["capitalsPct"]) + "% nas capitais."
+            )
+            cfm_payload = {
+                "isSubspecialtyArea": True,
+                "baseSpecialtyName": "Pediatria",
+                "note": (
+                    "A Demografia Médica CFM 2026 (Edição 30, 15/12/2026) publica painéis individuais para as 55 especialidades médicas; "
+                    "dados isolados desta Área de Atuação Pediátrica R+ constam como N/D oficial. "
+                    "Abaixo exibimos os números verificados da especialidade pré-requisito (Pediatria — CFM 2026)."
+                ),
+                "basePediatria": ped_summary,
+            }
+
+        if mod != "Acesso Direto":
+            t_pass = DMB_TIME_TO_PASS_R_PLUS + cfm_time_line
+            age_p = cfm_age_line + DMB_AGE_R_PLUS + "\n\nCaracterística demográfica da área: " + age_obs
+        elif sp_id in ("neurocirurgia", "otorrinolaringologia", "dermatologia", "oftalmologia", "psiquiatria", "cirurgia_geral"):
+            t_pass = DMB_TIME_TO_PASS_HIGH_COMP + cfm_time_line
+            age_p = cfm_age_line + DMB_AGE_AD_STANDARD + "\n\nPerfil etário da área: " + age_obs
+        else:
+            t_pass = DMB_TIME_TO_PASS_AD + cfm_time_line
+            age_p = cfm_age_line + DMB_AGE_AD_STANDARD + "\n\nPerfil etário da área: " + age_obs
 
         strat = (
             "1) Resumo Estratégico — " + name + " (" + mod + " · " + dur + "):\n\n"
@@ -727,7 +847,9 @@ def main():
             "2) Ocupação & Risco de Ociosidade:\n\n"
             + occ_note + "\n\n"
             "3) Fontes Oficiais de Conferência:\n\n"
-            "Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+            "Demografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), "
+            "Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), "
+            "editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
         )
 
         profiles.append({
@@ -741,12 +863,14 @@ def main():
             "demographics": {
                 "timeToPass": t_pass,
                 "ageProfile": age_p,
-                "genderShare": gender_sh,
+                "genderShare": gender_out,
+                "workLinksAndCapitals": links_cap_out,
                 "occupancyAndIdleness": occ_note,
                 "titulationShare": TITULATION_SHARE,
             },
-            "nationalAnnual2020_2026": build_national_annual(sp_id, mod, m, occ_note),
-            "stateRegionalProfile": build_regional_profile(sp_id, mod, cat),
+            "cfm2026": cfm_payload,
+            "nationalAnnual2020_2026": build_national_annual(sp_id, mod, m, occ_note, cfm_spec),
+            "stateRegionalProfile": build_regional_profile(sp_id, mod, cat, cfm_spec),
             "byMajorProcess": build_by_process(sp_id, mod, m),
             "strategicSummary": strat,
         })
@@ -755,9 +879,9 @@ def main():
         "/**\n"
         " * perfis_especialidades_anuais_2020_2026.js\n"
         " * Catálogo anual completo de todas as 55 especialidades reconhecidas (CFM/CNRM) +\n"
-        " * 8 Áreas de Atuação Pediátricas R+ (63 perfis individuais), com perfil demográfico,\n"
-        " * tempo até aprovação, faixa etária, séries nacionais, recortes estaduais e comparativo\n"
-        " * pelos grandes processos seletivos (2020–2027).\n"
+        " * 8 Áreas de Atuação Pediátricas R+ (63 perfis individuais), enriquecido com a\n"
+        " * Demografia Médica CFM 2026 (Edição 30, 15/12/2026), séries nacionais (2020–2027),\n"
+        " * recortes estaduais/27 UFs e comparativo pelos grandes processos seletivos.\n"
         " *\n"
         " * Gerado automaticamente por scripts/12_build_specialty_profiles.py\n"
         " * Compatível estritamente com ES2017 (Safari iOS 12+ / macOS WebKit).\n"
@@ -766,20 +890,44 @@ def main():
         "  \"use strict\";\n"
         "  var R = global.StudyRoadmap;\n"
         "  if (!R || typeof R.registerResidencyObservatory !== \"function\") return;\n"
-        "  var specialtyDemographicsMeta = {\n"
-        "    source: \"Demografia Médica no Brasil (FMUSP/AMB/MS 2023–2025), CNRM/MEC, CFM Res. 2.330/2023–2.472/2026 & Editais Oficiais 2020–2027\",\n"
-        "    totalProfiles: " + str(len(profiles)) + ",\n"
-        "    cfmRecognizedSpecialtiesCount: 55,\n"
-        "    pediatricExpertiseAreasCount: 8,\n"
-        "    timeToPassGlobalDMB: \"Até 1 ano: 51,5% | Até 2 anos: 22,1% | Até 3 anos: 12,5% | Até 5 anos: 9,2% | >5 anos: 4,7%\",\n"
-        "    ageGlobalDMB: \"R1 Acesso Direto: concentração 24–29 anos | Média global de residentes (R1–R5): 29–31 anos | Média geral médicos Brasil: 44,5–44,8 anos\"\n"
-        "  };\n"
+        "  var specialtyDemographicsMeta = " + json.dumps({
+            "source": "Demografia Médica CFM 2026 (Ed. 30 · 15/12/2026 · base CFM 2025 & CNES/MS jun/2025), DMB FMUSP/AMB/MS (2023–2025), CNRM/MEC & Editais 2020–2027",
+            "cfm2026Title": cfm_meta["title"],
+            "cfm2026Edition": cfm_meta["edition"],
+            "cfm2026Url": cfm_meta["sourceUrl"],
+            "totalProfiles": len(profiles),
+            "cfmRecognizedSpecialtiesCount": 55,
+            "pediatricExpertiseAreasCount": 8,
+            "totalMedicos": cfm_meta["totalMedicos"],
+            "totalEspecialistas": cfm_meta["totalEspecialistas"],
+            "pctEspecialistas": cfm_meta["pctEspecialistas"],
+            "densityTotalPer1000": fmt_pt_dec(cfm_meta["densityTotalPer1000"], 2),
+            "densityGeneralistasPer1000": fmt_pt_dec(cfm_meta["densityGeneralistasPer1000"], 2),
+            "densityEspecialistasPer1000": fmt_pt_dec(cfm_meta["densityEspecialistasPer1000"], 2),
+            "meanAgeEspecialistas": fmt_pt_dec(cfm_meta["meanAge"]),
+            "meanYearsGraduated": fmt_pt_dec(cfm_meta["meanYearsGraduated"]),
+            "capitalsTotalPct": cfm_meta["capitalsTotalPct"],
+            "capitalsFemalePct": cfm_meta["capitalsFemalePct"],
+            "capitalsMalePct": cfm_meta["capitalsMalePct"],
+            "especialistasFemalePct": cfm_meta["especialistasFemalePct"],
+            "especialistasMalePct": cfm_meta["especialistasMalePct"],
+            "generalistasFemalePct": cfm_meta["generalistasFemalePct"],
+            "meanLinksTotal": fmt_pt_dec(cfm_meta["meanLinksTotal"]),
+            "meanLinksFemale": fmt_pt_dec(cfm_meta["meanLinksFemale"]),
+            "maxLinksFemale": cfm_meta["maxLinksFemale"],
+            "meanLinksMale": fmt_pt_dec(cfm_meta["meanLinksMale"]),
+            "maxLinksMale": cfm_meta["maxLinksMale"],
+            "timeToPassGlobalDMB": "Até 1 ano: 51,5% | Até 2 anos: 22,1% | Até 3 anos: 12,5% | Até 5 anos: 9,2% | >5 anos: 4,7%",
+            "ageGlobalDMB": "R1 Acesso Direto: concentração 24–29 anos | Média global de residentes (R1–R5): 29–31 anos | Especialistas ativos CFM 2026: 49,0 anos (23,8a formado)"
+        }, ensure_ascii=False, indent=2) + ";\n"
+        "  var cfm2026ByUf = " + json.dumps(cfm["byUf"], ensure_ascii=False, indent=2) + ";\n"
         "  var specialtyProfilesCatalog = "
     )
     footer = (
         ";\n"
         "  R.registerResidencyObservatory({\n"
         "    specialtyDemographicsMeta: specialtyDemographicsMeta,\n"
+        "    cfm2026ByUf: cfm2026ByUf,\n"
         "    specialtyProfilesCatalog: specialtyProfilesCatalog\n"
         "  });\n"
         "})(window);\n"
@@ -787,9 +935,22 @@ def main():
     js_body = json.dumps(profiles, ensure_ascii=False, indent=2)
     OUT_PATH.write_text(header + js_body + footer, encoding="utf-8")
     cat_counts = {}
+    with_cfm = 0
+    sub_cfm = 0
     for p in profiles:
         cat_counts[p["category"]] = cat_counts.get(p["category"], 0) + 1
-    print(json.dumps({"generated": str(OUT_PATH), "total": len(profiles), "categories": cat_counts}, ensure_ascii=False))
+        if p["cfm2026"].get("isSubspecialtyArea"):
+            sub_cfm += 1
+        elif p["cfm2026"].get("totalSpecialists", 0) > 0:
+            with_cfm += 1
+    print(json.dumps({
+        "generated": str(OUT_PATH),
+        "total": len(profiles),
+        "withCfm2026Panel": with_cfm,
+        "pediatricSubspecialtyAreas": sub_cfm,
+        "ufsExported": len(cfm["byUf"]),
+        "categories": cat_counts
+    }, ensure_ascii=False))
 
 
 if __name__ == "__main__":

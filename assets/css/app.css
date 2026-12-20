@@ -3678,6 +3678,51 @@ p.topic-summary:last-child { margin-bottom: 0; }
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 12px;
 }
+.res-dossier-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.res-spec-cfm-strip {
+  margin-top: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+}
+.res-spec-sub-note {
+  margin-top: 12px;
+  border-left: 3px solid var(--primary);
+}
+.res-age-pyramid-wrap {
+  margin-top: 12px;
+}
+.res-age-bar-track {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 120px;
+}
+.res-age-bar-f,
+.res-age-bar-m {
+  display: block;
+  height: 7px;
+  border-radius: 999px;
+}
+.res-age-bar-f {
+  background: var(--primary);
+}
+.res-age-bar-m {
+  background: var(--ok);
+}
+.res-leg-f {
+  color: var(--primary);
+  font-weight: 700;
+}
+.res-leg-m {
+  color: var(--ok);
+  font-weight: 700;
+}
+.res-spec-uf-drawer {
+  margin-top: 12px;
+}
 .res-dossier-card {
   background: var(--surface-2);
   border: 1px solid var(--border);
