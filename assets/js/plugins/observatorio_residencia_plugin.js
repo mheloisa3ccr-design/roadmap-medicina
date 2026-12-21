@@ -3380,9 +3380,7 @@
       '        <div class="res-dossier-paragraphs">' + formatDossierParagraphsHtml(demo.ageProfile) + "</div>" +
       "      </div>" +
       "    </div>" +
-      '    <div class="res-dossier-grid-4">' +
-      '      <div class="res-dossier-card"><h4>Composição por Sexo (CFM 2026)</h4><p class="res-dossier-p">' + esc(demo.genderShare || "N/D oficial") + "</p></div>" +
-      '      <div class="res-dossier-card"><h4>Vínculos &amp; Capitais (CFM 2026)</h4><p class="res-dossier-p">' + esc(demo.workLinksAndCapitals || "N/D oficial") + "</p></div>" +
+      '    <div class="res-dossier-grid-2">' +
       '      <div class="res-dossier-card"><h4>Ocupação &amp; Ociosidade CNRM</h4><p class="res-dossier-p">' + esc(demo.occupancyAndIdleness || "N/D oficial") + "</p></div>" +
       '      <div class="res-dossier-card"><h4>Via de Titulação (RM vs AMB)</h4><p class="res-dossier-p">' + esc(demo.titulationShare || "63,7% RM / 36,3% AMB") + "</p></div>" +
       "    </div>" +
@@ -3417,7 +3415,7 @@
       "    </div>" +
       "  </div>" +
       '  <div class="res-dossier-section">' +
-      "    <h3>5. Leitura Estratégica, Risco de Ociosidade &amp; Fontes Oficiais</h3>" +
+      "    <h3>5. Leitura Estratégica &amp; Fontes Oficiais</h3>" +
       '    <div class="res-dossier-card res-dossier-paragraphs">' + formatDossierParagraphsHtml(activeSpec.strategicSummary) + "</div>" +
       "  </div>" +
       "</div>";

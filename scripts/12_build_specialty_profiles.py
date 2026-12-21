@@ -575,7 +575,7 @@ SPECIALTIES = [
 ]
 
 
-def build_national_annual(sp_id, modality, metrics, occ_note, cfm_spec=None):
+def build_national_annual(sp_id, modality, metrics):
     en = metrics.get("enare", {})
     fv = metrics.get("fuvest", {})
     en_24 = en.get("y24", "N/D oficial isolado")
@@ -584,22 +584,11 @@ def build_national_annual(sp_id, modality, metrics, occ_note, cfm_spec=None):
     fv_26 = fv.get("y26", "N/D oficial isolado")
     fv_27 = fv.get("y27", "N/D oficial isolado")
 
-    if cfm_spec:
-        cfm_2025_note = (
-            "Demografia Médica CFM 2026 (base 2025): "
-            + fmt_pt_int(cfm_spec["totalSpecialists"]) + " especialistas com RQE no Brasil ("
-            + fmt_pt_dec(cfm_spec["densityPer100k"]) + "/100 mil hab; idade média "
-            + fmt_pt_dec(cfm_spec["meanAge"]) + " anos; "
-            + str(cfm_spec["capitalsPct"]) + "% nas capitais)."
-        )
-        cfm_2026_tend = (
-            "CFM 2026: " + fmt_pt_int(cfm_spec["totalSpecialists"]) + " RQE · "
-            + fmt_pt_dec(cfm_spec["meanLinks"]) + " vínculos médios · "
-            + fmt_pt_dec(cfm_spec["youngUpTo34Pct"]) + "% com ≤34 anos. " + occ_note
-        )
-    else:
-        cfm_2025_note = "DMB/FMUSP 2025 aponta >635 mil médicos ativos; CFM 2026 (Ed. 30): 607.386 médicos (324.387 com RQE; 53%)."
-        cfm_2026_tend = occ_note
+    tend_26 = (
+        "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
+        if modality != "Acesso Direto"
+        else "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
+    )
 
     return [
         {
@@ -634,15 +623,15 @@ def build_national_annual(sp_id, modality, metrics, occ_note, cfm_spec=None):
         },
         {
             "ano": "2025",
-            "panorama": cfm_2025_note + " Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+            "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
             "vagasConcorrencia": "ENARE: " + en_25 + ("; USP-SP: " + fv.get("y25") if fv.get("y25") else ""),
             "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
         },
         {
             "ano": "2026–2027",
-            "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+            "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
             "vagasConcorrencia": "ENARE: " + en_26 + (" | USP-SP 2026: " + fv_26 if fv_26 != "N/D oficial isolado" else "") + (" | USP-SP 2027: " + fv_27 if fv_27 != "N/D oficial isolado" else ""),
-            "tendencia": cfm_2026_tend
+            "tendencia": tend_26
         }
     ]
 
@@ -732,18 +721,18 @@ def build_by_process(sp_id, modality, metrics):
     rows = [
         row("ENARE / ENAMED (EBSERH & INEP)", "Nacional (27 UFs)", "enare", default_val, default_msg),
         row("USP-SP / FUVEST (HC-FMUSP)", "Nacional (Sede SP)", "fuvest", default_val, default_msg),
-        row("SUS-SP (SES-SP)", "Estadual Unificado (SP)", "sus_sp", default_val, "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."),
+        row("SUS-SP (SES-SP)", "Estadual Unificado (SP)", "sus_sp", default_val, "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."),
         row("UNICAMP (COMVEST)", "Estadual / Campinas (SP)", "unicamp", default_val, default_msg),
         row("UNIFESP / EPM (COREME)", "Federal Própria (SP)", "unifesp", default_val, default_msg),
         row("USP-RP (HCFMRP)", "Estadual / Ribeirão Preto (SP)", "usp_rp", default_val, default_msg),
-        row("Albert Einstein & Sírio-Libanês", "Privados Top Nacionais (SP/DF)", "einstein" if "einstein" in metrics else ("sirio" if "sirio" in metrics else None), default_val, "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."),
-        row("PSU-MG (AREMG)", "Estadual Unificado (MG)", None, "Multiescolha por hospital", "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."),
-        row("SUS-BA (Strix Educação)", "Estadual Unificado (BA)", None, "Unificado Estadual BA", "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."),
-        row("SES-PE (IAUPE/UPE)", "Estadual Unificado (PE)", None, "Unificado Estadual PE", "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."),
-        row("SES-DF (IADES / FEPECS)", "Distrital Unificado (DF)", None, "Edital Distrital DF", "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."),
-        row("UERJ (CEPUERJ) & SES-RJ", "Estaduais (RJ)", "uerj" if "uerj" in metrics else None, "Edital Próprio RJ", "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."),
-        row("HCPA (UFRGS) & AMRIGS (FUNDATEC)", "Sul (RS / SC / MS / RO)", "hcpa" if "hcpa" in metrics else None, "Edital HCPA / AMRIGS", "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."),
-        row("AMP-PR (Associação Médica do PR)", "Estadual Unificado (PR)", None, "Unificado Estadual PR", "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."),
+        row("Albert Einstein & Sírio-Libanês", "Privados Top Nacionais (SP/DF)", "einstein" if "einstein" in metrics else ("sirio" if "sirio" in metrics else None), default_val, "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."),
+        row("PSU-MG (AREMG)", "Estadual Unificado (MG)", None, "N/D oficial", "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."),
+        row("SUS-BA (Strix Educação)", "Estadual Unificado (BA)", None, "N/D oficial", "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."),
+        row("SES-PE (IAUPE/UPE)", "Estadual Unificado (PE)", None, "N/D oficial", "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."),
+        row("SES-DF (IADES / FEPECS)", "Distrital Unificado (DF)", None, "N/D oficial", "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."),
+        row("UERJ (CEPUERJ) & SES-RJ", "Estaduais (RJ)", "uerj" if "uerj" in metrics else None, "N/D oficial", "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."),
+        row("HCPA (UFRGS) & AMRIGS (FUNDATEC)", "Sul (RS / SC / MS / RO)", "hcpa" if "hcpa" in metrics else None, "N/D oficial", "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."),
+        row("AMP-PR (Associação Médica do PR)", "Estadual Unificado (PR)", None, "N/D oficial", "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."),
     ]
     return rows
 
@@ -776,21 +765,6 @@ def main():
         m = PROCESS_METRICS.get(sp_id, {})
 
         if cfm_spec:
-            cfm_time_line = (
-                "\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): "
-                + fmt_pt_dec(cfm_spec["meanYearsGraduated"]) + " anos (média nacional de todos os especialistas: "
-                + fmt_pt_dec(cfm_meta["meanYearsGraduated"]) + " anos)."
-            )
-            cfm_age_line = (
-                "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): "
-                + fmt_pt_dec(cfm_spec["meanAge"]) + " anos (média nacional: "
-                + fmt_pt_dec(cfm_meta["meanAge"]) + " anos). "
-                + "Jovens com ≤34 anos: " + fmt_pt_int(cfm_spec["youngUpTo34Count"]) + " ("
-                + fmt_pt_dec(cfm_spec["youngUpTo34Pct"]) + "%), sendo "
-                + fmt_pt_int(cfm_spec["youngUpTo29Count"]) + " com ≤29 anos. "
-                + "Profissionais com ≥60 anos: " + fmt_pt_int(cfm_spec["senior60PlusCount"])
-                + " (" + fmt_pt_dec(cfm_spec["senior60PlusPct"]) + "%).\n\n"
-            )
             gender_out = (
                 fmt_pt_dec(cfm_spec["femalePct"]) + "% mulheres (" + fmt_pt_int(cfm_spec["femaleCount"]) + ") · "
                 + fmt_pt_dec(cfm_spec["malePct"]) + "% homens (" + fmt_pt_int(cfm_spec["maleCount"]) + ") — Demografia Médica CFM 2026"
@@ -804,16 +778,6 @@ def main():
             )
             cfm_payload = cfm_spec
         else:
-            cfm_time_line = (
-                "\n\nCFM 2026 (base 2025): esta Área de Atuação Pediátrica R+ não possui painel isolado na Edição 30 "
-                "(N/D oficial isolado). Referência do pré-requisito Pediatria: "
-                + fmt_pt_dec(ped_base["meanYearsGraduated"]) + " anos de formado em média."
-            )
-            cfm_age_line = (
-                "CFM 2026 (Ed. 30): não há recorte etário isolado para esta área de atuação R+ (N/D oficial isolado). "
-                "Base do pré-requisito Pediatria (" + fmt_pt_int(ped_base["totalSpecialists"]) + " especialistas): idade média de "
-                + fmt_pt_dec(ped_base["meanAge"]) + " anos.\n\n"
-            )
             gender_out = gender_sh + " (Base Pediatria CFM 2026: " + fmt_pt_dec(ped_base["femalePct"]) + "% F / " + fmt_pt_dec(ped_base["malePct"]) + "% M; área R+ isolada: N/D oficial)"
             links_cap_out = (
                 "Área de atuação R+ isolada: N/D oficial no CFM 2026. "
@@ -832,21 +796,19 @@ def main():
             }
 
         if mod != "Acesso Direto":
-            t_pass = DMB_TIME_TO_PASS_R_PLUS + cfm_time_line
-            age_p = cfm_age_line + DMB_AGE_R_PLUS + "\n\nCaracterística demográfica da área: " + age_obs
+            t_pass = DMB_TIME_TO_PASS_R_PLUS
+            age_p = DMB_AGE_R_PLUS + "\n\nCaracterística demográfica da área: " + age_obs
         elif sp_id in ("neurocirurgia", "otorrinolaringologia", "dermatologia", "oftalmologia", "psiquiatria", "cirurgia_geral"):
-            t_pass = DMB_TIME_TO_PASS_HIGH_COMP + cfm_time_line
-            age_p = cfm_age_line + DMB_AGE_AD_STANDARD + "\n\nPerfil etário da área: " + age_obs
+            t_pass = DMB_TIME_TO_PASS_HIGH_COMP
+            age_p = DMB_AGE_AD_STANDARD + "\n\nPerfil etário da área: " + age_obs
         else:
-            t_pass = DMB_TIME_TO_PASS_AD + cfm_time_line
-            age_p = cfm_age_line + DMB_AGE_AD_STANDARD + "\n\nPerfil etário da área: " + age_obs
+            t_pass = DMB_TIME_TO_PASS_AD
+            age_p = DMB_AGE_AD_STANDARD + "\n\nPerfil etário da área: " + age_obs
 
         strat = (
             "1) Resumo Estratégico — " + name + " (" + mod + " · " + dur + "):\n\n"
             + summary_note + "\n\n"
-            "2) Ocupação & Risco de Ociosidade:\n\n"
-            + occ_note + "\n\n"
-            "3) Fontes Oficiais de Conferência:\n\n"
+            "2) Fontes Oficiais de Conferência:\n\n"
             "Demografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), "
             "Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), "
             "editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
@@ -869,7 +831,7 @@ def main():
                 "titulationShare": TITULATION_SHARE,
             },
             "cfm2026": cfm_payload,
-            "nationalAnnual2020_2026": build_national_annual(sp_id, mod, m, occ_note, cfm_spec),
+            "nationalAnnual2020_2026": build_national_annual(sp_id, mod, m),
             "stateRegionalProfile": build_regional_profile(sp_id, mod, cat, cfm_spec),
             "byMajorProcess": build_by_process(sp_id, mod, m),
             "strategicSummary": strat,

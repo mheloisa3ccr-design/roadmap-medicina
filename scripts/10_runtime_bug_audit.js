@@ -731,6 +731,31 @@ function createDomHarness() {
       errors.push(`Found ${badCfmPanels.length} invalid CFM 2026 specialty panels`);
     }
 
+    // Feature check: zero duplicated blocks inside individual specialty profile (#obs-spec-detail)
+    store["clinmed_res_obs_ui_v1"] = JSON.stringify({
+      tab: "especialidades", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all",
+      mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all",
+      spcat: "all", spid: "neurocirurgia", spq: ""
+    });
+    obsPlugin.render(appMain, R);
+    const neuroFullHtml = appMain.innerHTML || "";
+    const detailIdx = neuroFullHtml.indexOf('id="obs-spec-detail"');
+    const detailSlice = detailIdx !== -1 ? neuroFullHtml.slice(detailIdx) : "";
+    const neuroSpecObj = specCatalog.find((sp) => sp && sp.id === "neurocirurgia");
+    const occSnippet = neuroSpecObj && neuroSpecObj.demographics && neuroSpecObj.demographics.occupancyAndIdleness
+      ? neuroSpecObj.demographics.occupancyAndIdleness.slice(0, 32)
+      : "";
+    const occCount = occSnippet ? detailSlice.split(occSnippet).length - 1 : 0;
+    if (!occSnippet || occCount !== 1) {
+      errors.push(`Expected occ_note once inside #obs-spec-detail for Neurocirurgia, found ${occCount}`);
+    }
+    if (detailSlice.includes("Composição por Sexo (CFM 2026)") || detailSlice.includes("Vínculos &amp; Capitais (CFM 2026)")) {
+      errors.push("Found redundant Sexo/Vínculos cards duplicated below CFM 2026 KPI strip");
+    }
+    if ((detailSlice.match(/Unificado Estadual BA/g) || []).length > 1) {
+      errors.push("Found repeated 'Unificado Estadual BA' across multiple columns");
+    }
+
     store["clinmed_res_obs_ui_v1"] = JSON.stringify({
       tab: "especialidades", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all",
       mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all",
@@ -875,6 +900,7 @@ function createDomHarness() {
     specialtyProfiles63Catalog: true,
     homeHideSemestersToggle: true,
     cfm2026DemografiaProfiles: true,
+    specialtyProfileDeduplicated: true,
   };
 })();
 

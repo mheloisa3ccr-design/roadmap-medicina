@@ -540,8 +540,8 @@
     "duration": "2 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 18,8 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 43,9 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 11.658 (27,6%), sendo 3.014 com ≤29 anos. Profissionais com ≥60 anos: 6.454 (15,3%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Entre as especialidades com menor média etária no país (DMB 2023/2025)",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Entre as especialidades com menor média etária no país (DMB 2023/2025)",
       "genderShare": "54,6% mulheres (23.085) · 45,4% homens (19.193) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,6 vínculo(s) [F: 1,5 (máx. 10) | M: 1,7 (máx. 10)]. Atuação nas capitais: 61% [F: 63% | M: 58%].",
       "occupancyAndIdleness": "Ocupação >90% nas capitais (1.100 vagas no ENARE 2026); maior rotatividade ocorre em hospitais do interior por desistências em cascata ou ida a plantões.",
@@ -931,15 +931,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 42.278 especialistas com RQE no Brasil (19,8/100 mil hab; idade média 43,9 anos; 61% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: 12,29 c/v (7.557/615); USP-SP: 19,81 c/v (1.129/57)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: 12,20 c/v (13.425/1.100) | USP-SP 2026: 20,91 c/v (1.192/57)",
-        "tendencia": "CFM 2026: 42.278 RQE · 1,6 vínculos médios · 27,6% com ≤34 anos. Ocupação >90% nas capitais (1.100 vagas no ENARE 2026); maior rotatividade ocorre em hospitais do interior por desistências em cascata ou ida a plantões."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -1049,41 +1049,41 @@
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
@@ -1109,14 +1109,14 @@
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Clínica Médica (Acesso Direto · 2 anos):\n\nPrincipal porta de entrada clínica e pré-requisito para Cardiologia, Pneumologia, Endocrinologia, Nefrologia, Gastro, Onco, Hemato e Reumato.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação >90% nas capitais (1.100 vagas no ENARE 2026); maior rotatividade ocorre em hospitais do interior por desistências em cascata ou ida a plantões.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Clínica Médica (Acesso Direto · 2 anos):\n\nPrincipal porta de entrada clínica e pré-requisito para Cardiologia, Pneumologia, Endocrinologia, Nefrologia, Gastro, Onco, Hemato e Reumato.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "mfc",
@@ -1127,8 +1127,8 @@
     "duration": "2 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 13,6 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 40,5 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 4.249 (31,4%), sendo 853 com ≤29 anos. Profissionais com ≥60 anos: 792 (5,9%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Entre as especialidades mais jovens do Brasil segundo a DMB",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Entre as especialidades mais jovens do Brasil segundo a DMB",
       "genderShare": "59,0% mulheres (7.973) · 41,0% homens (5.547) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,4 vínculo(s) [F: 1,4 (máx. 5) | M: 1,5 (máx. 8)]. Atuação nas capitais: 50% [F: 52% | M: 48%].",
       "occupancyAndIdleness": "Ociosidade histórica nacional ~44–50% fora das capitais (CNRM/DMB); porém no ENARE 2026 saltou de 3,07 para 7,82 c/v impulsionada pelo bônus de 10% e ENAMED.",
@@ -1518,15 +1518,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 13.520 especialistas com RQE no Brasil (6,3/100 mil hab; idade média 40,5 anos; 50% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: 4,28 c/v (2.484/581); USP-SP: 8,90 c/v (89/10)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: 7,82 c/v (7.774/994) | USP-SP 2026: 11,50 c/v (115/10)",
-        "tendencia": "CFM 2026: 13.520 RQE · 1,4 vínculos médios · 31,4% com ≤34 anos. Ociosidade histórica nacional ~44–50% fora das capitais (CNRM/DMB); porém no ENARE 2026 saltou de 3,07 para 7,82 c/v impulsionada pelo bônus de 10% e ENAMED."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -1590,7 +1590,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -1630,55 +1630,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -1686,24 +1686,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Medicina de Família e Comunidade (MFC) (Acesso Direto · 2 anos):\n\nEstratégica na APS e fortemente impulsionada em processos seletivos pelo bônus adicional de 10% (quando cumpridos requisitos CNRM) e complementações municipais (SMS-Rio, Floripa, Palmas).\n\n2) Ocupação & Risco de Ociosidade:\n\nOciosidade histórica nacional ~44–50% fora das capitais (CNRM/DMB); porém no ENARE 2026 saltou de 3,07 para 7,82 c/v impulsionada pelo bônus de 10% e ENAMED.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Medicina de Família e Comunidade (MFC) (Acesso Direto · 2 anos):\n\nEstratégica na APS e fortemente impulsionada em processos seletivos pelo bônus adicional de 10% (quando cumpridos requisitos CNRM) e complementações municipais (SMS-Rio, Floripa, Palmas).\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "dermatologia",
@@ -1714,8 +1714,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global RM): 51,5% ingressam em até 1 ano pós-formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; 4,7% após >5 anos.\n\nParticularidade desta especialidade de altíssima seletividade (>25–70 c/v): não há dado oficial nominal divulgado por banca isolando o tempo médio de preparação em anos (N/D oficial isolado por especialidade), mas a alta concentração de inscritos por poucas vagas eleva historicamente a proporção de re-candidatos com 2 ou mais ciclos.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 23,0 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 47,6 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 1.410 (12,8%), sendo 171 com ≤29 anos. Profissionais com ≥60 anos: 2.138 (19,4%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Entrada precoce altamente competitiva (24–29 anos), com forte presença de re-candidatos",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global RM): 51,5% ingressam em até 1 ano pós-formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; 4,7% após >5 anos.\n\nParticularidade desta especialidade de altíssima seletividade (>25–70 c/v): não há dado oficial nominal divulgado por banca isolando o tempo médio de preparação em anos (N/D oficial isolado por especialidade), mas a alta concentração de inscritos por poucas vagas eleva historicamente a proporção de re-candidatos com 2 ou mais ciclos.",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Entrada precoce altamente competitiva (24–29 anos), com forte presença de re-candidatos",
       "genderShare": "80,7% mulheres (8.901) · 19,3% homens (2.130) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,2 vínculo(s) [F: 1,2 (máx. 6) | M: 1,3 (máx. 6)]. Atuação nas capitais: 61% [F: 61% | M: 60%].",
       "occupancyAndIdleness": "Ocupação virtualmente de 100% em todo o país (praticamente zero ociosidade).",
@@ -2105,15 +2105,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 11.031 especialistas com RQE no Brasil (5,2/100 mil hab; idade média 47,6 anos; 61% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~32,2 c/v (~3.477 / 108v); USP-SP: 45,20 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~32,2 c/v | USP-SP 2026: 48,60 c/v (486 / 10v) | USP-SP 2027: 46,25 c/v (555 / 12v)",
-        "tendencia": "CFM 2026: 11.031 RQE · 1,2 vínculos médios · 12,8% com ≤34 anos. Ocupação virtualmente de 100% em todo o país (praticamente zero ociosidade)."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -2217,55 +2217,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -2273,24 +2273,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Dermatologia (Acesso Direto · 3 anos):\n\nConsistente no Top 3 nacional de concorrência em Acesso Direto: ~32,2 c/v no ENARE, ~46–48,6 c/v na USP-SP e ~48,8–54,2 c/v na UNICAMP.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação virtualmente de 100% em todo o país (praticamente zero ociosidade).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Dermatologia (Acesso Direto · 3 anos):\n\nConsistente no Top 3 nacional de concorrência em Acesso Direto: ~32,2 c/v no ENARE, ~46–48,6 c/v na USP-SP e ~48,8–54,2 c/v na UNICAMP.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "neurologia",
@@ -2301,8 +2301,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 23,2 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 48,0 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 1.164 (20,3%), sendo 183 com ≤29 anos. Profissionais com ≥60 anos: 1.424 (24,8%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa jovem-adulta concentrada em R1 (24–29 anos)",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa jovem-adulta concentrada em R1 (24–29 anos)",
       "genderShare": "43,9% mulheres (2.518) · 56,1% homens (3.223) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,6 vínculo(s) [F: 1,5 (máx. 8) | M: 1,6 (máx. 14)]. Atuação nas capitais: 62% [F: 65% | M: 59%].",
       "occupancyAndIdleness": "Alta taxa de preenchimento (>95% nos grandes centros).",
@@ -2692,15 +2692,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 5.741 especialistas com RQE no Brasil (2,7/100 mil hab; idade média 48,0 anos; 62% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~23,4–24,4 c/v (~2.463 / ~100v)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~23,4–24,4 c/v | USP-SP 2026: 24,18 c/v (411 / 17v) | USP-SP 2027: 22,06 c/v (397 / 18v)",
-        "tendencia": "CFM 2026: 5.741 RQE · 1,6 vínculos médios · 20,3% com ≤34 anos. Alta taxa de preenchimento (>95% nos grandes centros)."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -2804,55 +2804,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -2860,24 +2860,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Neurologia (Acesso Direto · 3 anos):\n\nLidera a concorrência entre as especialidades clínicas específicas de 3 anos (~23,4–24,4 c/v no ENARE; 38–41 c/v no SUS-SP; 22–24 c/v na USP-SP).\n\n2) Ocupação & Risco de Ociosidade:\n\nAlta taxa de preenchimento (>95% nos grandes centros).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Neurologia (Acesso Direto · 3 anos):\n\nLidera a concorrência entre as especialidades clínicas específicas de 3 anos (~23,4–24,4 c/v no ENARE; 38–41 c/v no SUS-SP; 22–24 c/v na USP-SP).\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "psiquiatria",
@@ -2888,8 +2888,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global RM): 51,5% ingressam em até 1 ano pós-formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; 4,7% após >5 anos.\n\nParticularidade desta especialidade de altíssima seletividade (>25–70 c/v): não há dado oficial nominal divulgado por banca isolando o tempo médio de preparação em anos (N/D oficial isolado por especialidade), mas a alta concentração de inscritos por poucas vagas eleva historicamente a proporção de re-candidatos com 2 ou mais ciclos.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 23,4 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 48,9 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 1.936 (15,2%), sendo 253 com ≤29 anos. Profissionais com ≥60 anos: 3.312 (25,9%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Forte procura por recém-formados e profissionais buscando transição de área",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global RM): 51,5% ingressam em até 1 ano pós-formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; 4,7% após >5 anos.\n\nParticularidade desta especialidade de altíssima seletividade (>25–70 c/v): não há dado oficial nominal divulgado por banca isolando o tempo médio de preparação em anos (N/D oficial isolado por especialidade), mas a alta concentração de inscritos por poucas vagas eleva historicamente a proporção de re-candidatos com 2 ou mais ciclos.",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Forte procura por recém-formados e profissionais buscando transição de área",
       "genderShare": "47,2% mulheres (6.026) · 52,8% homens (6.739) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,2 vínculo(s) [F: 1,2 (máx. 6) | M: 1,2 (máx. 10)]. Atuação nas capitais: 62% [F: 64% | M: 60%].",
       "occupancyAndIdleness": "Ocupação próxima de 100%; salto estrutural de demanda desde 2020.",
@@ -3279,15 +3279,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 12.765 especialistas com RQE no Brasil (6,0/100 mil hab; idade média 48,9 anos; 62% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~25,8 c/v (~6.745 / 261v); USP-SP: 35,50 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~25,8 c/v | USP-SP 2026: 40,61 c/v (731 / 18v) | USP-SP 2027: 36,25 c/v (725 / 20v)",
-        "tendencia": "CFM 2026: 12.765 RQE · 1,2 vínculos médios · 15,2% com ≤34 anos. Ocupação próxima de 100%; salto estrutural de demanda desde 2020."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -3391,55 +3391,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -3447,24 +3447,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Psiquiatria (Acesso Direto · 3 anos):\n\nUma das maiores ascensões da década: ~25,8 c/v no ENARE (6.745 inscritos), ~33,8 c/v no SUS-SP e >40 c/v em USP-SP e UNICAMP.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação próxima de 100%; salto estrutural de demanda desde 2020.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Psiquiatria (Acesso Direto · 3 anos):\n\nUma das maiores ascensões da década: ~25,8 c/v no ENARE (6.745 inscritos), ~33,8 c/v no SUS-SP e >40 c/v em USP-SP e UNICAMP.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "infectologia",
@@ -3475,8 +3475,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 22,1 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 47,3 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 505 (13,8%), sendo 75 com ≤29 anos. Profissionais com ≥60 anos: 662 (18,1%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa R1 padrão (24–29 anos)",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa R1 padrão (24–29 anos)",
       "genderShare": "58,2% mulheres (2.131) · 41,8% homens (1.530) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,5 vínculo(s) [F: 1,5 (máx. 5) | M: 1,6 (máx. 6)]. Atuação nas capitais: 65% [F: 66% | M: 63%].",
       "occupancyAndIdleness": "Ocupação moderada a alta em capitais/HUs (~4,3–4,5 c/v no ENARE); maior atração pós-pandemia em centros como USP-SP (9–10,6 c/v) e Fiocruz/Emílio Ribas.",
@@ -3866,15 +3866,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 3.661 especialistas com RQE no Brasil (1,7/100 mil hab; idade média 47,3 anos; 65% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~4,3–4,5 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~4,3–4,5 c/v | USP-SP 2026: 9,00 c/v (72 / 8v) | USP-SP 2027: 10,63 c/v (85 / 8v)",
-        "tendencia": "CFM 2026: 3.661 RQE · 1,5 vínculos médios · 13,8% com ≤34 anos. Ocupação moderada a alta em capitais/HUs (~4,3–4,5 c/v no ENARE); maior atração pós-pandemia em centros como USP-SP (9–10,6 c/v) e Fiocruz/Emílio Ribas."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -3938,7 +3938,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -3978,55 +3978,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -4034,24 +4034,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Infectologia (Acesso Direto · 3 anos):\n\nCombina medicina interna complexa, controle de infecção hospitalar (CCIH) e medicina tropical.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação moderada a alta em capitais/HUs (~4,3–4,5 c/v no ENARE); maior atração pós-pandemia em centros como USP-SP (9–10,6 c/v) e Fiocruz/Emílio Ribas.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Infectologia (Acesso Direto · 3 anos):\n\nCombina medicina interna complexa, controle de infecção hospitalar (CCIH) e medicina tropical.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "radiologia",
@@ -4062,8 +4062,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 22,0 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 46,9 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 2.056 (13,6%), sendo 187 com ≤29 anos. Profissionais com ≥60 anos: 2.610 (17,2%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa etária jovem-adulta na entrada",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa etária jovem-adulta na entrada",
       "genderShare": "39,9% mulheres (6.044) · 60,1% homens (9.119) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,4 vínculo(s) [F: 1,3 (máx. 8) | M: 1,5 (máx. 10)]. Atuação nas capitais: 57% [F: 63% | M: 53%].",
       "occupancyAndIdleness": "Ocupação elevada (>90%); ~16,2–19,6 c/v no ENARE, ~20–23 c/v em SUS-SP/UNICAMP e ~20,4 c/v na USP-SP (2027).",
@@ -4453,15 +4453,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 15.163 especialistas com RQE no Brasil (7,1/100 mil hab; idade média 46,9 anos; 57% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~16,2–19,6 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~16,2–19,6 c/v | USP-SP 2026: 16,50 c/v (396 / 24v) | USP-SP 2027: 20,42 c/v (490 / 24v)",
-        "tendencia": "CFM 2026: 15.163 RQE · 1,4 vínculos médios · 13,6% com ≤34 anos. Ocupação elevada (>90%); ~16,2–19,6 c/v no ENARE, ~20–23 c/v em SUS-SP/UNICAMP e ~20,4 c/v na USP-SP (2027)."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -4565,55 +4565,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -4621,24 +4621,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Radiologia e Diagnóstico por Imagem (Acesso Direto · 3 anos):\n\nDemanda sustentada pela integração com radiologia intervencionista, USG e telerradiologia.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação elevada (>90%); ~16,2–19,6 c/v no ENARE, ~20–23 c/v em SUS-SP/UNICAMP e ~20,4 c/v na USP-SP (2027).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Radiologia e Diagnóstico por Imagem (Acesso Direto · 3 anos):\n\nDemanda sustentada pela integração com radiologia intervencionista, USG e telerradiologia.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "med_emergencia",
@@ -4649,8 +4649,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 12,8 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 39,0 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 305 (35,3%), sendo 54 com ≤29 anos. Profissionais com ≥60 anos: 26 (3,0%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Uma das especialidades mais jovens do país em idade média (DMB 2025)",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Uma das especialidades mais jovens do país em idade média (DMB 2025)",
       "genderShare": "36,5% mulheres (315) · 63,5% homens (549) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,5 vínculo(s) [F: 1,4 (máx. 4) | M: 1,6 (máx. 8)]. Atuação nas capitais: 61% [F: 69% | M: 56%].",
       "occupancyAndIdleness": "Concorrência nacional acessível (~3,7–4,0 c/v no ENARE; 6,54–7,90 c/v na USP-SP); vagas em expansão institucional no país.",
@@ -5040,15 +5040,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 864 especialistas com RQE no Brasil (0,4/100 mil hab; idade média 39,0 anos; 61% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~3,7–4,0 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~3,7–4,0 c/v | USP-SP 2026: 6,54 c/v (157 / 24v) | USP-SP 2027: 7,90 c/v (166 / 21v)",
-        "tendencia": "CFM 2026: 864 RQE · 1,5 vínculos médios · 35,3% com ≤34 anos. Concorrência nacional acessível (~3,7–4,0 c/v no ENARE; 6,54–7,90 c/v na USP-SP); vagas em expansão institucional no país."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -5112,7 +5112,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -5152,55 +5152,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -5208,24 +5208,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Medicina de Emergência (Acesso Direto · 3 anos):\n\nReconhecida como especialidade autônoma recente (2015); alta taxa de inserção imediata pós-formatura (muitos aprovados com <=1 ano de formado).\n\n2) Ocupação & Risco de Ociosidade:\n\nConcorrência nacional acessível (~3,7–4,0 c/v no ENARE; 6,54–7,90 c/v na USP-SP); vagas em expansão institucional no país.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Medicina de Emergência (Acesso Direto · 3 anos):\n\nReconhecida como especialidade autônoma recente (2015); alta taxa de inserção imediata pós-formatura (muitos aprovados com <=1 ano de formado).\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "med_intensiva",
@@ -5236,8 +5236,8 @@
     "duration": "3 anos (ou R+ equivalente)",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 25,1 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 50,0 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 510 (7,7%), sendo 37 com ≤29 anos. Profissionais com ≥60 anos: 1.568 (23,6%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa jovem-adulta (24–30 anos no Acesso Direto)",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa jovem-adulta (24–30 anos no Acesso Direto)",
       "genderShare": "34,3% mulheres (2.277) · 65,7% homens (4.362) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,9 vínculo(s) [F: 1,7 (máx. 7) | M: 2,0 (máx. 11)]. Atuação nas capitais: 61% [F: 64% | M: 59%].",
       "occupancyAndIdleness": "Ocupação ~85–95% em grandes centros (~4,3–4,9 c/v no ENARE; ~8,8–9,8 c/v na USP-SP); vagas em expansão.",
@@ -5627,15 +5627,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 6.639 especialistas com RQE no Brasil (3,1/100 mil hab; idade média 50,0 anos; 61% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~4,3–4,9 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~4,3–4,9 c/v | USP-SP 2026: 8,80 c/v (88 / 10v) | USP-SP 2027: 9,80 c/v (98 / 10v)",
-        "tendencia": "CFM 2026: 6.639 RQE · 1,9 vínculos médios · 7,7% com ≤34 anos. Ocupação ~85–95% em grandes centros (~4,3–4,9 c/v no ENARE; ~8,8–9,8 c/v na USP-SP); vagas em expansão."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -5699,7 +5699,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -5739,55 +5739,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -5795,24 +5795,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Medicina Intensiva (Acesso Direto · 3 anos (ou R+ equivalente)):\n\nConsolidada em Acesso Direto de 3 anos (além de fluxos R+); forte demanda hospitalar nacional.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação ~85–95% em grandes centros (~4,3–4,9 c/v no ENARE; ~8,8–9,8 c/v na USP-SP); vagas em expansão.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Medicina Intensiva (Acesso Direto · 3 anos (ou R+ equivalente)):\n\nConsolidada em Acesso Direto de 3 anos (além de fluxos R+); forte demanda hospitalar nacional.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "patologia",
@@ -5823,8 +5823,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 25,0 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 49,9 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 299 (12,8%), sendo 33 com ≤29 anos. Profissionais com ≥60 anos: 612 (26,2%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa etária heterogênea (recém-formados e transição de carreira)",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa etária heterogênea (recém-formados e transição de carreira)",
       "genderShare": "55,9% mulheres (1.307) · 44,1% homens (1.030) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,8 vínculo(s) [F: 1,7 (máx. 8) | M: 1,9 (máx. 8)]. Atuação nas capitais: 62% [F: 64% | M: 59%].",
       "occupancyAndIdleness": "Ociosidade nacional média de ~30% (CNRM/DMB) fora de centros de referência, embora no HC-FMUSP atinja 14,0–16,56 c/v e A.C.Camargo/HSL mantenham alta procura.",
@@ -6214,15 +6214,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 2.337 especialistas com RQE no Brasil (1,1/100 mil hab; idade média 49,9 anos; 62% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado | USP-SP 2026: 14,00 c/v (126 / 9v) | USP-SP 2027: 16,56 c/v (149 / 9v)",
-        "tendencia": "CFM 2026: 2.337 RQE · 1,8 vínculos médios · 12,8% com ≤34 anos. Ociosidade nacional média de ~30% (CNRM/DMB) fora de centros de referência, embora no HC-FMUSP atinja 14,0–16,56 c/v e A.C.Camargo/HSL mantenham alta procura."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -6286,7 +6286,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -6326,55 +6326,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -6382,24 +6382,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Patologia (Acesso Direto · 3 anos):\n\nEssencial para diagnóstico oncológico e patologia molecular; forte discrepância entre centros de ponta (SP/RJ/RS) e programas periféricos.\n\n2) Ocupação & Risco de Ociosidade:\n\nOciosidade nacional média de ~30% (CNRM/DMB) fora de centros de referência, embora no HC-FMUSP atinja 14,0–16,56 c/v e A.C.Camargo/HSL mantenham alta procura.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Patologia (Acesso Direto · 3 anos):\n\nEssencial para diagnóstico oncológico e patologia molecular; forte discrepância entre centros de ponta (SP/RJ/RS) e programas periféricos.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "patologia_clinica",
@@ -6410,8 +6410,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 39,4 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 64,5 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 7 (0,6%), sendo 1 com ≤29 anos. Profissionais com ≥60 anos: 807 (69,7%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Entre as especialidades com idade média mais elevada entre ativos no país (DMB)",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Entre as especialidades com idade média mais elevada entre ativos no país (DMB)",
       "genderShare": "53,6% mulheres (620) · 46,4% homens (537) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,7 vínculo(s) [F: 1,6 (máx. 5) | M: 1,8 (máx. 7)]. Atuação nas capitais: 67% [F: 71% | M: 62%].",
       "occupancyAndIdleness": "Maior índice de ociosidade do sistema nacional CNRM (>70% das vagas sem preenchimento segundo painéis MEC/DMB), concentrando ocupação real em poucos serviços (USP/UNIFESP/Einstein/HCPA).",
@@ -6801,15 +6801,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 1.157 especialistas com RQE no Brasil (0,5/100 mil hab; idade média 64,5 anos; 67% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 1.157 RQE · 1,7 vínculos médios · 0,6% com ≤34 anos. Maior índice de ociosidade do sistema nacional CNRM (>70% das vagas sem preenchimento segundo painéis MEC/DMB), concentrando ocupação real em poucos serviços (USP/UNIFESP/Einstein/HCPA)."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -6873,7 +6873,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -6913,55 +6913,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -6969,24 +6969,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Patologia Clínica / Medicina Laboratorial (Acesso Direto · 3 anos):\n\nApesar de estratégica na gestão laboratorial, sofre baixa atratividade entre recém-formados frente às áreas assistenciais.\n\n2) Ocupação & Risco de Ociosidade:\n\nMaior índice de ociosidade do sistema nacional CNRM (>70% das vagas sem preenchimento segundo painéis MEC/DMB), concentrando ocupação real em poucos serviços (USP/UNIFESP/Einstein/HCPA).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Patologia Clínica / Medicina Laboratorial (Acesso Direto · 3 anos):\n\nApesar de estratégica na gestão laboratorial, sofre baixa atratividade entre recém-formados frente às áreas assistenciais.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "genetica_medica",
@@ -6997,8 +6997,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 20,7 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 45,8 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 72 (20,3%), sendo 18 com ≤29 anos. Profissionais com ≥60 anos: 59 (16,6%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Ingresso jovem-adulto focado em perfil acadêmico/pesquisa",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Ingresso jovem-adulto focado em perfil acadêmico/pesquisa",
       "genderShare": "66,8% mulheres (237) · 33,2% homens (118) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,4 vínculo(s) [F: 1,4 (máx. 6) | M: 1,4 (máx. 4)]. Atuação nas capitais: 76% [F: 76% | M: 75%].",
       "occupancyAndIdleness": "Pouquíssimas vagas no país (ex.: 5 vagas/ano na USP-SP com 11,6→15,2 c/v; destaque também em HCPA/UFRGS, IFF/Fiocruz e UNICAMP).",
@@ -7388,15 +7388,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 355 especialistas com RQE no Brasil (0,2/100 mil hab; idade média 45,8 anos; 76% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado | USP-SP 2026: 11,60 c/v (58 / 5v) | USP-SP 2027: 15,20 c/v (76 / 5v)",
-        "tendencia": "CFM 2026: 355 RQE · 1,4 vínculos médios · 20,3% com ≤34 anos. Pouquíssimas vagas no país (ex.: 5 vagas/ano na USP-SP com 11,6→15,2 c/v; destaque também em HCPA/UFRGS, IFF/Fiocruz e UNICAMP)."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -7460,7 +7460,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -7500,55 +7500,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -7556,24 +7556,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Genética Médica (Acesso Direto · 3 anos):\n\nCrescimento de interesse impulsionado por medicina de precisão, oncogenética e terapias gênicas.\n\n2) Ocupação & Risco de Ociosidade:\n\nPouquíssimas vagas no país (ex.: 5 vagas/ano na USP-SP com 11,6→15,2 c/v; destaque também em HCPA/UFRGS, IFF/Fiocruz e UNICAMP).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Genética Médica (Acesso Direto · 3 anos):\n\nCrescimento de interesse impulsionado por medicina de precisão, oncogenética e terapias gênicas.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "medicina_nuclear",
@@ -7584,8 +7584,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 24,1 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 48,9 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 41 (5,8%), sendo 1 com ≤29 anos. Profissionais com ≥60 anos: 121 (17,3%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Idade média intermediária na categoria",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Idade média intermediária na categoria",
       "genderShare": "40,9% mulheres (287) · 59,1% homens (414) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,5 vínculo(s) [F: 1,4 (máx. 5) | M: 1,5 (máx. 6)]. Atuação nas capitais: 65% [F: 67% | M: 63%].",
       "occupancyAndIdleness": "Ociosidade nacional >50% em polos regionais (CNRM/DMB); na USP-SP subiu de 4,40 (2026) para 11,50 c/v (2027).",
@@ -7975,15 +7975,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 701 especialistas com RQE no Brasil (0,3/100 mil hab; idade média 48,9 anos; 65% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado | USP-SP 2026: 4,40 c/v (22 / 5v) | USP-SP 2027: 11,50 c/v (46 / 4v)",
-        "tendencia": "CFM 2026: 701 RQE · 1,5 vínculos médios · 5,8% com ≤34 anos. Ociosidade nacional >50% em polos regionais (CNRM/DMB); na USP-SP subiu de 4,40 (2026) para 11,50 c/v (2027)."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -8047,7 +8047,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -8087,55 +8087,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -8143,24 +8143,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Medicina Nuclear (Acesso Direto · 3 anos):\n\nNicho altamente tecnológico (PET-CT, teranóstica oncológica), concentrado em grandes capitais.\n\n2) Ocupação & Risco de Ociosidade:\n\nOciosidade nacional >50% em polos regionais (CNRM/DMB); na USP-SP subiu de 4,40 (2026) para 11,50 c/v (2027).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Medicina Nuclear (Acesso Direto · 3 anos):\n\nNicho altamente tecnológico (PET-CT, teranóstica oncológica), concentrado em grandes capitais.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "radioterapia",
@@ -8171,8 +8171,8 @@
     "duration": "4 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 22,3 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 47,6 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 71 (9,5%), sendo 5 com ≤29 anos. Profissionais com ≥60 anos: 134 (18,0%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Ingresso jovem-adulto (24–30 anos)",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Ingresso jovem-adulto (24–30 anos)",
       "genderShare": "41,0% mulheres (305) · 59,0% homens (439) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,6 vínculo(s) [F: 1,5 (máx. 6) | M: 1,6 (máx. 5)]. Atuação nas capitais: 61% [F: 62% | M: 59%].",
       "occupancyAndIdleness": "Ociosidade nacional >50% fora dos centros oncológicos principais; no ICESP/USP-SP saltou de 5,40 (2026) para 11,20 c/v (2027), com oferta também em INCA e A.C.Camargo.",
@@ -8562,15 +8562,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 744 especialistas com RQE no Brasil (0,3/100 mil hab; idade média 47,6 anos; 61% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado | USP-SP 2026: 5,40 c/v (27 / 5v) | USP-SP 2027: 11,20 c/v (56 / 5v)",
-        "tendencia": "CFM 2026: 744 RQE · 1,6 vínculos médios · 9,5% com ≤34 anos. Ociosidade nacional >50% fora dos centros oncológicos principais; no ICESP/USP-SP saltou de 5,40 (2026) para 11,20 c/v (2027), com oferta também em INCA e A.C.Camargo."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -8634,7 +8634,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -8674,55 +8674,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -8730,24 +8730,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Radioterapia (Acesso Direto · 4 anos):\n\nDuração ampliada (4 anos) concentrada em grandes parques tecnológicos oncológicos.\n\n2) Ocupação & Risco de Ociosidade:\n\nOciosidade nacional >50% fora dos centros oncológicos principais; no ICESP/USP-SP saltou de 5,40 (2026) para 11,20 c/v (2027), com oferta também em INCA e A.C.Camargo.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Radioterapia (Acesso Direto · 4 anos):\n\nDuração ampliada (4 anos) concentrada em grandes parques tecnológicos oncológicos.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "med_fisica_reab",
@@ -8758,8 +8758,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 26,3 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 51,5 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 74 (10,3%), sendo 4 com ≤29 anos. Profissionais com ≥60 anos: 235 (32,6%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Perfil equilibrado",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Perfil equilibrado",
       "genderShare": "51,8% mulheres (373) · 48,2% homens (347) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,5 vínculo(s) [F: 1,4 (máx. 5) | M: 1,6 (máx. 6)]. Atuação nas capitais: 70% [F: 70% | M: 69%].",
       "occupancyAndIdleness": "Oferta muito restrita no país (destaques: IMREA/HC-FMUSP, UNIFESP, Rede Sarah e HCPA); séries isoladas por área: N/D oficial consolidado.",
@@ -9149,15 +9149,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 720 especialistas com RQE no Brasil (0,3/100 mil hab; idade média 51,5 anos; 70% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 720 RQE · 1,5 vínculos médios · 10,3% com ≤34 anos. Oferta muito restrita no país (destaques: IMREA/HC-FMUSP, UNIFESP, Rede Sarah e HCPA); séries isoladas por área: N/D oficial consolidado."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -9221,7 +9221,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -9261,55 +9261,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -9317,24 +9317,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Medicina Física e Reabilitação (Fisiatria) (Acesso Direto · 3 anos):\n\nAtuação em neurorreabilitação, medicina da dor, órteses e reabilitação musculoesquelética.\n\n2) Ocupação & Risco de Ociosidade:\n\nOferta muito restrita no país (destaques: IMREA/HC-FMUSP, UNIFESP, Rede Sarah e HCPA); séries isoladas por área: N/D oficial consolidado.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Medicina Física e Reabilitação (Fisiatria) (Acesso Direto · 3 anos):\n\nAtuação em neurorreabilitação, medicina da dor, órteses e reabilitação musculoesquelética.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "medicina_trabalho",
@@ -9345,8 +9345,8 @@
     "duration": "2 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 35,0 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 60,9 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 353 (2,0%), sendo 24 com ≤29 anos. Profissionais com ≥60 anos: 10.394 (59,9%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Entre as especialidades com maior idade média entre profissionais ativos (DMB)",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Entre as especialidades com maior idade média entre profissionais ativos (DMB)",
       "genderShare": "34,8% mulheres (6.043) · 65,2% homens (11.310) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,4 vínculo(s) [F: 1,3 (máx. 7) | M: 1,5 (máx. 14)]. Atuação nas capitais: 50% [F: 59% | M: 45%].",
       "occupancyAndIdleness": "Vagas CNRM restritas (ex.: HC-FMUSP, UFMG, UFRGS); parte expressiva dos títulos no Brasil advém de cursos de pós-graduação + prova AMB/ANAMT.",
@@ -9736,15 +9736,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 17.353 especialistas com RQE no Brasil (8,1/100 mil hab; idade média 60,9 anos; 50% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 17.353 RQE · 1,4 vínculos médios · 2,0% com ≤34 anos. Vagas CNRM restritas (ex.: HC-FMUSP, UFMG, UFRGS); parte expressiva dos títulos no Brasil advém de cursos de pós-graduação + prova AMB/ANAMT."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -9808,7 +9808,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -9848,55 +9848,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -9904,24 +9904,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Medicina do Trabalho (Acesso Direto · 2 anos):\n\nForte presença médica na saúde corporativa, perícia trabalhista e ergonomia.\n\n2) Ocupação & Risco de Ociosidade:\n\nVagas CNRM restritas (ex.: HC-FMUSP, UFMG, UFRGS); parte expressiva dos títulos no Brasil advém de cursos de pós-graduação + prova AMB/ANAMT.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Medicina do Trabalho (Acesso Direto · 2 anos):\n\nForte presença médica na saúde corporativa, perícia trabalhista e ergonomia.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "medicina_preventiva",
@@ -9932,8 +9932,8 @@
     "duration": "2 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 32,1 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 57,5 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 48 (5,8%), sendo 6 com ≤29 anos. Profissionais com ≥60 anos: 432 (52,2%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa etária geral tradicionalmente mais elevada entre ativos, embora atraia jovens interessados em gestão/epidemiologia",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa etária geral tradicionalmente mais elevada entre ativos, embora atraia jovens interessados em gestão/epidemiologia",
       "genderShare": "46,9% mulheres (388) · 53,1% homens (440) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,2 vínculo(s) [F: 1,2 (máx. 4) | M: 1,3 (máx. 4)]. Atuação nas capitais: 64% [F: 66% | M: 63%].",
       "occupancyAndIdleness": "Alta ociosidade CNRM em programas pouco estruturados (~50%+ em painéis DMB); referência sólida em USP-SP, UNICAMP, UNIFESP, UFRJ e FIOCRUZ.",
@@ -10323,15 +10323,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 828 especialistas com RQE no Brasil (0,4/100 mil hab; idade média 57,5 anos; 64% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 828 RQE · 1,2 vínculos médios · 5,8% com ≤34 anos. Alta ociosidade CNRM em programas pouco estruturados (~50%+ em painéis DMB); referência sólida em USP-SP, UNICAMP, UNIFESP, UFRJ e FIOCRUZ."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -10395,7 +10395,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -10435,55 +10435,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -10491,24 +10491,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Medicina Preventiva e Social (Acesso Direto · 2 anos):\n\nFoco em epidemiologia, vigilância sanitária, administração em saúde e políticas públicas.\n\n2) Ocupação & Risco de Ociosidade:\n\nAlta ociosidade CNRM em programas pouco estruturados (~50%+ em painéis DMB); referência sólida em USP-SP, UNICAMP, UNIFESP, UFRJ e FIOCRUZ.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Medicina Preventiva e Social (Acesso Direto · 2 anos):\n\nFoco em epidemiologia, vigilância sanitária, administração em saúde e políticas públicas.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "medicina_esportiva",
@@ -10519,8 +10519,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 27,0 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 52,0 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 80 (8,0%), sendo 4 com ≤29 anos. Profissionais com ≥60 anos: 315 (31,4%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Ingresso majoritariamente jovem-adulto (24–30 anos)",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Ingresso majoritariamente jovem-adulto (24–30 anos)",
       "genderShare": "20,8% mulheres (208) · 79,2% homens (794) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,4 vínculo(s) [F: 1,3 (máx. 3) | M: 1,4 (máx. 5)]. Atuação nas capitais: 70% [F: 77% | M: 68%].",
       "occupancyAndIdleness": "Pequeníssimo número de programas CNRM no Brasil (HC-FMUSP, UNIFESP, HSPE/IAMSPE, HCPA); relação c/v elevada por escassez de vagas (série isolada: N/D oficial).",
@@ -10910,15 +10910,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 1.002 especialistas com RQE no Brasil (0,5/100 mil hab; idade média 52,0 anos; 70% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 1.002 RQE · 1,4 vínculos médios · 8,0% com ≤34 anos. Pequeníssimo número de programas CNRM no Brasil (HC-FMUSP, UNIFESP, HSPE/IAMSPE, HCPA); relação c/v elevada por escassez de vagas (série isolada: N/D oficial)."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -10982,7 +10982,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -11022,55 +11022,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -11078,24 +11078,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Medicina do Exercício e do Esporte (Acesso Direto · 3 anos):\n\nGrande procura privada; exigência rigorosa de preparação para pouquíssimas vagas anuais.\n\n2) Ocupação & Risco de Ociosidade:\n\nPequeníssimo número de programas CNRM no Brasil (HC-FMUSP, UNIFESP, HSPE/IAMSPE, HCPA); relação c/v elevada por escassez de vagas (série isolada: N/D oficial).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Medicina do Exercício e do Esporte (Acesso Direto · 3 anos):\n\nGrande procura privada; exigência rigorosa de preparação para pouquíssimas vagas anuais.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "medicina_legal",
@@ -11106,8 +11106,8 @@
     "duration": "2 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 33,5 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 58,8 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 21 (1,2%), sendo 1 com ≤29 anos. Profissionais com ≥60 anos: 842 (49,6%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Com frequência atrai médicos já inseridos ou em busca de concursos públicos periciais",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Com frequência atrai médicos já inseridos ou em busca de concursos públicos periciais",
       "genderShare": "25,7% mulheres (437) · 74,3% homens (1.261) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,4 vínculo(s) [F: 1,3 (máx. 5) | M: 1,4 (máx. 6)]. Atuação nas capitais: 58% [F: 69% | M: 54%].",
       "occupancyAndIdleness": "Poucos programas CNRM no país (ex.: HC-FMUSP, UNICAMP, UFRJ); grande parcela ingressa via concursos estaduais de IML + prova AMB/ABMLPM.",
@@ -11497,15 +11497,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 1.698 especialistas com RQE no Brasil (0,8/100 mil hab; idade média 58,8 anos; 58% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 1.698 RQE · 1,4 vínculos médios · 1,2% com ≤34 anos. Poucos programas CNRM no país (ex.: HC-FMUSP, UNICAMP, UFRJ); grande parcela ingressa via concursos estaduais de IML + prova AMB/ABMLPM."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -11569,7 +11569,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -11609,55 +11609,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -11665,24 +11665,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Medicina Legal e Perícia Médica (Acesso Direto · 2 anos):\n\nAtuação em patologia forense, perícias cíveis/previdenciárias e medicina legal.\n\n2) Ocupação & Risco de Ociosidade:\n\nPoucos programas CNRM no país (ex.: HC-FMUSP, UNICAMP, UFRJ); grande parcela ingressa via concursos estaduais de IML + prova AMB/ABMLPM.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Medicina Legal e Perícia Médica (Acesso Direto · 2 anos):\n\nAtuação em patologia forense, perícias cíveis/previdenciárias e medicina legal.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "medicina_trafego",
@@ -11693,8 +11693,8 @@
     "duration": "2 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 27,9 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 54,0 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 430 (5,8%), sendo 53 com ≤29 anos. Profissionais com ≥60 anos: 2.780 (37,4%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Média etária acima de 45 anos no estoque nacional (DMB)",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Média etária acima de 45 anos no estoque nacional (DMB)",
       "genderShare": "38,0% mulheres (2.827) · 62,0% homens (4.605) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,5 vínculo(s) [F: 1,4 (máx. 7) | M: 1,6 (máx. 10)]. Atuação nas capitais: 41% [F: 50% | M: 35%].",
       "occupancyAndIdleness": "Ociosidade/escassez de PRMs ativos (~50–70%+ sem preenchimento nos raros programas CNRM); titulação majoritariamente via AMB/ABRAMET.",
@@ -12084,15 +12084,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 7.432 especialistas com RQE no Brasil (3,5/100 mil hab; idade média 54,0 anos; 41% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 7.432 RQE · 1,5 vínculos médios · 5,8% com ≤34 anos. Ociosidade/escassez de PRMs ativos (~50–70%+ sem preenchimento nos raros programas CNRM); titulação majoritariamente via AMB/ABRAMET."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -12156,7 +12156,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -12196,55 +12196,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -12252,24 +12252,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Medicina de Tráfego (Acesso Direto · 2 anos):\n\nPraticada sobretudo via exames de aptidão para condução veicular e mobilidade segura.\n\n2) Ocupação & Risco de Ociosidade:\n\nOciosidade/escassez de PRMs ativos (~50–70%+ sem preenchimento nos raros programas CNRM); titulação majoritariamente via AMB/ABRAMET.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Medicina de Tráfego (Acesso Direto · 2 anos):\n\nPraticada sobretudo via exames de aptidão para condução veicular e mobilidade segura.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "acupuntura",
@@ -12280,8 +12280,8 @@
     "duration": "2 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 31,2 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 56,6 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 109 (3,1%), sendo 10 com ≤29 anos. Profissionais com ≥60 anos: 1.605 (45,0%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Perfil etário mais maduro no estoque nacional",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Perfil etário mais maduro no estoque nacional",
       "genderShare": "52,8% mulheres (1.883) · 47,2% homens (1.686) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,5 vínculo(s) [F: 1,4 (máx. 5) | M: 1,6 (máx. 8)]. Atuação nas capitais: 62% [F: 68% | M: 56%].",
       "occupancyAndIdleness": "Pouquíssimas vagas CNRM no Brasil (HC-FMUSP, UNIFESP, HSPE); titulação também relevante pela via AMB/CMBA.",
@@ -12671,15 +12671,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 3.569 especialistas com RQE no Brasil (1,7/100 mil hab; idade média 56,6 anos; 62% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 3.569 RQE · 1,5 vínculos médios · 3,1% com ≤34 anos. Pouquíssimas vagas CNRM no Brasil (HC-FMUSP, UNIFESP, HSPE); titulação também relevante pela via AMB/CMBA."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -12743,7 +12743,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -12783,55 +12783,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -12839,24 +12839,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Acupuntura (Acesso Direto · 2 anos):\n\nForte atuação ambulatorial no manejo de dor crônica e reabilitação integrativa.\n\n2) Ocupação & Risco de Ociosidade:\n\nPouquíssimas vagas CNRM no Brasil (HC-FMUSP, UNIFESP, HSPE); titulação também relevante pela via AMB/CMBA.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Acupuntura (Acesso Direto · 2 anos):\n\nForte atuação ambulatorial no manejo de dor crônica e reabilitação integrativa.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "homeopatia",
@@ -12867,8 +12867,8 @@
     "duration": "2 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 38,5 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 63,6 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 43 (1,8%), sendo 4 com ≤29 anos. Profissionais com ≥60 anos: 1.732 (73,6%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Uma das especialidades com maior idade média entre médicos ativos no Brasil (DMB)",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Uma das especialidades com maior idade média entre médicos ativos no Brasil (DMB)",
       "genderShare": "59,1% mulheres (1.391) · 40,9% homens (963) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,3 vínculo(s) [F: 1,3 (máx. 5) | M: 1,4 (máx. 8)]. Atuação nas capitais: 59% [F: 62% | M: 56%].",
       "occupancyAndIdleness": "Oferta residual de PRMs CNRM ativos no país; titulação tradicionalmente via sociedade/AMB (AMHB).",
@@ -13258,15 +13258,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 2.354 especialistas com RQE no Brasil (1,1/100 mil hab; idade média 63,6 anos; 59% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 2.354 RQE · 1,3 vínculos médios · 1,8% com ≤34 anos. Oferta residual de PRMs CNRM ativos no país; titulação tradicionalmente via sociedade/AMB (AMHB)."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -13330,7 +13330,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -13370,55 +13370,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -13426,24 +13426,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Homeopatia (Acesso Direto · 2 anos):\n\nBaixa participação quantitativa no total nacional de vagas R1 do SUS/ENARE.\n\n2) Ocupação & Risco de Ociosidade:\n\nOferta residual de PRMs CNRM ativos no país; titulação tradicionalmente via sociedade/AMB (AMHB).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Homeopatia (Acesso Direto · 2 anos):\n\nBaixa participação quantitativa no total nacional de vagas R1 do SUS/ENARE.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "neurocirurgia",
@@ -13454,8 +13454,8 @@
     "duration": "5 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global RM): 51,5% ingressam em até 1 ano pós-formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; 4,7% após >5 anos.\n\nParticularidade desta especialidade de altíssima seletividade (>25–70 c/v): não há dado oficial nominal divulgado por banca isolando o tempo médio de preparação em anos (N/D oficial isolado por especialidade), mas a alta concentração de inscritos por poucas vagas eleva historicamente a proporção de re-candidatos com 2 ou mais ciclos.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 25,9 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 50,5 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 320 (9,6%), sendo 9 com ≤29 anos. Profissionais com ≥60 anos: 886 (26,5%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Jovens de 24–29 anos em R1 (residência longa de 5 anos); proporção significativa tenta 2+ ciclos dado o teto >45–72 c/v",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global RM): 51,5% ingressam em até 1 ano pós-formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; 4,7% após >5 anos.\n\nParticularidade desta especialidade de altíssima seletividade (>25–70 c/v): não há dado oficial nominal divulgado por banca isolando o tempo médio de preparação em anos (N/D oficial isolado por especialidade), mas a alta concentração de inscritos por poucas vagas eleva historicamente a proporção de re-candidatos com 2 ou mais ciclos.",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Jovens de 24–29 anos em R1 (residência longa de 5 anos); proporção significativa tenta 2+ ciclos dado o teto >45–72 c/v",
       "genderShare": "10,0% mulheres (333) · 90,0% homens (3.010) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,1 vínculo(s) [F: 1,8 (máx. 6) | M: 2,1 (máx. 9)]. Atuação nas capitais: 57% [F: 66% | M: 56%].",
       "occupancyAndIdleness": "Ocupação próxima de 100%; praticamente zero ociosidade nacional (36–37 vagas no ENARE com ~1.165 inscritos).",
@@ -13845,15 +13845,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 3.343 especialistas com RQE no Brasil (1,6/100 mil hab; idade média 50,5 anos; 57% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~31,5 c/v (~1.165 / 37v); USP-SP: 46,60 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~30,5–32,4 c/v (36–37v) | USP-SP 2026: 50,50 c/v (303 / 6v) | USP-SP 2027: 47,50 c/v (285 / 6v)",
-        "tendencia": "CFM 2026: 3.343 RQE · 2,1 vínculos médios · 9,6% com ≤34 anos. Ocupação próxima de 100%; praticamente zero ociosidade nacional (36–37 vagas no ENARE com ~1.165 inscritos)."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -13957,55 +13957,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -14013,24 +14013,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Neurocirurgia (Acesso Direto · 5 anos):\n\nTopo histórico de seletividade cirúrgica direta: ~31,5 c/v no ENARE, 47,50–50,50 c/v na USP-SP, 56,00 c/v na UNICAMP, 46,11 c/v no SUS-SP e 72,3 c/v na UNIFESP (2025).\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação próxima de 100%; praticamente zero ociosidade nacional (36–37 vagas no ENARE com ~1.165 inscritos).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Neurocirurgia (Acesso Direto · 5 anos):\n\nTopo histórico de seletividade cirúrgica direta: ~31,5 c/v no ENARE, 47,50–50,50 c/v na USP-SP, 56,00 c/v na UNICAMP, 46,11 c/v no SUS-SP e 72,3 c/v na UNIFESP (2025).\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "cirurgia_geral",
@@ -14041,8 +14041,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global RM): 51,5% ingressam em até 1 ano pós-formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; 4,7% após >5 anos.\n\nParticularidade desta especialidade de altíssima seletividade (>25–70 c/v): não há dado oficial nominal divulgado por banca isolando o tempo médio de preparação em anos (N/D oficial isolado por especialidade), mas a alta concentração de inscritos por poucas vagas eleva historicamente a proporção de re-candidatos com 2 ou mais ciclos.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 22,8 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 47,9 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 3.769 (13,5%), sendo 341 com ≤29 anos. Profissionais com ≥60 anos: 5.861 (21,0%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa R1 jovem-adulta (24–29 anos); porta de acesso para subespecialidades cirúrgicas R+",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global RM): 51,5% ingressam em até 1 ano pós-formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; 4,7% após >5 anos.\n\nParticularidade desta especialidade de altíssima seletividade (>25–70 c/v): não há dado oficial nominal divulgado por banca isolando o tempo médio de preparação em anos (N/D oficial isolado por especialidade), mas a alta concentração de inscritos por poucas vagas eleva historicamente a proporção de re-candidatos com 2 ou mais ciclos.",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa R1 jovem-adulta (24–29 anos); porta de acesso para subespecialidades cirúrgicas R+",
       "genderShare": "23,2% mulheres (6.480) · 76,8% homens (21.403) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,2 vínculo(s) [F: 2,1 (máx. 9) | M: 2,3 (máx. 12)]. Atuação nas capitais: 57% [F: 65% | M: 54%].",
       "occupancyAndIdleness": "Ocupação >92–98% nas capitais (~23,1 c/v no ENARE com >11 mil inscritos); rotatividade eventual apenas em programas interioranos sem volume operatório.",
@@ -14432,15 +14432,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 27.883 especialistas com RQE no Brasil (13,1/100 mil hab; idade média 47,9 anos; 57% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~23,1 c/v (~11.232 / 487v); USP-SP: 34,92 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~23,1 c/v | USP-SP 2026: 42,32 c/v (931 / 22v) | USP-SP 2027: 44,43 c/v (1.022 / 23v)",
-        "tendencia": "CFM 2026: 27.883 RQE · 2,2 vínculos médios · 13,5% com ≤34 anos. Ocupação >92–98% nas capitais (~23,1 c/v no ENARE com >11 mil inscritos); rotatividade eventual apenas em programas interioranos sem volume operatório."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -14550,41 +14550,41 @@
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
@@ -14610,14 +14610,14 @@
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Cirurgia Geral (Acesso Direto · 3 anos):\n\nBase obrigatória para Cirurgia Plástica, Urologia, Vascular, Aparelho Digestivo, Oncológica e Torácica: 42–44 c/v na USP-SP e UNIFESP, >130 c/v no Einstein e >70 c/v na UERJ.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação >92–98% nas capitais (~23,1 c/v no ENARE com >11 mil inscritos); rotatividade eventual apenas em programas interioranos sem volume operatório.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Cirurgia Geral (Acesso Direto · 3 anos):\n\nBase obrigatória para Cirurgia Plástica, Urologia, Vascular, Aparelho Digestivo, Oncológica e Torácica: 42–44 c/v na USP-SP e UNIFESP, >130 c/v no Einstein e >70 c/v na UERJ.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "otorrinolaringologia",
@@ -14628,8 +14628,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global RM): 51,5% ingressam em até 1 ano pós-formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; 4,7% após >5 anos.\n\nParticularidade desta especialidade de altíssima seletividade (>25–70 c/v): não há dado oficial nominal divulgado por banca isolando o tempo médio de preparação em anos (N/D oficial isolado por especialidade), mas a alta concentração de inscritos por poucas vagas eleva historicamente a proporção de re-candidatos com 2 ou mais ciclos.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 23,1 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 47,9 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 1.090 (14,8%), sendo 150 com ≤29 anos. Profissionais com ≥60 anos: 1.519 (20,6%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Forte presença de candidatos de 24–30 anos, frequentemente com múltiplos ciclos de tentativa pela escassez extrema de vagas",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global RM): 51,5% ingressam em até 1 ano pós-formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; 4,7% após >5 anos.\n\nParticularidade desta especialidade de altíssima seletividade (>25–70 c/v): não há dado oficial nominal divulgado por banca isolando o tempo médio de preparação em anos (N/D oficial isolado por especialidade), mas a alta concentração de inscritos por poucas vagas eleva historicamente a proporção de re-candidatos com 2 ou mais ciclos.",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Forte presença de candidatos de 24–30 anos, frequentemente com múltiplos ciclos de tentativa pela escassez extrema de vagas",
       "genderShare": "45,4% mulheres (3.342) · 54,6% homens (4.025) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,4 vínculo(s) [F: 1,3 (máx. 7) | M: 1,5 (máx. 7)]. Atuação nas capitais: 57% [F: 63% | M: 53%].",
       "occupancyAndIdleness": "Ocupação virtualmente integral de 100% em todo o Brasil.",
@@ -15019,15 +15019,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 7.367 especialistas com RQE no Brasil (3,5/100 mil hab; idade média 47,9 anos; 57% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~38,9 c/v (~2.648 / 68–80v); USP-SP: 56,50 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~38,9 c/v | USP-SP 2026: 70,75 c/v (283 / 4v) | USP-SP 2027: 55,17 c/v (331 / 6v)",
-        "tendencia": "CFM 2026: 7.367 RQE · 1,4 vínculos médios · 14,8% com ≤34 anos. Ocupação virtualmente integral de 100% em todo o Brasil."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -15131,55 +15131,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -15187,24 +15187,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Otorrinolaringologia (Acesso Direto · 3 anos):\n\nCampeã absoluta de candidato/vaga no país: ~38,9 c/v no ENARE, 70,75 c/v na USP-SP (2026) / 55,17 (2027), 61,64 c/v no SUS-SP e 52,00 c/v na UNICAMP.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação virtualmente integral de 100% em todo o Brasil.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Otorrinolaringologia (Acesso Direto · 3 anos):\n\nCampeã absoluta de candidato/vaga no país: ~38,9 c/v no ENARE, 70,75 c/v na USP-SP (2026) / 55,17 (2027), 61,64 c/v no SUS-SP e 52,00 c/v na UNICAMP.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "oftalmologia",
@@ -15215,8 +15215,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global RM): 51,5% ingressam em até 1 ano pós-formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; 4,7% após >5 anos.\n\nParticularidade desta especialidade de altíssima seletividade (>25–70 c/v): não há dado oficial nominal divulgado por banca isolando o tempo médio de preparação em anos (N/D oficial isolado por especialidade), mas a alta concentração de inscritos por poucas vagas eleva historicamente a proporção de re-candidatos com 2 ou mais ciclos.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 23,8 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 48,6 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 2.216 (13,8%), sendo 334 com ≤29 anos. Profissionais com ≥60 anos: 3.495 (21,8%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Concentração entre 24–30 anos; alta competitividade exige currículo sólido e notas de corte >80–85%",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global RM): 51,5% ingressam em até 1 ano pós-formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; 4,7% após >5 anos.\n\nParticularidade desta especialidade de altíssima seletividade (>25–70 c/v): não há dado oficial nominal divulgado por banca isolando o tempo médio de preparação em anos (N/D oficial isolado por especialidade), mas a alta concentração de inscritos por poucas vagas eleva historicamente a proporção de re-candidatos com 2 ou mais ciclos.",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Concentração entre 24–30 anos; alta competitividade exige currículo sólido e notas de corte >80–85%",
       "genderShare": "43,8% mulheres (7.010) · 56,2% homens (9.012) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,2 vínculo(s) [F: 1,2 (máx. 6) | M: 1,3 (máx. 7)]. Atuação nas capitais: 57% [F: 63% | M: 52%].",
       "occupancyAndIdleness": "Ocupação integral (~100%) em serviços credenciados CNRM.",
@@ -15606,15 +15606,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 16.022 especialistas com RQE no Brasil (7,5/100 mil hab; idade média 48,6 anos; 57% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~28,2 c/v (~3.867 / 137v); USP-SP: 27,36 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~28,2 c/v | USP-SP 2026: 37,08 c/v (482 / 13v) | USP-SP 2027: 36,21 c/v (507 / 14v)",
-        "tendencia": "CFM 2026: 16.022 RQE · 1,2 vínculos médios · 13,8% com ≤34 anos. Ocupação integral (~100%) em serviços credenciados CNRM."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -15718,55 +15718,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -15774,24 +15774,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Oftalmologia (Acesso Direto · 3 anos):\n\nTop 4 nacional: ~28,2 c/v no ENARE (~3.867 inscritos), 49,95 c/v no SUS-SP, ~36–37 c/v em USP-SP e UNIFESP e 31,50 c/v na UNICAMP.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação integral (~100%) em serviços credenciados CNRM.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Oftalmologia (Acesso Direto · 3 anos):\n\nTop 4 nacional: ~28,2 c/v no ENARE (~3.867 inscritos), 49,95 c/v no SUS-SP, ~36–37 c/v em USP-SP e UNIFESP e 31,50 c/v na UNICAMP.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "ortopedia",
@@ -15802,8 +15802,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 21,9 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 47,6 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 2.508 (14,4%), sendo 278 com ≤29 anos. Profissionais com ≥60 anos: 3.483 (19,9%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa R1 jovem-adulta (24–29 anos)",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa R1 jovem-adulta (24–29 anos)",
       "genderShare": "7,8% mulheres (1.357) · 92,2% homens (16.106) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,5 vínculo(s) [F: 1,5 (máx. 6) | M: 1,5 (máx. 8)]. Atuação nas capitais: 54% [F: 64% | M: 53%].",
       "occupancyAndIdleness": "Ocupação alta (~90–98%), com mais de 5.400 inscritos no ENARE (~18,1 c/v); em SP oscila de 8,38 c/v no SUS-SP (113v) até 34,44 c/v no IOT/USP-SP (2027).",
@@ -16193,15 +16193,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 17.463 especialistas com RQE no Brasil (8,2/100 mil hab; idade média 47,6 anos; 54% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~18,1 c/v (~5.465 / 302v); USP-SP: 19,31 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~18,1 c/v | USP-SP 2026: 24,61 c/v (443 / 18v) | USP-SP 2027: 34,44 c/v (551 / 16v)",
-        "tendencia": "CFM 2026: 17.463 RQE · 1,5 vínculos médios · 14,4% com ≤34 anos. Ocupação alta (~90–98%), com mais de 5.400 inscritos no ENARE (~18,1 c/v); em SP oscila de 8,38 c/v no SUS-SP (113v) até 34,44 c/v no IOT/USP-SP (2027)."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -16305,55 +16305,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -16361,24 +16361,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Ortopedia e Traumatologia (Acesso Direto · 3 anos):\n\nGrande oferta no INTO (RJ), IOT-FMUSP, EPM e hospitais estaduais de trauma.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação alta (~90–98%), com mais de 5.400 inscritos no ENARE (~18,1 c/v); em SP oscila de 8,38 c/v no SUS-SP (113v) até 34,44 c/v no IOT/USP-SP (2027).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Ortopedia e Traumatologia (Acesso Direto · 3 anos):\n\nGrande oferta no INTO (RJ), IOT-FMUSP, EPM e hospitais estaduais de trauma.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "anestesiologia",
@@ -16389,8 +16389,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 21,5 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 46,9 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 3.494 (17,0%), sendo 424 com ≤29 anos. Profissionais com ≥60 anos: 4.008 (19,6%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa jovem-adulta (24–29 anos); alta taxa de absorção imediata no mercado de trabalho",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Faixa jovem-adulta (24–29 anos); alta taxa de absorção imediata no mercado de trabalho",
       "genderShare": "39,7% mulheres (8.140) · 60,3% homens (12.353) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,3 vínculo(s) [F: 1,3 (máx. 6) | M: 1,3 (máx. 6)]. Atuação nas capitais: 61% [F: 67% | M: 57%].",
       "occupancyAndIdleness": "Ocupação >95% (~18,5 c/v no ENARE com 6.794 inscritos; ~33,9 c/v na UNIFESP; ~22,8 c/v no SUS-SP).",
@@ -16780,15 +16780,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 20.493 especialistas com RQE no Brasil (9,6/100 mil hab; idade média 46,9 anos; 61% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~18,5 c/v (~6.794 / 367v); USP-SP: 20,30 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~18,5 c/v | USP-SP 2026: 20,91 c/v (690 / 33v) | USP-SP 2027: 17,91 c/v (627 / 35v)",
-        "tendencia": "CFM 2026: 20.493 RQE · 1,3 vínculos médios · 17,0% com ≤34 anos. Ocupação >95% (~18,5 c/v no ENARE com 6.794 inscritos; ~33,9 c/v na UNIFESP; ~22,8 c/v no SUS-SP)."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -16892,55 +16892,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -16948,24 +16948,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Anestesiologia (Acesso Direto · 3 anos):\n\nUma das 7 especialidades com maior número de especialistas do país; forte foco em fisiologia cardiovascular/respiratória e farmaco.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação >95% (~18,5 c/v no ENARE com 6.794 inscritos; ~33,9 c/v na UNIFESP; ~22,8 c/v no SUS-SP).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Anestesiologia (Acesso Direto · 3 anos):\n\nUma das 7 especialidades com maior número de especialistas do país; forte foco em fisiologia cardiovascular/respiratória e farmaco.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "go",
@@ -16976,8 +16976,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 25,8 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 51,1 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 4.787 (14,7%), sendo 759 com ≤29 anos. Profissionais com ≥60 anos: 10.375 (31,9%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Ingresso predominante de 24–29 anos",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Ingresso predominante de 24–29 anos",
       "genderShare": "63,5% mulheres (20.697) · 36,5% homens (11.876) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,5 vínculo(s) [F: 1,4 (máx. 10) | M: 1,6 (máx. 12)]. Atuação nas capitais: 54% [F: 57% | M: 47%].",
       "occupancyAndIdleness": "Ocupação >90% nas capitais (~17,9 c/v no ENARE com 9.908 inscritos; 37,22 c/v na USP-SP; ~18,74 c/v no SUS-SP).",
@@ -17367,15 +17367,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 32.573 especialistas com RQE no Brasil (15,3/100 mil hab; idade média 51,1 anos; 54% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~17,9 c/v (~9.908 / 554v); USP-SP: 36,69 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~17,9 c/v | USP-SP 2026: 38,38 c/v (614 / 16v) | USP-SP 2027: 37,22 c/v (670 / 18v)",
-        "tendencia": "CFM 2026: 32.573 RQE · 1,5 vínculos médios · 14,7% com ≤34 anos. Ocupação >90% nas capitais (~17,9 c/v no ENARE com 9.908 inscritos; 37,22 c/v na USP-SP; ~18,74 c/v no SUS-SP)."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -17479,55 +17479,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -17535,24 +17535,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Ginecologia e Obstetrícia (GO) (Acesso Direto · 3 anos):\n\nPilar das 5 grandes áreas e pré-requisito para Mastologia e Reprodução Assistida/Medicina Fetal.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação >90% nas capitais (~17,9 c/v no ENARE com 9.908 inscritos; 37,22 c/v na USP-SP; ~18,74 c/v no SUS-SP).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Ginecologia e Obstetrícia (GO) (Acesso Direto · 3 anos):\n\nPilar das 5 grandes áreas e pré-requisito para Mastologia e Reprodução Assistida/Medicina Fetal.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "cirurgia_cardiovascular",
@@ -17563,8 +17563,8 @@
     "duration": "5 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 28,9 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 53,7 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 72 (5,5%), sendo 2 com ≤29 anos. Profissionais com ≥60 anos: 425 (32,7%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Ingresso jovem-adulto (24–29 anos) em programa longo de 5 anos",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Ingresso jovem-adulto (24–29 anos) em programa longo de 5 anos",
       "genderShare": "9,6% mulheres (125) · 90,4% homens (1.176) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,8 vínculo(s) [F: 2,6 (máx. 9) | M: 2,9 (máx. 12)]. Atuação nas capitais: 63% [F: 78% | M: 62%].",
       "occupancyAndIdleness": "Programa de nicho com poucas vagas concentradas em institutos de coração (InCor/FMUSP, Dante Pazzanese, PROCAPE, HCor, IC-RS); séries numéricas isoladas anuais: N/D oficial aberto.",
@@ -17954,15 +17954,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 1.301 especialistas com RQE no Brasil (0,6/100 mil hab; idade média 53,7 anos; 63% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 1.301 RQE · 2,8 vínculos médios · 5,5% com ≤34 anos. Programa de nicho com poucas vagas concentradas em institutos de coração (InCor/FMUSP, Dante Pazzanese, PROCAPE, HCor, IC-RS); séries numéricas isoladas anuais: N/D oficial aberto."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -18026,7 +18026,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -18066,55 +18066,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -18122,24 +18122,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Cirurgia Cardiovascular (Acesso Direto · 5 anos):\n\nPassou à modalidade Acesso Direto de 5 anos após atualização curricular CNRM, mantendo alta exigência cirúrgica.\n\n2) Ocupação & Risco de Ociosidade:\n\nPrograma de nicho com poucas vagas concentradas em institutos de coração (InCor/FMUSP, Dante Pazzanese, PROCAPE, HCor, IC-RS); séries numéricas isoladas anuais: N/D oficial aberto.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Cirurgia Cardiovascular (Acesso Direto · 5 anos):\n\nPassou à modalidade Acesso Direto de 5 anos após atualização curricular CNRM, mantendo alta exigência cirúrgica.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "pediatria",
@@ -18150,8 +18150,8 @@
     "duration": "3 anos",
     "prerequisite": "Graduação em Medicina (CRM)",
     "demographics": {
-      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 24,6 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 49,8 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 6.135 (14,8%), sendo 866 com ≤29 anos. Profissionais com ≥60 anos: 11.880 (28,7%).\n\nFaixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Concentrada em jovens de 24–29 anos em R1",
+      "timeToPass": "Referência oficial DMB/FMUSP (ingresso global em Acesso Direto): 51,5% ingressam em até 1 ano após a formatura; 22,1% em até 2 anos; 12,5% em até 3 anos; 9,2% em até 5 anos; e 4,7% após >5 anos.\n\nTransparência estatística: nem a CNRM/MEC nem as bancas organizadoras publicam média numérica isolada de anos de estudo ou tentativas por especialidade individual (N/D oficial isolado por especialidade).",
+      "ageProfile": "Faixa etária de ingresso (DMB/CNRM): residentes de R1 em Acesso Direto concentram-se fortemente entre 24 e 29 anos, com média global do conjunto de residentes ativos (R1–R5) situada entre 29 e 31 anos.\n\nContexto nacional: a idade média global de todos os médicos ativos no Brasil caiu para 44,5–44,8 anos (DMB 2023/2025). Recorte etário isolado por edital/especialidade: N/D oficial.\n\nPerfil etário da área: Concentrada em jovens de 24–29 anos em R1",
       "genderShare": "76,3% mulheres (31.647) · 23,7% homens (9.817) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,4 vínculo(s) [F: 1,4 (máx. 6) | M: 1,5 (máx. 8)]. Atuação nas capitais: 56% [F: 58% | M: 49%].",
       "occupancyAndIdleness": "Ocupação média ~85–95% (diluída pelo grande volume: 727 vagas no ENARE com ~10,7 c/v); serviços de referência como ICr/USP-SP (14,62 c/v), UNICAMP (13,19–14,94 c/v) e Pequeno Príncipe preenchem 100%.",
@@ -18541,15 +18541,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 41.464 especialistas com RQE no Brasil (19,4/100 mil hab; idade média 49,8 anos; 56% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~10,7 c/v (~7.756 / 727v); USP-SP: 11,82 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~10,7 c/v | USP-SP 2026: 13,40 c/v (536 / 40v) | USP-SP 2027: 14,62 c/v (570 / 39v)",
-        "tendencia": "CFM 2026: 41.464 RQE · 1,4 vínculos médios · 14,8% com ≤34 anos. Ocupação média ~85–95% (diluída pelo grande volume: 727 vagas no ENARE com ~10,7 c/v); serviços de referência como ICr/USP-SP (14,62 c/v), UNICAMP (13,19–14,94 c/v) e Pequeno Príncipe preenchem 100%."
+        "tendencia": "Consolidação do ENARE/ENAMED e alta concentração de inscritos nos grandes polos universitários e estaduais."
       }
     ],
     "stateRegionalProfile": [
@@ -18613,7 +18613,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -18653,55 +18653,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -18709,24 +18709,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Pediatria (Acesso Direto · 3 anos):\n\nBase obrigatória para todas as subespecialidades pediátricas R+ (Neonatologia, UTI Pediátrica, Cardiologia Pediátrica e afins).\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação média ~85–95% (diluída pelo grande volume: 727 vagas no ENARE com ~10,7 c/v); serviços de referência como ICr/USP-SP (14,62 c/v), UNICAMP (13,19–14,94 c/v) e Pequeno Príncipe preenchem 100%.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Pediatria (Acesso Direto · 3 anos):\n\nBase obrigatória para todas as subespecialidades pediátricas R+ (Neonatologia, UTI Pediátrica, Cardiologia Pediátrica e afins).\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "cardiologia",
@@ -18737,8 +18737,8 @@
     "duration": "2 anos",
     "prerequisite": "Clínica Médica (2 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 25,6 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 50,4 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 1.956 (10,8%), sendo 147 com ≤29 anos. Profissionais com ≥60 anos: 5.128 (28,4%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos após 2 anos de Clínica Médica",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos após 2 anos de Clínica Médica",
       "genderShare": "33,2% mulheres (5.996) · 66,8% homens (12.080) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,7 vínculo(s) [F: 1,6 (máx. 7) | M: 1,7 (máx. 8)]. Atuação nas capitais: 57% [F: 64% | M: 54%].",
       "occupancyAndIdleness": "Ocupação >92% em hospitais de ponta (~4,6–4,8 c/v no ENARE); notas altíssimas em InCor-FMUSP, Dante Pazzanese, UNIFESP, PROCAPE e HCPA.",
@@ -19128,15 +19128,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 18.076 especialistas com RQE no Brasil (8,5/100 mil hab; idade média 50,4 anos; 57% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~4,6–4,8 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~4,6–4,8 c/v",
-        "tendencia": "CFM 2026: 18.076 RQE · 1,7 vínculos médios · 10,8% com ≤34 anos. Ocupação >92% em hospitais de ponta (~4,6–4,8 c/v no ENARE); notas altíssimas em InCor-FMUSP, Dante Pazzanese, UNIFESP, PROCAPE e HCPA."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -19200,7 +19200,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -19240,55 +19240,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -19296,24 +19296,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Cardiologia (Anos Adicionais (R+) · 2 anos):\n\nUma das 7 maiores especialidades do Brasil e eixo central de internação, ambulatório e terapia intensiva coronariana.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação >92% em hospitais de ponta (~4,6–4,8 c/v no ENARE); notas altíssimas em InCor-FMUSP, Dante Pazzanese, UNIFESP, PROCAPE e HCPA.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Cardiologia (Anos Adicionais (R+) · 2 anos):\n\nUma das 7 maiores especialidades do Brasil e eixo central de internação, ambulatório e terapia intensiva coronariana.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "endocrinologia",
@@ -19324,8 +19324,8 @@
     "duration": "2 anos",
     "prerequisite": "Clínica Médica (2 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 23,1 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 47,5 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 790 (12,9%), sendo 64 com ≤29 anos. Profissionais com ≥60 anos: 1.167 (19,1%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
       "genderShare": "72,4% mulheres (4.432) · 27,6% homens (1.692) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,4 vínculo(s) [F: 1,4 (máx. 6) | M: 1,5 (máx. 5)]. Atuação nas capitais: 61% [F: 62% | M: 57%].",
       "occupancyAndIdleness": "R+ clínica MAIS concorrida do ENARE (7,25 c/v — 703 inscritos / 97 vagas); ocupação virtualmente de 100%.",
@@ -19715,15 +19715,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 6.124 especialistas com RQE no Brasil (2,9/100 mil hab; idade média 47,5 anos; 61% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: 7,25 c/v (703 / 97v)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~7,25 c/v",
-        "tendencia": "CFM 2026: 6.124 RQE · 1,4 vínculos médios · 12,9% com ≤34 anos. R+ clínica MAIS concorrida do ENARE (7,25 c/v — 703 inscritos / 97 vagas); ocupação virtualmente de 100%."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -19787,7 +19787,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -19827,55 +19827,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -19883,24 +19883,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Endocrinologia e Metabologia (Anos Adicionais (R+) · 2 anos):\n\nImpulsionada pelo manejo de obesidade, diabetes mellitus (DM1/DM2), síndromes metabólicas e tireoidopatias.\n\n2) Ocupação & Risco de Ociosidade:\n\nR+ clínica MAIS concorrida do ENARE (7,25 c/v — 703 inscritos / 97 vagas); ocupação virtualmente de 100%.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Endocrinologia e Metabologia (Anos Adicionais (R+) · 2 anos):\n\nImpulsionada pelo manejo de obesidade, diabetes mellitus (DM1/DM2), síndromes metabólicas e tireoidopatias.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "pneumologia",
@@ -19911,8 +19911,8 @@
     "duration": "2 anos",
     "prerequisite": "Clínica Médica (2 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 28,5 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 53,2 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 308 (9,6%), sendo 22 com ≤29 anos. Profissionais com ≥60 anos: 1.164 (36,1%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
       "genderShare": "49,8% mulheres (1.604) · 50,2% homens (1.619) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,7 vínculo(s) [F: 1,6 (máx. 5) | M: 1,7 (máx. 10)]. Atuação nas capitais: 59% [F: 64% | M: 55%].",
       "occupancyAndIdleness": "Concorrência R+ moderada (3,00 c/v no ENARE — 165 inscritos / 55 vagas); alta procura específica em InCor-FMUSP, UNIFESP, Pavilhão Pereira Filho e Messejana.",
@@ -20302,15 +20302,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 3.223 especialistas com RQE no Brasil (1,5/100 mil hab; idade média 53,2 anos; 59% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: 3,00 c/v (165 / 55v)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~3,00 c/v",
-        "tendencia": "CFM 2026: 3.223 RQE · 1,7 vínculos médios · 9,6% com ≤34 anos. Concorrência R+ moderada (3,00 c/v no ENARE — 165 inscritos / 55 vagas); alta procura específica em InCor-FMUSP, UNIFESP, Pavilhão Pereira Filho e Messejana."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -20374,7 +20374,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -20414,55 +20414,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -20470,24 +20470,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Pneumologia (Anos Adicionais (R+) · 2 anos):\n\nEssencial para manejo de DPOC, asma grave, doenças intersticiais, hipertensão pulmonar e broncoscopia.\n\n2) Ocupação & Risco de Ociosidade:\n\nConcorrência R+ moderada (3,00 c/v no ENARE — 165 inscritos / 55 vagas); alta procura específica em InCor-FMUSP, UNIFESP, Pavilhão Pereira Filho e Messejana.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Pneumologia (Anos Adicionais (R+) · 2 anos):\n\nEssencial para manejo de DPOC, asma grave, doenças intersticiais, hipertensão pulmonar e broncoscopia.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "nefrologia",
@@ -20498,8 +20498,8 @@
     "duration": "2 anos",
     "prerequisite": "Clínica Médica (2 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 23,7 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 48,5 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 636 (13,1%), sendo 61 com ≤29 anos. Profissionais com ≥60 anos: 1.177 (24,2%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
       "genderShare": "52,2% mulheres (2.544) · 47,8% homens (2.325) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,7 vínculo(s) [F: 1,6 (máx. 6) | M: 1,8 (máx. 8)]. Atuação nas capitais: 59% [F: 63% | M: 54%].",
       "occupancyAndIdleness": "Relação c/v acessível no ENARE global (2,06 c/v — 169 / 82v), embora centros de transplante (Hospital do Rim/UNIFESP, HC-FMUSP, HU-UFMA) preencham todas as vagas.",
@@ -20889,15 +20889,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 4.869 especialistas com RQE no Brasil (2,3/100 mil hab; idade média 48,5 anos; 59% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: 2,06 c/v (169 / 82v)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~2,06 c/v",
-        "tendencia": "CFM 2026: 4.869 RQE · 1,7 vínculos médios · 13,1% com ≤34 anos. Relação c/v acessível no ENARE global (2,06 c/v — 169 / 82v), embora centros de transplante (Hospital do Rim/UNIFESP, HC-FMUSP, HU-UFMA) preencham todas as vagas."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -20961,7 +20961,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -21001,55 +21001,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -21057,24 +21057,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Nefrologia (Anos Adicionais (R+) · 2 anos):\n\nAlta demanda assistencial por diálise, LRA em UTI, DRC KDIGO e glomerulopatias.\n\n2) Ocupação & Risco de Ociosidade:\n\nRelação c/v acessível no ENARE global (2,06 c/v — 169 / 82v), embora centros de transplante (Hospital do Rim/UNIFESP, HC-FMUSP, HU-UFMA) preencham todas as vagas.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Nefrologia (Anos Adicionais (R+) · 2 anos):\n\nAlta demanda assistencial por diálise, LRA em UTI, DRC KDIGO e glomerulopatias.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "gastroenterologia",
@@ -21085,8 +21085,8 @@
     "duration": "2 anos",
     "prerequisite": "Clínica Médica (2 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 26,2 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 51,0 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 592 (11,6%), sendo 40 com ≤29 anos. Profissionais com ≥60 anos: 1.552 (30,4%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
       "genderShare": "49,2% mulheres (2.512) · 50,8% homens (2.594) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,0 vínculo(s) [F: 1,8 (máx. 7) | M: 2,2 (máx. 7)]. Atuação nas capitais: 59% [F: 66% | M: 54%].",
       "occupancyAndIdleness": "2ª R+ clínica mais concorrida do ENARE (6,41 c/v — 513 inscritos / 80 vagas); ocupação próxima de 100%.",
@@ -21476,15 +21476,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 5.106 especialistas com RQE no Brasil (2,4/100 mil hab; idade média 51,0 anos; 59% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: 6,41 c/v (513 / 80v)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~6,41 c/v",
-        "tendencia": "CFM 2026: 5.106 RQE · 2,0 vínculos médios · 11,6% com ≤34 anos. 2ª R+ clínica mais concorrida do ENARE (6,41 c/v — 513 inscritos / 80 vagas); ocupação próxima de 100%."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -21548,7 +21548,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -21588,55 +21588,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -21644,24 +21644,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Gastroenterologia (Anos Adicionais (R+) · 2 anos):\n\nAtraente pela interface diagnóstica/terapêutica em endoscopia digestiva e hepatologia.\n\n2) Ocupação & Risco de Ociosidade:\n\n2ª R+ clínica mais concorrida do ENARE (6,41 c/v — 513 inscritos / 80 vagas); ocupação próxima de 100%.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Gastroenterologia (Anos Adicionais (R+) · 2 anos):\n\nAtraente pela interface diagnóstica/terapêutica em endoscopia digestiva e hepatologia.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "hematologia",
@@ -21672,8 +21672,8 @@
     "duration": "2 anos",
     "prerequisite": "Clínica Médica (2 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 23,9 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 48,4 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 445 (15,7%), sendo 43 com ≤29 anos. Profissionais com ≥60 anos: 672 (23,7%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
       "genderShare": "62,6% mulheres (1.774) · 37,4% homens (1.059) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,0 vínculo(s) [F: 2,0 (máx. 8) | M: 2,0 (máx. 7)]. Atuação nas capitais: 63% [F: 65% | M: 62%].",
       "occupancyAndIdleness": "3,35 c/v no ENARE (184 inscritos / 55 vagas); alta atração em Hemocentros universitários (UNICAMP, USP, UNIFESP, HCPA) e TMO (UFPR/CHC).",
@@ -22063,15 +22063,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 2.833 especialistas com RQE no Brasil (1,3/100 mil hab; idade média 48,4 anos; 63% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: 3,35 c/v (184 / 55v)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~3,35 c/v",
-        "tendencia": "CFM 2026: 2.833 RQE · 2,0 vínculos médios · 15,7% com ≤34 anos. 3,35 c/v no ENARE (184 inscritos / 55 vagas); alta atração em Hemocentros universitários (UNICAMP, USP, UNIFESP, HCPA) e TMO (UFPR/CHC)."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -22135,7 +22135,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -22175,55 +22175,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -22231,24 +22231,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Hematologia e Hemoterapia (Anos Adicionais (R+) · 2 anos):\n\nForte crescimento terapêutico em onco-hematologia e terapias celulares (CAR-T).\n\n2) Ocupação & Risco de Ociosidade:\n\n3,35 c/v no ENARE (184 inscritos / 55 vagas); alta atração em Hemocentros universitários (UNICAMP, USP, UNIFESP, HCPA) e TMO (UFPR/CHC).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Hematologia e Hemoterapia (Anos Adicionais (R+) · 2 anos):\n\nForte crescimento terapêutico em onco-hematologia e terapias celulares (CAR-T).\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "oncologia_clinica",
@@ -22259,8 +22259,8 @@
     "duration": "3 anos",
     "prerequisite": "Clínica Médica (2 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 21,7 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 46,4 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 435 (12,1%), sendo 6 com ≤29 anos. Profissionais com ≥60 anos: 590 (16,4%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–33 anos pós-CM (3 anos de R+ totalizando 5 anos de formação)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–33 anos pós-CM (3 anos de R+ totalizando 5 anos de formação)",
       "genderShare": "53,7% mulheres (1.930) · 46,3% homens (1.662) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,9 vínculo(s) [F: 1,8 (máx. 7) | M: 2,0 (máx. 11)]. Atuação nas capitais: 64% [F: 65% | M: 62%].",
       "occupancyAndIdleness": "2,76 c/v no ENARE (248 / 90v), com seleção muito disputada nos cancer centers (ICESP/USP, INCA, A.C.Camargo, Sírio-Libanês, Hospital de Amor).",
@@ -22650,15 +22650,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 3.592 especialistas com RQE no Brasil (1,7/100 mil hab; idade média 46,4 anos; 64% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: 2,76 c/v (248 / 90v)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~2,76 c/v",
-        "tendencia": "CFM 2026: 3.592 RQE · 1,9 vínculos médios · 12,1% com ≤34 anos. 2,76 c/v no ENARE (248 / 90v), com seleção muito disputada nos cancer centers (ICESP/USP, INCA, A.C.Camargo, Sírio-Libanês, Hospital de Amor)."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -22722,7 +22722,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -22762,55 +22762,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -22818,24 +22818,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Oncologia Clínica (Anos Adicionais (R+) · 3 anos):\n\nUma das áreas com maior ritmo de inovação farmacológica e produção científica mundial.\n\n2) Ocupação & Risco de Ociosidade:\n\n2,76 c/v no ENARE (248 / 90v), com seleção muito disputada nos cancer centers (ICESP/USP, INCA, A.C.Camargo, Sírio-Libanês, Hospital de Amor).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Oncologia Clínica (Anos Adicionais (R+) · 3 anos):\n\nUma das áreas com maior ritmo de inovação farmacológica e produção científica mundial.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "reumatologia",
@@ -22846,8 +22846,8 @@
     "duration": "2 anos",
     "prerequisite": "Clínica Médica (2 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 23,5 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 48,1 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 409 (14,5%), sendo 30 com ≤29 anos. Profissionais com ≥60 anos: 658 (23,4%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
       "genderShare": "59,6% mulheres (1.678) · 40,4% homens (1.138) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,5 vínculo(s) [F: 1,5 (máx. 5) | M: 1,6 (máx. 6)]. Atuação nas capitais: 57% [F: 61% | M: 53%].",
       "occupancyAndIdleness": "3,66 c/v no ENARE (234 inscritos / 64 vagas); boa taxa de preenchimento nas capitais.",
@@ -23237,15 +23237,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 2.816 especialistas com RQE no Brasil (1,3/100 mil hab; idade média 48,1 anos; 57% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: 3,66 c/v (234 / 64v)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~3,66 c/v",
-        "tendencia": "CFM 2026: 2.816 RQE · 1,5 vínculos médios · 14,5% com ≤34 anos. 3,66 c/v no ENARE (234 inscritos / 64 vagas); boa taxa de preenchimento nas capitais."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -23309,7 +23309,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -23349,55 +23349,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -23405,24 +23405,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Reumatologia (Anos Adicionais (R+) · 2 anos):\n\nProcurada por rotina ambulatorial estruturada e avanço de imunobiológicos.\n\n2) Ocupação & Risco de Ociosidade:\n\n3,66 c/v no ENARE (234 inscritos / 64 vagas); boa taxa de preenchimento nas capitais.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Reumatologia (Anos Adicionais (R+) · 2 anos):\n\nProcurada por rotina ambulatorial estruturada e avanço de imunobiológicos.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "geriatria",
@@ -23433,8 +23433,8 @@
     "duration": "2 anos",
     "prerequisite": "Clínica Médica (2 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 20,4 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 45,3 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 460 (16,9%), sendo 30 com ≤29 anos. Profissionais com ≥60 anos: 417 (15,3%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico de 27–32 anos pós-CM",
       "genderShare": "64,1% mulheres (1.742) · 35,9% homens (976) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,6 vínculo(s) [F: 1,5 (máx. 5) | M: 1,7 (máx. 5)]. Atuação nas capitais: 65% [F: 67% | M: 61%].",
       "occupancyAndIdleness": "3ª R+ clínica mais procurada do ENARE (5,78 c/v — 347 inscritos / 60 vagas); forte demanda também em IAMSPE, HC-FMUSP e PUCRS.",
@@ -23824,15 +23824,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 2.718 especialistas com RQE no Brasil (1,3/100 mil hab; idade média 45,3 anos; 65% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: 5,78 c/v (347 / 60v)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~5,78 c/v",
-        "tendencia": "CFM 2026: 2.718 RQE · 1,6 vínculos médios · 16,9% com ≤34 anos. 3ª R+ clínica mais procurada do ENARE (5,78 c/v — 347 inscritos / 60 vagas); forte demanda também em IAMSPE, HC-FMUSP e PUCRS."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -23896,7 +23896,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -23936,55 +23936,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -23992,24 +23992,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Geriatria (Anos Adicionais (R+) · 2 anos):\n\nImpulsionada rapidamente pelo envelhecimento populacional brasileiro.\n\n2) Ocupação & Risco de Ociosidade:\n\n3ª R+ clínica mais procurada do ENARE (5,78 c/v — 347 inscritos / 60 vagas); forte demanda também em IAMSPE, HC-FMUSP e PUCRS.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Geriatria (Anos Adicionais (R+) · 2 anos):\n\nImpulsionada rapidamente pelo envelhecimento populacional brasileiro.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "alergia_imunologia",
@@ -24020,8 +24020,8 @@
     "duration": "2 anos",
     "prerequisite": "Clínica Médica ou Pediatria",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 27,1 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 51,6 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 124 (7,4%), sendo 4 com ≤29 anos. Profissionais com ≥60 anos: 502 (29,9%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CM ou pós-Pediatria (27–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CM ou pós-Pediatria (27–33 anos)",
       "genderShare": "71,6% mulheres (1.203) · 28,4% homens (477) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,5 vínculo(s) [F: 1,5 (máx. 5) | M: 1,5 (máx. 4)]. Atuação nas capitais: 60% [F: 62% | M: 56%].",
       "occupancyAndIdleness": "Oferta concentrada em hospitais universitários de referência (HC-FMUSP, UNIFESP, UFRJ, UFPR); séries anuais ENARE isoladas: N/D oficial.",
@@ -24411,15 +24411,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 1.680 especialistas com RQE no Brasil (0,8/100 mil hab; idade média 51,6 anos; 60% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 1.680 RQE · 1,5 vínculos médios · 7,4% com ≤34 anos. Oferta concentrada em hospitais universitários de referência (HC-FMUSP, UNIFESP, UFRJ, UFPR); séries anuais ENARE isoladas: N/D oficial."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -24483,7 +24483,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -24523,55 +24523,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -24579,24 +24579,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Alergia e Imunologia (Anos Adicionais (R+) · 2 anos):\n\nAceita dois caminhos prévios (Clínica Médica ou Pediatria), ampliando o leque ambulatorial.\n\n2) Ocupação & Risco de Ociosidade:\n\nOferta concentrada em hospitais universitários de referência (HC-FMUSP, UNIFESP, UFRJ, UFPR); séries anuais ENARE isoladas: N/D oficial.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Alergia e Imunologia (Anos Adicionais (R+) · 2 anos):\n\nAceita dois caminhos prévios (Clínica Médica ou Pediatria), ampliando o leque ambulatorial.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "nutrologia",
@@ -24607,8 +24607,8 @@
     "duration": "2 anos",
     "prerequisite": "Clínica Médica, Cirurgia Geral ou Pediatria",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 27,3 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 52,5 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 67 (4,6%), sendo 2 com ≤29 anos. Profissionais com ≥60 anos: 474 (32,5%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-residência base (27–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-residência base (27–33 anos)",
       "genderShare": "53,7% mulheres (783) · 46,3% homens (676) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,6 vínculo(s) [F: 1,6 (máx. 5) | M: 1,7 (máx. 8)]. Atuação nas capitais: 57% [F: 57% | M: 57%].",
       "occupancyAndIdleness": "Número reduzido de vagas CNRM no Brasil (destaques: HCFMRP/USP-RP, HC-FMUSP, UNIFESP); alta demanda por formação em terapia nutricional.",
@@ -24998,15 +24998,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 1.459 especialistas com RQE no Brasil (0,7/100 mil hab; idade média 52,5 anos; 57% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 1.459 RQE · 1,6 vínculos médios · 4,6% com ≤34 anos. Número reduzido de vagas CNRM no Brasil (destaques: HCFMRP/USP-RP, HC-FMUSP, UNIFESP); alta demanda por formação em terapia nutricional."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -25070,7 +25070,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -25110,55 +25110,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -25166,24 +25166,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Nutrologia (Anos Adicionais (R+) · 2 anos):\n\nAtua fortemente em terapia nutricional parenteral/enteral hospitalar e metabologia clínica.\n\n2) Ocupação & Risco de Ociosidade:\n\nNúmero reduzido de vagas CNRM no Brasil (destaques: HCFMRP/USP-RP, HC-FMUSP, UNIFESP); alta demanda por formação em terapia nutricional.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Nutrologia (Anos Adicionais (R+) · 2 anos):\n\nAtua fortemente em terapia nutricional parenteral/enteral hospitalar e metabologia clínica.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "angiologia",
@@ -25194,8 +25194,8 @@
     "duration": "2 anos",
     "prerequisite": "Clínica Médica (2 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 35,5 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 60,3 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 12 (1,2%), sendo 0 com ≤29 anos. Profissionais com ≥60 anos: 504 (50,9%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico pós-CM (27–32 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico pós-CM (27–32 anos)",
       "genderShare": "19,5% mulheres (193) · 80,5% homens (798) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,5 vínculo(s) [F: 2,2 (máx. 7) | M: 2,6 (máx. 9)]. Atuação nas capitais: 58% [F: 68% | M: 55%].",
       "occupancyAndIdleness": "Poucos programas CNRM exclusivamente clínicos distintos de Cirurgia Vascular; concorrência isolada: N/D oficial.",
@@ -25585,15 +25585,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 991 especialistas com RQE no Brasil (0,5/100 mil hab; idade média 60,3 anos; 58% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 991 RQE · 2,5 vínculos médios · 1,2% com ≤34 anos. Poucos programas CNRM exclusivamente clínicos distintos de Cirurgia Vascular; concorrência isolada: N/D oficial."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -25657,7 +25657,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -25697,55 +25697,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -25753,24 +25753,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Angiologia (Anos Adicionais (R+) · 2 anos):\n\nFoca no diagnóstico e tratamento clínico não-cirúrgico de doenças arteriais, venosas e linfáticas.\n\n2) Ocupação & Risco de Ociosidade:\n\nPoucos programas CNRM exclusivamente clínicos distintos de Cirurgia Vascular; concorrência isolada: N/D oficial.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Angiologia (Anos Adicionais (R+) · 2 anos):\n\nFoca no diagnóstico e tratamento clínico não-cirúrgico de doenças arteriais, venosas e linfáticas.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "endoscopia",
@@ -25781,8 +25781,8 @@
     "duration": "2 anos",
     "prerequisite": "Clínica Médica, Cirurgia Geral ou Gastroenterologia",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 27,1 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 51,8 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 217 (6,3%), sendo 5 com ≤29 anos. Profissionais com ≥60 anos: 1.022 (29,6%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-residência base (27–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-residência base (27–33 anos)",
       "genderShare": "30,7% mulheres (1.062) · 69,3% homens (2.394) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,4 vínculo(s) [F: 2,1 (máx. 9) | M: 2,5 (máx. 9)]. Atuação nas capitais: 54% [F: 68% | M: 49%].",
       "occupancyAndIdleness": "Vagas concentradas em grandes hospitais universitários e institutos digestivos (HC-FMUSP, UNIFESP, UNICAMP, HCPA, Santa Casa); séries isoladas: N/D oficial.",
@@ -26172,15 +26172,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 3.456 especialistas com RQE no Brasil (1,6/100 mil hab; idade média 51,8 anos; 54% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 3.456 RQE · 2,4 vínculos médios · 6,3% com ≤34 anos. Vagas concentradas em grandes hospitais universitários e institutos digestivos (HC-FMUSP, UNIFESP, UNICAMP, HCPA, Santa Casa); séries isoladas: N/D oficial."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -26244,7 +26244,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -26284,55 +26284,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -26340,24 +26340,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Endoscopia (Anos Adicionais (R+) · 2 anos):\n\nEspecialidade reconhecida pela CME/CFM focada em endoscopia digestiva alta/baixa terapêutica, CPRE e ecoendoscopia.\n\n2) Ocupação & Risco de Ociosidade:\n\nVagas concentradas em grandes hospitais universitários e institutos digestivos (HC-FMUSP, UNIFESP, UNICAMP, HCPA, Santa Casa); séries isoladas: N/D oficial.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Endoscopia (Anos Adicionais (R+) · 2 anos):\n\nEspecialidade reconhecida pela CME/CFM focada em endoscopia digestiva alta/baixa terapêutica, CPRE e ecoendoscopia.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "cirurgia_plastica",
@@ -26368,8 +26368,8 @@
     "duration": "3 anos",
     "prerequisite": "Cirurgia Geral (3 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 25,9 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 50,5 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 459 (7,0%), sendo 6 com ≤29 anos. Profissionais com ≥60 anos: 1.677 (25,5%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico entre 28 e 34 anos (após 3 anos de Cirurgia Geral)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico entre 28 e 34 anos (após 3 anos de Cirurgia Geral)",
       "genderShare": "26,3% mulheres (1.730) · 73,7% homens (4.853) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,6 vínculo(s) [F: 1,6 (máx. 6) | M: 1,7 (máx. 8)]. Atuação nas capitais: 64% [F: 69% | M: 62%].",
       "occupancyAndIdleness": "Ocupação de 100%; R+ mais concorrida do Brasil: ~11,0–11,3 c/v no ENARE e 32,86 c/v na USP-SP (2027; 230 inscritos para 7 vagas).",
@@ -26759,15 +26759,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 6.583 especialistas com RQE no Brasil (3,1/100 mil hab; idade média 50,5 anos; 64% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~11,0–11,3 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~11,0–11,3 c/v | USP-SP 2026: ~28,57 c/v | USP-SP 2027: 32,86 c/v (230 / 7v)",
-        "tendencia": "CFM 2026: 6.583 RQE · 1,6 vínculos médios · 7,0% com ≤34 anos. Ocupação de 100%; R+ mais concorrida do Brasil: ~11,0–11,3 c/v no ENARE e 32,86 c/v na USP-SP (2027; 230 inscritos para 7 vagas)."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -26831,7 +26831,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -26871,55 +26871,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -26927,24 +26927,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Cirurgia Plástica (Anos Adicionais (R+) · 3 anos):\n\nExige preparo prolongado e produção curricular desde os primeiros anos de Cirurgia Geral.\n\n2) Ocupação & Risco de Ociosidade:\n\nOcupação de 100%; R+ mais concorrida do Brasil: ~11,0–11,3 c/v no ENARE e 32,86 c/v na USP-SP (2027; 230 inscritos para 7 vagas).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Cirurgia Plástica (Anos Adicionais (R+) · 3 anos):\n\nExige preparo prolongado e produção curricular desde os primeiros anos de Cirurgia Geral.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "urologia",
@@ -26955,8 +26955,8 @@
     "duration": "3 anos",
     "prerequisite": "Cirurgia Geral (3 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 25,9 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 50,6 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 467 (8,0%), sendo 5 com ≤29 anos. Profissionais com ≥60 anos: 1.536 (26,3%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico entre 28 e 33 anos pós-CG",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico entre 28 e 33 anos pós-CG",
       "genderShare": "3,4% mulheres (196) · 96,6% homens (5.638) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,9 vínculo(s) [F: 1,9 (máx. 5) | M: 1,9 (máx. 8)]. Atuação nas capitais: 55% [F: 70% | M: 55%].",
       "occupancyAndIdleness": "~4,0–4,4 c/v no ENARE e altíssima ocupação nas capitais (USP-SP, UNIFESP, UNICAMP, UERJ, INCA).",
@@ -27346,15 +27346,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 5.834 especialistas com RQE no Brasil (2,7/100 mil hab; idade média 50,6 anos; 55% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~4,0–4,4 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~4,0–4,4 c/v",
-        "tendencia": "CFM 2026: 5.834 RQE · 1,9 vínculos médios · 8,0% com ≤34 anos. ~4,0–4,4 c/v no ENARE e altíssima ocupação nas capitais (USP-SP, UNIFESP, UNICAMP, UERJ, INCA)."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -27418,7 +27418,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -27458,55 +27458,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -27514,24 +27514,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Urologia (Anos Adicionais (R+) · 3 anos):\n\nGrande avanço em cirurgia robótica, uro-oncologia e endourologia.\n\n2) Ocupação & Risco de Ociosidade:\n\n~4,0–4,4 c/v no ENARE e altíssima ocupação nas capitais (USP-SP, UNIFESP, UNICAMP, UERJ, INCA).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Urologia (Anos Adicionais (R+) · 3 anos):\n\nGrande avanço em cirurgia robótica, uro-oncologia e endourologia.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "cirurgia_vascular",
@@ -27542,8 +27542,8 @@
     "duration": "2 anos",
     "prerequisite": "Cirurgia Geral (3 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 21,9 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 46,8 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 654 (12,8%), sendo 29 com ≤29 anos. Profissionais com ≥60 anos: 824 (16,1%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico entre 28 e 33 anos pós-CG",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico entre 28 e 33 anos pós-CG",
       "genderShare": "31,1% mulheres (1.588) · 68,9% homens (3.524) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,7 vínculo(s) [F: 2,5 (máx. 8) | M: 2,8 (máx. 11)]. Atuação nas capitais: 57% [F: 65% | M: 54%].",
       "occupancyAndIdleness": "2,60 c/v no ENARE (234 inscritos / 90 vagas); alta atração em SP (Dante, USP, UNIFESP, BP).",
@@ -27933,15 +27933,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 5.112 especialistas com RQE no Brasil (2,4/100 mil hab; idade média 46,8 anos; 57% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: 2,60 c/v (234 / 90v)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~2,60 c/v",
-        "tendencia": "CFM 2026: 5.112 RQE · 2,7 vínculos médios · 12,8% com ≤34 anos. 2,60 c/v no ENARE (234 inscritos / 90 vagas); alta atração em SP (Dante, USP, UNIFESP, BP)."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -28005,7 +28005,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -28045,55 +28045,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -28101,24 +28101,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Cirurgia Vascular (Anos Adicionais (R+) · 2 anos):\n\nCombina cirurgia aberta convencional e procedimentos endovasculares minimamente invasivos.\n\n2) Ocupação & Risco de Ociosidade:\n\n2,60 c/v no ENARE (234 inscritos / 90 vagas); alta atração em SP (Dante, USP, UNIFESP, BP).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Cirurgia Vascular (Anos Adicionais (R+) · 2 anos):\n\nCombina cirurgia aberta convencional e procedimentos endovasculares minimamente invasivos.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "coloproctologia",
@@ -28129,8 +28129,8 @@
     "duration": "2 anos",
     "prerequisite": "Cirurgia Geral (3 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 23,8 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 48,6 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 284 (13,2%), sendo 12 com ≤29 anos. Profissionais com ≥60 anos: 473 (22,0%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG (28–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG (28–33 anos)",
       "genderShare": "39,8% mulheres (856) · 60,2% homens (1.297) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,4 vínculo(s) [F: 2,2 (máx. 9) | M: 2,5 (máx. 10)]. Atuação nas capitais: 59% [F: 66% | M: 55%].",
       "occupancyAndIdleness": "4,51 c/v no ENARE (158 inscritos / 35 vagas) — destaque entre as R+ cirúrgicas de 2 anos.",
@@ -28520,15 +28520,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 2.153 especialistas com RQE no Brasil (1,0/100 mil hab; idade média 48,6 anos; 59% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: 4,51 c/v (158 / 35v)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~4,51 c/v",
-        "tendencia": "CFM 2026: 2.153 RQE · 2,4 vínculos médios · 13,2% com ≤34 anos. 4,51 c/v no ENARE (158 inscritos / 35 vagas) — destaque entre as R+ cirúrgicas de 2 anos."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -28592,7 +28592,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -28632,55 +28632,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -28688,24 +28688,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Coloproctologia (Anos Adicionais (R+) · 2 anos):\n\nUne cirurgia colorretal oncológica/funcional, doenças inflamatórias intestinais e colonoscopia.\n\n2) Ocupação & Risco de Ociosidade:\n\n4,51 c/v no ENARE (158 inscritos / 35 vagas) — destaque entre as R+ cirúrgicas de 2 anos.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Coloproctologia (Anos Adicionais (R+) · 2 anos):\n\nUne cirurgia colorretal oncológica/funcional, doenças inflamatórias intestinais e colonoscopia.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "mastologia",
@@ -28716,8 +28716,8 @@
     "duration": "2 anos",
     "prerequisite": "Cirurgia Geral ou Ginecologia e Obstetrícia",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 23,1 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 47,9 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 274 (10,6%), sendo 7 com ≤29 anos. Profissionais com ≥60 anos: 480 (18,5%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG ou pós-GO (27–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG ou pós-GO (27–33 anos)",
       "genderShare": "57,4% mulheres (1.487) · 42,6% homens (1.102) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,3 vínculo(s) [F: 2,1 (máx. 7) | M: 2,4 (máx. 12)]. Atuação nas capitais: 62% [F: 67% | M: 56%].",
       "occupancyAndIdleness": "2,13 c/v no ENARE (98 inscritos / 46 vagas); referência nacional em ICESP, Pérola Byington, INCA e Hospital de Amor.",
@@ -29107,15 +29107,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 2.589 especialistas com RQE no Brasil (1,2/100 mil hab; idade média 47,9 anos; 62% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: 2,13 c/v (98 / 46v)",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~2,13 c/v",
-        "tendencia": "CFM 2026: 2.589 RQE · 2,3 vínculos médios · 10,6% com ≤34 anos. 2,13 c/v no ENARE (98 inscritos / 46 vagas); referência nacional em ICESP, Pérola Byington, INCA e Hospital de Amor."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -29179,7 +29179,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -29219,55 +29219,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -29275,24 +29275,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Mastologia (Anos Adicionais (R+) · 2 anos):\n\nPossibilidade dupla de pré-requisito (CG ou GO) foca oncoplastia e diagnóstico mamário.\n\n2) Ocupação & Risco de Ociosidade:\n\n2,13 c/v no ENARE (98 inscritos / 46 vagas); referência nacional em ICESP, Pérola Byington, INCA e Hospital de Amor.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Mastologia (Anos Adicionais (R+) · 2 anos):\n\nPossibilidade dupla de pré-requisito (CG ou GO) foca oncoplastia e diagnóstico mamário.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "cir_ap_digestivo",
@@ -29303,8 +29303,8 @@
     "duration": "2 anos",
     "prerequisite": "Cirurgia Geral (3 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 22,3 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 47,1 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 407 (11,9%), sendo 27 com ≤29 anos. Profissionais com ≥60 anos: 560 (16,4%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG (28–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG (28–33 anos)",
       "genderShare": "15,0% mulheres (513) · 85,0% homens (2.899) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,6 vínculo(s) [F: 2,4 (máx. 9) | M: 2,7 (máx. 10)]. Atuação nas capitais: 55% [F: 67% | M: 53%].",
       "occupancyAndIdleness": "Concentrada em grandes hospitais universitários e centros de transplante hepático/bariátrica (HC-FMUSP, UNICAMP, UNIFESP, HCPA).",
@@ -29694,15 +29694,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 3.412 especialistas com RQE no Brasil (1,6/100 mil hab; idade média 47,1 anos; 55% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 3.412 RQE · 2,6 vínculos médios · 11,9% com ≤34 anos. Concentrada em grandes hospitais universitários e centros de transplante hepático/bariátrica (HC-FMUSP, UNICAMP, UNIFESP, HCPA)."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -29766,7 +29766,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -29806,55 +29806,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -29862,24 +29862,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Cirurgia do Aparelho Digestivo (Anos Adicionais (R+) · 2 anos):\n\nAbrange cirurgia hepato-bilio-pancreática, transplantes digestivos, esôfago-gástrica e bariátrica.\n\n2) Ocupação & Risco de Ociosidade:\n\nConcentrada em grandes hospitais universitários e centros de transplante hepático/bariátrica (HC-FMUSP, UNICAMP, UNIFESP, HCPA).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Cirurgia do Aparelho Digestivo (Anos Adicionais (R+) · 2 anos):\n\nAbrange cirurgia hepato-bilio-pancreática, transplantes digestivos, esôfago-gástrica e bariátrica.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "cirurgia_oncologica",
@@ -29890,8 +29890,8 @@
     "duration": "3 anos",
     "prerequisite": "Cirurgia Geral (3 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 20,4 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 45,4 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 171 (11,5%), sendo 0 com ≤29 anos. Profissionais com ≥60 anos: 164 (11,0%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG (28–34 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG (28–34 anos)",
       "genderShare": "19,9% mulheres (297) · 80,1% homens (1.195) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 3,2 vínculo(s) [F: 2,8 (máx. 7) | M: 3,2 (máx. 10)]. Atuação nas capitais: 59% [F: 64% | M: 58%].",
       "occupancyAndIdleness": "Forte procura nos grandes centros oncológicos (INCA, A.C.Camargo, Hospital de Amor, ICESP, Amaral Carvalho); série geral ENARE: N/D oficial isolado.",
@@ -30281,15 +30281,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 1.492 especialistas com RQE no Brasil (0,7/100 mil hab; idade média 45,4 anos; 59% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 1.492 RQE · 3,2 vínculos médios · 11,5% com ≤34 anos. Forte procura nos grandes centros oncológicos (INCA, A.C.Camargo, Hospital de Amor, ICESP, Amaral Carvalho); série geral ENARE: N/D oficial isolado."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -30353,7 +30353,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -30393,55 +30393,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -30449,24 +30449,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Cirurgia Oncológica (Anos Adicionais (R+) · 3 anos):\n\nCirurgia de alta complexidade multidisciplinar voltada a ressecções tumorais radicais.\n\n2) Ocupação & Risco de Ociosidade:\n\nForte procura nos grandes centros oncológicos (INCA, A.C.Camargo, Hospital de Amor, ICESP, Amaral Carvalho); série geral ENARE: N/D oficial isolado.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Cirurgia Oncológica (Anos Adicionais (R+) · 3 anos):\n\nCirurgia de alta complexidade multidisciplinar voltada a ressecções tumorais radicais.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "cirurgia_pediatrica",
@@ -30477,8 +30477,8 @@
     "duration": "3 anos",
     "prerequisite": "Cirurgia Geral (3 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 27,9 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 52,5 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 139 (9,5%), sendo 2 com ≤29 anos. Profissionais com ≥60 anos: 499 (34,1%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG (28–34 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG (28–34 anos)",
       "genderShare": "47,2% mulheres (691) · 52,8% homens (772) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,1 vínculo(s) [F: 2,0 (máx. 6) | M: 2,2 (máx. 8)]. Atuação nas capitais: 63% [F: 66% | M: 61%].",
       "occupancyAndIdleness": "Vagas concentradas em hospitais infantis terciários e maternidades de alto risco (ICr-FMUSP, IFF/Fiocruz, Pequeno Príncipe, IMIP, Sabará/Santa Casa).",
@@ -30868,15 +30868,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 1.463 especialistas com RQE no Brasil (0,7/100 mil hab; idade média 52,5 anos; 63% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 1.463 RQE · 2,1 vínculos médios · 9,5% com ≤34 anos. Vagas concentradas em hospitais infantis terciários e maternidades de alto risco (ICr-FMUSP, IFF/Fiocruz, Pequeno Príncipe, IMIP, Sabará/Santa Casa)."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -30940,7 +30940,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -30980,55 +30980,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -31036,24 +31036,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Cirurgia Pediátrica (Anos Adicionais (R+) · 3 anos):\n\nAtua desde cirurgia neonatal corretiva de malformações congênitas até oncologia pediátrica.\n\n2) Ocupação & Risco de Ociosidade:\n\nVagas concentradas em hospitais infantis terciários e maternidades de alto risco (ICr-FMUSP, IFF/Fiocruz, Pequeno Príncipe, IMIP, Sabará/Santa Casa).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Cirurgia Pediátrica (Anos Adicionais (R+) · 3 anos):\n\nAtua desde cirurgia neonatal corretiva de malformações congênitas até oncologia pediátrica.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "cirurgia_toracica",
@@ -31064,8 +31064,8 @@
     "duration": "2 anos",
     "prerequisite": "Cirurgia Geral (3 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 25,2 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 49,9 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 115 (11,0%), sendo 6 com ≤29 anos. Profissionais com ≥60 anos: 266 (25,4%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG (28–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG (28–33 anos)",
       "genderShare": "15,2% mulheres (159) · 84,8% homens (887) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,6 vínculo(s) [F: 2,3 (máx. 6) | M: 2,6 (máx. 10)]. Atuação nas capitais: 60% [F: 58% | M: 60%].",
       "occupancyAndIdleness": "Nicho cirúrgico com poucas vagas concentradas em centros como InCor/FMUSP, Messejana (CE), Pereira Filho (RS) e INCA; séries isoladas: N/D oficial.",
@@ -31455,15 +31455,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 1.046 especialistas com RQE no Brasil (0,5/100 mil hab; idade média 49,9 anos; 60% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 1.046 RQE · 2,6 vínculos médios · 11,0% com ≤34 anos. Nicho cirúrgico com poucas vagas concentradas em centros como InCor/FMUSP, Messejana (CE), Pereira Filho (RS) e INCA; séries isoladas: N/D oficial."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -31527,7 +31527,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -31567,55 +31567,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -31623,24 +31623,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Cirurgia Torácica (Anos Adicionais (R+) · 2 anos):\n\nEnvolve cirurgia pulmonar videotoracoscópica/robótica, traqueia e transplante pulmonar.\n\n2) Ocupação & Risco de Ociosidade:\n\nNicho cirúrgico com poucas vagas concentradas em centros como InCor/FMUSP, Messejana (CE), Pereira Filho (RS) e INCA; séries isoladas: N/D oficial.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Cirurgia Torácica (Anos Adicionais (R+) · 2 anos):\n\nEnvolve cirurgia pulmonar videotoracoscópica/robótica, traqueia e transplante pulmonar.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "cirurgia_cabeca_pescoco",
@@ -31651,8 +31651,8 @@
     "duration": "2 anos",
     "prerequisite": "Cirurgia Geral ou Otorrinolaringologia",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 22,9 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 47,6 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 131 (12,1%), sendo 5 com ≤29 anos. Profissionais com ≥60 anos: 187 (17,2%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG ou pós-Otorrino (28–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-CG ou pós-Otorrino (28–33 anos)",
       "genderShare": "24,6% mulheres (267) · 75,4% homens (819) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 2,5 vínculo(s) [F: 2,3 (máx. 7) | M: 2,6 (máx. 8)]. Atuação nas capitais: 62% [F: 68% | M: 60%].",
       "occupancyAndIdleness": "Concentrada em serviços oncológicos e grandes hospitais terciários (INCA, ICESP, A.C.Camargo, Barretos, Santa Casa SP, Liga Contra o Câncer RN).",
@@ -32042,15 +32042,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 1.086 especialistas com RQE no Brasil (0,5/100 mil hab; idade média 47,6 anos; 62% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 1.086 RQE · 2,5 vínculos médios · 12,1% com ≤34 anos. Concentrada em serviços oncológicos e grandes hospitais terciários (INCA, ICESP, A.C.Camargo, Barretos, Santa Casa SP, Liga Contra o Câncer RN)."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -32114,7 +32114,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -32154,55 +32154,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -32210,24 +32210,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Cirurgia de Cabeça e Pescoço (Anos Adicionais (R+) · 2 anos):\n\nFoco em neoplasias tireoidianas avançadas, cavidade oral, laringe e glândulas salivares.\n\n2) Ocupação & Risco de Ociosidade:\n\nConcentrada em serviços oncológicos e grandes hospitais terciários (INCA, ICESP, A.C.Camargo, Barretos, Santa Casa SP, Liga Contra o Câncer RN).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Cirurgia de Cabeça e Pescoço (Anos Adicionais (R+) · 2 anos):\n\nFoco em neoplasias tireoidianas avançadas, cavidade oral, laringe e glândulas salivares.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "cirurgia_mao",
@@ -32238,8 +32238,8 @@
     "duration": "2 anos",
     "prerequisite": "Ortopedia e Traumatologia ou Cirurgia Plástica",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nTempo médio de formado dos especialistas ativos (CFM 2026 / base 2025): 20,8 anos (média nacional de todos os especialistas: 23,8 anos).",
-      "ageProfile": "Idade média oficial dos especialistas ativos (Demografia Médica CFM 2026): 45,8 anos (média nacional: 49,0 anos). Jovens com ≤34 anos: 114 (11,5%), sendo 1 com ≤29 anos. Profissionais com ≥60 anos: 129 (13,0%).\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Ortopedia ou pós-Cirurgia Plástica (28–34 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Ortopedia ou pós-Cirurgia Plástica (28–34 anos)",
       "genderShare": "17,3% mulheres (171) · 82,7% homens (820) — Demografia Médica CFM 2026",
       "workLinksAndCapitals": "Vínculos (CNES/MS jun/2025 · CFM 2026): média de 1,9 vínculo(s) [F: 1,8 (máx. 6) | M: 1,9 (máx. 7)]. Atuação nas capitais: 61% [F: 68% | M: 60%].",
       "occupancyAndIdleness": "Vagas enxutas concentradas em institutos de trauma/ortopedia (IOT-FMUSP, UNIFESP, INTO, Hospital João XXIII); séries anuais: N/D oficial.",
@@ -32629,15 +32629,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "Demografia Médica CFM 2026 (base 2025): 991 especialistas com RQE no Brasil (0,5/100 mil hab; idade média 45,8 anos; 61% nas capitais). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "CFM 2026: 991 RQE · 1,9 vínculos médios · 11,5% com ≤34 anos. Vagas enxutas concentradas em institutos de trauma/ortopedia (IOT-FMUSP, UNIFESP, INTO, Hospital João XXIII); séries anuais: N/D oficial."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -32701,7 +32701,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -32741,55 +32741,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -32797,24 +32797,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Cirurgia da Mão (Anos Adicionais (R+) · 2 anos):\n\nMicrocirurgia reconstrutiva, lesões de plexo braquial e trauma complexo de membro superior.\n\n2) Ocupação & Risco de Ociosidade:\n\nVagas enxutas concentradas em institutos de trauma/ortopedia (IOT-FMUSP, UNIFESP, INTO, Hospital João XXIII); séries anuais: N/D oficial.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Cirurgia da Mão (Anos Adicionais (R+) · 2 anos):\n\nMicrocirurgia reconstrutiva, lesões de plexo braquial e trauma complexo de membro superior.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "neonatologia",
@@ -32825,8 +32825,8 @@
     "duration": "2 anos",
     "prerequisite": "Pediatria (3 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nCFM 2026 (base 2025): esta Área de Atuação Pediátrica R+ não possui painel isolado na Edição 30 (N/D oficial isolado). Referência do pré-requisito Pediatria: 24,6 anos de formado em média.",
-      "ageProfile": "CFM 2026 (Ed. 30): não há recorte etário isolado para esta área de atuação R+ (N/D oficial isolado). Base do pré-requisito Pediatria (41.464 especialistas): idade média de 49,8 anos.\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico pós-Pediatria (28–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico pós-Pediatria (28–33 anos)",
       "genderShare": ">80% mulheres (acompanha perfil fortemente feminino da Pediatria) (Base Pediatria CFM 2026: 76,3% F / 23,7% M; área R+ isolada: N/D oficial)",
       "workLinksAndCapitals": "Área de atuação R+ isolada: N/D oficial no CFM 2026. Referência Pediatria (CFM 2026): média de 1,4 vínculos · 56% nas capitais.",
       "occupancyAndIdleness": "No ENARE registra ~0,7–0,8 c/v (excedente de vagas em chamadas nacionais), enquanto maternidades de ponta (ICr/FMUSP, CAISM/UNICAMP, UNIFESP, IFF, MEAC/UFC) preenchem bem.",
@@ -32880,15 +32880,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "DMB/FMUSP 2025 aponta >635 mil médicos ativos; CFM 2026 (Ed. 30): 607.386 médicos (324.387 com RQE; 53%). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: ~0,7–0,8 c/v",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: ~0,7–0,8 c/v",
-        "tendencia": "No ENARE registra ~0,7–0,8 c/v (excedente de vagas em chamadas nacionais), enquanto maternidades de ponta (ICr/FMUSP, CAISM/UNICAMP, UNIFESP, IFF, MEAC/UFC) preenchem bem."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -32952,7 +32952,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -32992,55 +32992,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -33048,24 +33048,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Neonatologia (Anos Adicionais (R+) · 2 anos):\n\nÁrea essencial em UTIs neonatais, reanimação e seguimento de prematuros extremos.\n\n2) Ocupação & Risco de Ociosidade:\n\nNo ENARE registra ~0,7–0,8 c/v (excedente de vagas em chamadas nacionais), enquanto maternidades de ponta (ICr/FMUSP, CAISM/UNICAMP, UNIFESP, IFF, MEAC/UFC) preenchem bem.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Neonatologia (Anos Adicionais (R+) · 2 anos):\n\nÁrea essencial em UTIs neonatais, reanimação e seguimento de prematuros extremos.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "uti_pediatrica",
@@ -33076,8 +33076,8 @@
     "duration": "2 anos",
     "prerequisite": "Pediatria (3 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nCFM 2026 (base 2025): esta Área de Atuação Pediátrica R+ não possui painel isolado na Edição 30 (N/D oficial isolado). Referência do pré-requisito Pediatria: 24,6 anos de formado em média.",
-      "ageProfile": "CFM 2026 (Ed. 30): não há recorte etário isolado para esta área de atuação R+ (N/D oficial isolado). Base do pré-requisito Pediatria (41.464 especialistas): idade média de 49,8 anos.\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico pós-Pediatria (28–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso típico pós-Pediatria (28–33 anos)",
       "genderShare": "Maioria feminina expressiva (>75%) (Base Pediatria CFM 2026: 76,3% F / 23,7% M; área R+ isolada: N/D oficial)",
       "workLinksAndCapitals": "Área de atuação R+ isolada: N/D oficial no CFM 2026. Referência Pediatria (CFM 2026): média de 1,4 vínculos · 56% nas capitais.",
       "occupancyAndIdleness": "Oferta distribuída entre hospitais infantis e universitários (ICr, UNIFESP, UNICAMP, Pequeno Príncipe, HCPA, Sabará, HINSG); série isolada ENARE: N/D oficial.",
@@ -33131,15 +33131,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "DMB/FMUSP 2025 aponta >635 mil médicos ativos; CFM 2026 (Ed. 30): 607.386 médicos (324.387 com RQE; 53%). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "Oferta distribuída entre hospitais infantis e universitários (ICr, UNIFESP, UNICAMP, Pequeno Príncipe, HCPA, Sabará, HINSG); série isolada ENARE: N/D oficial."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -33203,7 +33203,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -33243,55 +33243,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -33299,24 +33299,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Medicina Intensiva Pediátrica (UTI Pediátrica) (Anos Adicionais (R+) · 2 anos):\n\nAlta complexidade no suporte avançado de vida, sepse pediátrica e pós-operatório infantil.\n\n2) Ocupação & Risco de Ociosidade:\n\nOferta distribuída entre hospitais infantis e universitários (ICr, UNIFESP, UNICAMP, Pequeno Príncipe, HCPA, Sabará, HINSG); série isolada ENARE: N/D oficial.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Medicina Intensiva Pediátrica (UTI Pediátrica) (Anos Adicionais (R+) · 2 anos):\n\nAlta complexidade no suporte avançado de vida, sepse pediátrica e pós-operatório infantil.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "cardiologia_pediatrica",
@@ -33327,8 +33327,8 @@
     "duration": "2 anos",
     "prerequisite": "Pediatria ou Cardiologia",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nCFM 2026 (base 2025): esta Área de Atuação Pediátrica R+ não possui painel isolado na Edição 30 (N/D oficial isolado). Referência do pré-requisito Pediatria: 24,6 anos de formado em média.",
-      "ageProfile": "CFM 2026 (Ed. 30): não há recorte etário isolado para esta área de atuação R+ (N/D oficial isolado). Base do pré-requisito Pediatria (41.464 especialistas): idade média de 49,8 anos.\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Pediatria ou Cardiologia (28–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Pediatria ou Cardiologia (28–33 anos)",
       "genderShare": "Forte presença feminina (~65–75%) (Base Pediatria CFM 2026: 76,3% F / 23,7% M; área R+ isolada: N/D oficial)",
       "workLinksAndCapitals": "Área de atuação R+ isolada: N/D oficial no CFM 2026. Referência Pediatria (CFM 2026): média de 1,4 vínculos · 56% nas capitais.",
       "occupancyAndIdleness": "Concentrada em centros de cardiopatia congênita (InCor, Dante, UNIFESP, Pequeno Príncipe, IMIP, Hospital da Criança Brasília).",
@@ -33382,15 +33382,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "DMB/FMUSP 2025 aponta >635 mil médicos ativos; CFM 2026 (Ed. 30): 607.386 médicos (324.387 com RQE; 53%). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "Concentrada em centros de cardiopatia congênita (InCor, Dante, UNIFESP, Pequeno Príncipe, IMIP, Hospital da Criança Brasília)."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -33454,7 +33454,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -33494,55 +33494,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -33550,24 +33550,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Cardiologia Pediátrica (Anos Adicionais (R+) · 2 anos):\n\nAtua em ecocardiografia fetal/pediátrica, hemodinâmica congênita e seguimento clínico.\n\n2) Ocupação & Risco de Ociosidade:\n\nConcentrada em centros de cardiopatia congênita (InCor, Dante, UNIFESP, Pequeno Príncipe, IMIP, Hospital da Criança Brasília).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Cardiologia Pediátrica (Anos Adicionais (R+) · 2 anos):\n\nAtua em ecocardiografia fetal/pediátrica, hemodinâmica congênita e seguimento clínico.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "neurologia_pediatrica",
@@ -33578,8 +33578,8 @@
     "duration": "2 anos",
     "prerequisite": "Pediatria ou Neurologia",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nCFM 2026 (base 2025): esta Área de Atuação Pediátrica R+ não possui painel isolado na Edição 30 (N/D oficial isolado). Referência do pré-requisito Pediatria: 24,6 anos de formado em média.",
-      "ageProfile": "CFM 2026 (Ed. 30): não há recorte etário isolado para esta área de atuação R+ (N/D oficial isolado). Base do pré-requisito Pediatria (41.464 especialistas): idade média de 49,8 anos.\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Pediatria ou Neurologia (28–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Pediatria ou Neurologia (28–33 anos)",
       "genderShare": "Maioria feminina (~70%+) (Base Pediatria CFM 2026: 76,3% F / 23,7% M; área R+ isolada: N/D oficial)",
       "workLinksAndCapitals": "Área de atuação R+ isolada: N/D oficial no CFM 2026. Referência Pediatria (CFM 2026): média de 1,4 vínculos · 56% nas capitais.",
       "occupancyAndIdleness": "Alta demanda assistencial frente ao número restrito de especialistas no Brasil (destaques: HC-FMUSP, UNICAMP, UNIFESP, HCPA, Pequeno Príncipe).",
@@ -33633,15 +33633,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "DMB/FMUSP 2025 aponta >635 mil médicos ativos; CFM 2026 (Ed. 30): 607.386 médicos (324.387 com RQE; 53%). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "Alta demanda assistencial frente ao número restrito de especialistas no Brasil (destaques: HC-FMUSP, UNICAMP, UNIFESP, HCPA, Pequeno Príncipe)."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -33705,7 +33705,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -33745,55 +33745,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -33801,24 +33801,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Neurologia Pediátrica (Anos Adicionais (R+) · 2 anos):\n\nManejo de epilepsias infantis, transtornos do neurodesenvolvimento e doenças neuromusculares.\n\n2) Ocupação & Risco de Ociosidade:\n\nAlta demanda assistencial frente ao número restrito de especialistas no Brasil (destaques: HC-FMUSP, UNICAMP, UNIFESP, HCPA, Pequeno Príncipe).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Neurologia Pediátrica (Anos Adicionais (R+) · 2 anos):\n\nManejo de epilepsias infantis, transtornos do neurodesenvolvimento e doenças neuromusculares.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "endocrinologia_pediatrica",
@@ -33829,8 +33829,8 @@
     "duration": "2 anos",
     "prerequisite": "Pediatria ou Endocrinologia",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nCFM 2026 (base 2025): esta Área de Atuação Pediátrica R+ não possui painel isolado na Edição 30 (N/D oficial isolado). Referência do pré-requisito Pediatria: 24,6 anos de formado em média.",
-      "ageProfile": "CFM 2026 (Ed. 30): não há recorte etário isolado para esta área de atuação R+ (N/D oficial isolado). Base do pré-requisito Pediatria (41.464 especialistas): idade média de 49,8 anos.\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Pediatria ou Endocrinologia (28–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Pediatria ou Endocrinologia (28–33 anos)",
       "genderShare": "Forte predomínio feminino (>80%) (Base Pediatria CFM 2026: 76,3% F / 23,7% M; área R+ isolada: N/D oficial)",
       "workLinksAndCapitals": "Área de atuação R+ isolada: N/D oficial no CFM 2026. Referência Pediatria (CFM 2026): média de 1,4 vínculos · 56% nas capitais.",
       "occupancyAndIdleness": "Vagas concentradas em hospitais universitários de capitais (HC-FMUSP, UNIFESP, UNICAMP, UFMG, UFRGS/HCPA).",
@@ -33884,15 +33884,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "DMB/FMUSP 2025 aponta >635 mil médicos ativos; CFM 2026 (Ed. 30): 607.386 médicos (324.387 com RQE; 53%). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "Vagas concentradas em hospitais universitários de capitais (HC-FMUSP, UNIFESP, UNICAMP, UFMG, UFRGS/HCPA)."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -33956,7 +33956,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -33996,55 +33996,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -34052,24 +34052,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Endocrinologia Pediátrica (Anos Adicionais (R+) · 2 anos):\n\nFoco em DM1 infantil, distúrbios do crescimento, puberdade e doenças congênitas da tireoide/adrenal.\n\n2) Ocupação & Risco de Ociosidade:\n\nVagas concentradas em hospitais universitários de capitais (HC-FMUSP, UNIFESP, UNICAMP, UFMG, UFRGS/HCPA).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Endocrinologia Pediátrica (Anos Adicionais (R+) · 2 anos):\n\nFoco em DM1 infantil, distúrbios do crescimento, puberdade e doenças congênitas da tireoide/adrenal.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "pneumologia_pediatrica",
@@ -34080,8 +34080,8 @@
     "duration": "2 anos",
     "prerequisite": "Pediatria (3 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nCFM 2026 (base 2025): esta Área de Atuação Pediátrica R+ não possui painel isolado na Edição 30 (N/D oficial isolado). Referência do pré-requisito Pediatria: 24,6 anos de formado em média.",
-      "ageProfile": "CFM 2026 (Ed. 30): não há recorte etário isolado para esta área de atuação R+ (N/D oficial isolado). Base do pré-requisito Pediatria (41.464 especialistas): idade média de 49,8 anos.\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Pediatria (28–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Pediatria (28–33 anos)",
       "genderShare": "Maioria feminina (~75%) (Base Pediatria CFM 2026: 76,3% F / 23,7% M; área R+ isolada: N/D oficial)",
       "workLinksAndCapitals": "Área de atuação R+ isolada: N/D oficial no CFM 2026. Referência Pediatria (CFM 2026): média de 1,4 vínculos · 56% nas capitais.",
       "occupancyAndIdleness": "Oferta em centros terciários universitários (ICr-FMUSP, UNICAMP, HCPA, HIAS-CE, UFMG); séries isoladas: N/D oficial.",
@@ -34135,15 +34135,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "DMB/FMUSP 2025 aponta >635 mil médicos ativos; CFM 2026 (Ed. 30): 607.386 médicos (324.387 com RQE; 53%). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "Oferta em centros terciários universitários (ICr-FMUSP, UNICAMP, HCPA, HIAS-CE, UFMG); séries isoladas: N/D oficial."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -34207,7 +34207,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -34247,55 +34247,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -34303,24 +34303,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Pneumologia Pediátrica (Anos Adicionais (R+) · 2 anos):\n\nManejo de asma grave infantil, fibrose cística, bronquiolite obliterante e discinesia ciliar.\n\n2) Ocupação & Risco de Ociosidade:\n\nOferta em centros terciários universitários (ICr-FMUSP, UNICAMP, HCPA, HIAS-CE, UFMG); séries isoladas: N/D oficial.\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Pneumologia Pediátrica (Anos Adicionais (R+) · 2 anos):\n\nManejo de asma grave infantil, fibrose cística, bronquiolite obliterante e discinesia ciliar.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "nefrologia_pediatrica",
@@ -34331,8 +34331,8 @@
     "duration": "2 anos",
     "prerequisite": "Pediatria ou Nefrologia",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nCFM 2026 (base 2025): esta Área de Atuação Pediátrica R+ não possui painel isolado na Edição 30 (N/D oficial isolado). Referência do pré-requisito Pediatria: 24,6 anos de formado em média.",
-      "ageProfile": "CFM 2026 (Ed. 30): não há recorte etário isolado para esta área de atuação R+ (N/D oficial isolado). Base do pré-requisito Pediatria (41.464 especialistas): idade média de 49,8 anos.\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Pediatria ou Nefrologia (28–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Pediatria ou Nefrologia (28–33 anos)",
       "genderShare": "Maioria feminina (~75%) (Base Pediatria CFM 2026: 76,3% F / 23,7% M; área R+ isolada: N/D oficial)",
       "workLinksAndCapitals": "Área de atuação R+ isolada: N/D oficial no CFM 2026. Referência Pediatria (CFM 2026): média de 1,4 vínculos · 56% nas capitais.",
       "occupancyAndIdleness": "Nicho de alta especialização com poucas vagas em centros transplantadores pediátricos (Hospital do Rim/UNIFESP, ICr-FMUSP, Pequeno Príncipe, HCPA).",
@@ -34386,15 +34386,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "DMB/FMUSP 2025 aponta >635 mil médicos ativos; CFM 2026 (Ed. 30): 607.386 médicos (324.387 com RQE; 53%). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "Nicho de alta especialização com poucas vagas em centros transplantadores pediátricos (Hospital do Rim/UNIFESP, ICr-FMUSP, Pequeno Príncipe, HCPA)."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -34458,7 +34458,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -34498,55 +34498,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -34554,24 +34554,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Nefrologia Pediátrica (Anos Adicionais (R+) · 2 anos):\n\nSíndrome nefrótica infantil, tubulopatias, GNPE e terapia renal substitutiva pediátrica.\n\n2) Ocupação & Risco de Ociosidade:\n\nNicho de alta especialização com poucas vagas em centros transplantadores pediátricos (Hospital do Rim/UNIFESP, ICr-FMUSP, Pequeno Príncipe, HCPA).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Nefrologia Pediátrica (Anos Adicionais (R+) · 2 anos):\n\nSíndrome nefrótica infantil, tubulopatias, GNPE e terapia renal substitutiva pediátrica.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   },
   {
     "id": "gastro_pediatrica",
@@ -34582,8 +34582,8 @@
     "duration": "2 anos",
     "prerequisite": "Pediatria (3 anos)",
     "demographics": {
-      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.\n\nCFM 2026 (base 2025): esta Área de Atuação Pediátrica R+ não possui painel isolado na Edição 30 (N/D oficial isolado). Referência do pré-requisito Pediatria: 24,6 anos de formado em média.",
-      "ageProfile": "CFM 2026 (Ed. 30): não há recorte etário isolado para esta área de atuação R+ (N/D oficial isolado). Base do pré-requisito Pediatria (41.464 especialistas): idade média de 49,8 anos.\n\nFaixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Pediatria (28–33 anos)",
+      "timeToPass": "Jornada mínima oficial obrigatória: exige conclusão prévia do pré-requisito CNRM (2 a 3 anos antes de prestar o exame R+), somando-se ao intervalo inicial pós-formatura registrado pela DMB/FMUSP (51,5% até 1 ano; 22,1% até 2 anos; 12,5% até 3 anos; 9,2% até 5 anos; 4,7% >5 anos).\n\nMédia numérica isolada de tentativas especificamente na etapa R+: N/D oficial por especialidade.",
+      "ageProfile": "Faixa etária de ingresso R+: como exige residência prévia obrigatória de 2 a 3 anos após a graduação, o ingresso no R+ desloca-se tipicamente para a faixa de 27 a 33+ anos (média global de residentes ativos R1–R5: 29 a 31 anos; média nacional de todos os médicos: 44,5–44,8 anos, DMB 2023/2025).\n\nRecorte etário nominal por edital específico de R+: N/D oficial.\n\nCaracterística demográfica da área: Ingresso pós-Pediatria (28–33 anos)",
       "genderShare": "Maioria feminina (>75%) (Base Pediatria CFM 2026: 76,3% F / 23,7% M; área R+ isolada: N/D oficial)",
       "workLinksAndCapitals": "Área de atuação R+ isolada: N/D oficial no CFM 2026. Referência Pediatria (CFM 2026): média de 1,4 vínculos · 56% nas capitais.",
       "occupancyAndIdleness": "Concentrada em hospitais-escola e centros de transplante hepático infantil (ICr-FMUSP, UNIFESP, UNICAMP, UFMG, Pequeno Príncipe).",
@@ -34637,15 +34637,15 @@
       },
       {
         "ano": "2025",
-        "panorama": "DMB/FMUSP 2025 aponta >635 mil médicos ativos; CFM 2026 (Ed. 30): 607.386 médicos (324.387 com RQE; 53%). Transição inicial ENARE/FGV para matriz INEP-ENAMED.",
+        "panorama": "Base CFM 2025 (Demografia Médica CFM 2026) e transição inicial ENARE/FGV para matriz INEP-ENAMED.",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
         "tendencia": "Concentração da disputa em grandes processos unificados nacionais e paulistas."
       },
       {
         "ano": "2026–2027",
-        "panorama": "Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) & ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral); editais 2026/2027.",
+        "panorama": "Publicação da Demografia Médica CFM 2026 (Ed. 30, 15/12/2026) e ENARE/ENAMED (98.034 inscritos; ~8.287 vagas; 11,83 c/v geral).",
         "vagasConcorrencia": "ENARE: N/D oficial isolado",
-        "tendencia": "Concentrada em hospitais-escola e centros de transplante hepático infantil (ICr-FMUSP, UNIFESP, UNICAMP, UFMG, Pequeno Príncipe)."
+        "tendencia": "Oferta concentrada em centros terciários/universitários com exigência de pré-requisito CNRM."
       }
     ],
     "stateRegionalProfile": [
@@ -34709,7 +34709,7 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Leilão pós-prova por nota de corte; por especialidade sem série publicada: N/D oficial."
+        "vagasObs": "Leilão pós-prova por nota de corte; sem série anual isolada por área publicada."
       },
       {
         "processo": "UNICAMP (COMVEST)",
@@ -34749,55 +34749,55 @@
         "y2025": "N/D oficial isolado",
         "y2026": "N/D oficial isolado",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Exigem 1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
+        "vagasObs": "1ª fase objetiva + 2ª fase prática (OSCE/arguição); série isolada desta área: N/D oficial."
       },
       {
         "processo": "PSU-MG (AREMG)",
         "abrangencia": "Estadual Unificado (MG)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Multiescolha por hospital",
-        "y2025": "Multiescolha por hospital",
-        "y2026": "Multiescolha por hospital",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concorrência varia conforme hospital escolhido (BH vs. interior); tabela única anual por área: N/D oficial."
+        "vagasObs": "Multiescolha por hospital (BH vs. interior); tabela anual única por área não divulgada."
       },
       {
         "processo": "SUS-BA (Strix Educação)",
         "abrangencia": "Estadual Unificado (BA)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual BA",
-        "y2025": "Unificado Estadual BA",
-        "y2026": "Unificado Estadual BA",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Oferta em Salvador e 9 polos do interior; série numérica isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Unificado estadual (Salvador e 9 polos do interior); série isolada 2020–2026 não publicada."
       },
       {
         "processo": "SES-PE (IAUPE/UPE)",
         "abrangencia": "Estadual Unificado (PE)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PE",
-        "y2025": "Unificado Estadual PE",
-        "y2026": "Unificado Estadual PE",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Concentrado em Recife (HR, PROCAPE, HUOC, IMIP) e Agreste/Sertão; série isolada: N/D oficial."
+        "vagasObs": "Unificado estadual (Recife — HR, PROCAPE, HUOC, IMIP — e Agreste/Sertão)."
       },
       {
         "processo": "SES-DF (IADES / FEPECS)",
         "abrangencia": "Distrital Unificado (DF)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Distrital DF",
-        "y2025": "Edital Distrital DF",
-        "y2026": "Edital Distrital DF",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Seleção própria para a rede pública do DF; série histórica isolada por área: N/D oficial."
+        "vagasObs": "Seleção própria da rede pública do DF; série histórica isolada por área não publicada."
       },
       {
         "processo": "UERJ (CEPUERJ) & SES-RJ",
         "abrangencia": "Estaduais (RJ)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital Próprio RJ",
-        "y2025": "Edital Próprio RJ",
-        "y2026": "Edital Próprio RJ",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
         "vagasObs": "HUPE-UERJ entre os maiores cortes do RJ; série anual isolada de todas as áreas: N/D oficial."
       },
@@ -34805,24 +34805,24 @@
         "processo": "HCPA (UFRGS) & AMRIGS (FUNDATEC)",
         "abrangencia": "Sul (RS / SC / MS / RO)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Edital HCPA / AMRIGS",
-        "y2025": "Edital HCPA / AMRIGS",
-        "y2026": "Edital HCPA / AMRIGS",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "HCPA mantém edital próprio; AMRIGS unifica dezenas de hospitais do Sul (série isolada: N/D oficial)."
+        "vagasObs": "HCPA com edital próprio; AMRIGS unifica dezenas de hospitais do Sul."
       },
       {
         "processo": "AMP-PR (Associação Médica do PR)",
         "abrangencia": "Estadual Unificado (PR)",
         "y2020_2023": "N/D oficial isolado",
-        "y2024": "Unificado Estadual PR",
-        "y2025": "Unificado Estadual PR",
-        "y2026": "Unificado Estadual PR",
+        "y2024": "N/D oficial",
+        "y2025": "N/D oficial",
+        "y2026": "N/D oficial",
         "y2027": "Edital anual vigente",
-        "vagasObs": "Reúne >40 instituições paranaenses; série isolada por área 2020–2026: N/D oficial."
+        "vagasObs": "Reúne >40 instituições paranaenses; série anual isolada por área 2020–2026 não publicada."
       }
     ],
-    "strategicSummary": "1) Resumo Estratégico — Gastroenterologia Pediátrica (Anos Adicionais (R+) · 2 anos):\n\nDoença inflamatória intestinal pediátrica, alergias alimentares complexas, hepatopatias e nutrição infantil.\n\n2) Ocupação & Risco de Ociosidade:\n\nConcentrada em hospitais-escola e centros de transplante hepático infantil (ICr-FMUSP, UNIFESP, UNICAMP, UFMG, Pequeno Príncipe).\n\n3) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
+    "strategicSummary": "1) Resumo Estratégico — Gastroenterologia Pediátrica (Anos Adicionais (R+) · 2 anos):\n\nDoença inflamatória intestinal pediátrica, alergias alimentares complexas, hepatopatias e nutrição infantil.\n\n2) Fontes Oficiais de Conferência:\n\nDemografia Médica CFM 2026 — Perfil dos médicos brasileiros (Gestão em Saúde, Trabalho e Ensino Médico, Edição 30, 15/12/2026; base CFM 2025 & CNES/MS jun/2025), Demografia Médica no Brasil (FMUSP/AMB/MS 2023 e 2025), painéis CNRM/MEC, Resolução CFM nº 2.330/2023 (e atualizações 2.380/2024 e 2.472/2026), editais oficiais FUVEST (USP-SP 2025–2027), EBSERH/INEP (ENARE 2024–2026), COMVEST-UNICAMP, COREME-UNIFESP, HCFMRP-USP e SES-SP/VUNESP."
   }
 ];
   R.registerResidencyObservatory({
