@@ -640,51 +640,36 @@ def build_regional_profile(sp_id, modality, category, cfm_spec=None):
     is_r_plus = modality != "Acesso Direto"
     is_mfc = sp_id == "mfc"
     is_high_comp = sp_id in ("neurocirurgia", "otorrinolaringologia", "dermatologia", "oftalmologia", "psiquiatria", "cirurgia_geral", "cirurgia_plastica")
-    reg_map = {}
-    if cfm_spec and cfm_spec.get("byRegion"):
-        for r in cfm_spec["byRegion"]:
-            reg_map[r["region"]] = r
-
-    def cfm_reg_prefix(reg_key, fallback):
-        r = reg_map.get(reg_key)
-        if not r:
-            return fallback
-        tops = ", ".join(r.get("topUfs", [])[:4])
-        return (
-            "CFM 2026: " + fmt_pt_int(r["count"]) + " especialistas (" + fmt_pt_dec(r["pct"]) + "% dos registros por UF) — "
-            + tops + ". " + fallback
-        )
-
     return [
         {
             "regiao": "Sudeste (SP, RJ, MG, ES)",
-            "oferta": cfm_reg_prefix("Sudeste", ">60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram)."),
-            "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+            "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+            "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
             "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
         },
         {
             "regiao": "Sul (PR, SC, RS)",
-            "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-            "oferta": cfm_reg_prefix("Sul", "2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis."),
+            "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+            "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
             "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
         },
         {
             "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-            "oferta": cfm_reg_prefix("Nordeste", "Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís."),
+            "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
             "padrao": "Alta disputa nas capitais; " + ("vagas remanescentes eventuais no interior/sertão após reopções." if not is_high_comp else "ocupação elevada mesmo em polos do interior."),
             "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
         },
         {
             "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-            "oferta": cfm_reg_prefix("Centro-Oeste", "Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande."),
+            "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
             "padrao": ("Programas específicos de alta complexidade concentrados em DF e Goiânia." if is_r_plus else "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais."),
             "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
         },
         {
             "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-            "oferta": cfm_reg_prefix("Norte", "Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE)."),
-            "padrao": ("Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE)." if is_r_plus else ("Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade)." if not is_mfc else "MFC apresenta vagas recorrentes de incentivo em Palmas/Manaus/Belém.")),
-            "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+            "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+            "padrao": ("Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional)." if is_r_plus else ("Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade)." if not is_mfc else "MFC apresenta vagas recorrentes de incentivo em Palmas/Manaus/Belém.")),
+            "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
         }
     ]
 

@@ -680,7 +680,7 @@ function createDomHarness() {
     checkObsTab("estados", ["res-enare-svg", "Distrito Federal", "Adesão ao ENARE", "Demografia Médica CFM 2026 por Unidade da Federação", "89.080"]);
     checkObsTab("processos", ["Tabela Mestra Completa", "res-prm-badge", "Instituições Públicas, Privadas/Filantrópicas"]);
     checkObsTab("bancas", ["Matriz Tabular Completa de Bancas", "Marco Oficial DOU", "TQV"]);
-    checkObsTab("especialidades", ["Perfis Anuais Individuais", "Demografia Médica CFM 2026", "Pirâmide Etária", "distribuição completa nas 27 UFs", "Neurocirurgia", "50,5 anos", "25,9 anos", "2,1", "50,50 c/v", "47,50 c/v", "51,5%", "24 e 29 anos", "res-dossier-p"]);
+    checkObsTab("especialidades", ["Perfis Anuais Individuais", "Demografia Médica CFM 2026", "Pirâmide Etária", "Tabela 3C — Distribuição completa nas 27 UFs", "Neurocirurgia", "50,5 anos", "25,9 anos", "2,1", "50,50 c/v", "47,50 c/v", "51,5%", "24 e 29 anos", "res-dossier-p"]);
     checkObsTab("relatorio", ["5 Macro-Tendências", "Fontes Institucionais"]);
 
     // Feature check: 63 individual specialty & R+ annual profiles across all 6 categories
@@ -805,6 +805,71 @@ function createDomHarness() {
     }
     if (/\bundefined\b/.test(neMapHtml) || /\bNaN\b/.test(neMapHtml)) {
       errors.push("Map specialty filter rendered undefined or NaN");
+    }
+
+    // Feature check: Macroregion Tables (3A/3B/3C), Global Navigability & QBank v3 (+160 questions)
+    if (quizzes.length < 320) {
+      errors.push(`Expected >= 320 quizzes after v3 expansion, got ${quizzes.length}`);
+    }
+    if (exams.length < 327) {
+      errors.push(`Expected >= 327 valid exam questions after v3 expansion, got ${exams.length}`);
+    }
+    const discardedLog = typeof R.getDiscardedLog === "function" ? R.getDiscardedLog() : [];
+    if (discardedLog.length < 22) {
+      errors.push(`Expected >= 22 discarded guideline audit records after v3 expansion, got ${discardedLog.length}`);
+    }
+    const normStem = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    const quizIds = new Set();
+    const quizStems = new Set();
+    const quizByWeek = new Map();
+    for (const q of quizzes) {
+      if (quizIds.has(q.id)) errors.push(`Duplicate quiz ID detected: ${q.id}`);
+      quizIds.add(q.id);
+      const ns = normStem(q.question || q.stem || "");
+      if (ns && quizStems.has(ns)) errors.push(`Duplicate quiz stem detected: ${q.id}`);
+      quizStems.add(ns);
+      const wkKey = `${q.area}_w${q.week}`;
+      quizByWeek.set(wkKey, (quizByWeek.get(wkKey) || 0) + 1);
+    }
+    for (const [wkKey, cnt] of quizByWeek.entries()) {
+      if (cnt < 20) errors.push(`Expected >= 20 quiz questions in ${wkKey}, got ${cnt}`);
+    }
+    const examIds = new Set();
+    const examStems = new Set();
+    for (const ex of exams) {
+      if (examIds.has(ex.id)) errors.push(`Duplicate exam ID detected: ${ex.id}`);
+      examIds.add(ex.id);
+      const ns = normStem(ex.question || ex.stem || "");
+      if (ns && examStems.has(ns)) errors.push(`Duplicate exam stem detected: ${ex.id}`);
+      examStems.add(ns);
+      if (!ex.year || Number(ex.year) < 2020) {
+        errors.push(`Exam question outside 2020+ rule: ${ex.id} (year=${ex.year})`);
+      }
+    }
+    for (const t3Tok of [
+      "Tabela 3A — Matriz Quantitativa por Macrorregião",
+      "Total Brasil",
+      "58.545",
+      "Tabela 3B — Polos Formadores",
+      "Tabela 3C — Distribuição completa nas 27 UFs"
+    ]) {
+      if (!detailSlice.includes(t3Tok)) {
+        errors.push(`Specialty Bloco 3 missing macroregion table token: ${t3Tok}`);
+      }
+    }
+    const indexHtmlSrc = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    for (const navTok of ['id="quick-nav-open"', 'id="quick-nav-modal"', 'id="scroll-top-btn"', 'id="mobile-bottom-nav"']) {
+      if (!indexHtmlSrc.includes(navTok)) {
+        errors.push(`index.html missing global navigability element: ${navTok}`);
+      }
+    }
+    if (typeof E.openQuickNav !== "function") {
+      errors.push("StudyEngine.openQuickNav is not exported");
+    }
+    E.openWeek("cardiologia", 1);
+    const weekCardioHtml = appMain.innerHTML || "";
+    if (!weekCardioHtml.includes("week-bottom-pager")) {
+      errors.push("openWeek('cardiologia', 1) missing week-bottom-pager");
     }
 
     store["clinmed_res_obs_ui_v1"] = JSON.stringify({
@@ -953,6 +1018,7 @@ function createDomHarness() {
     cfm2026DemografiaProfiles: true,
     specialtyProfileDeduplicated: true,
     mapSpecialtySearchAndProportionalAnalysis: true,
+    regionalTablesAndNavAndQBankV3: true,
   };
 })();
 

@@ -45,6 +45,7 @@
     </nav>
 
     <div class="top-actions">
+      <button type="button" class="btn btn-ghost btn-sm quick-nav-trigger" id="quick-nav-open" title="Busca e salto rápido (Ctrl+K ou /)" aria-label="Abrir navegação rápida">🔍 Buscar</button>
       <div class="focus-timer-wrap" id="focus-timer-wrap" hidden>
         <button type="button" class="btn btn-ghost btn-sm focus-timer-btn" id="focus-timer-btn" title="Iniciar ou pausar sessão Pomodoro de 25 min" aria-label="Cronômetro de foco 25 minutos">⏱ 25:00</button>
         <button type="button" class="icon-btn focus-timer-reset" id="focus-timer-reset" title="Reiniciar cronômetro de foco" aria-label="Reiniciar cronômetro" hidden>↺</button>
@@ -68,6 +69,32 @@
     <main class="main-content" id="app-main" tabindex="-1">
       <div class="panel muted" style="text-align:center;padding:32px">Carregando módulos de estudo...</div>
     </main>
+  </div>
+
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Atalhos rápidos mobile">
+    <button type="button" class="mobile-bnav-btn" data-mnav="plugin:painel_semanal"><span aria-hidden="true">⌂</span><span>Início</span></button>
+    <button type="button" class="mobile-bnav-btn" data-mnav="estudos"><span aria-hidden="true">▤</span><span>Estudos</span></button>
+    <button type="button" class="mobile-bnav-btn" data-mnav="plugin:treino_rapido"><span aria-hidden="true">⚡</span><span>Rápido</span></button>
+    <button type="button" class="mobile-bnav-btn" data-mnav="plugin:observatorio_residencia"><span aria-hidden="true">⌖</span><span>Residência</span></button>
+    <button type="button" class="mobile-bnav-btn" data-mnav-search="1"><span aria-hidden="true">⌕</span><span>Buscar</span></button>
+  </nav>
+
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Voltar ao topo" title="Voltar ao topo" hidden>↑ Topo</button>
+
+  <!-- Navegação Rápida / Command Palette (Ctrl+K ou /) -->
+  <div class="quick-nav-modal" id="quick-nav-modal" role="dialog" aria-modal="true" aria-labelledby="quick-nav-title" hidden>
+    <div class="quick-nav-backdrop" id="quick-nav-backdrop"></div>
+    <div class="quick-nav-card">
+      <div class="quick-nav-head">
+        <strong id="quick-nav-title">Ir rápido para qualquer tela, semana, área ou UF</strong>
+        <button type="button" class="icon-btn" id="quick-nav-close" aria-label="Fechar busca rápida">✕</button>
+      </div>
+      <div class="quick-nav-input-wrap">
+        <input type="search" class="input" id="quick-nav-input" placeholder="Ex.: Neurocirurgia, Asma, S3 Cardio, Mapa NE, SP, Simulados..." autocomplete="off" />
+      </div>
+      <div class="quick-nav-results" id="quick-nav-results" role="listbox" aria-label="Resultados de navegação rápida"></div>
+      <div class="quick-nav-foot muted small-txt">Use ↑↓ para navegar · Enter para abrir · Esc para fechar</div>
+    </div>
   </div>
 
   <!-- Lightbox para diagramas e figuras médicas -->

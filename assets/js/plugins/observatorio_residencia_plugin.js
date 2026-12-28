@@ -3514,7 +3514,24 @@
       }
 
       if (Array.isArray(cfm.byUf) && cfm.byUf.length) {
+        var cnrmByUfMap = {};
+        var cnrmAllList = Array.isArray(obs.cnrmSlotsByUf) ? obs.cnrmSlotsByUf : [];
+        for (i = 0; i < cnrmAllList.length; i++) {
+          if (cnrmAllList[i] && cnrmAllList[i].uf) cnrmByUfMap[cnrmAllList[i].uf] = cnrmAllList[i];
+        }
+        var geoStateByUf = {};
+        var geoForUf = (obs.specialtyOffersIndex && obs.specialtyOffersIndex[activeSpec.id]) || null;
+        if (geoForUf && geoForUf.analytics && Array.isArray(geoForUf.analytics.byStateProportional)) {
+          for (i = 0; i < geoForUf.analytics.byStateProportional.length; i++) {
+            var gsItem = geoForUf.analytics.byStateProportional[i];
+            if (gsItem && gsItem.uf) geoStateByUf[gsItem.uf] = gsItem;
+          }
+        }
         var ufRowsHtml = cfm.byUf.map(function (u, idx) {
+          var cnU = cnrmByUfMap[u.uf] || null;
+          var gsU = geoStateByUf[u.uf] || null;
+          var vagasTxt = (gsU && gsU.mappedVagas !== null) ? ("<strong>" + esc(formatInt(gsU.mappedVagas)) + "</strong>") : '<span class="muted">N/D</span>';
+          var cnrmTxt = cnU ? (esc(formatInt(cnU.occupiedSlots)) + " / " + esc(formatInt(cnU.authorizedSlots)) + " (" + esc(fmtDecPt(cnU.occupancyPct, 1)) + "%)") : "N/D";
           return (
             "<tr>" +
             "  <td>" + (idx + 1) + "º</td>" +
@@ -3522,17 +3539,19 @@
             '  <td class="small-txt">' + esc(u.region) + "</td>" +
             '  <td class="small-txt"><strong>' + esc(formatInt(u.count)) + "</strong></td>" +
             '  <td class="small-txt">' + esc(fmtDecPt(u.pct, 1)) + "%</td>" +
+            '  <td class="small-txt">' + vagasTxt + "</td>" +
+            '  <td class="small-txt">' + cnrmTxt + "</td>" +
             "</tr>"
           );
         }).join("");
 
         ufDrawerHtml =
           '<details class="didactic-drawer res-spec-uf-drawer">' +
-          "  <summary>Ver distribuição completa nas 27 UFs (Demografia Médica CFM 2026 — " + esc(formatInt(cfm.ufRegistrationsTotal || cfm.totalSpecialists)) + " registros por UF)</summary>" +
+          "  <summary>Tabela 3C — Distribuição completa nas 27 UFs (CFM 2026 · Vagas · CNRM — " + esc(formatInt(cfm.ufRegistrationsTotal || cfm.totalSpecialists)) + " registros por UF)</summary>" +
           '  <p class="small-txt muted" style="margin:6px 0 10px">Nota metodológica CFM: a soma por UF pode superar o total único nacional pois um mesmo médico especialista pode manter inscrição secundária em mais de um estado.</p>' +
           '  <div class="res-table-wrap">' +
           '    <table class="res-table">' +
-          "      <thead><tr><th>#</th><th>UF / Estado</th><th>Região</th><th>Especialistas RQE</th><th>% sobre total nacional</th></tr></thead>" +
+          "      <thead><tr><th>#</th><th>UF / Estado</th><th>Região</th><th>Especialistas RQE</th><th>% BR</th><th>Vagas Mapeadas</th><th>Matriculados CNRM (Ocup. %)</th></tr></thead>" +
           "      <tbody>" + ufRowsHtml + "</tbody>" +
           "    </table>" +
           "  </div>" +
@@ -3611,9 +3630,95 @@
       "  </div>" +
       '  <div class="res-dossier-section">' +
       "    <h3>3. Perfil Estadual &amp; Regional por Macrorregião</h3>" +
+      (function () {
+        var regionNames = ["Sudeste", "Sul", "Nordeste", "Centro-Oeste", "Norte"];
+        var cfmRegMap = {};
+        if (cfm && Array.isArray(cfm.byRegion)) {
+          for (i = 0; i < cfm.byRegion.length; i++) {
+            cfmRegMap[cfm.byRegion[i].region] = cfm.byRegion[i];
+          }
+        }
+        var cnrmRegAgg = {};
+        var cnrmListAll = Array.isArray(obs.cnrmSlotsByUf) ? obs.cnrmSlotsByUf : [];
+        for (i = 0; i < cnrmListAll.length; i++) {
+          var cu = cnrmListAll[i];
+          if (!cu) continue;
+          if (!cnrmRegAgg[cu.region]) cnrmRegAgg[cu.region] = { auth: 0, occ: 0 };
+          cnrmRegAgg[cu.region].auth += cu.authorizedSlots || 0;
+          cnrmRegAgg[cu.region].occ += cu.occupiedSlots || 0;
+        }
+        var geoSp = (obs.specialtyOffersIndex && obs.specialtyOffersIndex[activeSpec.id]) || null;
+        var vagRegAgg = {};
+        if (geoSp && Array.isArray(geoSp.offers)) {
+          for (i = 0; i < geoSp.offers.length; i++) {
+            var ofR = geoSp.offers[i];
+            if (!ofR) continue;
+            if (!vagRegAgg[ofR.region]) vagRegAgg[ofR.region] = { vagas: 0, hasNum: false, locals: 0 };
+            vagRegAgg[ofR.region].locals++;
+            if (typeof ofR.vagas === "number" && ofR.vagas > 0) {
+              vagRegAgg[ofR.region].vagas += ofR.vagas;
+              vagRegAgg[ofR.region].hasNum = true;
+            }
+          }
+        }
+        var totCfm = 0, totAuth = 0, totOcc = 0, totVag = 0, totLocs = 0, anyVag = false;
+        var matRows = regionNames.map(function (rn) {
+          var cr = cfmRegMap[rn] || null;
+          var cn = cnrmRegAgg[rn] || { auth: 0, occ: 0 };
+          var vr = vagRegAgg[rn] || { vagas: 0, hasNum: false, locals: 0 };
+          var occPct = cn.auth > 0 ? ((cn.occ / cn.auth) * 100) : 0;
+          if (cr) totCfm += cr.count || 0;
+          totAuth += cn.auth;
+          totOcc += cn.occ;
+          totLocs += vr.locals;
+          if (vr.hasNum) { totVag += vr.vagas; anyVag = true; }
+          var cfmCell = cr
+            ? ("<strong>" + esc(formatInt(cr.count)) + "</strong> (" + esc(fmtDecPt(cr.pct, 1)) + "%)")
+            : (cfm && cfm.isSubspecialtyArea ? '<span class="muted">N/D isolado (base Ped.)</span>' : '<span class="muted">N/D oficial</span>');
+          var topsCell = (cr && Array.isArray(cr.topUfs) && cr.topUfs.length)
+            ? esc(cr.topUfs.slice(0, 4).join(", "))
+            : '<span class="muted">—</span>';
+          var vagCell = vr.hasNum
+            ? ("<strong>" + esc(formatInt(vr.vagas)) + "</strong> (" + esc(vr.locals) + " locais)")
+            : (vr.locals > 0 ? (esc(vr.locals) + ' polos <span class="muted">(N/D isol.)</span>') : '<span class="muted">—</span>');
+          var cnrmCell = cn.auth > 0
+            ? ("<strong>" + esc(formatInt(cn.occ)) + "</strong> / " + esc(formatInt(cn.auth)) + " (" + esc(fmtDecPt(occPct, 1)) + "%)")
+            : "N/D";
+          return (
+            "<tr>" +
+            "  <td><strong>" + esc(rn) + "</strong></td>" +
+            '  <td class="small-txt">' + cfmCell + "</td>" +
+            '  <td class="small-txt">' + topsCell + "</td>" +
+            '  <td class="small-txt">' + vagCell + "</td>" +
+            '  <td class="small-txt">' + cnrmCell + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        var totOccPct = totAuth > 0 ? ((totOcc / totAuth) * 100) : 0;
+        var totalRow =
+          '<tr class="res-table-total">' +
+          "  <td><strong>Total Brasil</strong></td>" +
+          '  <td class="small-txt"><strong>' + (totCfm > 0 ? esc(formatInt(totCfm)) : "N/D isolado") + "</strong></td>" +
+          '  <td class="small-txt muted">27 UFs</td>' +
+          '  <td class="small-txt"><strong>' + (anyVag ? esc(formatInt(totVag)) : "N/D") + "</strong> (" + esc(totLocs) + " locais)</td>" +
+          '  <td class="small-txt"><strong>' + esc(formatInt(totOcc)) + "</strong> / " + esc(formatInt(totAuth)) + " (" + esc(fmtDecPt(totOccPct, 1)) + "%)</td>" +
+          "</tr>";
+
+        return (
+          '    <h4 class="res-subtable-title">Tabela 3A — Matriz Quantitativa por Macrorregião (CFM 2026 · Vagas Mapeadas · Matriculados CNRM)</h4>' +
+          '    <div class="res-table-wrap" style="margin-bottom:14px">' +
+          '      <table class="res-table">' +
+          "        <thead><tr><th>Macrorregião</th><th>Especialistas CFM 2026 (% BR)</th><th>Principais UFs (CFM 2026)</th><th>Vagas Mapeadas da Área</th><th>Matriculados CNRM na Região (Ocup. %)</th></tr></thead>" +
+          "        <tbody>" + matRows + totalRow + "</tbody>" +
+          "      </table>" +
+          "    </div>"
+        );
+      })() +
+      '    <h4 class="res-subtable-title">Tabela 3B — Polos Formadores &amp; Dinâmica Regional de Editais</h4>' +
       '    <div class="res-table-wrap">' +
       '      <table class="res-table">' +
-      "        <thead><tr><th>Macrorregião</th><th>Oferta &amp; Concentração de Vagas</th><th>Padrão de Ocupação &amp; Competitividade</th><th>Observações Oficiais</th></tr></thead>" +
+      "        <thead><tr><th>Macrorregião</th><th>Principais Polos &amp; Redes</th><th>Padrão de Ocupação &amp; Competitividade</th><th>Marco Regional / ENARE</th></tr></thead>" +
       "        <tbody>" + regHtml + "</tbody>" +
       "      </table>" +
       "    </div>" +

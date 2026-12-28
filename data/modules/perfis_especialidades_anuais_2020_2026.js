@@ -945,33 +945,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 19.919 especialistas (47,1% dos registros por UF) — SP (9.102), MG (6.121), RJ (3.629), ES (1.067). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 8.730 especialistas (20,6% dos registros por UF) — RS (3.720), PR (2.897), SC (2.113). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 7.758 especialistas (18,3% dos registros por UF) — BA (1.891), CE (1.470), PE (1.434), PB (749). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 4.259 especialistas (10,1% dos registros por UF) — DF (1.961), GO (1.259), MS (558), MT (481). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 1.612 especialistas (3,8% dos registros por UF) — PA (660), AM (344), RO (203), TO (190). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -1532,33 +1532,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 5.688 especialistas (42,1% dos registros por UF) — SP (2.240), MG (1.789), RJ (1.297), ES (362). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 3.273 especialistas (24,2% dos registros por UF) — RS (1.267), SC (1.027), PR (979). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 2.630 especialistas (19,5% dos registros por UF) — CE (609), BA (600), PE (394), PB (376). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 1.260 especialistas (9,3% dos registros por UF) — DF (449), GO (344), MT (268), MS (199). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 669 especialistas (4,9% dos registros por UF) — PA (224), TO (130), AM (106), RO (95). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "MFC apresenta vagas recorrentes de incentivo em Palmas/Manaus/Belém.",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -2119,33 +2119,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 6.266 especialistas (56,8% dos registros por UF) — SP (3.465), RJ (1.386), MG (1.115), ES (300). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 1.935 especialistas (17,5% dos registros por UF) — RS (776), PR (684), SC (475). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 1.555 especialistas (14,1% dos registros por UF) — BA (344), PE (321), CE (266), RN (135). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; ocupação elevada mesmo em polos do interior.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 876 especialistas (7,9% dos registros por UF) — GO (322), DF (307), MT (124), MS (123). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 399 especialistas (3,6% dos registros por UF) — PA (172), AM (123), TO (43), RO (30). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -2706,33 +2706,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 3.027 especialistas (52,7% dos registros por UF) — SP (1.706), MG (654), RJ (540), ES (127). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 1.067 especialistas (18,6% dos registros por UF) — RS (434), PR (384), SC (249). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 987 especialistas (17,2% dos registros por UF) — BA (246), CE (207), PE (181), PB (63). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 496 especialistas (8,6% dos registros por UF) — GO (190), DF (183), MS (65), MT (58). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 164 especialistas (2,9% dos registros por UF) — PA (63), AM (53), RO (16), TO (16). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -3293,33 +3293,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 6.461 especialistas (50,6% dos registros por UF) — SP (3.695), MG (1.457), RJ (1.073), ES (236). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 3.104 especialistas (24,3% dos registros por UF) — RS (1.713), PR (825), SC (566). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 1.874 especialistas (14,7% dos registros por UF) — CE (409), BA (389), PE (321), PB (171). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; ocupação elevada mesmo em polos do interior.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 1.048 especialistas (8,2% dos registros por UF) — DF (427), GO (348), MS (164), MT (109). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 278 especialistas (2,2% dos registros por UF) — PA (108), AM (56), RO (45), TO (40). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -3880,33 +3880,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.916 especialistas (52,3% dos registros por UF) — SP (1.211), MG (312), RJ (299), ES (94). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 486 especialistas (13,3% dos registros por UF) — RS (200), PR (178), SC (108). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 674 especialistas (18,4% dos registros por UF) — BA (178), PE (105), CE (99), RN (72). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 326 especialistas (8,9% dos registros por UF) — GO (121), DF (103), MT (55), MS (47). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 259 especialistas (7,1% dos registros por UF) — PA (90), AM (65), RO (36), RR (22). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -4467,33 +4467,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 7.469 especialistas (49,3% dos registros por UF) — SP (4.503), MG (1.482), RJ (1.162), ES (322). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 2.727 especialistas (18,0% dos registros por UF) — RS (1.089), PR (944), SC (694). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 3.070 especialistas (20,2% dos registros por UF) — BA (870), PE (556), CE (527), PB (229). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 1.336 especialistas (8,8% dos registros por UF) — GO (492), DF (473), MT (214), MS (157). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 561 especialistas (3,7% dos registros por UF) — PA (225), AM (133), RO (82), TO (65). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -5054,33 +5054,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 386 especialistas (44,7% dos registros por UF) — SP (252), MG (110), ES (19), RJ (5). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 259 especialistas (30,0% dos registros por UF) — RS (127), SC (68), PR (64). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 144 especialistas (16,7% dos registros por UF) — CE (78), BA (23), PE (10), MA (9). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 63 especialistas (7,3% dos registros por UF) — GO (23), DF (22), MS (16), MT (2). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 12 especialistas (1,4% dos registros por UF) — AM (5), RO (3), AC (2), AP (1). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -5641,33 +5641,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 3.337 especialistas (50,3% dos registros por UF) — SP (1.661), MG (812), RJ (653), ES (211). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 1.397 especialistas (21,0% dos registros por UF) — RS (636), PR (425), SC (336). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 1.072 especialistas (16,1% dos registros por UF) — BA (317), CE (182), PE (157), MA (97). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 605 especialistas (9,1% dos registros por UF) — DF (241), GO (175), MS (116), MT (73). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 228 especialistas (3,4% dos registros por UF) — PA (91), AM (62), RO (40), TO (20). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -6228,33 +6228,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.069 especialistas (45,7% dos registros por UF) — SP (605), MG (227), RJ (189), ES (48). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 456 especialistas (19,5% dos registros por UF) — RS (183), PR (142), SC (131). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 470 especialistas (20,1% dos registros por UF) — BA (112), PE (99), CE (81), RN (39). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 258 especialistas (11,0% dos registros por UF) — DF (126), GO (79), MS (27), MT (26). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 84 especialistas (3,6% dos registros por UF) — PA (29), AM (21), TO (13), RO (10). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -6815,33 +6815,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 669 especialistas (57,8% dos registros por UF) — SP (364), MG (184), RJ (96), ES (25). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 71 especialistas (6,1% dos registros por UF) — RS (32), PR (24), SC (15). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 302 especialistas (26,1% dos registros por UF) — BA (107), AL (44), CE (35), PE (33). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 77 especialistas (6,7% dos registros por UF) — DF (41), GO (23), MS (7), MT (6). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 38 especialistas (3,3% dos registros por UF) — PA (23), AM (6), RR (4), RO (3). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -7402,33 +7402,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 194 especialistas (54,6% dos registros por UF) — SP (121), RJ (36), MG (32), ES (5). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 76 especialistas (21,4% dos registros por UF) — RS (49), PR (20), SC (7). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 47 especialistas (13,2% dos registros por UF) — BA (16), CE (10), PE (7), AL (4). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 33 especialistas (9,3% dos registros por UF) — DF (22), GO (5), MS (4), MT (2). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 5 especialistas (1,4% dos registros por UF) — PA (2), AC (1), AM (1), RO (1). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -7989,33 +7989,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 405 especialistas (57,8% dos registros por UF) — SP (233), MG (84), RJ (73), ES (15). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 110 especialistas (15,7% dos registros por UF) — RS (49), PR (42), SC (19). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 91 especialistas (13,0% dos registros por UF) — PE (27), BA (21), CE (11), MA (7). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 75 especialistas (10,7% dos registros por UF) — DF (41), GO (18), MS (9), MT (7). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 20 especialistas (2,9% dos registros por UF) — RO (6), PA (5), AM (4), TO (3). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -8576,33 +8576,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 404 especialistas (54,3% dos registros por UF) — SP (235), MG (89), RJ (64), ES (16). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 126 especialistas (16,9% dos registros por UF) — RS (50), PR (45), SC (31). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 111 especialistas (14,9% dos registros por UF) — BA (29), PE (19), CE (17), AL (9). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 73 especialistas (9,8% dos registros por UF) — GO (29), DF (23), MS (11), MT (10). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 30 especialistas (4,0% dos registros por UF) — PA (12), AM (5), AC (4), RO (4). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -9163,33 +9163,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 413 especialistas (57,4% dos registros por UF) — SP (325), RJ (53), MG (19), ES (16). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 142 especialistas (19,7% dos registros por UF) — RS (93), PR (26), SC (23). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 66 especialistas (9,2% dos registros por UF) — AL (19), CE (8), MA (8), PB (8). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 84 especialistas (11,7% dos registros por UF) — GO (42), DF (25), MS (12), MT (5). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 15 especialistas (2,1% dos registros por UF) — PA (7), AM (3), AC (2), TO (2). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -9750,33 +9750,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 9.669 especialistas (55,7% dos registros por UF) — SP (4.350), MG (2.597), RJ (2.083), ES (639). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 3.249 especialistas (18,7% dos registros por UF) — RS (1.621), PR (893), SC (735). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 2.469 especialistas (14,2% dos registros por UF) — BA (662), PE (392), CE (307), AL (238). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 1.285 especialistas (7,4% dos registros por UF) — GO (451), DF (440), MT (238), MS (156). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 681 especialistas (3,9% dos registros por UF) — PA (321), AM (202), RO (61), TO (47). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -10337,33 +10337,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 380 especialistas (45,9% dos registros por UF) — SP (228), MG (79), RJ (42), ES (31). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 158 especialistas (19,1% dos registros por UF) — RS (68), SC (48), PR (42). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 188 especialistas (22,7% dos registros por UF) — CE (47), PB (44), BA (31), PE (18). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 83 especialistas (10,0% dos registros por UF) — GO (34), DF (33), MS (12), MT (4). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 19 especialistas (2,3% dos registros por UF) — PA (11), RO (4), AM (3), TO (1). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -10924,33 +10924,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 591 especialistas (59,0% dos registros por UF) — SP (407), RJ (95), MG (69), ES (20). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 189 especialistas (18,9% dos registros por UF) — RS (66), PR (64), SC (59). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 126 especialistas (12,6% dos registros por UF) — BA (35), AL (24), CE (21), PE (12). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 71 especialistas (7,1% dos registros por UF) — DF (25), GO (22), MS (16), MT (8). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 25 especialistas (2,5% dos registros por UF) — PA (13), AM (8), TO (2), AC (1). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -11511,33 +11511,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 825 especialistas (48,6% dos registros por UF) — SP (520), MG (166), RJ (85), ES (54). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 278 especialistas (16,4% dos registros por UF) — RS (100), PR (95), SC (83). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 267 especialistas (15,7% dos registros por UF) — BA (58), CE (53), PE (44), PB (30). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 216 especialistas (12,7% dos registros por UF) — DF (76), MT (69), GO (41), MS (30). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 112 especialistas (6,6% dos registros por UF) — PA (28), RO (24), TO (16), AM (14). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -12098,33 +12098,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 3.706 especialistas (49,9% dos registros por UF) — SP (2.259), MG (937), RJ (367), ES (143). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 1.110 especialistas (14,9% dos registros por UF) — RS (444), PR (351), SC (315). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 1.143 especialistas (15,4% dos registros por UF) — BA (365), CE (192), PE (186), PI (79). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 1.050 especialistas (14,1% dos registros por UF) — GO (518), MT (187), DF (184), MS (161). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 423 especialistas (5,7% dos registros por UF) — RO (117), PA (93), TO (81), AM (51). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -12685,33 +12685,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.834 especialistas (51,4% dos registros por UF) — SP (1.209), MG (337), RJ (171), ES (117). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 767 especialistas (21,5% dos registros por UF) — PR (324), RS (245), SC (198). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 500 especialistas (14,0% dos registros por UF) — BA (130), CE (108), PE (71), AL (60). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 395 especialistas (11,1% dos registros por UF) — GO (139), DF (121), MS (75), MT (60). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 73 especialistas (2,0% dos registros por UF) — PA (28), AM (20), AP (8), TO (8). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -13272,33 +13272,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.503 especialistas (63,8% dos registros por UF) — SP (650), RJ (534), MG (257), ES (62). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 448 especialistas (19,0% dos registros por UF) — PR (193), RS (128), SC (127). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 200 especialistas (8,5% dos registros por UF) — BA (59), PB (32), PE (27), SE (23). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 180 especialistas (7,6% dos registros por UF) — DF (66), GO (52), MS (39), MT (23). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 23 especialistas (1,0% dos registros por UF) — PA (13), AM (6), AC (2), RO (2). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -13859,33 +13859,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.809 especialistas (54,1% dos registros por UF) — SP (1.018), MG (393), RJ (306), ES (92). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 553 especialistas (16,5% dos registros por UF) — RS (246), PR (202), SC (105). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 539 especialistas (16,1% dos registros por UF) — BA (105), PE (98), CE (90), PB (47). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; ocupação elevada mesmo em polos do interior.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 287 especialistas (8,6% dos registros por UF) — GO (103), DF (102), MS (42), MT (40). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 155 especialistas (4,6% dos registros por UF) — PA (68), AM (28), RO (24), TO (18). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -14446,33 +14446,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 12.433 especialistas (44,6% dos registros por UF) — SP (6.121), MG (3.320), RJ (2.231), ES (761). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 5.838 especialistas (20,9% dos registros por UF) — RS (2.486), PR (2.090), SC (1.262). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 5.239 especialistas (18,8% dos registros por UF) — BA (1.456), CE (961), PE (846), MA (393). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; ocupação elevada mesmo em polos do interior.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 3.033 especialistas (10,9% dos registros por UF) — GO (1.063), DF (1.002), MS (491), MT (477). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 1.340 especialistas (4,8% dos registros por UF) — PA (478), AM (346), RO (185), TO (167). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -15033,33 +15033,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 3.923 especialistas (53,3% dos registros por UF) — SP (2.361), MG (800), RJ (606), ES (156). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 1.286 especialistas (17,5% dos registros por UF) — PR (499), RS (497), SC (290). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 1.286 especialistas (17,5% dos registros por UF) — BA (374), CE (242), PE (179), PB (120). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; ocupação elevada mesmo em polos do interior.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 636 especialistas (8,6% dos registros por UF) — DF (243), GO (230), MT (86), MS (77). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 236 especialistas (3,2% dos registros por UF) — PA (113), AM (47), TO (30), RO (22). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -15620,33 +15620,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 8.284 especialistas (51,7% dos registros por UF) — SP (4.377), MG (2.033), RJ (1.489), ES (385). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 2.474 especialistas (15,4% dos registros por UF) — PR (995), RS (867), SC (612). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 3.169 especialistas (19,8% dos registros por UF) — BA (869), PE (560), CE (551), PB (274). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; ocupação elevada mesmo em polos do interior.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 1.463 especialistas (9,1% dos registros por UF) — GO (591), DF (459), MT (216), MS (197). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 632 especialistas (3,9% dos registros por UF) — PA (267), AM (134), RO (84), TO (74). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -16207,33 +16207,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 9.114 especialistas (52,2% dos registros por UF) — SP (5.107), MG (1.998), RJ (1.558), ES (451). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 3.049 especialistas (17,5% dos registros por UF) — PR (1.199), RS (1.119), SC (731). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 2.890 especialistas (16,5% dos registros por UF) — BA (791), PE (502), CE (485), PB (233). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 1.708 especialistas (9,8% dos registros por UF) — GO (627), DF (559), MS (264), MT (258). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 702 especialistas (4,0% dos registros por UF) — PA (223), AM (165), RO (113), TO (112). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -16794,33 +16794,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 9.979 especialistas (48,7% dos registros por UF) — SP (5.172), MG (2.253), RJ (2.090), ES (464). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 3.596 especialistas (17,5% dos registros por UF) — RS (1.480), PR (1.248), SC (868). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 4.180 especialistas (20,4% dos registros por UF) — BA (1.005), PE (919), CE (797), PB (332). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 1.901 especialistas (9,3% dos registros por UF) — GO (741), DF (618), MT (298), MS (244). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 837 especialistas (4,1% dos registros por UF) — PA (313), AM (236), RO (102), TO (96). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -17381,33 +17381,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 16.225 especialistas (49,8% dos registros por UF) — SP (8.882), MG (3.873), RJ (2.642), ES (828). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 5.887 especialistas (18,1% dos registros por UF) — RS (2.468), PR (2.068), SC (1.351). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 5.947 especialistas (18,3% dos registros por UF) — BA (1.544), CE (985), PE (888), PB (641). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 3.100 especialistas (9,5% dos registros por UF) — DF (1.111), GO (1.064), MS (498), MT (427). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 1.414 especialistas (4,3% dos registros por UF) — PA (492), AM (328), RO (207), TO (176). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -17968,33 +17968,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 608 especialistas (46,7% dos registros por UF) — SP (339), MG (154), RJ (80), ES (35). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 321 especialistas (24,7% dos registros por UF) — PR (140), RS (122), SC (59). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 222 especialistas (17,1% dos registros por UF) — BA (46), CE (43), PE (42), PB (24). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 108 especialistas (8,3% dos registros por UF) — DF (37), GO (32), MS (27), MT (12). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 42 especialistas (3,2% dos registros por UF) — PA (14), AM (12), RO (5), TO (5). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -18555,33 +18555,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 20.992 especialistas (50,6% dos registros por UF) — SP (10.787), MG (5.033), RJ (3.903), ES (1.269). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 7.271 especialistas (17,5% dos registros por UF) — RS (2.992), PR (2.600), SC (1.679). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 7.414 especialistas (17,9% dos registros por UF) — BA (1.825), CE (1.401), PE (1.168), PB (742). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 3.903 especialistas (9,4% dos registros por UF) — DF (1.510), GO (1.250), MS (607), MT (536). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Disputa acirrada no DF/GO e ociosidade regional variável fora das capitais.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 1.884 especialistas (4,5% dos registros por UF) — PA (633), AM (492), RO (257), TO (228). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
         "padrao": "Forte variação entre capitais (ocupação alta) e interior amazônico (taxas regionais CNRM até 35–40% de ociosidade).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -19142,33 +19142,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 9.321 especialistas (51,6% dos registros por UF) — SP (4.652), MG (2.285), RJ (1.899), ES (485). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 3.202 especialistas (17,7% dos registros por UF) — RS (1.366), PR (1.103), SC (733). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 3.226 especialistas (17,8% dos registros por UF) — BA (924), PE (644), CE (436), PB (263). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 1.766 especialistas (9,8% dos registros por UF) — DF (671), GO (605), MS (265), MT (225). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 561 especialistas (3,1% dos registros por UF) — PA (226), AM (115), RO (86), TO (67). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -19729,33 +19729,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 3.199 especialistas (52,2% dos registros por UF) — SP (1.643), MG (734), RJ (681), ES (141). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 1.027 especialistas (16,8% dos registros por UF) — RS (387), PR (385), SC (255). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 1.110 especialistas (18,1% dos registros por UF) — BA (292), CE (192), PE (158), PB (112). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 581 especialistas (9,5% dos registros por UF) — DF (254), GO (183), MT (75), MS (69). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 207 especialistas (3,4% dos registros por UF) — PA (100), AM (48), TO (21), RO (20). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -20316,33 +20316,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.603 especialistas (49,7% dos registros por UF) — SP (837), MG (375), RJ (325), ES (66). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 667 especialistas (20,7% dos registros por UF) — RS (336), PR (167), SC (164). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 563 especialistas (17,5% dos registros por UF) — BA (167), PE (104), CE (97), PB (48). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 276 especialistas (8,6% dos registros por UF) — DF (122), GO (81), MT (40), MS (33). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 114 especialistas (3,5% dos registros por UF) — PA (66), AM (16), RO (9), TO (9). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -20903,33 +20903,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 2.406 especialistas (49,4% dos registros por UF) — SP (1.252), MG (619), RJ (416), ES (119). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 775 especialistas (15,9% dos registros por UF) — RS (371), PR (262), SC (142). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 983 especialistas (20,2% dos registros por UF) — BA (256), PE (182), CE (147), PI (79). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 493 especialistas (10,1% dos registros por UF) — DF (220), GO (140), MS (80), MT (53). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 212 especialistas (4,4% dos registros por UF) — PA (105), AM (41), RO (21), TO (20). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -21490,33 +21490,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 2.383 especialistas (46,7% dos registros por UF) — SP (864), RJ (684), MG (650), ES (185). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 989 especialistas (19,4% dos registros por UF) — RS (438), PR (290), SC (261). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 1.150 especialistas (22,5% dos registros por UF) — BA (356), CE (167), PE (161), PB (95). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 428 especialistas (8,4% dos registros por UF) — DF (189), GO (139), MS (57), MT (43). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 156 especialistas (3,1% dos registros por UF) — PA (54), AM (45), RO (19), TO (19). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -22077,33 +22077,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.653 especialistas (58,3% dos registros por UF) — SP (965), MG (312), RJ (306), ES (70). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 423 especialistas (14,9% dos registros por UF) — RS (174), PR (139), SC (110). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 435 especialistas (15,4% dos registros por UF) — BA (120), PE (94), CE (79), AL (31). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 230 especialistas (8,1% dos registros por UF) — DF (114), GO (78), MS (23), MT (15). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 92 especialistas (3,2% dos registros por UF) — PA (37), AM (15), RO (14), TO (12). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -22664,33 +22664,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.791 especialistas (49,9% dos registros por UF) — SP (1.089), MG (361), RJ (263), ES (78). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 745 especialistas (20,7% dos registros por UF) — RS (348), PR (236), SC (161). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 631 especialistas (17,6% dos registros por UF) — BA (180), PE (130), CE (90), SE (46). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 305 especialistas (8,5% dos registros por UF) — DF (156), GO (87), MT (32), MS (30). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 120 especialistas (3,3% dos registros por UF) — PA (51), AM (23), RO (23), TO (13). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -23251,33 +23251,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.467 especialistas (52,1% dos registros por UF) — SP (825), MG (311), RJ (245), ES (86). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 515 especialistas (18,3% dos registros por UF) — PR (207), RS (195), SC (113). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 458 especialistas (16,3% dos registros por UF) — CE (108), BA (86), PE (67), PB (49). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 269 especialistas (9,6% dos registros por UF) — DF (115), GO (67), MS (55), MT (32). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 107 especialistas (3,8% dos registros por UF) — PA (44), AM (19), TO (19), RO (13). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -23838,33 +23838,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.568 especialistas (57,7% dos registros por UF) — SP (880), MG (419), RJ (199), ES (70). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 399 especialistas (14,7% dos registros por UF) — PR (167), RS (141), SC (91). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 462 especialistas (17,0% dos registros por UF) — PE (108), BA (87), CE (85), PB (40). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 225 especialistas (8,3% dos registros por UF) — GO (93), DF (83), MT (37), MS (12). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 64 especialistas (2,4% dos registros por UF) — PA (39), TO (8), AM (7), RO (4). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -24425,33 +24425,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.090 especialistas (64,9% dos registros por UF) — SP (572), RJ (287), MG (179), ES (52). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 199 especialistas (11,8% dos registros por UF) — PR (105), RS (48), SC (46). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 224 especialistas (13,3% dos registros por UF) — BA (45), PE (42), CE (33), AL (29). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 116 especialistas (6,9% dos registros por UF) — DF (45), GO (40), MS (16), MT (15). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 51 especialistas (3,0% dos registros por UF) — PA (24), RO (7), TO (6), AM (5). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -25012,33 +25012,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 772 especialistas (52,9% dos registros por UF) — SP (461), MG (191), RJ (87), ES (33). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 287 especialistas (19,7% dos registros por UF) — PR (126), RS (84), SC (77). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 183 especialistas (12,5% dos registros por UF) — BA (58), CE (39), PE (16), MA (14). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 173 especialistas (11,9% dos registros por UF) — GO (84), DF (52), MT (19), MS (18). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 44 especialistas (3,0% dos registros por UF) — PA (15), RO (11), AM (10), TO (4). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -25599,33 +25599,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 576 especialistas (58,1% dos registros por UF) — SP (239), MG (126), RJ (107), ES (104). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 156 especialistas (15,7% dos registros por UF) — PR (65), RS (48), SC (43). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 136 especialistas (13,7% dos registros por UF) — BA (52), AL (24), PE (14), CE (12). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 99 especialistas (10,0% dos registros por UF) — GO (47), DF (28), MS (15), MT (9). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 24 especialistas (2,4% dos registros por UF) — PA (11), AM (6), TO (3), RO (2). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -26186,33 +26186,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.679 especialistas (48,6% dos registros por UF) — SP (967), MG (393), RJ (222), ES (97). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 717 especialistas (20,7% dos registros por UF) — PR (315), RS (251), SC (151). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 617 especialistas (17,9% dos registros por UF) — BA (170), CE (137), PE (93), PB (48). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 297 especialistas (8,6% dos registros por UF) — GO (114), DF (89), MS (47), MT (47). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 146 especialistas (4,2% dos registros por UF) — PA (70), AM (27), RO (21), TO (19). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -26773,33 +26773,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 3.905 especialistas (59,3% dos registros por UF) — SP (2.159), RJ (807), MG (800), ES (139). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 1.133 especialistas (17,2% dos registros por UF) — RS (473), PR (405), SC (255). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 763 especialistas (11,6% dos registros por UF) — BA (196), CE (157), PE (149), RN (52). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; ocupação elevada mesmo em polos do interior.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 620 especialistas (9,4% dos registros por UF) — GO (258), DF (211), MS (79), MT (72). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 162 especialistas (2,5% dos registros por UF) — PA (68), AM (29), RO (24), TO (24). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -27360,33 +27360,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 2.994 especialistas (51,3% dos registros por UF) — SP (1.674), MG (659), RJ (530), ES (131). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 1.044 especialistas (17,9% dos registros por UF) — RS (429), PR (366), SC (249). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 976 especialistas (16,7% dos registros por UF) — BA (279), CE (170), PE (161), MA (71). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 585 especialistas (10,0% dos registros por UF) — GO (231), DF (185), MS (89), MT (80). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 235 especialistas (4,0% dos registros por UF) — PA (98), RO (42), AM (41), TO (32). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -27947,33 +27947,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 2.636 especialistas (51,6% dos registros por UF) — SP (1.452), MG (535), RJ (484), ES (165). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 899 especialistas (17,6% dos registros por UF) — PR (400), RS (303), SC (196). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 936 especialistas (18,3% dos registros por UF) — BA (284), PE (187), CE (123), PB (72). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 485 especialistas (9,5% dos registros por UF) — GO (203), DF (153), MS (74), MT (55). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 156 especialistas (3,1% dos registros por UF) — PA (56), AM (31), RO (28), TO (25). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -28534,33 +28534,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.016 especialistas (47,2% dos registros por UF) — SP (435), MG (274), RJ (250), ES (57). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 421 especialistas (19,6% dos registros por UF) — RS (202), PR (116), SC (103). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 432 especialistas (20,1% dos registros por UF) — BA (129), CE (77), PE (49), PI (33). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 229 especialistas (10,6% dos registros por UF) — DF (112), GO (76), MT (21), MS (20). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 55 especialistas (2,6% dos registros por UF) — PA (18), TO (11), AM (10), AP (5). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -29121,33 +29121,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.293 especialistas (49,9% dos registros por UF) — SP (703), MG (360), RJ (181), ES (49). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 388 especialistas (15,0% dos registros por UF) — RS (171), PR (111), SC (106). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 568 especialistas (21,9% dos registros por UF) — BA (179), CE (90), PE (83), PB (51). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 227 especialistas (8,8% dos registros por UF) — DF (104), GO (79), MT (24), MS (20). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 113 especialistas (4,4% dos registros por UF) — PA (48), AM (22), RO (14), TO (14). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -29708,33 +29708,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 1.767 especialistas (51,8% dos registros por UF) — SP (1.388), MG (237), RJ (77), ES (65). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 789 especialistas (23,1% dos registros por UF) — PR (375), RS (243), SC (171). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 397 especialistas (11,6% dos registros por UF) — BA (92), PE (82), CE (56), MA (32). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 312 especialistas (9,1% dos registros por UF) — GO (153), DF (67), MT (49), MS (43). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 147 especialistas (4,3% dos registros por UF) — PA (71), AM (31), TO (26), RO (11). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -30295,33 +30295,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 545 especialistas (36,5% dos registros por UF) — SP (285), MG (120), RJ (98), ES (42). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 390 especialistas (26,1% dos registros por UF) — PR (206), RS (112), SC (72). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 289 especialistas (19,4% dos registros por UF) — BA (75), CE (57), PE (40), AL (25). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 175 especialistas (11,7% dos registros por UF) — MS (57), GO (51), MT (37), DF (30). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 93 especialistas (6,2% dos registros por UF) — PA (32), AM (26), RO (13), TO (10). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -30882,33 +30882,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 713 especialistas (48,7% dos registros por UF) — SP (375), RJ (147), MG (144), ES (47). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 269 especialistas (18,4% dos registros por UF) — RS (110), PR (98), SC (61). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 274 especialistas (18,7% dos registros por UF) — BA (71), CE (48), PE (42), PB (26). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 140 especialistas (9,6% dos registros por UF) — DF (66), MS (27), GO (25), MT (22). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 67 especialistas (4,6% dos registros por UF) — PA (28), AM (18), TO (10), RO (5). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -31469,33 +31469,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 496 especialistas (47,4% dos registros por UF) — SP (282), MG (101), RJ (90), ES (23). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 250 especialistas (23,9% dos registros por UF) — RS (103), PR (93), SC (54). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 168 especialistas (16,1% dos registros por UF) — BA (40), CE (26), PE (24), PB (22). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 83 especialistas (7,9% dos registros por UF) — DF (36), GO (21), MS (17), MT (9). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 49 especialistas (4,7% dos registros por UF) — AM (17), PA (15), TO (7), RO (5). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -32056,33 +32056,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 588 especialistas (54,1% dos registros por UF) — SP (432), MG (82), RJ (53), ES (21). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 140 especialistas (12,9% dos registros por UF) — SC (51), RS (48), PR (41). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 244 especialistas (22,5% dos registros por UF) — BA (59), CE (53), PE (39), RN (21). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 66 especialistas (6,1% dos registros por UF) — DF (24), GO (17), MS (14), MT (11). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 48 especialistas (4,4% dos registros por UF) — AM (18), PA (8), RO (7), TO (7). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -32643,33 +32643,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": "CFM 2026: 531 especialistas (53,6% dos registros por UF) — SP (314), MG (119), RJ (80), ES (18). >60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "CFM 2026: 182 especialistas (18,4% dos registros por UF) — RS (68), PR (64), SC (50). 2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "CFM 2026: 171 especialistas (17,3% dos registros por UF) — BA (49), PE (45), CE (29), RN (11). Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "CFM 2026: 75 especialistas (7,6% dos registros por UF) — DF (29), GO (21), MT (15), MS (10). Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "CFM 2026: 32 especialistas (3,2% dos registros por UF) — PA (16), AM (8), RO (5), AC (1). Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -32894,33 +32894,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": ">60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -33145,33 +33145,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": ">60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -33396,33 +33396,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": ">60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -33647,33 +33647,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": ">60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -33898,33 +33898,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": ">60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -34149,33 +34149,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": ">60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -34400,33 +34400,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": ">60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [
@@ -34651,33 +34651,33 @@
     "stateRegionalProfile": [
       {
         "regiao": "Sudeste (SP, RJ, MG, ES)",
-        "oferta": ">60% das vagas CNRM do país concentram-se nesta região (SP, MG e RJ lideram).",
-        "padrao": "Ocupação próxima de 100% nas capitais e grandes estaduais/federais (USP, UNICAMP, UNIFESP, UFMG, UFRJ, UERJ, Einstein, Sírio).",
+        "oferta": "USP, UNICAMP, UNIFESP, SUS-SP, PSU-MG, HC-UFMG, UFRJ, UERJ, Einstein e Sírio-Libanês.",
+        "padrao": "Ocupação próxima de 100% nas capitais e grandes hospitais universitários.",
         "obs": "Maior concentração absoluta de subespecialidades R+ e hospitais terciários de referência."
       },
       {
         "regiao": "Sul (PR, SC, RS)",
-        "padrao": "Alta densidade universitária e hospitalar (HCPA, UFPR, UFSC, GHC, Santa Casa POA, AMP, AMRIGS, HSVP Passo Fundo).",
-        "oferta": "2ª maior concentração proporcional por habitante; forte absorção em Porto Alegre, Curitiba e Florianópolis.",
+        "oferta": "HCPA, CHC-UFPR, HU-UFSC, GHC, Santa Casa POA, AMP-PR, AMRIGS e HSVP Passo Fundo.",
+        "padrao": "Alta densidade universitária e baixa ociosidade em programas hospitalares.",
         "obs": "Maior proporção interna de especialistas do Brasil (61% dos médicos do Sul têm RQE — CFM 2026)."
       },
       {
         "regiao": "Nordeste (BA, PE, CE, PB, RN, AL, SE, PI, MA)",
-        "oferta": "Polos consolidados em Recife, Salvador, Fortaleza, João Pessoa/Campina Grande, Natal e São Luís.",
+        "oferta": "Recife (SES-PE/IMIP/UFPE), Salvador (SUS-BA/UFBA/OSID), Fortaleza (ESP-CE/UFC), JP/CG, Natal e São Luís.",
         "padrao": "Alta disputa nas capitais; vagas remanescentes eventuais no interior/sertão após reopções.",
         "obs": "49% dos médicos do Nordeste possuem RQE (CFM 2026). Adesão ao ENARE ampliou concorrência interestadual."
       },
       {
         "regiao": "Centro-Oeste (DF, GO, MT, MS)",
-        "oferta": "Concentrada no eixo Brasília (UnB, SES-DF, HFA, Sírio DF) e Goiânia (UFG/PSU-GO), com polos em Cuiabá e Campo Grande.",
+        "oferta": "Brasília (UnB, SES-DF, HFA, Sírio DF), Goiânia (UFG/PSU-GO), Cuiabá, Campo Grande e Dourados.",
         "padrao": "Programas específicos de alta complexidade concentrados em DF e Goiânia.",
         "obs": "56% de especialistas no Centro-Oeste; DF lidera o país com 67% de especialistas e densidade de 5,37 médicos/mil hab (CFM 2026)."
       },
       {
         "regiao": "Norte (PA, AM, TO, RO, AC, AP, RR)",
-        "oferta": "Polos principais em Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
-        "padrao": "Oferta muito restrita de programas R+ nesta região (maior necessidade de migração ao Sudeste/Sul/NE).",
-        "obs": "43% de especialistas na Região Norte (CFM 2026); adesão ao ENARE ampliou visibilidade nacional das vagas."
+        "oferta": "Belém (UFPA/UEPA/HUJBB), Manaus (UFAM/CERMAM), Palmas/Araguaína (UFT/UFNT) e Rio Branco (FUNDHACRE).",
+        "padrao": "Oferta muito restrita de programas R+ (maior necessidade de migração inter-regional).",
+        "obs": "43% de especialistas na Região Norte; adesão ao ENARE ampliou visibilidade nacional das vagas."
       }
     ],
     "byMajorProcess": [

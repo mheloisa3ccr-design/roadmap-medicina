@@ -20,6 +20,7 @@
   let openSidebarAreaId = "cardiologia";
   let sidebarCollapsed = false;
   let mobileDrawerOpen = false;
+  let quickNavOpen = false;
   let focusMode = false;
   const FOCUS_STUDY_VIEWS = {
     estudos: true,
@@ -609,6 +610,171 @@
       });
     }
     syncFocusStrip();
+    syncMobileBottomNav();
+  }
+
+  function syncMobileBottomNav() {
+    const mnav = document.getElementById("mobile-bottom-nav");
+    if (!mnav) return;
+    mnav.querySelectorAll("[data-mnav]").forEach((btn) => {
+      const target = btn.dataset.mnav;
+      const isAct =
+        currentView === target ||
+        (target === "estudos" && isEstudosActiveView(currentView));
+      btn.classList.toggle("is-active", isAct);
+      if (isAct) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+  }
+
+  let quickNavItemsCache = [];
+  let quickNavActiveIdx = 0;
+
+  function buildQuickNavItems() {
+    const items = [
+      { kind: "Aba", title: "Início · Horário Semanal & Projeto 1–12", sub: "Cronograma 08h–20h e diagnóstico", action: () => { currentView = "plugin:painel_semanal"; renderAll(); } },
+      { kind: "Aba", title: "Roadmap de Estudos (4 áreas × 4 semanas)", sub: "Visão geral das 16 semanas", action: () => { currentView = "roadmap"; renderAll(); } },
+      { kind: "Aba", title: "Estudos · Resumos, Flashcards, Quizzes & Simulados", sub: "Central de estudos integrada", action: () => { openEstudos("resumos"); } },
+      { kind: "Aba", title: "Estudo Rápido (Questões & Flashcards inéditos)", sub: "Revisão focada do dia ou da semana", action: () => { openQuickStudy(); } },
+      { kind: "Aba", title: "Flashcards SRS", sub: "Revisão espaçada das 4 especialidades", action: () => { openFlashcards("all", 0, ""); } },
+      { kind: "Aba", title: "Quizzes Temáticos (320 questões)", sub: "20 questões por semana clínica", action: () => { openEstudos("quizzes"); } },
+      { kind: "Aba", title: "Simulados Residência BR (2020–2026)", sub: "Questões validadas + log de anuladas", action: () => { openSimulados(); } },
+      { kind: "Residência", title: "Observatório de Residência Médica (Panorama)", sub: "Tabelas, gráficos e radar semanal", action: () => { openObsTab("panorama"); } },
+      { kind: "Residência", title: "Mapa Interativo BR (Editais & Busca por Área)", sub: "208 locais em 27 UFs com zoom e vagas", action: () => { openObsTab("mapa"); } },
+      { kind: "Residência", title: "Mapa 27 UFs & Demografia CFM 2026", sub: "Processos, bancas e estatísticas por estado", action: () => { openObsTab("estados"); } },
+      { kind: "Residência", title: "Perfis por Área (63 · Especialidades & R+)", sub: "CFM 2026, pirâmide etária e análise proporcional", action: () => { openObsTab("especialidades"); } },
+      { kind: "Ferramenta", title: "Fontes & Extrações", sub: "Diretrizes, livros e bases oficiais", action: () => { currentView = "sources"; renderAll(); } },
+    ];
+
+    const areas = global.StudyRoadmap.getAreas ? global.StudyRoadmap.getAreas() : [];
+    for (let ai = 0; ai < areas.length; ai++) {
+      const a = areas[ai];
+      if (!a || !Array.isArray(a.weeks)) continue;
+      items.push({
+        kind: "Área",
+        title: a.name,
+        sub: a.description || "Visão geral da especialidade",
+        action: () => { currentAreaId = a.id; currentView = "area"; renderAll(); },
+      });
+      for (let wi = 0; wi < a.weeks.length; wi++) {
+        const w = a.weeks[wi];
+        if (!w) continue;
+        items.push({
+          kind: "Semana",
+          title: `${a.name} · S${w.weekNumber} — ${w.title}`,
+          sub: (w.topics ? w.topics.length : 0) + " tópicos + resumo + questões",
+          action: () => { openWeek(a.id, w.weekNumber); },
+        });
+      }
+    }
+
+    const obs = global.StudyRoadmap.getResidencyObservatory ? global.StudyRoadmap.getResidencyObservatory() : null;
+    if (obs && Array.isArray(obs.specialtyProfilesCatalog)) {
+      for (let si = 0; si < obs.specialtyProfilesCatalog.length; si++) {
+        const sp = obs.specialtyProfilesCatalog[si];
+        if (!sp) continue;
+        items.push({
+          kind: "Especialidade",
+          title: sp.name,
+          sub: `${sp.categoryLabel} · ${sp.duration} (Perfil + Vagas no Mapa)`,
+          action: () => {
+            openObsTab("especialidades", { spid: sp.id, spcat: "all" });
+          },
+        });
+      }
+    }
+    if (obs && obs.brazilMap && Array.isArray(obs.brazilMap.states)) {
+      for (let ui = 0; ui < obs.brazilMap.states.length; ui++) {
+        const st = obs.brazilMap.states[ui];
+        if (!st) continue;
+        items.push({
+          kind: "UF",
+          title: `${st.uf} — ${st.name}`,
+          sub: `Região ${st.region} · Abrir zoom no Mapa Interativo BR`,
+          action: () => {
+            openObsTab("mapa", { fuf: st.uf, fpin: "", fproc: "" });
+          },
+        });
+      }
+    }
+    return items;
+  }
+
+  function openObsTab(subTab, extra) {
+    try {
+      const key = "clinmed_res_obs_ui_v1";
+      let cur = {};
+      if (global.localStorage) {
+        const raw = global.localStorage.getItem(key);
+        if (raw) cur = JSON.parse(raw) || {};
+        cur.tab = subTab;
+        if (extra && typeof extra === "object") {
+          Object.keys(extra).forEach((k) => { cur[k] = extra[k]; });
+        }
+        global.localStorage.setItem(key, JSON.stringify(cur));
+      }
+    } catch (_e) {}
+    openPlugin("observatorio_residencia");
+  }
+
+  function normSearchText(s) {
+    return String(s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function renderQuickNavResults(query) {
+    const box = document.getElementById("quick-nav-results");
+    if (!box) return;
+    const q = normSearchText(query).trim();
+    const all = buildQuickNavItems();
+    quickNavItemsCache = q
+      ? all.filter((it) => normSearchText(it.kind + " " + it.title + " " + it.sub).indexOf(q) !== -1).slice(0, 18)
+      : all.slice(0, 12);
+    quickNavActiveIdx = 0;
+    if (!quickNavItemsCache.length) {
+      box.innerHTML = `<div class="muted small-txt" style="padding:18px;text-align:center">Nenhum atalho encontrado para "${esc(query)}".</div>`;
+      return;
+    }
+    box.innerHTML = quickNavItemsCache
+      .map(
+        (it, idx) =>
+          `<button type="button" role="option" class="quick-nav-item ${idx === 0 ? "is-selected" : ""}" data-qn-idx="${idx}" aria-selected="${idx === 0 ? "true" : "false"}">` +
+          `<span class="badge">${esc(it.kind)}</span>` +
+          `<span class="quick-nav-item-text"><strong>${esc(it.title)}</strong><span class="small-txt muted">${esc(it.sub)}</span></span>` +
+          `</button>`
+      )
+      .join("");
+    box.querySelectorAll("[data-qn-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.qnIdx);
+        const target = quickNavItemsCache[idx];
+        closeQuickNav();
+        if (target && typeof target.action === "function") target.action();
+      });
+    });
+  }
+
+  function openQuickNav() {
+    const modal = document.getElementById("quick-nav-modal");
+    const inp = document.getElementById("quick-nav-input");
+    if (!modal || !inp) return;
+    closeLightbox();
+    modal.hidden = false;
+    quickNavOpen = true;
+    inp.value = "";
+    renderQuickNavResults("");
+    if (typeof inp.focus === "function") {
+      try { inp.focus(); } catch (_e) {}
+    }
+  }
+
+  function closeQuickNav() {
+    const modal = document.getElementById("quick-nav-modal");
+    quickNavOpen = false;
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
   }
 
   /* ======================= ACCORDION SIDEBAR ======================= */
@@ -1028,6 +1194,16 @@
           <div id="week-tab-body">
             ${renderWeekTabBody(week)}
           </div>
+
+          <div class="week-bottom-pager" aria-label="Navegação entre semanas">
+            ${weekNum > 1
+              ? `<button type="button" class="btn btn-ghost btn-sm" data-wk-pager="${weekNum - 1}">← Semana ${weekNum - 1}</button>`
+              : `<button type="button" class="btn btn-ghost btn-sm" data-wk-back-area="1">← Voltar para ${esc(area.name)}</button>`}
+            <span class="small-txt muted">${esc(area.name)} · Semana ${weekNum} de 4</span>
+            ${weekNum < 4
+              ? `<button type="button" class="btn btn-primary btn-sm" data-wk-pager="${weekNum + 1}">Semana ${weekNum + 1} →</button>`
+              : `<button type="button" class="btn btn-soft btn-sm" data-wk-back-area="1">Ver todas as semanas →</button>`}
+          </div>
         </div>
       </div>
     `;
@@ -1043,6 +1219,20 @@
     });
     on(mainEl().querySelector("#wk-prev"), "click", () => openWeek(areaId, weekNum - 1));
     on(mainEl().querySelector("#wk-next"), "click", () => openWeek(areaId, weekNum + 1));
+    mainEl().querySelectorAll("[data-wk-pager]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openWeek(areaId, Number(btn.dataset.wkPager));
+        if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
+          try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_e) { window.scrollTo(0, 0); }
+        }
+      });
+    });
+    mainEl().querySelectorAll("[data-wk-back-area]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentView = "area";
+        renderAll();
+      });
+    });
 
     on(mainEl().querySelector("#wk-toggle-done"), "click", () => {
       global.StudyState.toggleWeekDone(week.key);
@@ -2017,6 +2207,11 @@
         return;
       }
       if (e.key === "Escape") {
+        const qnModal = document.getElementById("quick-nav-modal");
+        if (quickNavOpen && qnModal && !qnModal.hidden) {
+          closeQuickNav();
+          return;
+        }
         if (lb && !lb.hidden) {
           closeLightbox();
           return;
@@ -2060,18 +2255,70 @@
       const isSlash = e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT";
       if (isCtrlK || isSlash) {
         e.preventDefault();
-        closeLightbox();
-        if (currentView !== "roadmap") {
-          currentView = "roadmap";
-          renderAll();
-        }
-        const searchInput = mainEl().querySelector("#global-search");
-        if (searchInput) {
-          searchInput.focus();
-          searchInput.select();
-        }
+        openQuickNav();
       }
     });
+
+    on(document.getElementById("quick-nav-open"), "click", openQuickNav);
+    on(document.getElementById("quick-nav-close"), "click", closeQuickNav);
+    on(document.getElementById("quick-nav-backdrop"), "click", closeQuickNav);
+    const qnInput = document.getElementById("quick-nav-input");
+    on(qnInput, "input", () => {
+      renderQuickNavResults(qnInput ? qnInput.value : "");
+    });
+    on(qnInput, "keydown", (e) => {
+      if (!quickNavItemsCache.length) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const delta = e.key === "ArrowDown" ? 1 : -1;
+        quickNavActiveIdx = (quickNavActiveIdx + delta + quickNavItemsCache.length) % quickNavItemsCache.length;
+        const box = document.getElementById("quick-nav-results");
+        if (box) {
+          box.querySelectorAll("[data-qn-idx]").forEach((btn, idx) => {
+            const act = idx === quickNavActiveIdx;
+            btn.classList.toggle("is-selected", act);
+            btn.setAttribute("aria-selected", act ? "true" : "false");
+          });
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const chosen = quickNavItemsCache[quickNavActiveIdx];
+        closeQuickNav();
+        if (chosen && typeof chosen.action === "function") chosen.action();
+      }
+    });
+
+    const mnavEl = document.getElementById("mobile-bottom-nav");
+    if (mnavEl) {
+      mnavEl.querySelectorAll("[data-mnav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          closeMobileDrawer(false);
+          currentView = btn.dataset.mnav;
+          renderAll();
+        });
+      });
+      mnavEl.querySelectorAll("[data-mnav-search]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          closeMobileDrawer(false);
+          openQuickNav();
+        });
+      });
+    }
+
+    const scrollTopBtn = document.getElementById("scroll-top-btn");
+    if (scrollTopBtn) {
+      on(scrollTopBtn, "click", () => {
+        if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
+          try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_e) { window.scrollTo(0, 0); }
+        }
+      });
+      if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+        window.addEventListener("scroll", () => {
+          const y = window.scrollY || window.pageYOffset || 0;
+          scrollTopBtn.hidden = y < 360;
+        });
+      }
+    }
 
     on(document.getElementById("lightbox-close"), "click", closeLightbox);
     on(document.getElementById("lightbox-close-bg"), "click", closeLightbox);
@@ -2105,6 +2352,7 @@
     openFlashcards,
     openSimulados,
     openPlugin,
+    openQuickNav,
     openImageLightbox: openLightbox,
     announceStatus,
     renderSidebar,

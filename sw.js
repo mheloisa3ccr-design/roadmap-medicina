@@ -4,7 +4,7 @@
  */
 "use strict";
 
-var CACHE_NAME = "clinmed-roadmap-v48";
+var CACHE_NAME = "clinmed-roadmap-v49";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -47,9 +47,11 @@ var CORE_ASSETS = [
   "./data/modules/quizzes_bloco1_cardio_pneumo.js",
   "./data/modules/quizzes_bloco2_endo_nefro.js",
   "./data/modules/quizzes_expansao_2020_2026.js",
+  "./data/modules/quizzes_expansao_2020_2026_v3.js",
   "./data/modules/referencias_bases_atualizadas.js",
   "./data/simulados/bancas_residencia_expansao.js",
   "./data/simulados/bancas_residencia_2020_2026_v2.js",
+  "./data/simulados/bancas_residencia_2020_2026_v3.js",
   "./data/simulados/residencia_2020_plus.js",
   "./data/simulados/revalida_extracted_module.js",
   "./assets/js/plugins/clinical_calculators_plugin.js",
