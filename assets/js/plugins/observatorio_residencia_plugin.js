@@ -1247,6 +1247,24 @@
       "      </div>" +
       '      <div class="resumo-filter-row" role="group" aria-label="Filtrar tendência por especialidade">' + chipsHtml + "</div>" +
       "    </div>" +
+      (function () {
+        var sf = global.StudyFormatters;
+        if (!sf || typeof sf.buildStackedBarChartSvg !== "function" || !Array.isArray(trends.groups)) return "";
+        var segs = trends.groups.map(function (g) {
+          return {
+            label: g.label || g.id,
+            value: Array.isArray(g.items) ? g.items.length : 0,
+            color: g.id === "rising" ? "var(--err)" : (g.id === "stable" ? "var(--primary)" : "var(--warn)")
+          };
+        });
+        return '<div style="margin-bottom:12px">' + sf.buildStackedBarChartSvg({
+          title: "Distribuição das Especialidades por Grupo de Demanda (2020–2026)",
+          svgClass: "res-trends-mix-svg",
+          ariaLabel: "Proporção de especialidades em alta, estáveis e em ociosidade",
+          segments: segs,
+          height: 20
+        }) + "</div>";
+      })() +
       chartHtml +
       '    <div class="table-wrap">' +
       '      <table class="data-table">' +
@@ -1311,6 +1329,44 @@
       "      </div>" +
       '      <div><button type="button" class="btn btn-ghost btn-sm" id="obs-open-atualizacoes">Ver Aba Atualizações →</button></div>' +
       "    </div>" +
+      (function () {
+        var sf = global.StudyFormatters;
+        if (!sf || typeof sf.buildDonutChartSvg !== "function" || !portals.length) return "";
+        var pOk = 0, pErr = 0;
+        var spCounts = {};
+        for (var pi = 0; pi < portals.length; pi++) {
+          var pItem = portals[pi];
+          if (!pItem) continue;
+          if (Number(pItem.httpStatus) >= 200 && Number(pItem.httpStatus) < 400) pOk++;
+          else pErr++;
+          var sk = sphereLabel(pItem.sphere || "federal");
+          spCounts[sk] = (spCounts[sk] || 0) + 1;
+        }
+        return '<div class="res-chart-grid-2" style="margin-bottom:14px">' +
+          sf.buildDonutChartSvg({
+            title: "Disponibilidade HTTP dos Portais Oficiais",
+            svgClass: "res-live-portals-svg",
+            ariaLabel: "Disponibilidade dos portais oficiais de residência",
+            segments: [
+              { label: "Respondendo (2xx/3xx)", value: pOk, color: "var(--ok)" },
+              { label: "Alerta / Bloqueio / Outro", value: pErr, color: "var(--warn)" }
+            ],
+            centerLabel: String(portals.length),
+            centerSub: "portais"
+          }) +
+          sf.buildHorizontalBarChartSvg({
+            title: "Portais Monitorados por Esfera",
+            svgClass: "res-live-sphere-svg",
+            ariaLabel: "Portais oficiais agrupados por esfera",
+            items: Object.keys(spCounts).map(function (k) {
+              return { label: k, value: spCounts[k], valueLabel: String(spCounts[k]), color: "var(--primary)" };
+            }).sort(function (a, b) { return b.value - a.value; }),
+            labelWidth: 132,
+            valueWidth: 42,
+            heightPerRow: 24
+          }) +
+        "</div>";
+      })() +
       (openRowsHtml
         ? '<div class="didactic-sec-title" style="margin-bottom:8px">Editais Acompanhados &amp; Destaques Recentes (2026/2027)</div>' +
           '<div class="table-wrap" style="margin-bottom:18px"><table class="data-table"><thead><tr><th>Instituição</th><th>UF</th><th>Ciclo</th><th>Edital / Chamada / Aviso Oficial</th><th>Verificado em</th><th>Fonte</th></tr></thead><tbody>' + openRowsHtml + "</tbody></table></div>"
@@ -1493,6 +1549,24 @@
       "        </select>" +
       "      </div>" +
       "    </div>" +
+      (function () {
+        var sf = global.StudyFormatters;
+        if (!sf || typeof sf.buildHorizontalBarChartSvg !== "function" || !filteredComp.length) return "";
+        var withVagas = filteredComp.map(function (pr) {
+          var vNum = typeof parseLatestVagas === "function" ? parseLatestVagas(pr) : 0;
+          return { label: pr.shortName || pr.name, value: vNum || 0, valueLabel: vNum > 0 ? formatInt(vNum) + " vag." : "N/D", color: "var(--primary)" };
+        }).filter(function (x) { return x.value > 0; }).sort(function (a, b) { return b.value - a.value; }).slice(0, 10);
+        if (!withVagas.length) return "";
+        return '<div style="margin-bottom:14px">' + sf.buildHorizontalBarChartSvg({
+          title: "Top 10 Processos Seletivos por Oferta de Vagas (Filtro Atual)",
+          svgClass: "res-top-procs-vagas-svg",
+          ariaLabel: "Top 10 processos seletivos por número de vagas",
+          items: withVagas,
+          labelWidth: 185,
+          valueWidth: 82,
+          heightPerRow: 24
+        }) + "</div>";
+      })() +
       '    <div class="table-wrap">' +
       '      <table class="data-table">' +
       "        <thead><tr><th>Processo / Instituição</th><th>Esfera</th><th>Banca Atual</th><th>Vagas (Ciclo Recente)</th><th>Inscritos / Inscrições</th><th>Concorrência</th><th>Evolução &amp; Ocupação</th><th>Fontes Oficiais</th><th>Série 2020–2026</th></tr></thead>" +
@@ -3103,6 +3177,26 @@
           "        <h3>Tabela de Mudanças de Bancas Organizadoras e Centralização no ENARE/ENAMED</h3>" +
           "      </div>" +
           "    </div>" +
+          (function () {
+            var sf = global.StudyFormatters;
+            if (!sf || typeof sf.buildStackedBarChartSvg !== "function" || !transitions.length) return "";
+            var enareCnt = 0, localCnt = 0;
+            for (var ti = 0; ti < transitions.length; ti++) {
+              var curTxt = String((transitions[ti] && transitions[ti].current2026) || "");
+              if (/enare|enamed/i.test(curTxt)) enareCnt++;
+              else localCnt++;
+            }
+            return '<div style="margin-bottom:12px">' + sf.buildStackedBarChartSvg({
+              title: "Destino das Migrações de Banca (2020–2026)",
+              svgClass: "res-trans-sphere-svg",
+              ariaLabel: "Proporção de migrações de banca para ENARE/ENAMED vs banca própria",
+              segments: [
+                { label: "Migraram / Integraram ENARE ou ENAMED", value: enareCnt, color: "var(--primary)" },
+                { label: "Mantêm Banca Própria / Regional", value: localCnt, color: "var(--warn)" }
+              ],
+              height: 20
+            }) + "</div>";
+          })() +
           '    <div class="table-wrap"><table class="data-table"><thead><tr><th>Certame / Instituição</th><th>2020–2022</th><th>Transição (2023–2025)</th><th>Ciclo Atual (2026/27)</th><th>Impacto Prático na Prova</th></tr></thead><tbody>' + transRows + "</tbody></table></div>" +
           "  </section>"
         : "") +

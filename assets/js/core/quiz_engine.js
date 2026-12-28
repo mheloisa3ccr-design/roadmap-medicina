@@ -172,6 +172,34 @@
             </div>
           </div>
 
+          ${(function () {
+            const sf = global.StudyFormatters;
+            if (!sf || typeof sf.buildStackedBarChartSvg !== "function") return "";
+            const scoped = global.StudyRoadmap.getFlashcards(areaFilter || null, weekFilter || null, dayFilter || null);
+            if (!scoped.length) return "";
+            let mastered = 0, hard = 0, again = 0, fresh = 0;
+            scoped.forEach((c) => {
+              const cst = global.StudyState.getCardStatus(c.id);
+              if (!cst || !cst.lastRating) fresh++;
+              else if (cst.lastRating === "good" || cst.lastRating === "easy") mastered++;
+              else if (cst.lastRating === "hard") hard++;
+              else again++;
+            });
+            return `<div style="margin-bottom:14px">${sf.buildStackedBarChartSvg({
+              title: "Domínio SRS do Baralho Filtrado (" + scoped.length + " cards)",
+              svgClass: "fc-mastery-svg",
+              ariaLabel: "Distribuição de domínio SRS dos flashcards filtrados",
+              segments: [
+                { label: "Dominados (Bom/Fácil)", value: mastered, color: "var(--ok)" },
+                { label: "Difícil", value: hard, color: "var(--warn)" },
+                { label: "Errei", value: again, color: "var(--err)" },
+                { label: "Novos / Não revisados", value: fresh, color: "var(--primary)" },
+              ],
+              total: scoped.length,
+              height: 18,
+            })}</div>`;
+          })()}
+
           ${
             !card
               ? `<div class="empty-state">
@@ -994,6 +1022,23 @@
               Iniciar Quiz (${pool.length} questões)
             </button>
           </div>
+          ${(function () {
+            const sf = global.StudyFormatters;
+            if (!sf || typeof sf.buildHorizontalBarChartSvg !== "function") return "";
+            const qItems = areas.map((a) => {
+              const cnt = global.StudyRoadmap.getQuizQuestions(a.id, selWeek || null).length;
+              return { label: a.name, value: cnt, valueLabel: cnt + " Q", color: a.color || "var(--primary)" };
+            });
+            return `<div style="margin-bottom:16px">${sf.buildHorizontalBarChartSvg({
+              title: "Banco de Quizzes Disponíveis por Especialidade" + (selWeek ? " (Semana " + selWeek + ")" : " (Total)"),
+              svgClass: "qz-bank-svg",
+              ariaLabel: "Quantidade de questões de quiz por especialidade",
+              items: qItems,
+              labelWidth: 126,
+              valueWidth: 58,
+              heightPerRow: 26,
+            })}</div>`;
+          })()}
           <div class="grid-4">
             ${areas
               .map((a) => {
@@ -1104,6 +1149,38 @@
               ? `<div class="audit-box">
                    <h3>Log de Questões Descartadas (Anuladas ou Mudança de Diretriz)</h3>
                    <p class="muted">Transparência metodológica: nenhuma questão abaixo entra nos simulados ativos.</p>
+                   ${(function () {
+                     const sf = global.StudyFormatters;
+                     if (!sf || typeof sf.buildDonutChartSvg !== "function" || !discarded.length) return "";
+                     const byA = {};
+                     const byR = {};
+                     discarded.forEach((d) => {
+                       const ak = String(d.areaId || "geral");
+                       byA[ak] = (byA[ak] || 0) + 1;
+                       const rk = String(d.reason || "Outro");
+                       byR[rk] = (byR[rk] || 0) + 1;
+                     });
+                     const aCols = { cardiologia: "#e06c75", pneumologia: "#61afef", endocrinologia: "#e5c07b", nefrologia: "#56b6c2" };
+                     return `<div class="res-chart-grid-2" style="margin:12px 0 14px">
+                       ${sf.buildDonutChartSvg({
+                         title: "Exclusões por Especialidade",
+                         svgClass: "sim-audit-area-svg",
+                         ariaLabel: "Questões descartadas por especialidade",
+                         segments: Object.keys(byA).map((k) => ({ label: k, value: byA[k], color: aCols[k] || "var(--primary)" })),
+                         centerLabel: String(discarded.length),
+                         centerSub: "excl.",
+                       })}
+                       ${sf.buildHorizontalBarChartSvg({
+                         title: "Exclusões por Motivo",
+                         svgClass: "sim-audit-reason-svg",
+                         ariaLabel: "Motivos de exclusão de questões",
+                         items: Object.keys(byR).map((k) => ({ label: k, value: byR[k], valueLabel: String(byR[k]), color: "var(--err)" })).sort((x, y) => y.value - x.value),
+                         labelWidth: 160,
+                         valueWidth: 42,
+                         heightPerRow: 26,
+                       })}
+                     </div>`;
+                   })()}
                    <div class="table-wrap">
                      <table class="data-table">
                        <thead>
@@ -1189,6 +1266,41 @@
               </button>
             </div>
           </div>
+
+          ${(function () {
+            const sf = global.StudyFormatters;
+            if (!sf || typeof sf.buildHorizontalBarChartSvg !== "function" || !filtered.length) return "";
+            const yrMap = {};
+            const instMap = {};
+            filtered.forEach((q) => {
+              const yk = String(q.year || "N/D");
+              yrMap[yk] = (yrMap[yk] || 0) + 1;
+              const ik = String(q.institution || "Outras");
+              instMap[ik] = (instMap[ik] || 0) + 1;
+            });
+            const yrItems = Object.keys(yrMap).sort().map((y) => ({ label: y, value: yrMap[y], valueLabel: yrMap[y] + " Q", color: "var(--primary)" }));
+            const instItems = Object.keys(instMap).map((k) => ({ label: k, value: instMap[k], valueLabel: instMap[k] + " Q", color: "var(--ok)" })).sort((a, b) => b.value - a.value).slice(0, 10);
+            return `<div class="res-chart-grid-2" style="margin-top:18px">
+              ${sf.buildHorizontalBarChartSvg({
+                title: "Distribuição do Filtro Atual por Ano (" + filtered.length + " Q)",
+                svgClass: "sim-bank-year-svg",
+                ariaLabel: "Distribuição de questões filtradas por ano de prova",
+                items: yrItems,
+                labelWidth: 66,
+                valueWidth: 54,
+                heightPerRow: 24,
+              })}
+              ${sf.buildHorizontalBarChartSvg({
+                title: "Top 10 Bancas / Instituições no Filtro",
+                svgClass: "sim-bank-inst-svg",
+                ariaLabel: "Top 10 instituições no banco filtrado de simulados",
+                items: instItems,
+                labelWidth: 138,
+                valueWidth: 54,
+                heightPerRow: 24,
+              })}
+            </div>`;
+          })()}
 
           ${
             history.length

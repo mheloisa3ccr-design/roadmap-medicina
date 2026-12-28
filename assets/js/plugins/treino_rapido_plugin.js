@@ -405,6 +405,45 @@
           "</div>";
       }
 
+      var fcChartsHtml = "";
+      if (global.StudyFormatters && typeof global.StudyFormatters.buildDonutChartSvg === "function") {
+        var areaErrMap = {};
+        for (var me = 0; me < missed.length; me++) {
+          var maObj = typeof R.getArea === "function" ? R.getArea(missed[me].areaId) : null;
+          var maName = maObj ? maObj.name : (missed[me].areaId || "Geral");
+          areaErrMap[maName] = (areaErrMap[maName] || 0) + 1;
+        }
+        var errItems = Object.keys(areaErrMap).map(function (k) {
+          return { label: k, value: areaErrMap[k], valueLabel: areaErrMap[k] + " erro(s)", color: "var(--err)" };
+        }).sort(function (a, b) { return b.value - a.value; });
+        fcChartsHtml =
+          '<div class="res-chart-grid-2" style="margin:14px 0">' +
+          global.StudyFormatters.buildDonutChartSvg({
+            title: "Resultado da Sessão (Flashcards Rápidos)",
+            svgClass: "qfc-report-svg",
+            ariaLabel: "Resultado dos flashcards de estudo rápido",
+            segments: [
+              { label: "Acertados", value: hits.length, color: "var(--ok)" },
+              { label: "Não acertados", value: missed.length, color: "var(--err)" },
+              { label: "Movidos p/ Domingo", value: queuedCount, color: "var(--warn)" }
+            ],
+            centerLabel: pct + "%",
+            centerSub: "acertos"
+          }) +
+          (errItems.length
+            ? global.StudyFormatters.buildHorizontalBarChartSvg({
+                title: "Erros por Especialidade (Foco de Revisão)",
+                svgClass: "qfc-missed-area-svg",
+                ariaLabel: "Flashcards não acertados por especialidade",
+                items: errItems,
+                labelWidth: 126,
+                valueWidth: 72,
+                heightPerRow: 26
+              })
+            : "") +
+          "</div>";
+      }
+
       container.innerHTML =
         '<div class="panel session-report-panel">' +
         '  <div class="panel-header">' +
@@ -427,6 +466,7 @@
         '    <div class="kpi-card"><div class="kpi-val">' + pct + '%</div><div class="kpi-lbl">Aproveitamento</div></div>' +
         '    <div class="kpi-card"><div class="kpi-val">' + formatDuration(elapsedSec) + '</div><div class="kpi-lbl">Duração</div></div>' +
         "  </div>" +
+        fcChartsHtml +
         '  <h3 style="margin:18px 0 4px">Flashcards que Precisam de Reforço (' + missed.length + ")</h3>" +
         '  <p class="muted small-txt" style="margin:0 0 8px">Cards em que você marcou "Não acertei" durante o Estudo Rápido.</p>' +
         missedHtml +

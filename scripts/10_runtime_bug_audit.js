@@ -896,6 +896,48 @@ function createDomHarness() {
     if (!(appMain.innerHTML || "").includes("home-area-perf-svg")) errors.push("Home Relatório tab missing home-area-perf-svg chart");
     delete store["clinmed_home_ui_v1"];
 
+    // Feature check: Project-wide reusable SVG charts (v51)
+    if (typeof ctx.StudyFormatters.buildHorizontalBarChartSvg !== "function" ||
+        typeof ctx.StudyFormatters.buildStackedBarChartSvg !== "function" ||
+        typeof ctx.StudyFormatters.buildDonutChartSvg !== "function") {
+      errors.push("StudyFormatters missing reusable SVG chart builders");
+    }
+    store["clinmed_home_ui_v1"] = JSON.stringify({ w: 1, tab: "horario", d: "d1", rd: "d1", allDays: false, hideSemesters: false });
+    E.openPlugin("painel_semanal");
+    if (!(appMain.innerHTML || "").includes("home-sched-hours-svg")) errors.push("Home Horário tab missing home-sched-hours-svg chart");
+    delete store["clinmed_home_ui_v1"];
+    store["clinmed_nav_session_v1"] = JSON.stringify({ view: "roadmap", estudosSubTab: "resumos", areaId: "cardiologia", weekNum: 1, weekSubTab: "topics", openSidebarAreaId: "cardiologia" });
+    E.boot();
+    if (!(appMain.innerHTML || "").includes("roadmap-progress-svg") || !(appMain.innerHTML || "").includes("roadmap-content-mix-svg")) {
+      errors.push("Roadmap home missing roadmap-progress-svg or roadmap-content-mix-svg");
+    }
+    store["clinmed_nav_session_v1"] = JSON.stringify({ view: "sources", estudosSubTab: "resumos", areaId: "cardiologia", weekNum: 1, weekSubTab: "topics", openSidebarAreaId: "cardiologia" });
+    E.boot();
+    if (!(appMain.innerHTML || "").includes("sources-status-svg") || !(appMain.innerHTML || "").includes("sources-area-svg")) {
+      errors.push("Sources view missing sources-status-svg or sources-area-svg");
+    }
+    E.openPlugin("atualizacoes_referencias");
+    if (!(appMain.innerHTML || "").includes("audit-area-svg") || !(appMain.innerHTML || "").includes("audit-cat-svg")) {
+      errors.push("Atualizações view missing audit-area-svg or audit-cat-svg");
+    }
+    ctx.QuizEngine.renderFlashcardsView(appMain, "", "", "");
+    if (!(appMain.innerHTML || "").includes("fc-mastery-svg")) errors.push("Flashcards view missing fc-mastery-svg");
+    ctx.QuizEngine.renderQuizzesView(appMain, "", "");
+    if (!(appMain.innerHTML || "").includes("qz-bank-svg")) errors.push("Quizzes view missing qz-bank-svg");
+    ctx.QuizEngine.renderSimuladosView(appMain);
+    if (!(appMain.innerHTML || "").includes("sim-bank-year-svg") || !(appMain.innerHTML || "").includes("sim-bank-inst-svg")) {
+      errors.push("Simulados view missing sim-bank-year-svg or sim-bank-inst-svg");
+    }
+    store["clinmed_res_obs_ui_v1"] = JSON.stringify({ tab: "panorama", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all", mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all" });
+    obsPlugin.render(appMain, R);
+    if (!(appMain.innerHTML || "").includes("res-trends-mix-svg") || !(appMain.innerHTML || "").includes("res-live-portals-svg")) {
+      errors.push("Observatório Panorama missing res-trends-mix-svg or res-live-portals-svg");
+    }
+    store["clinmed_res_obs_ui_v1"] = JSON.stringify({ tab: "bancas", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all", mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all" });
+    obsPlugin.render(appMain, R);
+    if (!(appMain.innerHTML || "").includes("res-trans-sphere-svg")) errors.push("Observatório Bancas missing res-trans-sphere-svg");
+    delete store["clinmed_nav_session_v1"];
+
     store["clinmed_res_obs_ui_v1"] = JSON.stringify({
       tab: "especialidades", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all",
       mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all",
@@ -1047,6 +1089,7 @@ function createDomHarness() {
     mapSpecialtySearchAndProportionalAnalysis: true,
     regionalTablesAndNavAndQBankV3: true,
     chartsAndNavAndQBankV4: true,
+    globalChartsCoverageV51: true,
   };
 })();
 

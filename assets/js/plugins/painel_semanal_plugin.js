@@ -836,8 +836,34 @@
         "</section>";
     }
 
+    var schedChartHtml = "";
+    if (global.StudyFormatters && typeof global.StudyFormatters.buildHorizontalBarChartSvg === "function") {
+      var schedItems = ALL_DAYS.map(function (d) {
+        var ds = buildDaySlots(api, orderedAreas, selectedWeek, d.id);
+        var st = computeDayStats(ds);
+        return {
+          label: d.shortLabel,
+          value: st.pct,
+          valueLabel: st.pct + "% (" + st.doneStudySlots + "/" + st.totalStudySlots + ")",
+          color: st.pct >= 100 ? "var(--ok)" : (st.pct >= 50 ? "var(--primary)" : "var(--warn)"),
+          title: d.fullLabel + ": " + formatDurationShort(st.doneStudyMins) + " / " + formatDurationShort(st.totalStudyMins)
+        };
+      });
+      schedChartHtml = global.StudyFormatters.buildHorizontalBarChartSvg({
+        title: "Progresso Diário da Semana " + selectedWeek + " (% de Blocos Concluídos)",
+        svgClass: "home-sched-hours-svg",
+        ariaLabel: "Progresso percentual de estudo por dia da semana",
+        items: schedItems,
+        maxVal: 100,
+        labelWidth: 88,
+        valueWidth: 102,
+        heightPerRow: 24
+      });
+    }
+
     return (
       nextBannerHtml +
+      schedChartHtml +
       '<div class="home-sched-bar">' +
       '  <div class="resumo-day-bar" style="flex:1">' + dayTabsHtml + "</div>" +
       '  <button type="button" class="btn btn-ghost btn-sm" data-sched-all="' + (showAllDays ? "0" : "1") + '">' +

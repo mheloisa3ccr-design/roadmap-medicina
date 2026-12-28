@@ -1108,6 +1108,43 @@
     const totalQ = global.StudyRoadmap.getQuizQuestions().length + global.StudyRoadmap.getExamQuestions().length;
     const g = calcGlobalProgress();
     const hasResumos = global.StudyRoadmap.getTabPlugins().some((p) => p.id === "resumos_diarios");
+    const sf = global.StudyFormatters;
+    const roadmapChartsHtml =
+      sf && typeof sf.buildHorizontalBarChartSvg === "function"
+        ? `<div class="res-chart-grid-2" style="margin-bottom:18px">
+             ${sf.buildHorizontalBarChartSvg({
+               title: "Progresso por Especialidade (% de Tópicos)",
+               svgClass: "roadmap-progress-svg",
+               ariaLabel: "Progresso percentual de tópicos concluídos por especialidade",
+               items: areas.map((a) => {
+                 const pr = calcAreaProgress(a.id);
+                 return {
+                   label: a.name,
+                   value: pr.pct,
+                   valueLabel: `${pr.pct}% (${pr.done}/${pr.total})`,
+                   color: a.color || "var(--primary)",
+                 };
+               }),
+               maxVal: 100,
+               labelWidth: 120,
+               valueWidth: 96,
+               heightPerRow: 26,
+             })}
+             ${sf.buildDonutChartSvg({
+               title: "Composição do Banco de Estudos",
+               svgClass: "roadmap-content-mix-svg",
+               ariaLabel: "Composição do banco de questões e flashcards",
+               segments: [
+                 { label: "Quizzes Temáticos", value: global.StudyRoadmap.getQuizQuestions().length, color: "var(--primary)" },
+                 { label: "Simulados 2020–2026", value: global.StudyRoadmap.getExamQuestions().length, color: "var(--ok)" },
+                 { label: "Flashcards SRS", value: totalFc, color: "var(--warn)" },
+                 { label: "Cards Estudo Rápido", value: typeof global.StudyRoadmap.getQuickFlashcards === "function" ? global.StudyRoadmap.getQuickFlashcards().length : 0, color: "#9b87f5" },
+               ],
+               centerLabel: String(totalQ + totalFc),
+               centerSub: "itens",
+             })}
+           </div>`
+        : "";
 
     mainEl().innerHTML = `
       <div class="home-header">
@@ -1134,6 +1171,8 @@
       </div>
 
       <div id="search-results-slot">${searchQuery.trim() ? renderSearchResults(searchQuery.trim()) : ""}</div>
+
+      ${roadmapChartsHtml}
 
       ${
         roadmapGrouping === "blocks"
@@ -2039,6 +2078,44 @@
   /* ======================= SECONDARY VIEWS ======================= */
   function renderSourcesView() {
     const sources = global.StudyRoadmap.getSources();
+    const sf = global.StudyFormatters;
+    let okCount = 0;
+    let warnCount = 0;
+    const areaCounts = {};
+    sources.forEach((s) => {
+      if (s.ok) okCount++;
+      else warnCount++;
+      const k = String(s.area || s.kind || "geral");
+      areaCounts[k] = (areaCounts[k] || 0) + 1;
+    });
+    const srcAreaItems = Object.keys(areaCounts)
+      .map((k) => ({ label: k, value: areaCounts[k], valueLabel: String(areaCounts[k]), color: "var(--primary)" }))
+      .sort((a, b) => b.value - a.value);
+    const sourcesChartsHtml =
+      sf && typeof sf.buildDonutChartSvg === "function" && sources.length
+        ? `<div class="res-chart-grid-2" style="margin-bottom:16px">
+             ${sf.buildDonutChartSvg({
+               title: "Status de Extração das Fontes",
+               svgClass: "sources-status-svg",
+               ariaLabel: "Proporção de fontes validadas vs com alerta",
+               segments: [
+                 { label: "Processadas / OK", value: okCount, color: "var(--ok)" },
+                 { label: "Atenção / Pendente", value: warnCount, color: "var(--warn)" },
+               ],
+               centerLabel: String(sources.length),
+               centerSub: "fontes",
+             })}
+             ${sf.buildHorizontalBarChartSvg({
+               title: "Fontes por Área / Categoria",
+               svgClass: "sources-area-svg",
+               ariaLabel: "Distribuição de fontes por área ou tipo",
+               items: srcAreaItems.slice(0, 8),
+               labelWidth: 126,
+               valueWidth: 46,
+               heightPerRow: 24,
+             })}
+           </div>`
+        : "";
     mainEl().innerHTML = `
       <div class="panel">
         <div class="panel-header">
@@ -2047,23 +2124,27 @@
             <p class="muted">Diretrizes oficiais, diagramas livres e cadernos de provas processados pelos scripts Python.</p>
           </div>
         </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr><th>Área</th><th>Documento / Título</th><th>Status</th><th>Detalhes</th></tr></thead>
-            <tbody>
-              ${sources
-                .map(
-                  (s) => `<tr>
-                    <td><span class="badge">${esc(s.area || s.kind || "geral")}</span></td>
-                    <td><strong>${esc(s.title)}</strong>${s.url ? ` <a class="ref-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Acessar ↗</a>` : ""}</td>
-                    <td><span class="badge ${s.ok ? "badge-ok" : "badge-warn"}">${esc(s.status)}</span></td>
-                    <td><small class="muted">${esc(s.detail || "")}</small></td>
-                  </tr>`
-                )
-                .join("")}
-            </tbody>
-          </table>
-        </div>
+        ${sourcesChartsHtml}
+        <details class="didactic-drawer" style="margin-top:8px">
+          <summary>Ver lista tabular detalhada (${sources.length} fontes)</summary>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Área</th><th>Documento / Título</th><th>Status</th><th>Detalhes</th></tr></thead>
+              <tbody>
+                ${sources
+                  .map(
+                    (s) => `<tr>
+                      <td><span class="badge">${esc(s.area || s.kind || "geral")}</span></td>
+                      <td><strong>${esc(s.title)}</strong>${s.url ? ` <a class="ref-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Acessar ↗</a>` : ""}</td>
+                      <td><span class="badge ${s.ok ? "badge-ok" : "badge-warn"}">${esc(s.status)}</span></td>
+                      <td><small class="muted">${esc(s.detail || "")}</small></td>
+                    </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </details>
       </div>
     `;
   }

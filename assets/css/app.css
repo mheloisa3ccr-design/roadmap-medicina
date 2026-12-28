@@ -4616,6 +4616,80 @@ p.topic-summary:last-child { margin-bottom: 0; }
   display: block;
 }
 
+/* ==================== COMPONENTES REUTILIZÁVEIS DE GRÁFICOS (StudyFormatters · v51) ==================== */
+.sf-chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sf-hbar-svg,
+.sf-stacked-svg,
+.home-sched-hours-svg,
+.roadmap-progress-svg,
+.sources-area-svg,
+.fc-mastery-svg,
+.qz-bank-svg,
+.sim-audit-reason-svg,
+.sim-bank-year-svg,
+.sim-bank-inst-svg,
+.qfc-missed-area-svg,
+.audit-cat-svg,
+.audit-portals-sphere-svg,
+.res-trends-mix-svg,
+.res-live-sphere-svg,
+.res-top-procs-vagas-svg,
+.res-trans-sphere-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.sf-donut-layout {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.sf-donut-svg,
+.roadmap-content-mix-svg,
+.sources-status-svg,
+.sim-audit-area-svg,
+.qfc-report-svg,
+.audit-area-svg,
+.audit-portals-svg,
+.res-live-portals-svg {
+  width: 128px;
+  height: 128px;
+  flex: 0 0 128px;
+  display: block;
+}
+.sf-donut-legend {
+  flex: 1 1 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sf-donut-leg-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+}
+.sf-donut-leg-row strong {
+  margin-left: auto;
+  color: var(--text);
+}
+.sf-donut-center-val {
+  fill: var(--text);
+  font-size: 16px;
+  font-weight: 800;
+}
+.sf-donut-center-sub {
+  fill: var(--muted);
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
 @media (max-width: 960px) {
   .nav-breadcrumb-bar { padding: 8px 12px; }
   .res-cal-gantt-head, .res-cal-gantt-row { grid-template-columns: 1fr; gap: 6px; }

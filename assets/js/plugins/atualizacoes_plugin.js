@@ -183,8 +183,85 @@
 
     var resLive = global.ROADMAP_RESIDENCY_LIVE_UPDATES || {};
     var resPortals = Array.isArray(resLive.portals) ? resLive.portals : (Array.isArray(data.residencyPortalsStatus) ? data.residencyPortalsStatus : []);
+    var sf = global.StudyFormatters;
+    var auditChartsHtml = "";
+    if (sf && typeof sf.buildHorizontalBarChartSvg === "function" && changes.length) {
+      var aMap = {};
+      var cMap = {};
+      for (var ach = 0; ach < changes.length; ach++) {
+        var chObj = changes[ach];
+        if (!chObj) continue;
+        var aLbl = getAreaLabel(chObj.areaId);
+        aMap[aLbl] = (aMap[aLbl] || 0) + 1;
+        var cLbl = String(chObj.category || "Diretriz");
+        cMap[cLbl] = (cMap[cLbl] || 0) + 1;
+      }
+      auditChartsHtml = [
+        '<section class="res-chart-grid-2" style="margin-bottom:14px">',
+        sf.buildDonutChartSvg({
+          title: "Mudanças Antes × Depois por Área",
+          svgClass: "audit-area-svg",
+          ariaLabel: "Distribuição das atualizações clínicas por especialidade",
+          segments: Object.keys(aMap).map(function (k, idx) {
+            var palette = ["var(--primary)", "var(--ok)", "var(--warn)", "var(--err)", "#9b87f5"];
+            return { label: k, value: aMap[k], color: palette[idx % palette.length] };
+          }),
+          centerLabel: String(changes.length),
+          centerSub: "itens"
+        }),
+        sf.buildHorizontalBarChartSvg({
+          title: "Mudanças por Categoria Clínica",
+          svgClass: "audit-cat-svg",
+          ariaLabel: "Distribuição das atualizações clínicas por categoria",
+          items: Object.keys(cMap).map(function (k) {
+            return { label: k, value: cMap[k], valueLabel: String(cMap[k]), color: "var(--primary)" };
+          }).sort(function (x, y) { return y.value - x.value; }),
+          labelWidth: 140,
+          valueWidth: 42,
+          heightPerRow: 24
+        }),
+        "</section>"
+      ].join("\n");
+    }
+
     var resPortalsTableHtml = "";
     if (resPortals.length) {
+      var pOk = 0, pOther = 0;
+      var pSphereMap = {};
+      for (var rpIdx = 0; rpIdx < resPortals.length; rpIdx++) {
+        var rpi = resPortals[rpIdx];
+        if (!rpi) continue;
+        if (Number(rpi.httpStatus) >= 200 && Number(rpi.httpStatus) < 400) pOk++;
+        else pOther++;
+        var spk = String(rpi.sphere || "federal");
+        pSphereMap[spk] = (pSphereMap[spk] || 0) + 1;
+      }
+      var resPortalChartsHtml = (sf && typeof sf.buildDonutChartSvg === "function")
+        ? ('<div class="res-chart-grid-2" style="margin-bottom:12px">' +
+            sf.buildDonutChartSvg({
+              title: "Status HTTP dos Portais Oficiais",
+              svgClass: "audit-portals-svg",
+              ariaLabel: "Status de resposta HTTP dos portais monitorados",
+              segments: [
+                { label: "Acessíveis (2xx/3xx)", value: pOk, color: "var(--ok)" },
+                { label: "Alerta / Bloqueio / Outro", value: pOther, color: "var(--warn)" }
+              ],
+              centerLabel: String(resPortals.length),
+              centerSub: "portais"
+            }) +
+            sf.buildHorizontalBarChartSvg({
+              title: "Portais Monitorados por Esfera",
+              svgClass: "audit-portals-sphere-svg",
+              ariaLabel: "Quantidade de portais oficiais por esfera administrativa",
+              items: Object.keys(pSphereMap).map(function (k) {
+                return { label: k, value: pSphereMap[k], valueLabel: String(pSphereMap[k]), color: "var(--primary)" };
+              }).sort(function (x, y) { return y.value - x.value; }),
+              labelWidth: 118,
+              valueWidth: 42,
+              heightPerRow: 24
+            }) +
+           "</div>")
+        : "";
       var resPortalRows = resPortals.map(function (rp) {
         var safeUrl = rp.url && /^https?:\/\//i.test(String(rp.url)) ? String(rp.url) : "";
         var noticesTxt = Array.isArray(rp.notices) && rp.notices.length ? rp.notices[0] : (rp.pageTitle || "Portal monitorado");
@@ -207,12 +284,16 @@
         "    </div>",
         '    <button type="button" class="btn btn-primary btn-sm" id="audit-open-res-br">Abrir Tabelas em Residência BR →</button>',
         "  </div>",
-        '  <div class="table-wrap">',
-        '    <table class="data-table">',
-        "      <thead><tr><th>Instituição / Banca</th><th>UF / Esfera</th><th>Status</th><th>Edital / Aviso Detectado</th><th>Portal Oficial</th></tr></thead>",
-        "      <tbody>" + resPortalRows + "</tbody>",
-        "    </table>",
-        "  </div>",
+        resPortalChartsHtml,
+        '  <details class="didactic-drawer">',
+        "    <summary>Ver tabela detalhada dos " + resPortals.length + " portais monitorados</summary>",
+        '    <div class="table-wrap">',
+        '      <table class="data-table">',
+        "        <thead><tr><th>Instituição / Banca</th><th>UF / Esfera</th><th>Status</th><th>Edital / Aviso Detectado</th><th>Portal Oficial</th></tr></thead>",
+        "        <tbody>" + resPortalRows + "</tbody>",
+        "      </table>",
+        "    </div>",
+        "  </details>",
         "</section>"
       ].join("\n");
     }
@@ -235,6 +316,7 @@
       '  <p class="muted small-txt" style="margin:10px 0 0">Varredura ética via APIs e portais abertos oficiais (PubMed/PMC, Europe PMC, SciELO/OpenAlex, Ministério da Saúde/CONITEC/DATASUS, cabeçalhos públicos do UpToDate e portais oficiais de Residência Médica), sem Sci-Hub ou contorno de assinatura. Relatório completo em Markdown: <code>' + esc(data.latestReportPath || "data/weekly_audits/") + "</code>.</p>",
       "</section>",
 
+      auditChartsHtml,
       '<section class="panel audit-filters">',
       '  <div class="row-wrap" style="gap:8px;margin-bottom:8px">' + areaBtnsHtml + "</div>",
       '  <div class="row-wrap" style="gap:8px">' + catBtnsHtml + "</div>",

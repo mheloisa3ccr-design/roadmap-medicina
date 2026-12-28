@@ -225,6 +225,143 @@
     }
   }
 
+  function numSafe(v, fallback) {
+    var n = Number(v);
+    return isFinite(n) ? n : (fallback || 0);
+  }
+
+  function buildHorizontalBarChartSvg(cfg) {
+    var c = cfg || {};
+    var items = Array.isArray(c.items) ? c.items : [];
+    if (!items.length) return "";
+    var rowH = numSafe(c.heightPerRow, 28);
+    var padL = numSafe(c.labelWidth, 148);
+    var padR = numSafe(c.valueWidth, 92);
+    var padT = 10;
+    var W = numSafe(c.width, 680);
+    var H = padT + items.length * rowH + 12;
+    var barArea = Math.max(80, W - padL - padR);
+    var maxVal = numSafe(c.maxVal, 0);
+    var i;
+    if (maxVal <= 0) {
+      maxVal = 1;
+      for (i = 0; i < items.length; i++) {
+        var iv = numSafe(items[i].value, 0);
+        if (iv > maxVal) maxVal = iv;
+      }
+    }
+    var rows = items.map(function (it, idx) {
+      var y = padT + idx * rowH;
+      var val = Math.max(0, numSafe(it.value, 0));
+      var bw = val > 0 ? Math.max(4, Math.min(1, val / maxVal) * barArea) : 0;
+      var rawLbl = String(it.label || "-");
+      var maxChars = Math.max(10, Math.floor((padL - 14) / 6.2));
+      var lbl = rawLbl.length > maxChars ? rawLbl.slice(0, maxChars - 1) + "…" : rawLbl;
+      var valTxt = it.valueLabel !== undefined ? String(it.valueLabel) : (val + (c.unit ? String(c.unit) : ""));
+      var fill = it.color ? String(it.color) : "var(--primary)";
+      var trackH = Math.max(10, rowH - 13);
+      var barY = y + Math.round((rowH - trackH) / 2);
+      var tip = it.title ? String(it.title) : (rawLbl + ": " + valTxt);
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 8) + '" y="' + (barY + trackH - 2) + '" text-anchor="end">' + esc(lbl) + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + barY + '" width="' + barArea + '" height="' + trackH + '" rx="4"></rect>' +
+        (bw > 0
+          ? '<rect x="' + padL + '" y="' + barY + '" width="' + bw.toFixed(1) + '" height="' + trackH + '" rx="4" style="fill:' + esc(fill) + '"><title>' + esc(tip) + "</title></rect>"
+          : "") +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 8) + '" y="' + (barY + trackH - 2) + '" text-anchor="start">' + esc(valTxt) + "</text>"
+      );
+    }).join("");
+    return (
+      '<div class="res-nat-chart-wrap sf-chart-card">' +
+      (c.title ? "  <div><strong>" + esc(c.title) + "</strong></div>" : "") +
+      (c.legendHtml ? '  <div class="res-chart-legend">' + c.legendHtml + "</div>" : "") +
+      '  <svg class="' + esc(c.svgClass || "sf-hbar-svg") + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(c.ariaLabel || c.title || "Gráfico de barras") + '">' +
+      rows +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function buildStackedBarChartSvg(cfg) {
+    var c = cfg || {};
+    var segs = Array.isArray(c.segments) ? c.segments : [];
+    var total = numSafe(c.total, 0);
+    var i;
+    if (total <= 0) {
+      for (i = 0; i < segs.length; i++) total += Math.max(0, numSafe(segs[i].value, 0));
+    }
+    if (total <= 0 || !segs.length) return "";
+    var W = numSafe(c.width, 640);
+    var barH = numSafe(c.height, 26);
+    var H = barH + 8;
+    var x = 0;
+    var rects = segs.map(function (s) {
+      var val = Math.max(0, numSafe(s.value, 0));
+      if (val <= 0) return "";
+      var sw = (val / total) * W;
+      var rx = x === 0 ? 6 : 0;
+      var pct = Math.round((val / total) * 100);
+      var out = '<rect x="' + x.toFixed(1) + '" y="4" width="' + sw.toFixed(1) + '" height="' + barH + '" rx="' + rx + '" style="fill:' + esc(s.color || "var(--primary)") + '"><title>' + esc((s.label || "") + ": " + val + " (" + pct + "%)") + "</title></rect>";
+      x += sw;
+      return out;
+    }).join("");
+    var legend = segs.map(function (s) {
+      var val = Math.max(0, numSafe(s.value, 0));
+      var pct = Math.round((val / total) * 100);
+      return '<span><i class="res-legend-swatch" style="background:' + esc(s.color || "var(--primary)") + '"></i>' + esc(s.label || "") + ": <strong>" + esc(val) + "</strong> (" + pct + "%)</span>";
+    }).join("");
+    return (
+      '<div class="res-nat-chart-wrap sf-chart-card">' +
+      (c.title ? "  <div><strong>" + esc(c.title) + "</strong></div>" : "") +
+      '  <svg class="' + esc(c.svgClass || "sf-stacked-svg") + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(c.ariaLabel || c.title || "Gráfico de barras empilhadas") + '">' +
+      '    <rect class="res-svg-track-bg" x="0" y="4" width="' + W + '" height="' + barH + '" rx="6"></rect>' +
+      rects +
+      "  </svg>" +
+      '  <div class="res-chart-legend">' + legend + "</div>" +
+      "</div>"
+    );
+  }
+
+  function buildDonutChartSvg(cfg) {
+    var c = cfg || {};
+    var segs = Array.isArray(c.segments) ? c.segments : [];
+    var total = 0;
+    var i;
+    for (i = 0; i < segs.length; i++) total += Math.max(0, numSafe(segs[i].value, 0));
+    if (total <= 0) return "";
+    var r = 42;
+    var circ = 2 * Math.PI * r;
+    var offset = 0;
+    var arcs = segs.map(function (s) {
+      var val = Math.max(0, numSafe(s.value, 0));
+      if (val <= 0) return "";
+      var len = (val / total) * circ;
+      var pct = Math.round((val / total) * 100);
+      var out = '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + esc(s.color || "var(--primary)") + '" stroke-width="18" stroke-dasharray="' + len.toFixed(2) + " " + circ.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 60 60)"><title>' + esc((s.label || "") + ": " + val + " (" + pct + "%)") + "</title></circle>";
+      offset += len;
+      return out;
+    }).join("");
+    var legend = segs.map(function (s) {
+      var val = Math.max(0, numSafe(s.value, 0));
+      var pct = Math.round((val / total) * 100);
+      return '<div class="sf-donut-leg-row"><i class="res-legend-swatch" style="background:' + esc(s.color || "var(--primary)") + '"></i><span>' + esc(s.label || "") + '</span><strong>' + esc(val) + " (" + pct + "%)</strong></div>";
+    }).join("");
+    return (
+      '<div class="res-nat-chart-wrap sf-chart-card">' +
+      (c.title ? "  <div><strong>" + esc(c.title) + "</strong></div>" : "") +
+      '  <div class="sf-donut-layout">' +
+      '    <svg class="' + esc(c.svgClass || "sf-donut-svg") + '" viewBox="0 0 120 120" role="img" aria-label="' + esc(c.ariaLabel || c.title || "Gráfico em anel") + '">' +
+      '      <circle cx="60" cy="60" r="' + r + '" fill="none" stroke="var(--surface-2)" stroke-width="18"></circle>' +
+      arcs +
+      '      <text x="60" y="58" text-anchor="middle" class="sf-donut-center-val">' + esc(c.centerLabel !== undefined ? c.centerLabel : String(total)) + "</text>" +
+      (c.centerSub ? '      <text x="60" y="73" text-anchor="middle" class="sf-donut-center-sub">' + esc(c.centerSub) + "</text>" : "") +
+      "    </svg>" +
+      '    <div class="sf-donut-legend">' + legend + "</div>" +
+      "  </div>" +
+      "</div>"
+    );
+  }
+
   global.StudyFormatters = {
     esc: esc,
     normalizeText: normalizeText,
@@ -234,6 +371,9 @@
     splitIntoSentences: splitIntoSentences,
     renderInlineListItemHtml: renderInlineListItemHtml,
     formatParagraphsHtml: formatParagraphsHtml,
-    scrollIntoViewSafe: scrollIntoViewSafe
+    scrollIntoViewSafe: scrollIntoViewSafe,
+    buildHorizontalBarChartSvg: buildHorizontalBarChartSvg,
+    buildStackedBarChartSvg: buildStackedBarChartSvg,
+    buildDonutChartSvg: buildDonutChartSvg
   };
 })(window);
