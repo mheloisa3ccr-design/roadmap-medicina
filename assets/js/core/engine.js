@@ -21,6 +21,10 @@
   let sidebarCollapsed = false;
   let mobileDrawerOpen = false;
   let quickNavOpen = false;
+  let quickNavCategory = "all";
+  let navHistoryStack = [];
+  let lastNavSnapshotKey = "";
+  let isNavigatingBack = false;
   let focusMode = false;
   const FOCUS_STUDY_VIEWS = {
     estudos: true,
@@ -630,20 +634,157 @@
   let quickNavItemsCache = [];
   let quickNavActiveIdx = 0;
 
+  function getNavSnapshot() {
+    return {
+      view: currentView,
+      estudosSubTab: estudosSubTab,
+      areaId: currentAreaId,
+      weekNum: currentWeekNum,
+      weekSubTab: weekSubTab,
+    };
+  }
+
+  function snapshotKey(sn) {
+    return [sn.view, sn.estudosSubTab, sn.areaId, sn.weekNum, sn.weekSubTab].join("|");
+  }
+
+  function recordNavHistory() {
+    if (!hasBooted || isNavigatingBack) return;
+    const cur = getNavSnapshot();
+    const key = snapshotKey(cur);
+    if (lastNavSnapshotKey && lastNavSnapshotKey !== key) {
+      const prevParts = lastNavSnapshotKey.split("|");
+      navHistoryStack.push({
+        view: prevParts[0],
+        estudosSubTab: prevParts[1],
+        areaId: prevParts[2],
+        weekNum: Number(prevParts[3]) || 1,
+        weekSubTab: prevParts[4] || "topics",
+      });
+      if (navHistoryStack.length > 20) navHistoryStack.shift();
+    }
+    lastNavSnapshotKey = key;
+  }
+
+  function goBack() {
+    if (!navHistoryStack.length) {
+      currentView = getDefaultLandingView();
+      renderAll();
+      return;
+    }
+    const prev = navHistoryStack.pop();
+    isNavigatingBack = true;
+    currentView = prev.view;
+    estudosSubTab = prev.estudosSubTab;
+    currentAreaId = prev.areaId;
+    currentWeekNum = prev.weekNum;
+    weekSubTab = prev.weekSubTab;
+    lastNavSnapshotKey = snapshotKey(prev);
+    renderAll();
+    isNavigatingBack = false;
+  }
+
+  function renderBreadcrumbBar() {
+    const bar = document.getElementById("nav-breadcrumb-bar");
+    if (!bar) return;
+    const isRootHome = currentView === "plugin:painel_semanal" && !navHistoryStack.length;
+    if (focusMode || isRootHome) {
+      bar.hidden = true;
+      bar.innerHTML = "";
+      return;
+    }
+    const crumbs = [{ label: "Início", action: "home" }];
+    if (currentView === "roadmap") {
+      crumbs.push({ label: "Roadmap" });
+    } else if (currentView === "area") {
+      const a = global.StudyRoadmap.getArea(currentAreaId);
+      crumbs.push({ label: "Roadmap", action: "roadmap" });
+      crumbs.push({ label: a ? a.name : currentAreaId });
+    } else if (currentView === "week") {
+      const a = global.StudyRoadmap.getArea(currentAreaId);
+      crumbs.push({ label: "Roadmap", action: "roadmap" });
+      crumbs.push({ label: a ? a.name : currentAreaId, action: "area" });
+      crumbs.push({ label: "Semana " + currentWeekNum });
+    } else if (currentView === "estudos" || currentView === "plugin:resumos_diarios") {
+      crumbs.push({ label: "Estudos" });
+      crumbs.push({ label: "Resumos" });
+    } else if (currentView === "flashcards") {
+      crumbs.push({ label: "Estudos", action: "estudos" });
+      crumbs.push({ label: "Flashcards" });
+    } else if (currentView === "quizzes") {
+      crumbs.push({ label: "Estudos", action: "estudos" });
+      crumbs.push({ label: "Quizzes" });
+    } else if (currentView === "simulados") {
+      crumbs.push({ label: "Estudos", action: "estudos" });
+      crumbs.push({ label: "Simulados" });
+    } else if (currentView === "plugin:treino_rapido") {
+      crumbs.push({ label: "Estudo Rápido" });
+    } else if (currentView === "plugin:observatorio_residencia") {
+      crumbs.push({ label: "Residência BR" });
+    } else if (currentView === "sources") {
+      crumbs.push({ label: "Fontes & Extrações" });
+    } else if (currentView === "extend") {
+      crumbs.push({ label: "Extensões OCP" });
+    } else if (currentView.startsWith("plugin:")) {
+      const pid = currentView.slice(7);
+      const pl = global.StudyRoadmap.getTabPlugins().find((p) => p.id === pid);
+      crumbs.push({ label: pl ? pl.label : pid });
+    }
+    const trailHtml = crumbs
+      .map((c, idx) => {
+        const sep = idx > 0 ? '<span class="bc-sep" aria-hidden="true">›</span>' : "";
+        if (c.action && idx < crumbs.length - 1) {
+          return sep + `<button type="button" class="crumb-link" data-bc-action="${esc(c.action)}">${esc(c.label)}</button>`;
+        }
+        return sep + `<span class="bc-current">${esc(c.label)}</span>`;
+      })
+      .join("");
+    bar.hidden = false;
+    bar.innerHTML =
+      `<div class="nav-bc-left">` +
+      `<button type="button" class="btn btn-ghost btn-sm nav-back-btn" id="nav-back-btn" ${navHistoryStack.length ? "" : "disabled"}>← Voltar</button>` +
+      `<div class="nav-bc-trail">${trailHtml}</div>` +
+      `</div>` +
+      `<div class="nav-bc-right">` +
+      `<button type="button" class="btn btn-ghost btn-sm" data-bc-quick="treino">⚡ Rápido</button>` +
+      `<button type="button" class="btn btn-ghost btn-sm" data-bc-quick="search">🔍 Ctrl+K</button>` +
+      `</div>`;
+    on(bar.querySelector("#nav-back-btn"), "click", goBack);
+    bar.querySelectorAll("[data-bc-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = btn.dataset.bcAction;
+        if (act === "home") currentView = "plugin:painel_semanal";
+        else if (act === "roadmap") currentView = "roadmap";
+        else if (act === "area") currentView = "area";
+        else if (act === "estudos") { estudosSubTab = "resumos"; currentView = "estudos"; }
+        renderAll();
+      });
+    });
+    bar.querySelectorAll("[data-bc-quick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.bcQuick === "treino") openQuickStudy();
+        else openQuickNav();
+      });
+    });
+  }
+
   function buildQuickNavItems() {
     const items = [
-      { kind: "Aba", title: "Início · Horário Semanal & Projeto 1–12", sub: "Cronograma 08h–20h e diagnóstico", action: () => { currentView = "plugin:painel_semanal"; renderAll(); } },
-      { kind: "Aba", title: "Roadmap de Estudos (4 áreas × 4 semanas)", sub: "Visão geral das 16 semanas", action: () => { currentView = "roadmap"; renderAll(); } },
-      { kind: "Aba", title: "Estudos · Resumos, Flashcards, Quizzes & Simulados", sub: "Central de estudos integrada", action: () => { openEstudos("resumos"); } },
-      { kind: "Aba", title: "Estudo Rápido (Questões & Flashcards inéditos)", sub: "Revisão focada do dia ou da semana", action: () => { openQuickStudy(); } },
-      { kind: "Aba", title: "Flashcards SRS", sub: "Revisão espaçada das 4 especialidades", action: () => { openFlashcards("all", 0, ""); } },
-      { kind: "Aba", title: "Quizzes Temáticos (320 questões)", sub: "20 questões por semana clínica", action: () => { openEstudos("quizzes"); } },
-      { kind: "Aba", title: "Simulados Residência BR (2020–2026)", sub: "Questões validadas + log de anuladas", action: () => { openSimulados(); } },
-      { kind: "Residência", title: "Observatório de Residência Médica (Panorama)", sub: "Tabelas, gráficos e radar semanal", action: () => { openObsTab("panorama"); } },
-      { kind: "Residência", title: "Mapa Interativo BR (Editais & Busca por Área)", sub: "208 locais em 27 UFs com zoom e vagas", action: () => { openObsTab("mapa"); } },
-      { kind: "Residência", title: "Mapa 27 UFs & Demografia CFM 2026", sub: "Processos, bancas e estatísticas por estado", action: () => { openObsTab("estados"); } },
-      { kind: "Residência", title: "Perfis por Área (63 · Especialidades & R+)", sub: "CFM 2026, pirâmide etária e análise proporcional", action: () => { openObsTab("especialidades"); } },
-      { kind: "Ferramenta", title: "Fontes & Extrações", sub: "Diretrizes, livros e bases oficiais", action: () => { currentView = "sources"; renderAll(); } },
+      { cat: "study", kind: "Aba", title: "Início · Horário Semanal & Projeto 1–12", sub: "Cronograma 08h–20h e diagnóstico", action: () => { currentView = "plugin:painel_semanal"; renderAll(); } },
+      { cat: "study", kind: "Aba", title: "Roadmap de Estudos (4 áreas × 4 semanas)", sub: "Visão geral das 16 semanas", action: () => { currentView = "roadmap"; renderAll(); } },
+      { cat: "study", kind: "Aba", title: "Estudos · Resumos, Flashcards, Quizzes & Simulados", sub: "Central de estudos integrada", action: () => { openEstudos("resumos"); } },
+      { cat: "study", kind: "Aba", title: "Estudo Rápido (Questões & Flashcards inéditos)", sub: "Revisão focada do dia ou da semana", action: () => { openQuickStudy(); } },
+      { cat: "study", kind: "Aba", title: "Flashcards SRS", sub: "Revisão espaçada das 4 especialidades", action: () => { openFlashcards("all", 0, ""); } },
+      { cat: "study", kind: "Aba", title: "Quizzes Temáticos (400 questões)", sub: "25 questões por semana clínica", action: () => { openEstudos("quizzes"); } },
+      { cat: "study", kind: "Aba", title: "Simulados Residência BR (2020–2026)", sub: "407 questões validadas + log de anuladas", action: () => { openSimulados(); } },
+      { cat: "geo", kind: "Residência", title: "Observatório de Residência Médica (Panorama)", sub: "Tabelas, gráficos e radar semanal", action: () => { openObsTab("panorama"); } },
+      { cat: "geo", kind: "Residência", title: "Mapa Interativo BR (Editais & Busca por Área)", sub: "208 locais em 27 UFs com zoom e vagas", action: () => { openObsTab("mapa"); } },
+      { cat: "geo", kind: "Residência", title: "Mapa 27 UFs & Demografia CFM 2026", sub: "Processos, bancas e estatísticas por estado", action: () => { openObsTab("estados"); } },
+      { cat: "spec", kind: "Residência", title: "Perfis por Área (63 · Especialidades & R+)", sub: "CFM 2026, gráficos macrorregionais e proporção", action: () => { openObsTab("especialidades"); } },
+      { cat: "study", kind: "Ação", title: "Abrir Simulado 120Q (Domingo)", sub: "Sessão completa misturando as 4 áreas", action: () => { currentView = "simulados"; renderNav(); renderSidebar(); global.QuizEngine.launchSunday120Simulado(mainEl(), () => { currentView = "plugin:painel_semanal"; renderAll(); }); } },
+      { cat: "study", kind: "Ação", title: "Alternar Modo Foco", sub: "Interface sem distrações + cronômetro Pomodoro", action: () => { applyFocusMode(!focusMode, { autoRoute: true }); global.StudyState.setPreference("focusMode", focusMode); announceStatus(focusMode ? "Modo Foco ativado." : "Modo Foco desativado."); } },
+      { cat: "study", kind: "Ação", title: "Alternar Tema Claro / Escuro", sub: "Trocar paleta visual", action: () => { const cur = document.documentElement.getAttribute("data-theme") || "dark"; global.StudyState.setTheme(cur === "dark" ? "light" : "dark"); } },
+      { cat: "study", kind: "Ferramenta", title: "Fontes & Extrações", sub: "Diretrizes, livros e bases oficiais", action: () => { currentView = "sources"; renderAll(); } },
     ];
 
     const areas = global.StudyRoadmap.getAreas ? global.StudyRoadmap.getAreas() : [];
@@ -651,6 +792,7 @@
       const a = areas[ai];
       if (!a || !Array.isArray(a.weeks)) continue;
       items.push({
+        cat: "study",
         kind: "Área",
         title: a.name,
         sub: a.description || "Visão geral da especialidade",
@@ -660,11 +802,28 @@
         const w = a.weeks[wi];
         if (!w) continue;
         items.push({
+          cat: "study",
           kind: "Semana",
           title: `${a.name} · S${w.weekNumber} — ${w.title}`,
           sub: (w.topics ? w.topics.length : 0) + " tópicos + resumo + questões",
           action: () => { openWeek(a.id, w.weekNumber); },
         });
+        const tps = Array.isArray(w.topics) ? w.topics : [];
+        for (let ti = 0; ti < tps.length; ti++) {
+          const tp = tps[ti];
+          if (!tp || !tp.title) continue;
+          items.push({
+            cat: "study",
+            kind: "Tópico",
+            title: tp.title,
+            sub: `${a.name} · S${w.weekNumber} — ${w.title}`,
+            action: () => {
+              expandedTopics.add(tp.id);
+              weekSubTab = "topics";
+              openWeek(a.id, w.weekNumber);
+            },
+          });
+        }
       }
     }
 
@@ -674,6 +833,7 @@
         const sp = obs.specialtyProfilesCatalog[si];
         if (!sp) continue;
         items.push({
+          cat: "spec",
           kind: "Especialidade",
           title: sp.name,
           sub: `${sp.categoryLabel} · ${sp.duration} (Perfil + Vagas no Mapa)`,
@@ -683,11 +843,27 @@
         });
       }
     }
+    if (obs && Array.isArray(obs.processes)) {
+      for (let pi = 0; pi < obs.processes.length; pi++) {
+        const pr = obs.processes[pi];
+        if (!pr) continue;
+        items.push({
+          cat: "geo",
+          kind: "Processo",
+          title: pr.shortName || pr.name,
+          sub: `${pr.name} · ${pr.uf || "BR"} (${pr.bancaAtual || "Edital"})`,
+          action: () => {
+            openObsTab("mapa", { fuf: pr.uf && pr.uf.length === 2 ? pr.uf : "", fproc: pr.id, fpin: "" });
+          },
+        });
+      }
+    }
     if (obs && obs.brazilMap && Array.isArray(obs.brazilMap.states)) {
       for (let ui = 0; ui < obs.brazilMap.states.length; ui++) {
         const st = obs.brazilMap.states[ui];
         if (!st) continue;
         items.push({
+          cat: "geo",
           kind: "UF",
           title: `${st.uf} — ${st.name}`,
           sub: `Região ${st.region} · Abrir zoom no Mapa Interativo BR`,
@@ -726,13 +902,16 @@
 
   function renderQuickNavResults(query) {
     const box = document.getElementById("quick-nav-results");
+    const countEl = document.getElementById("quick-nav-count");
     if (!box) return;
     const q = normSearchText(query).trim();
-    const all = buildQuickNavItems();
-    quickNavItemsCache = q
-      ? all.filter((it) => normSearchText(it.kind + " " + it.title + " " + it.sub).indexOf(q) !== -1).slice(0, 18)
-      : all.slice(0, 12);
+    const all = buildQuickNavItems().filter((it) => quickNavCategory === "all" || it.cat === quickNavCategory);
+    const matched = q
+      ? all.filter((it) => normSearchText(it.kind + " " + it.title + " " + it.sub).indexOf(q) !== -1)
+      : all;
+    quickNavItemsCache = matched.slice(0, q ? 24 : 14);
     quickNavActiveIdx = 0;
+    if (countEl) countEl.textContent = `${matched.length} ${matched.length === 1 ? "resultado" : "resultados"}`;
     if (!quickNavItemsCache.length) {
       box.innerHTML = `<div class="muted small-txt" style="padding:18px;text-align:center">Nenhum atalho encontrado para "${esc(query)}".</div>`;
       return;
@@ -1182,6 +1361,13 @@
             </div>
           </div>
 
+          <div class="week-area-switcher" role="navigation" aria-label="Trocar área na mesma semana">
+            <span class="small-txt muted">Semana ${weekNum} em:</span>
+            ${(global.StudyRoadmap.getAreas() || [])
+              .map((a) => `<button type="button" class="chip-btn ${a.id === areaId ? "is-active" : ""}" data-wk-switch-area="${esc(a.id)}">${esc(a.name)}</button>`)
+              .join("")}
+          </div>
+
           <div class="subtabs">
             ${subTabDefs
               .map(
@@ -1225,6 +1411,12 @@
         if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
           try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_e) { window.scrollTo(0, 0); }
         }
+      });
+    });
+    mainEl().querySelectorAll("[data-wk-switch-area]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetArea = btn.dataset.wkSwitchArea;
+        if (targetArea && targetArea !== areaId) openWeek(targetArea, weekNum);
       });
     });
     mainEl().querySelectorAll("[data-wk-back-area]").forEach((btn) => {
@@ -2061,8 +2253,10 @@
       flushPendingNotes = null;
     }
     cleanupQuizSession();
+    recordNavHistory();
     renderNav();
     renderSidebar();
+    renderBreadcrumbBar();
 
     if (currentView === "roadmap") renderRoadmapHome();
     else if (currentView === "area") renderAreaView(currentAreaId);
@@ -2266,6 +2460,18 @@
     on(qnInput, "input", () => {
       renderQuickNavResults(qnInput ? qnInput.value : "");
     });
+    const qnFilters = document.getElementById("quick-nav-filters");
+    if (qnFilters && typeof qnFilters.querySelectorAll === "function") {
+      qnFilters.querySelectorAll("[data-qn-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          quickNavCategory = btn.getAttribute("data-qn-cat") || "all";
+          qnFilters.querySelectorAll("[data-qn-cat]").forEach((b) => {
+            b.classList.toggle("is-active", b === btn);
+          });
+          renderQuickNavResults(qnInput ? qnInput.value : "");
+        });
+      });
+    }
     on(qnInput, "keydown", (e) => {
       if (!quickNavItemsCache.length) return;
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -2353,6 +2559,7 @@
     openSimulados,
     openPlugin,
     openQuickNav,
+    goBack,
     openImageLightbox: openLightbox,
     announceStatus,
     renderSidebar,

@@ -713,6 +713,428 @@
     );
   }
 
+  function parseFirstNumberPt(str) {
+    var s = String(str || "");
+    var m = s.match(/(\d+(?:[.,]\d+)?)/);
+    if (!m) return null;
+    var val = parseFloat(m[1].replace(",", "."));
+    return isFinite(val) ? val : null;
+  }
+
+  function parsePercentMidPt(str) {
+    var s = String(str || "");
+    var m = s.match(/(\d+(?:[.,]\d+)?)\s*(?:[-–a]\s*(\d+(?:[.,]\d+)?))?\s*%/);
+    if (!m) return null;
+    var a = parseFloat(m[1].replace(",", "."));
+    var b = m[2] ? parseFloat(m[2].replace(",", ".")) : a;
+    if (!isFinite(a) || !isFinite(b)) return null;
+    return (a + b) / 2;
+  }
+
+  function renderSpecMacroShareChartSvg(regMetrics, specName, isSubspec) {
+    if (!Array.isArray(regMetrics) || !regMetrics.length) return "";
+    var totCfm = 0, totVag = 0, totOcc = 0;
+    var i;
+    for (i = 0; i < regMetrics.length; i++) {
+      totCfm += regMetrics[i].cfmCount || 0;
+      totVag += regMetrics[i].vagas || 0;
+      totOcc += regMetrics[i].cnrmOcc || 0;
+    }
+    var useCfm = !isSubspec && totCfm > 0;
+    var W = 540, rowH = 44, padL = 104, padR = 64, padT = 10;
+    var H = padT + regMetrics.length * rowH + 14;
+    var barArea = W - padL - padR;
+    var maxPct = 10;
+    var rows = regMetrics.map(function (rm) {
+      var p1 = useCfm ? (rm.cfmPct || 0) : (totOcc > 0 ? ((rm.cnrmOcc / totOcc) * 100) : 0);
+      var p2 = totVag > 0 ? ((rm.vagas / totVag) * 100) : 0;
+      if (p1 > maxPct) maxPct = p1;
+      if (p2 > maxPct) maxPct = p2;
+      return { region: rm.region, p1: p1, p2: p2, vag: rm.vagas || 0, cfm: rm.cfmCount || 0 };
+    });
+    var scaleMax = Math.max(20, Math.ceil(maxPct / 10) * 10);
+    var bars = rows.map(function (rw, idx) {
+      var y = padT + idx * rowH;
+      var w1 = Math.max(3, (rw.p1 / scaleMax) * barArea);
+      var w2 = Math.max(rw.p2 > 0 ? 3 : 0, (rw.p2 / scaleMax) * barArea);
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 10) + '" y="' + (y + 24) + '" text-anchor="end">' + esc(rw.region) + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 6) + '" width="' + barArea + '" height="11" rx="4"></rect>' +
+        '<rect class="res-bar-specialists" x="' + padL + '" y="' + (y + 6) + '" width="' + w1.toFixed(1) + '" height="11" rx="4"><title>' + esc(rw.region + ": " + formatDecPt(rw.p1, 1) + "%") + "</title></rect>" +
+        '<text class="res-svg-val-lbl" x="' + (padL + Math.min(barArea, w1) + 6).toFixed(1) + '" y="' + (y + 15) + '" text-anchor="start">' + esc(formatDecPt(rw.p1, 1) + "%") + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 21) + '" width="' + barArea + '" height="11" rx="4"></rect>' +
+        '<rect class="res-bar-processes" x="' + padL + '" y="' + (y + 21) + '" width="' + w2.toFixed(1) + '" height="11" rx="4"><title>' + esc(rw.region + ": " + formatInt(rw.vag) + " vagas (" + formatDecPt(rw.p2, 1) + "%)") + "</title></rect>" +
+        '<text class="res-svg-val-lbl" x="' + (padL + Math.min(barArea, w2) + 6).toFixed(1) + '" y="' + (y + 30) + '" text-anchor="start">' + esc(totVag > 0 ? (formatDecPt(rw.p2, 1) + "% (" + rw.vag + ")") : "N/D") + "</text>"
+      );
+    }).join("");
+
+    return (
+      '<div class="res-nat-chart-wrap">' +
+      "  <div><strong>Participação Regional — " + esc(specName) + "</strong></div>" +
+      '  <div class="res-chart-legend">' +
+      '    <span><i class="res-legend-swatch" style="background:var(--primary)"></i>' + (useCfm ? "% Especialistas CFM 2026" : "% Matriculados CNRM (base)") + "</span>" +
+      '    <span><i class="res-legend-swatch" style="background:var(--warn)"></i>% Vagas Mapeadas da Área</span>' +
+      "  </div>" +
+      '  <svg class="res-spec-reg-share-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Participação regional comparando especialistas e vagas mapeadas de ' + esc(specName) + '">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderSpecMacroCnrmChartSvg(regMetrics) {
+    if (!Array.isArray(regMetrics) || !regMetrics.length) return "";
+    var maxAuth = 1;
+    var i;
+    for (i = 0; i < regMetrics.length; i++) {
+      if ((regMetrics[i].cnrmAuth || 0) > maxAuth) maxAuth = regMetrics[i].cnrmAuth;
+    }
+    var W = 540, rowH = 38, padL = 104, padR = 118, padT = 10;
+    var H = padT + regMetrics.length * rowH + 14;
+    var barArea = W - padL - padR;
+
+    var bars = regMetrics.map(function (rm, idx) {
+      var y = padT + idx * rowH;
+      var auth = rm.cnrmAuth || 0;
+      var occ = rm.cnrmOcc || 0;
+      var idle = Math.max(0, auth - occ);
+      var pct = auth > 0 ? (occ / auth) * 100 : 0;
+      var wOcc = auth > 0 ? Math.max(3, (occ / maxAuth) * barArea) : 0;
+      var wIdle = auth > 0 ? Math.max(idle > 0 ? 2 : 0, (idle / maxAuth) * barArea) : 0;
+      var lbl = auth > 0 ? (formatInt(occ) + "/" + formatInt(auth) + " (" + formatDecPt(pct, 1) + "%)") : "N/D";
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 10) + '" y="' + (y + 20) + '" text-anchor="end">' + esc(rm.region) + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 8) + '" width="' + barArea + '" height="16" rx="4"></rect>' +
+        '<rect class="res-nat-bar-occ" x="' + padL + '" y="' + (y + 8) + '" width="' + wOcc.toFixed(1) + '" height="16" rx="4"><title>' + esc(rm.region + " · Ocupadas: " + formatInt(occ)) + "</title></rect>" +
+        '<rect class="res-nat-bar-idle" x="' + (padL + wOcc).toFixed(1) + '" y="' + (y + 8) + '" width="' + wIdle.toFixed(1) + '" height="16" rx="3"><title>' + esc(rm.region + " · Ociosas: " + formatInt(idle)) + "</title></rect>" +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 8) + '" y="' + (y + 20) + '" text-anchor="start">' + esc(lbl) + "</text>"
+      );
+    }).join("");
+
+    return (
+      '<div class="res-nat-chart-wrap">' +
+      "  <div><strong>Ocupação CNRM/MEC por Macrorregião (Geral)</strong></div>" +
+      '  <div class="res-chart-legend">' +
+      '    <span><i class="res-legend-swatch" style="background:var(--ok)"></i>Matriculados (Ocupadas)</span>' +
+      '    <span><i class="res-legend-swatch" style="background:var(--err);opacity:0.45"></i>Vagas Ociosas</span>' +
+      "  </div>" +
+      '  <svg class="res-spec-reg-cnrm-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Ocupação e ociosidade CNRM por macrorregião">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderSpecTopUfsChartSvg(byUf, specName) {
+    if (!Array.isArray(byUf) || !byUf.length) return "";
+    var top = byUf.slice(0, 10);
+    var maxCnt = 1;
+    var i;
+    for (i = 0; i < top.length; i++) {
+      if ((top[i].count || 0) > maxCnt) maxCnt = top[i].count;
+    }
+    var W = 720, rowH = 26, padL = 135, padR = 115, padT = 10;
+    var H = padT + top.length * rowH + 12;
+    var barArea = W - padL - padR;
+
+    var bars = top.map(function (u, idx) {
+      var y = padT + idx * rowH;
+      var bw = Math.max(4, ((u.count || 0) / maxCnt) * barArea);
+      var lbl = (idx + 1) + "º " + u.uf + " — " + (u.name.length > 14 ? u.name.slice(0, 13) + "…" : u.name);
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 8) + '" y="' + (y + 16) + '" text-anchor="end">' + esc(lbl) + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 5) + '" width="' + barArea + '" height="14" rx="4"></rect>' +
+        '<rect class="res-bar-specialists" x="' + padL + '" y="' + (y + 5) + '" width="' + bw.toFixed(1) + '" height="14" rx="4"><title>' + esc(u.name + ": " + formatInt(u.count) + " (" + formatDecPt(u.pct, 1) + "%)") + "</title></rect>" +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 8) + '" y="' + (y + 16) + '" text-anchor="start">' + esc(formatInt(u.count) + " (" + formatDecPt(u.pct, 1) + "%)") + "</text>"
+      );
+    }).join("");
+
+    return (
+      '<div class="res-nat-chart-wrap" style="margin-top:14px">' +
+      "  <div><strong>Top 10 UFs em Especialistas RQE — " + esc(specName) + " (CFM 2026)</strong></div>" +
+      '  <svg class="res-spec-uf-top-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Top 10 UFs em especialistas de ' + esc(specName) + '">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderSpecProcessCompareChartSvg(procRows, specName) {
+    if (!Array.isArray(procRows) || !procRows.length) return "";
+    var parsed = [];
+    var maxVal = 1;
+    for (var i = 0; i < procRows.length; i++) {
+      var pr = procRows[i];
+      var src = [pr.y2027, pr.y2026, pr.y2025, pr.y2024, pr.y2020_2023];
+      var found = null, yrLbl = "";
+      var yrNames = ["2027", "2026", "2025", "2024", "2020–23"];
+      for (var k = 0; k < src.length; k++) {
+        var s = String(src[k] || "");
+        if (/c\/v/i.test(s) || /^\s*\d+[.,]\d+\s*$/.test(s)) {
+          var n = parseFirstNumberPt(s);
+          if (n !== null && n > 0) { found = n; yrLbl = yrNames[k]; break; }
+        }
+      }
+      if (found !== null) {
+        if (found > maxVal) maxVal = found;
+        parsed.push({ name: pr.processo || "Processo", val: found, yr: yrLbl });
+      }
+    }
+    if (!parsed.length) return "";
+    parsed.sort(function (a, b) { return b.val - a.val; });
+    var W = 720, rowH = 26, padL = 205, padR = 110, padT = 12;
+    var H = padT + parsed.length * rowH + 12;
+    var barArea = W - padL - padR;
+
+    var bars = parsed.map(function (it, idx) {
+      var cy = padT + idx * rowH + 13;
+      var x2 = padL + Math.max(4, (it.val / maxVal) * barArea);
+      var lbl = it.name.length > 28 ? it.name.slice(0, 27) + "…" : it.name;
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 8) + '" y="' + (cy + 4) + '" text-anchor="end">' + esc(lbl) + "</text>" +
+        '<line class="res-svg-grid" x1="' + padL + '" y1="' + cy + '" x2="' + (padL + barArea) + '" y2="' + cy + '"></line>' +
+        '<line class="res-dumb-stem is-stable" x1="' + padL + '" y1="' + cy + '" x2="' + x2.toFixed(1) + '" y2="' + cy + '"></line>' +
+        '<circle class="res-dumb-dot is-rising" cx="' + x2.toFixed(1) + '" cy="' + cy + '" r="5"><title>' + esc(it.name + ": " + formatDecPt(it.val, 2) + " c/v (" + it.yr + ")") + "</title></circle>" +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 8) + '" y="' + (cy + 4) + '" text-anchor="start">' + esc(formatDecPt(it.val, 2) + " c/v (" + it.yr + ")") + "</text>"
+      );
+    }).join("");
+
+    return (
+      '<div class="res-nat-chart-wrap" style="margin-bottom:14px">' +
+      "  <div><strong>Ranking Visual de Concorrência (c/v mais recente divulgado) — " + esc(specName) + "</strong></div>" +
+      '  <svg class="res-spec-proc-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Comparativo de concorrência entre grandes processos seletivos">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderSpecStatePropChartSvg(stRowsAll, specName) {
+    if (!Array.isArray(stRowsAll) || !stRowsAll.length) return "";
+    var top = stRowsAll.slice(0, 10);
+    var W = 740, rowH = 38, padL = 135, padR = 72, padT = 10;
+    var H = padT + top.length * rowH + 14;
+    var barArea = W - padL - padR;
+
+    var bars = top.map(function (sr, idx) {
+      var y = padT + idx * rowH;
+      var shPct = typeof sr.shareMappedVagasPct === "number" ? sr.shareMappedVagasPct : 0;
+      var occPct = typeof sr.cnrmOccupancyPct === "number" ? sr.cnrmOccupancyPct : 0;
+      var w1 = Math.max(shPct > 0 ? 3 : 0, (Math.min(100, shPct) / 100) * barArea);
+      var w2 = Math.max(occPct > 0 ? 3 : 0, (Math.min(100, occPct) / 100) * barArea);
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 8) + '" y="' + (y + 22) + '" text-anchor="end">' + esc(sr.uf + " · " + (sr.name.length > 13 ? sr.name.slice(0, 12) + "…" : sr.name)) + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 5) + '" width="' + barArea + '" height="10" rx="3"></rect>' +
+        '<rect class="res-bar-processes" x="' + padL + '" y="' + (y + 5) + '" width="' + w1.toFixed(1) + '" height="10" rx="3"><title>' + esc(sr.uf + " · % das vagas mapeadas: " + formatDecPt(shPct, 1) + "%") + "</title></rect>" +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 6) + '" y="' + (y + 13) + '" text-anchor="start">' + esc(shPct > 0 ? formatDecPt(shPct, 1) + "% vag." : "N/D") + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 19) + '" width="' + barArea + '" height="10" rx="3"></rect>' +
+        '<rect class="res-nat-bar-occ" x="' + padL + '" y="' + (y + 19) + '" width="' + w2.toFixed(1) + '" height="10" rx="3"><title>' + esc(sr.uf + " · Ocupação CNRM: " + formatDecPt(occPct, 1) + "%") + "</title></rect>" +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 6) + '" y="' + (y + 27) + '" text-anchor="start">' + esc(formatDecPt(occPct, 1) + "% CNRM") + "</text>"
+      );
+    }).join("");
+
+    return (
+      '<div class="res-nat-chart-wrap" style="margin-bottom:14px">' +
+      "  <div><strong>Proporção Estadual (Top 10 UFs): % Vagas Mapeadas × % Ocupação CNRM — " + esc(specName) + "</strong></div>" +
+      '  <div class="res-chart-legend">' +
+      '    <span><i class="res-legend-swatch" style="background:var(--warn)"></i>% das Vagas Mapeadas na Área</span>' +
+      '    <span><i class="res-legend-swatch" style="background:var(--ok)"></i>Taxa de Ocupação CNRM no Estado (%)</span>' +
+      "  </div>" +
+      '  <svg class="res-spec-prop-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Análise proporcional por estado em ' + esc(specName) + '">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderDossierOccupancyGaugeSvg(occ) {
+    if (!occ) return "";
+    var p23 = parsePercentMidPt(occ.occupancyPct2023);
+    var p24 = parsePercentMidPt(occ.occupancyPct2024);
+    var items = [];
+    if (p23 !== null) items.push({ label: "Ocupação 2023", pct: p23, raw: occ.occupancyPct2023 });
+    if (p24 !== null) items.push({ label: "Ocupação 2024", pct: p24, raw: occ.occupancyPct2024 });
+    if (!items.length) return "";
+    var W = 540, rowH = 34, padL = 120, padR = 110, padT = 8;
+    var H = padT + items.length * rowH + 10;
+    var barArea = W - padL - padR;
+    var bars = items.map(function (it, idx) {
+      var y = padT + idx * rowH;
+      var bw = Math.max(4, (Math.min(100, it.pct) / 100) * barArea);
+      var cls = it.pct >= 85 ? "res-nat-bar-occ" : (it.pct >= 65 ? "res-bar-processes" : "res-nat-bar-idle");
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 8) + '" y="' + (y + 18) + '" text-anchor="end">' + esc(it.label) + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 6) + '" width="' + barArea + '" height="16" rx="5"></rect>' +
+        '<rect class="' + cls + '" x="' + padL + '" y="' + (y + 6) + '" width="' + bw.toFixed(1) + '" height="16" rx="5"></rect>' +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 8) + '" y="' + (y + 18) + '" text-anchor="start">' + esc(it.raw) + "</text>"
+      );
+    }).join("");
+    return (
+      '<div class="res-nat-chart-wrap" style="margin-bottom:12px">' +
+      "  <div><strong>Termômetro Visual de Ocupação das Vagas</strong></div>" +
+      '  <svg class="res-dossier-occ-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Termômetro de ocupação de vagas">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderDossierTopicWeightsSvg(scanArr, bpName) {
+    if (!Array.isArray(scanArr) || !scanArr.length) return "";
+    var W = 680, rowH = 30, padL = 165, padR = 80, padT = 10;
+    var H = padT + scanArr.length * rowH + 10;
+    var barArea = W - padL - padR;
+    var maxW = 20;
+    var rows = scanArr.map(function (sc) {
+      var w = parsePercentMidPt(sc.weightPct) || 20;
+      if (w > maxW) maxW = w;
+      return { area: sc.macroArea || "-", w: w, raw: sc.weightPct || "—" };
+    });
+    var scaleMax = Math.max(30, Math.ceil(maxW / 10) * 10);
+    var bars = rows.map(function (rw, idx) {
+      var y = padT + idx * rowH;
+      var bw = Math.max(6, (rw.w / scaleMax) * barArea);
+      var lbl = rw.area.length > 22 ? rw.area.slice(0, 21) + "…" : rw.area;
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 8) + '" y="' + (y + 18) + '" text-anchor="end">' + esc(lbl) + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 6) + '" width="' + barArea + '" height="16" rx="5"></rect>' +
+        '<rect class="res-bar-specialists" x="' + padL + '" y="' + (y + 6) + '" width="' + bw.toFixed(1) + '" height="16" rx="5"></rect>' +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 8) + '" y="' + (y + 18) + '" text-anchor="start">' + esc(rw.raw) + "</text>"
+      );
+    }).join("");
+    return (
+      '<div class="res-nat-chart-wrap" style="margin-bottom:12px">' +
+      "  <div><strong>Peso Aproximado das Grandes Áreas na Prova (" + esc(bpName || "Banca") + ")</strong></div>" +
+      '  <svg class="res-dossier-weights-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Peso aproximado das grandes áreas na prova">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderCfmStatesChartSvg(filteredCfm) {
+    if (!Array.isArray(filteredCfm) || !filteredCfm.length) return "";
+    var sorted = filteredCfm.slice().sort(function (a, b) {
+      return (b.densityPer100k || 0) - (a.densityPer100k || 0);
+    }).slice(0, 12);
+    var maxDens = 1;
+    var i;
+    for (i = 0; i < sorted.length; i++) {
+      if ((sorted[i].densityPer100k || 0) > maxDens) maxDens = sorted[i].densityPer100k;
+    }
+    var W = 720, rowH = 34, padL = 132, padR = 96, padT = 10;
+    var H = padT + sorted.length * rowH + 12;
+    var barArea = W - padL - padR;
+    var bars = sorted.map(function (u, idx) {
+      var y = padT + idx * rowH;
+      var dens = u.densityPer100k || 0;
+      var espPct = u.pctEspecialistas || 0;
+      var w1 = Math.max(4, (dens / maxDens) * barArea);
+      var w2 = Math.max(3, (Math.min(100, espPct) / 100) * barArea);
+      var stName = String(u.name || u.state || u.uf || "");
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 8) + '" y="' + (y + 20) + '" text-anchor="end">' + esc(u.uf + " · " + (stName.length > 12 ? stName.slice(0, 11) + "…" : stName)) + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 4) + '" width="' + barArea + '" height="10" rx="3"></rect>' +
+        '<rect class="res-bar-specialists" x="' + padL + '" y="' + (y + 4) + '" width="' + w1.toFixed(1) + '" height="10" rx="3"></rect>' +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 6) + '" y="' + (y + 12) + '" text-anchor="start">' + esc(formatDecPt(dens, 1) + "/100k") + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 18) + '" width="' + barArea + '" height="10" rx="3"></rect>' +
+        '<rect class="res-bar-processes" x="' + padL + '" y="' + (y + 18) + '" width="' + w2.toFixed(1) + '" height="10" rx="3"></rect>' +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 6) + '" y="' + (y + 26) + '" text-anchor="start">' + esc(espPct + "% RQE") + "</text>"
+      );
+    }).join("");
+    return (
+      '<div class="res-nat-chart-wrap" style="margin-bottom:14px">' +
+      "  <div><strong>Comparativo Demográfico CFM 2026 (Top " + sorted.length + " UFs filtradas)</strong></div>" +
+      '  <div class="res-chart-legend">' +
+      '    <span><i class="res-legend-swatch" style="background:var(--primary)"></i>Densidade / 100 mil hab</span>' +
+      '    <span><i class="res-legend-swatch" style="background:var(--warn)"></i>% Especialistas com RQE</span>' +
+      "  </div>" +
+      '  <svg class="res-cfm-uf-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Densidade médica e percentual de especialistas por UF">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderAnnulmentsChartSvg(records) {
+    if (!Array.isArray(records) || !records.length) return "";
+    var parsed = [];
+    var maxSum = 1;
+    for (var i = 0; i < records.length; i++) {
+      var rec = records[i];
+      var a = parseFirstNumberPt(rec.annulled) || 0;
+      var c = parseFirstNumberPt(rec.changed) || 0;
+      if (a === 0 && c === 0) continue;
+      if (a + c > maxSum) maxSum = a + c;
+      var label = String(rec.exam || "Exame") + " " + String(rec.cycle || "");
+      parsed.push({ label: label, a: a, c: c });
+    }
+    if (!parsed.length) return "";
+    var top = parsed.slice(0, 12);
+    var W = 720, rowH = 26, padL = 215, padR = 76, padT = 10;
+    var H = padT + top.length * rowH + 12;
+    var barArea = W - padL - padR;
+    var bars = top.map(function (it, idx) {
+      var y = padT + idx * rowH;
+      var wa = Math.max(it.a > 0 ? 4 : 0, (it.a / maxSum) * barArea);
+      var wc = Math.max(it.c > 0 ? 4 : 0, (it.c / maxSum) * barArea);
+      var lbl = it.label.length > 30 ? it.label.slice(0, 29) + "…" : it.label;
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 8) + '" y="' + (y + 16) + '" text-anchor="end">' + esc(lbl) + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 5) + '" width="' + barArea + '" height="14" rx="4"></rect>' +
+        '<rect class="res-nat-bar-idle" x="' + padL + '" y="' + (y + 5) + '" width="' + wa.toFixed(1) + '" height="14" rx="3"><title>' + esc(it.label + " · Anuladas: " + it.a) + "</title></rect>" +
+        '<rect class="res-bar-processes" x="' + (padL + wa).toFixed(1) + '" y="' + (y + 5) + '" width="' + wc.toFixed(1) + '" height="14" rx="3"><title>' + esc(it.label + " · Gab. alterado: " + it.c) + "</title></rect>" +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 8) + '" y="' + (y + 16) + '" text-anchor="start">' + esc(it.a + "A / " + it.c + "G") + "</text>"
+      );
+    }).join("");
+    return (
+      '<div class="res-nat-chart-wrap" style="margin-bottom:14px">' +
+      "  <div><strong>Volume de Questões Anuladas (A) &amp; Mudanças de Gabarito (G) nos Ciclos Auditados</strong></div>" +
+      '  <div class="res-chart-legend">' +
+      '    <span><i class="res-legend-swatch" style="background:var(--err);opacity:0.55"></i>Anuladas (A)</span>' +
+      '    <span><i class="res-legend-swatch" style="background:var(--warn)"></i>Mudança de Gabarito (G)</span>' +
+      "  </div>" +
+      '  <svg class="res-annul-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico empilhado de anulações e mudanças de gabarito por prova">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderAnnualCalendarVisual(calItems) {
+    if (!Array.isArray(calItems) || !calItems.length) return "";
+    var monthHints = [
+      { re: /jan/i, s: 0 }, { re: /fev/i, s: 1 }, { re: /mar/i, s: 2 },
+      { re: /abr/i, s: 3 }, { re: /mai/i, s: 4 }, { re: /jun/i, s: 5 },
+      { re: /jul/i, s: 6 }, { re: /ago/i, s: 7 }, { re: /set/i, s: 8 },
+      { re: /out/i, s: 9 }, { re: /nov/i, s: 10 }, { re: /dez/i, s: 11 }
+    ];
+    var months = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+    var rowsHtml = calItems.map(function (c, idx) {
+      var p = String(c.period || "");
+      var hits = [];
+      for (var m = 0; m < monthHints.length; m++) {
+        if (monthHints[m].re.test(p)) hits.push(monthHints[m].s);
+      }
+      var start = hits.length ? hits[0] : (idx * 2) % 12;
+      var end = hits.length > 1 ? hits[hits.length - 1] : Math.min(11, start + 1);
+      var leftPct = ((start / 12) * 100).toFixed(1);
+      var widthPct = (Math.max(1, end - start + 1) / 12 * 100).toFixed(1);
+      return (
+        '<div class="res-cal-gantt-row">' +
+        '  <div class="res-cal-gantt-label"><strong>' + esc(c.period) + '</strong><span class="small-txt muted">' + esc(c.event) + "</span></div>" +
+        '  <div class="res-cal-gantt-track"><span class="res-cal-gantt-bar" style="left:' + leftPct + "%;width:" + widthPct + '%"></span></div>' +
+        "</div>"
+      );
+    }).join("");
+    return (
+      '<div class="res-cal-gantt">' +
+      '  <div class="res-cal-gantt-head"><div>Janela / Etapa</div><div class="res-cal-months">' + months.map(function (mn) { return "<span>" + mn + "</span>"; }).join("") + "</div></div>" +
+      rowsHtml +
+      "</div>"
+    );
+  }
+
   function renderEnareAdhesionChartSvg(states) {
     if (!Array.isArray(states) || !states.length) return "";
     var order = ["Nordeste", "Sudeste", "Norte", "Sul", "Centro-Oeste"];
@@ -1597,7 +2019,7 @@
 
     var newsHtml = formatDossierParagraphsHtml(prof.serviceQualityNews || "-");
     var dossierProfileTableHtml =
-      '<div class="res-dossier-section">' +
+      '<div class="res-dossier-section" id="obs-dos-s1">' +
       '  <div class="didactic-sec-title">1. Perfil da Instituição, Produção Científica &amp; Alerta de Qualidade (Notícias)</div>' +
       '  <div class="table-wrap">' +
       '    <table class="data-table">' +
@@ -1665,7 +2087,7 @@
         }).join("");
 
     var dossierSpecTableHtml =
-      '<div class="res-dossier-section">' +
+      '<div class="res-dossier-section" id="obs-dos-s3">' +
       '  <div class="didactic-sec-title">3. Candidato por Vaga por Especialidade / Área (2020–2026) — Individualizado (Acesso Direto &amp; R+)</div>' +
       '  <div class="resumo-filter-row" role="group" aria-label="Filtrar especialidades por categoria" style="margin:8px 0 12px">' + specFilterChipsHtml + "</div>" +
       '  <div class="table-wrap">' +
@@ -1688,18 +2110,14 @@
       occNoteCombined = (activeInst && activeInst.vacancyOccupancyNote) || occ.abandonmentObservation || "-";
     }
     var dossierOccTableHtml =
-      '<div class="res-dossier-section">' +
+      '<div class="res-dossier-section" id="obs-dos-s4">' +
       '  <div class="didactic-sec-title">4. Relação de Vagas Ocupadas por Candidato &amp; Observação de Abandono/Ociosidade</div>' +
-      '  <div class="table-wrap">' +
-      '    <table class="data-table">' +
-      "      <thead><tr><th>Indicador de Ocupação &amp; Abandono</th><th>Dado Auditado</th></tr></thead>" +
-      "      <tbody>" +
-      "        <tr><td><strong>Vagas Ocupadas / Candidato</strong></td><td class=\"small-txt\"><strong>" + esc(occ.ratioOccupiedPerCandidate || "-") + "</strong></td></tr>" +
-      "        <tr><td><strong>Ocupação Referência 2023</strong></td><td class=\"small-txt\">" + esc(occ.occupancyPct2023 || "N/D oficial") + "</td></tr>" +
-      "        <tr><td><strong>Ocupação Referência 2024</strong></td><td class=\"small-txt\">" + esc(occ.occupancyPct2024 || "N/D oficial") + "</td></tr>" +
-      "        <tr><td><strong>Status Migração / ENARE</strong></td><td class=\"small-txt\">" + esc((activeInst && activeInst.enareStatus) || occ.migrationObservation || "-") + "</td></tr>" +
-      "      </tbody>" +
-      "    </table>" +
+      renderDossierOccupancyGaugeSvg(occ) +
+      '  <div class="kpi-strip res-dossier-kpi-strip">' +
+      '    <div class="kpi-card"><div class="kpi-val">' + esc(occ.ratioOccupiedPerCandidate || "-") + '</div><div class="kpi-lbl">Vagas Ocupadas / Candidato</div></div>' +
+      '    <div class="kpi-card"><div class="kpi-val">' + esc(occ.occupancyPct2023 || "N/D") + '</div><div class="kpi-lbl">Ocupação Ref. 2023</div></div>' +
+      '    <div class="kpi-card"><div class="kpi-val">' + esc(occ.occupancyPct2024 || "N/D") + '</div><div class="kpi-lbl">Ocupação Ref. 2024</div></div>' +
+      '    <div class="kpi-card"><div class="kpi-val small-txt">' + esc((activeInst && activeInst.enareStatus) || occ.migrationObservation || "-") + '</div><div class="kpi-lbl">Status Migração / ENARE</div></div>' +
       "  </div>" +
       '  <div class="res-dossier-note">' +
       '    <div class="res-dossier-note-title">Observação sobre Abandono de Vagas, Desistência em Cascata &amp; Ociosidade:</div>' +
@@ -1710,72 +2128,57 @@
     var bp = dossier.blueprint || {};
     var chArr = Array.isArray(bp.trendsChanged) ? bp.trendsChanged : [];
     var remArr = Array.isArray(bp.trendsRemained) ? bp.trendsRemained : [];
-    var maxTr = Math.max(chArr.length, remArr.length, 1);
-    var trRowsHtml = "";
-    for (var ti = 0; ti < maxTr; ti++) {
-      trRowsHtml +=
-        "<tr>" +
-        '  <td class="small-txt">' + esc(chArr[ti] || "-") + "</td>" +
-        '  <td class="small-txt">' + esc(remArr[ti] || "-") + "</td>" +
-        "</tr>";
-    }
+    var changedListHtml = chArr.length
+      ? chArr.map(function (c) { return '<div class="res-diff-item is-changed"><span class="res-diff-dot">Δ</span><span>' + esc(c) + "</span></div>"; }).join("")
+      : '<p class="small-txt muted">Sem alterações estruturais registradas.</p>';
+    var remainedListHtml = remArr.length
+      ? remArr.map(function (c) { return '<div class="res-diff-item is-remained"><span class="res-diff-dot">✓</span><span>' + esc(c) + "</span></div>"; }).join("")
+      : '<p class="small-txt muted">Mantém formato tradicional de seleção.</p>';
     var dossierTrendsTableHtml =
-      '<div class="res-dossier-section">' +
+      '<div class="res-dossier-section" id="obs-dos-s5">' +
       '  <div class="didactic-sec-title">5. Perfil do Processo Seletivo: O que Mudou vs. O que Permanece (2020–2026)</div>' +
-      '  <div class="table-wrap">' +
-      '    <table class="data-table">' +
-      "      <thead><tr><th>O que Mudou (2020–2026)</th><th>O que Permanece Consistente</th></tr></thead>" +
-      "      <tbody>" + trRowsHtml + "</tbody>" +
-      "    </table>" +
+      '  <div class="res-diff-board">' +
+      '    <div class="res-diff-col is-changed"><h4>O que Mudou (2020–2026)</h4>' + changedListHtml + "</div>" +
+      '    <div class="res-diff-col is-remained"><h4>O que Permanece Consistente</h4>' + remainedListHtml + "</div>" +
       "  </div>" +
       "</div>";
 
     var scanArr = Array.isArray(bp.topicScan) ? bp.topicScan : [];
-    var scanRowsHtml = scanArr.length === 0
-      ? '<tr><td colspan="4" class="muted small-txt">Matriz temática padrão das 5 grandes áreas (CM, CG, Pediatria, GO, Preventiva/MFC).</td></tr>'
-      : scanArr.map(function (sc) {
+    var scanCardsHtml = scanArr.length === 0
+      ? '<p class="muted small-txt">Matriz temática padrão das 5 grandes áreas (CM, CG, Pediatria, GO, Preventiva/MFC).</p>'
+      : '<div class="res-topic-scan-grid">' + scanArr.map(function (sc) {
           return (
-            "<tr>" +
-            "  <td><strong>" + esc(sc.macroArea || "-") + "</strong></td>" +
-            '  <td class="small-txt">' + esc(sc.topSubjects || "-") + "</td>" +
-            '  <td class="small-txt"><strong>' + esc(sc.weightPct || "-") + "</strong></td>" +
-            '  <td class="small-txt muted">' + esc(sc.examFocus || "-") + "</td>" +
-            "</tr>"
+            '<div class="res-dossier-card res-topic-scan-card">' +
+            '  <div class="res-topic-scan-head"><strong>' + esc(sc.macroArea || "-") + '</strong><span class="res-spec-mod-badge">' + esc(sc.weightPct || "—") + "</span></div>" +
+            '  <p class="small-txt">' + esc(sc.topSubjects || "-") + "</p>" +
+            '  <p class="small-txt muted">' + esc(sc.examFocus || "-") + "</p>" +
+            "</div>"
           );
-        }).join("");
+        }).join("") + "</div>";
     var dossierScanTableHtml =
-      '<div class="res-dossier-section">' +
+      '<div class="res-dossier-section" id="obs-dos-s6">' +
       '  <div class="didactic-sec-title">6. Varredura das Provas: Assuntos Mais Cobrados (' + esc(bp.name || "Banca") + ")</div>" +
-      '  <div class="table-wrap">' +
-      '    <table class="data-table">' +
-      "      <thead><tr><th>Grande Área</th><th>Assuntos Mais Cobrados</th><th>Peso Aprox.</th><th>Foco de Cobrança</th></tr></thead>" +
-      "      <tbody>" + scanRowsHtml + "</tbody>" +
-      "    </table>" +
-      "  </div>" +
+      renderDossierTopicWeightsSvg(scanArr, bp.name || "Banca") +
+      scanCardsHtml +
       "</div>";
 
     var bpd = bp.boardProfileAndDistractors || {};
     var distArr = Array.isArray(bpd.commonDistractors) ? bpd.commonDistractors : [];
-    var distRowsHtml = distArr.length === 0
-      ? '<tr><td colspan="2" class="muted small-txt">Padrão clássico de alternativas clínicas com pegadinhas de conduta sequencial.</td></tr>'
-      : distArr.map(function (dt, di) {
+    var distCardsHtml = distArr.length === 0
+      ? '<p class="muted small-txt">Padrão clássico de alternativas clínicas com pegadinhas de conduta sequencial.</p>'
+      : '<div class="res-distractor-grid">' + distArr.map(function (dt, di) {
           return (
-            "<tr>" +
-            "  <td><strong>Distrator #" + (di + 1) + "</strong></td>" +
-            '  <td class="small-txt">' + esc(dt) + "</td>" +
-            "</tr>"
+            '<div class="res-distractor-card">' +
+            '  <span class="res-distractor-num">Distrator #' + (di + 1) + "</span>" +
+            '  <p class="small-txt">' + esc(dt) + "</p>" +
+            "</div>"
           );
-        }).join("");
+        }).join("") + "</div>";
     var dossierBoardTableHtml =
-      '<div class="res-dossier-section">' +
+      '<div class="res-dossier-section" id="obs-dos-s7">' +
       '  <div class="didactic-sec-title">7. Perfil da Banca &amp; Distratores Mais Comuns</div>' +
       '  <div class="res-dossier-note" style="margin-bottom:10px"><strong>Estilo da Banca (' + esc(bp.name || "-") + "):</strong> " + esc(bpd.styleSummary || "-") + "</div>" +
-      '  <div class="table-wrap">' +
-      '    <table class="data-table">' +
-      "      <thead><tr><th>Padrão</th><th>Como a Banca Constrói o Distrator (Evitar Armadilha)</th></tr></thead>" +
-      "      <tbody>" + distRowsHtml + "</tbody>" +
-      "    </table>" +
-      "  </div>" +
+      distCardsHtml +
       "</div>";
 
     // Tabela Ficha Técnica do Edital Selecionado
@@ -1910,6 +2313,15 @@
       '        <button type="button" class="btn btn-primary btn-sm" data-map-back="1">✕ Limpar Seleção (Mostrar Todo o Brasil)</button>' +
       "      </div>" +
       "    </div>" +
+      '    <div class="res-section-jump-bar" role="navigation" aria-label="Atalhos das seções do dossiê">' +
+      '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s1">1. Perfil</button>' +
+      (focusedProc ? '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s2">2. Geral</button>' : "") +
+      '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s3">3. Áreas</button>' +
+      '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s4">4. Ocupação</button>' +
+      '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s5">5. Mudanças</button>' +
+      '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s6">6. Assuntos</button>' +
+      '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s7">7. Banca</button>' +
+      "    </div>" +
       (instChipsHtml
         ? '    <div style="margin-top:14px">' +
           '      <div class="small-txt muted" style="margin-bottom:6px"><strong>Instituições cadastradas em ' + esc(stateInfo ? stateInfo.state : folderStateUf) + " (" + stateInsts.length + " unidades — clique para abrir o dossiê completo):</strong></div>" +
@@ -1924,7 +2336,7 @@
         : "") +
       dossierProfileTableHtml +
       (focusedProc
-        ? '    <div class="res-dossier-section">' +
+        ? '    <div class="res-dossier-section" id="obs-dos-s2">' +
           '      <div class="didactic-sec-title">2. Candidato/Vaga Geral (2020–2026+) &amp; Evolução do Processo</div>' +
           evoChartHtml +
           '      <div class="table-wrap" style="margin-top:16px">' +
@@ -2527,6 +2939,7 @@
             ? '<a class="btn btn-ghost btn-sm" href="' + esc(cfmMeta.cfm2026Url) + '" target="_blank" rel="noopener noreferrer">Abrir Edição 30 (CFM) ↗</a>'
             : "") +
           "    </div>" +
+          renderCfmStatesChartSvg(filteredCfm) +
           '    <div class="table-wrap">' +
           '      <table class="data-table">' +
           "        <thead><tr><th>UF / Estado</th><th>Total Médicos</th><th>Especialistas RQE (%)</th><th>Dens./100 mil hab</th><th>% Capital</th><th>Idade Média</th><th>Tempo Formado</th><th>Média Vínculos</th><th>Sexo (F / M)</th></tr></thead>" +
@@ -2617,11 +3030,12 @@
       );
     }).join("");
 
+    var douCardsHtml = "";
     var dou = obs.douProResidenciaSummary || null;
     var douHtml = "";
     if (dou) {
-      var douRows = (dou.highlights || []).map(function (h, idx) {
-        return "<tr><td><strong>#" + (idx + 1) + '</strong></td><td class="small-txt">' + esc(h) + "</td></tr>";
+      douCardsHtml = (dou.highlights || []).map(function (h, idx) {
+        return '<div class="res-highlight-card"><span class="res-highlight-num">#' + (idx + 1) + '</span><p class="small-txt">' + esc(h) + "</p></div>";
       }).join("");
       douHtml =
         '  <section class="panel">' +
@@ -2632,24 +3046,53 @@
         "      </div>" +
         "    </div>" +
         '    <div class="didactic-lead res-obs-lead" style="margin-bottom:14px">' + formatObsTextHtml(dou.summary || "") + "</div>" +
-        (douRows
-          ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Marco Oficial DOU / CNRM / Pró-Residência (2020–2026)</th></tr></thead><tbody>' + douRows + "</tbody></table></div>"
+        (douCardsHtml
+          ? '<div class="small-txt muted" style="margin-bottom:8px"><strong>Marco Oficial DOU / CNRM / Pró-Residência (2020–2026)</strong></div>' +
+            '<div class="res-highlight-grid">' + douCardsHtml + "</div>"
           : "") +
         "  </section>";
     }
 
+    var regTimelineCardsHtml = regTimeline.map(function (r) {
+      return (
+        '<div class="res-timeline-card">' +
+        '  <span class="res-year-pill">' + esc(r.period) + "</span>" +
+        '  <div class="res-timeline-card-body"><strong>' + esc(r.framework) + '</strong><p class="small-txt muted">' + esc(r.keyChanges) + "</p></div>" +
+        "</div>"
+      );
+    }).join("");
+
+    var causesCardsHtml = topCauses.map(function (c, idx) {
+      return '<div class="res-distractor-card"><span class="res-distractor-num">Motivo #' + (idx + 1) + '</span><p class="small-txt">' + esc(c) + "</p></div>";
+    }).join("");
+
+    var boardCardsHtml = boards.map(function (b) {
+      var archChips = (b.questionArchetypes || []).map(function (a) {
+        return '<span class="res-spec-mod-badge">' + esc(a) + "</span>";
+      }).join("");
+      return (
+        '<div class="res-dossier-card res-board-card">' +
+        '  <div class="res-topic-scan-head"><strong>' + esc(b.name) + '</strong><span class="badge">' + esc(b.scope) + "</span></div>" +
+        '  <div class="small-txt muted">' + esc(b.format) + "</div>" +
+        '  <div class="res-spec-header-meta">' + archChips + "</div>" +
+        '  <div class="res-board-pitfall small-txt"><strong>Armadilha:</strong> ' + esc(b.pitfalls) + "</div>" +
+        '  <div class="small-txt muted"><strong>5º Período:</strong> ' + esc(b.studyAlignment) + "</div>" +
+        "</div>"
+      );
+    }).join("");
+
     return (
       '<div class="res-obs-stack">' +
       douHtml +
-      (regRows
+      (regTimelineCardsHtml
         ? '  <section class="panel">' +
           '    <div class="panel-header">' +
           "      <div>" +
           '        <span class="hero-kicker">EVOLUÇÃO NORMATIVA DOS EDITAIS · 2020–2026</span>' +
-          "        <h3>Tabela Normativa: Mudanças nos Editais Ano a Ano (CNRM nº 2/2015 → CNRM nº 17/2022 → CNRM nº 3/2025 &amp; nº 4/2026)</h3>" +
+          "        <h3>Linha do Tempo Normativa: CNRM nº 2/2015 → nº 17/2022 → nº 3/2025 &amp; nº 4/2026</h3>" +
           "      </div>" +
           "    </div>" +
-          '    <div class="table-wrap"><table class="data-table"><thead><tr><th>Período</th><th>Marco Normativo Oficial</th><th>Principais Alterações nos Editais</th></tr></thead><tbody>' + regRows + "</tbody></table></div>" +
+          '    <div class="res-year-timeline">' + regTimelineCardsHtml + "</div>" +
           "  </section>"
         : "") +
       (transRows
@@ -2668,15 +3111,17 @@
           '    <div class="panel-header">' +
           "      <div>" +
           '        <span class="hero-kicker">AUDITORIA DE RECURSOS, ANULAÇÕES &amp; GABARITOS DEFINITIVOS</span>' +
-          "        <h3>Regras Oficiais (TQV/TRI) &amp; Tabela de Questões Anuladas / Mudanças de Gabarito (2022–2026/27)</h3>" +
+          "        <h3>Regras Oficiais (TQV/TRI) &amp; Questões Anuladas / Mudanças de Gabarito (2022–2026/27)</h3>" +
           "      </div>" +
           "    </div>" +
+          renderAnnulmentsChartSvg(records) +
           (ruleRows
             ? '<div class="table-wrap" style="margin-bottom:14px"><table class="data-table"><thead><tr><th>Regra Oficial</th><th>Onde se Aplica</th><th>Efeito no Cálculo da Nota</th></tr></thead><tbody>' + ruleRows + "</tbody></table></div>"
             : "") +
           '    <div class="table-wrap"><table class="data-table"><thead><tr><th>Exame / Banca</th><th>Ciclo</th><th>Anuladas / TRI</th><th>Mudança de Gabarito</th><th>Impacto na Nota</th><th>Observação Auditada</th></tr></thead><tbody>' + recordRows + "</tbody></table></div>" +
-          (causesRows
-            ? '<div class="table-wrap" style="margin-top:14px"><table class="data-table"><thead><tr><th>#</th><th>Principais Motivos de Anulação e Alteração de Gabarito em Editais</th></tr></thead><tbody>' + causesRows + "</tbody></table></div>"
+          (causesCardsHtml
+            ? '<div class="small-txt muted" style="margin:14px 0 8px"><strong>Principais Motivos de Anulação e Alteração de Gabarito em Editais</strong></div>' +
+              '<div class="res-distractor-grid">' + causesCardsHtml + "</div>"
             : "") +
           "  </section>"
         : "") +
@@ -2688,7 +3133,11 @@
           "        <h3>Matriz Tabular Completa de Bancas, Arquétipos de Questões, Armadilhas &amp; Conexão 5º Período</h3>" +
           "      </div>" +
           "    </div>" +
-          '    <div class="table-wrap"><table class="data-table"><thead><tr><th>Banca &amp; Abrangência</th><th>Formato</th><th>Modelos de Questões Mais Repetidos</th><th>Principal Armadilha</th><th>Conexão com seu 5º Período</th></tr></thead><tbody>' + boardRows + "</tbody></table></div>" +
+          '    <div class="res-board-cards-grid">' + boardCardsHtml + "</div>" +
+          '    <details class="didactic-drawer" style="margin-top:12px">' +
+          "      <summary>Ver tabela comparativa compacta das " + boards.length + " bancas</summary>" +
+          '      <div class="table-wrap"><table class="data-table"><thead><tr><th>Banca &amp; Abrangência</th><th>Formato</th><th>Modelos de Questões Mais Repetidos</th><th>Principal Armadilha</th><th>Conexão com seu 5º Período</th></tr></thead><tbody>' + boardRows + "</tbody></table></div>" +
+          "    </details>" +
           "  </section>"
         : "") +
       "</div>"
@@ -2699,17 +3148,14 @@
   function renderRelatorioTab(obs) {
     var rep = obs.globalReport || {};
     var meth = obs.methodology || {};
-    var macroRows = (rep.trends2020_2026 || []).map(function (t, idx) {
-      return "<tr><td><strong>#" + (idx + 1) + '</strong></td><td class="small-txt">' + esc(t) + "</td></tr>";
+    var macroCards = (rep.trends2020_2026 || []).map(function (t, idx) {
+      return '<div class="res-highlight-card"><span class="res-highlight-num">Tendência #' + (idx + 1) + '</span><p class="small-txt">' + esc(t) + "</p></div>";
     }).join("");
-    var calRows = (rep.annualCalendar || []).map(function (c) {
-      return "<tr><td><strong>" + esc(c.period) + "</strong></td><td>" + esc(c.event) + "</td></tr>";
+    var sourcesCards = (meth.sources || []).map(function (s, idx) {
+      return '<div class="res-mini-list-card"><strong>' + (idx + 1) + '.</strong> <span class="small-txt">' + esc(s) + "</span></div>";
     }).join("");
-    var sourcesRows = (meth.sources || []).map(function (s, idx) {
-      return "<tr><td><strong>" + (idx + 1) + '</strong></td><td class="small-txt">' + esc(s) + "</td></tr>";
-    }).join("");
-    var caveatsRows = (meth.caveats || []).map(function (c, idx) {
-      return "<tr><td><strong>" + (idx + 1) + '</strong></td><td class="small-txt">' + esc(c) + "</td></tr>";
+    var caveatsCards = (meth.caveats || []).map(function (c, idx) {
+      return '<div class="res-mini-list-card"><strong>' + (idx + 1) + '.</strong> <span class="small-txt muted">' + esc(c) + "</span></div>";
     }).join("");
 
     return (
@@ -2726,8 +3172,9 @@
       "      </div>" +
       "    </div>" +
       '    <div class="didactic-lead res-obs-lead" style="margin-bottom:14px">' + formatObsTextHtml(rep.executiveSummary || "") + "</div>" +
-      (macroRows
-        ? '<div class="table-wrap" style="margin-bottom:14px"><table class="data-table"><thead><tr><th>#</th><th>5 Macro-Tendências Validadas no Ciclo 2020–2026</th></tr></thead><tbody>' + macroRows + "</tbody></table></div>"
+      (macroCards
+        ? '<div class="small-txt muted" style="margin-bottom:8px"><strong>5 Macro-Tendências Validadas no Ciclo 2020–2026</strong></div>' +
+          '<div class="res-trend-cards" style="margin-bottom:14px">' + macroCards + "</div>"
         : "") +
       '    <div class="callout callout-pearl res-obs-callout">' +
       "      <strong>Aplicação Direta ao Projeto Medicina 1–12 (Meta 85% → 90%)</strong>" + formatObsTextHtml(rep.strategyForProject1_12 || "") +
@@ -2741,12 +3188,7 @@
       "        <h3>Calendário Típico dos Certames de Residência Médica no Brasil</h3>" +
       "      </div>" +
       "    </div>" +
-      '    <div class="table-wrap">' +
-      '      <table class="data-table">' +
-      "        <thead><tr><th>Janela Anual</th><th>O Que Acontece nos Processos Seletivos</th></tr></thead>" +
-      "        <tbody>" + calRows + "</tbody>" +
-      "      </table>" +
-      "    </div>" +
+      renderAnnualCalendarVisual(rep.annualCalendar || []) +
       "  </section>" +
       '  <section class="panel">' +
       '    <div class="panel-header">' +
@@ -2756,8 +3198,10 @@
       "      </div>" +
       "    </div>" +
       '    <p class="small-txt muted">' + esc(meth.summary || "") + "</p>" +
-      '    <div class="table-wrap" style="margin-bottom:14px"><table class="data-table"><thead><tr><th>#</th><th>Fontes Institucionais &amp; Bancas Oficiais</th></tr></thead><tbody>' + sourcesRows + "</tbody></table></div>" +
-      '    <div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Ressalvas Metodológicas de Leitura</th></tr></thead><tbody>' + caveatsRows + "</tbody></table></div>" +
+      '    <div class="res-dossier-grid-2" style="margin-top:12px">' +
+      '      <div><h4 class="res-subtable-title">Fontes Institucionais &amp; Bancas Oficiais</h4><div class="res-mini-list-grid">' + sourcesCards + "</div></div>" +
+      '      <div><h4 class="res-subtable-title">Ressalvas Metodológicas de Leitura</h4><div class="res-mini-list-grid">' + caveatsCards + "</div></div>" +
+      "    </div>" +
       "  </section>" +
       "</div>"
     );
@@ -3228,6 +3672,15 @@
       });
     }
 
+    var obsJumpBtns = container.querySelectorAll("[data-obs-jump]");
+    for (i = 0; i < obsJumpBtns.length; i++) {
+      obsJumpBtns[i].addEventListener("click", function () {
+        var tid = this.getAttribute("data-obs-jump") || "";
+        if (!tid) return;
+        scrollObsTarget(container.querySelector("#" + tid));
+      });
+    }
+
     var spItemBtns = container.querySelectorAll("[data-select-spec]");
     for (i = 0; i < spItemBtns.length; i++) {
       spItemBtns[i].addEventListener("click", function () {
@@ -3412,23 +3865,44 @@
     var regRows = Array.isArray(activeSpec && activeSpec.stateRegionalProfile) ? activeSpec.stateRegionalProfile : [];
     var procRows = Array.isArray(activeSpec && activeSpec.byMajorProcess) ? activeSpec.byMajorProcess : [];
 
-    var natHtml = natRows.map(function (r) {
-      return "<tr>" +
-        "<td><strong>" + esc(r.ano) + "</strong></td>" +
-        "<td>" + esc(r.panorama) + "</td>" +
-        "<td><strong>" + esc(r.vagasConcorrencia) + "</strong></td>" +
-        "<td>" + esc(r.tendencia) + "</td>" +
-      "</tr>";
+    var natTimelineHtml = natRows.map(function (r) {
+      return (
+        '<div class="res-timeline-card">' +
+        '  <span class="res-year-pill">' + esc(r.ano) + "</span>" +
+        '  <div class="res-timeline-card-body">' +
+        '    <div class="res-timeline-top"><strong>' + esc(r.vagasConcorrencia) + '</strong><span class="badge">' + esc(r.tendencia) + "</span></div>" +
+        '    <p class="small-txt muted">' + esc(r.panorama) + "</p>" +
+        "  </div>" +
+        "</div>"
+      );
     }).join("");
 
-    var regHtml = regRows.map(function (r) {
-      return "<tr>" +
-        "<td><strong>" + esc(r.regiao) + "</strong></td>" +
-        "<td>" + esc(r.oferta) + "</td>" +
-        "<td>" + esc(r.padrao) + "</td>" +
-        "<td>" + esc(r.obs) + "</td>" +
-      "</tr>";
+    var regCardsHtml = regRows.map(function (r) {
+      return (
+        '<div class="res-dossier-card res-reg-card">' +
+        '  <div class="res-topic-scan-head"><strong>' + esc(r.regiao) + '</strong><span class="res-spec-mod-badge">' + esc(r.padrao) + "</span></div>" +
+        '  <p class="small-txt"><strong>Polos:</strong> ' + esc(r.oferta) + "</p>" +
+        '  <p class="small-txt muted"><strong>Marco / ENARE:</strong> ' + esc(r.obs) + "</p>" +
+        "</div>"
+      );
     }).join("");
+
+    var activeIdx = -1;
+    for (i = 0; i < filtered.length; i++) {
+      if (filtered[i].id === activeSpec.id) { activeIdx = i; break; }
+    }
+    var prevSpec = activeIdx > 0 ? filtered[activeIdx - 1] : null;
+    var nextSpec = (activeIdx >= 0 && activeIdx < filtered.length - 1) ? filtered[activeIdx + 1] : null;
+    var specPagerHtml =
+      '<div class="res-spec-pager">' +
+      (prevSpec
+        ? '<button type="button" class="btn btn-ghost btn-sm" id="obs-sp-prev" data-select-spec="' + esc(prevSpec.id) + '">← ' + esc(prevSpec.name) + "</button>"
+        : '<button type="button" class="btn btn-ghost btn-sm" id="obs-sp-prev" disabled>← Início da lista</button>') +
+      '<span class="small-txt muted">' + (activeIdx >= 0 ? (activeIdx + 1) + " / " + filtered.length : filtered.length) + "</span>" +
+      (nextSpec
+        ? '<button type="button" class="btn btn-ghost btn-sm" id="obs-sp-next" data-select-spec="' + esc(nextSpec.id) + '">' + esc(nextSpec.name) + " →</button>"
+        : '<button type="button" class="btn btn-ghost btn-sm" id="obs-sp-next" disabled>Fim da lista →</button>') +
+      "</div>";
 
     var procHtml = procRows.map(function (r) {
       return "<tr>" +
@@ -3546,6 +4020,7 @@
         }).join("");
 
         ufDrawerHtml =
+          renderSpecTopUfsChartSvg(cfm.byUf, activeSpec.name) +
           '<details class="didactic-drawer res-spec-uf-drawer">' +
           "  <summary>Tabela 3C — Distribuição completa nas 27 UFs (CFM 2026 · Vagas · CNRM — " + esc(formatInt(cfm.ufRegistrationsTotal || cfm.totalSpecialists)) + " registros por UF)</summary>" +
           '  <p class="small-txt muted" style="margin:6px 0 10px">Nota metodológica CFM: a soma por UF pode superar o total único nacional pois um mesmo médico especialista pode manter inscrição secundária em mais de um estado.</p>' +
@@ -3599,9 +4074,18 @@
       '        <span class="res-spec-mod-badge">Pré-requisito: ' + esc(activeSpec.prerequisite) + "</span>" +
       "      </div>" +
       "    </div>" +
+      specPagerHtml +
+      "  </div>" +
+      '  <div class="res-section-jump-bar" role="navigation" aria-label="Atalhos das seções da especialidade">' +
+      '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s1">1. Demografia</button>' +
+      '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s2">2. Nacional</button>' +
+      '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s3">3. Macrorregiões</button>' +
+      '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s4">4. Bancas</button>' +
+      '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s5">5. Oferta &amp; Proporção</button>' +
+      '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s6">6. Estratégia</button>' +
       "  </div>" +
       cfmStripHtml +
-      '  <div class="res-dossier-section">' +
+      '  <div class="res-dossier-section" id="obs-sp-s1">' +
       "    <h3>1. Demografia, Tempo Médio para Aprovação, Faixa Etária &amp; Mercado (CFM 2026)</h3>" +
       '    <div class="res-dossier-grid-2">' +
       '      <div class="res-dossier-card">' +
@@ -3619,16 +4103,22 @@
       "    </div>" +
       pyramidHtml +
       "  </div>" +
-      '  <div class="res-dossier-section">' +
+      '  <div class="res-dossier-section" id="obs-sp-s2">' +
       "    <h3>2. Perfil Nacional Anual da Área (2020–2027)</h3>" +
-      '    <div class="res-table-wrap">' +
-      '      <table class="res-table">' +
-      "        <thead><tr><th>Ano</th><th>Panorama Nacional &amp; Marco Regulatório</th><th>Vagas / Concorrência Nacional</th><th>Tendência &amp; Ocupação</th></tr></thead>" +
-      "        <tbody>" + natHtml + "</tbody>" +
-      "      </table>" +
-      "    </div>" +
+      '    <div class="res-year-timeline">' + natTimelineHtml + "</div>" +
+      '    <details class="didactic-drawer" style="margin-top:10px">' +
+      "      <summary>Ver tabela compacta anual (2020–2027)</summary>" +
+      '      <div class="res-table-wrap">' +
+      '        <table class="res-table">' +
+      "          <thead><tr><th>Ano</th><th>Panorama Nacional &amp; Marco Regulatório</th><th>Vagas / Concorrência Nacional</th><th>Tendência &amp; Ocupação</th></tr></thead>" +
+      "          <tbody>" + natRows.map(function (r) {
+        return "<tr><td><strong>" + esc(r.ano) + "</strong></td><td>" + esc(r.panorama) + "</td><td><strong>" + esc(r.vagasConcorrencia) + "</strong></td><td>" + esc(r.tendencia) + "</td></tr>";
+      }).join("") + "</tbody>" +
+      "        </table>" +
+      "      </div>" +
+      "    </details>" +
       "  </div>" +
-      '  <div class="res-dossier-section">' +
+      '  <div class="res-dossier-section" id="obs-sp-s3">' +
       "    <h3>3. Perfil Estadual &amp; Regional por Macrorregião</h3>" +
       (function () {
         var regionNames = ["Sudeste", "Sul", "Nordeste", "Centro-Oeste", "Norte"];
@@ -3661,12 +4151,22 @@
             }
           }
         }
+        var regMetrics = [];
         var totCfm = 0, totAuth = 0, totOcc = 0, totVag = 0, totLocs = 0, anyVag = false;
         var matRows = regionNames.map(function (rn) {
           var cr = cfmRegMap[rn] || null;
           var cn = cnrmRegAgg[rn] || { auth: 0, occ: 0 };
           var vr = vagRegAgg[rn] || { vagas: 0, hasNum: false, locals: 0 };
           var occPct = cn.auth > 0 ? ((cn.occ / cn.auth) * 100) : 0;
+          regMetrics.push({
+            region: rn,
+            cfmCount: cr ? (cr.count || 0) : 0,
+            cfmPct: cr ? (cr.pct || 0) : 0,
+            vagas: vr.hasNum ? vr.vagas : 0,
+            locals: vr.locals,
+            cnrmAuth: cn.auth,
+            cnrmOcc: cn.occ
+          });
           if (cr) totCfm += cr.count || 0;
           totAuth += cn.auth;
           totOcc += cn.occ;
@@ -3706,6 +4206,10 @@
           "</tr>";
 
         return (
+          '    <div class="res-chart-grid-2" style="margin-bottom:14px">' +
+          renderSpecMacroShareChartSvg(regMetrics, activeSpec.name, !!(cfm && cfm.isSubspecialtyArea)) +
+          renderSpecMacroCnrmChartSvg(regMetrics) +
+          "    </div>" +
           '    <h4 class="res-subtable-title">Tabela 3A — Matriz Quantitativa por Macrorregião (CFM 2026 · Vagas Mapeadas · Matriculados CNRM)</h4>' +
           '    <div class="res-table-wrap" style="margin-bottom:14px">' +
           '      <table class="res-table">' +
@@ -3716,16 +4220,12 @@
         );
       })() +
       '    <h4 class="res-subtable-title">Tabela 3B — Polos Formadores &amp; Dinâmica Regional de Editais</h4>' +
-      '    <div class="res-table-wrap">' +
-      '      <table class="res-table">' +
-      "        <thead><tr><th>Macrorregião</th><th>Principais Polos &amp; Redes</th><th>Padrão de Ocupação &amp; Competitividade</th><th>Marco Regional / ENARE</th></tr></thead>" +
-      "        <tbody>" + regHtml + "</tbody>" +
-      "      </table>" +
-      "    </div>" +
+      '    <div class="res-reg-cards-grid">' + regCardsHtml + "</div>" +
       ufDrawerHtml +
       "  </div>" +
-      '  <div class="res-dossier-section">' +
+      '  <div class="res-dossier-section" id="obs-sp-s4">' +
       "    <h3>4. Comparativo por Grande Processo Seletivo (ENARE, Unificados Estaduais &amp; Mais Concorridos · 2020–2027)</h3>" +
+      renderSpecProcessCompareChartSvg(procRows, activeSpec.name) +
       '    <div class="res-table-wrap">' +
       '      <table class="res-table">' +
       "        <thead><tr><th>Processo Seletivo</th><th>Abrangência</th><th>2020–2023</th><th>2024</th><th>2025</th><th>2026</th><th>2027</th><th>Vagas &amp; Observações Oficiais</th></tr></thead>" +
@@ -3795,7 +4295,7 @@
           : "";
 
         return (
-          '  <div class="res-dossier-section">' +
+          '  <div class="res-dossier-section" id="obs-sp-s5">' +
           '    <div class="res-panel-head">' +
           "      <div>" +
           "        <h3>5. Oferta Geográfica, Ranking de Concorrência &amp; Análise Proporcional por Estado</h3>" +
@@ -3808,6 +4308,7 @@
           '      <div class="res-dossier-card"><h4>Menos Concorridos (séries oficiais)</h4>' + renderRankList(an.leastCompetitive, "Série c/v numérica isolada ainda não divulgada (N/D oficial).") + "</div>" +
           '      <div class="res-dossier-card"><h4>Maior Volume de Vagas por Estado</h4>' + topUfHtml + sumLineHtml + enarePoolLine + "</div>" +
           "    </div>" +
+          renderSpecStatePropChartSvg(stRowsAll, activeSpec.name) +
           '    <div class="res-table-wrap">' +
           '      <table class="res-table">' +
           "        <thead><tr><th>UF / Região</th><th>Processos Somados na UF</th><th>Vagas da Área (% mapeado)</th><th>Ref. Edital</th><th>Concorrência</th><th>Matriculados CNRM no Estado</th><th>Leitura Proporcional</th></tr></thead>" +
@@ -3818,10 +4319,11 @@
           "  </div>"
         );
       })() +
-      '  <div class="res-dossier-section">' +
+      '  <div class="res-dossier-section" id="obs-sp-s6">' +
       "    <h3>6. Leitura Estratégica &amp; Fontes Oficiais</h3>" +
       '    <div class="res-dossier-card res-dossier-paragraphs">' + formatDossierParagraphsHtml(activeSpec.strategicSummary) + "</div>" +
       "  </div>" +
+      specPagerHtml +
       "</div>";
   }
 

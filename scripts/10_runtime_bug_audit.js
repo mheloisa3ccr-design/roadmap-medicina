@@ -807,16 +807,16 @@ function createDomHarness() {
       errors.push("Map specialty filter rendered undefined or NaN");
     }
 
-    // Feature check: Macroregion Tables (3A/3B/3C), Global Navigability & QBank v3 (+160 questions)
-    if (quizzes.length < 320) {
-      errors.push(`Expected >= 320 quizzes after v3 expansion, got ${quizzes.length}`);
+    // Feature check: Macroregion Charts/Tables (3A/3B/3C), Project-Wide Visual Charts, Global Navigability & QBank v4 (+160 questions)
+    if (quizzes.length < 400) {
+      errors.push(`Expected >= 400 quizzes after v4 expansion, got ${quizzes.length}`);
     }
-    if (exams.length < 327) {
-      errors.push(`Expected >= 327 valid exam questions after v3 expansion, got ${exams.length}`);
+    if (exams.length < 407) {
+      errors.push(`Expected >= 407 valid exam questions after v4 expansion, got ${exams.length}`);
     }
     const discardedLog = typeof R.getDiscardedLog === "function" ? R.getDiscardedLog() : [];
-    if (discardedLog.length < 22) {
-      errors.push(`Expected >= 22 discarded guideline audit records after v3 expansion, got ${discardedLog.length}`);
+    if (discardedLog.length < 26) {
+      errors.push(`Expected >= 26 discarded guideline audit records after v4 expansion, got ${discardedLog.length}`);
     }
     const normStem = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
     const quizIds = new Set();
@@ -832,7 +832,7 @@ function createDomHarness() {
       quizByWeek.set(wkKey, (quizByWeek.get(wkKey) || 0) + 1);
     }
     for (const [wkKey, cnt] of quizByWeek.entries()) {
-      if (cnt < 20) errors.push(`Expected >= 20 quiz questions in ${wkKey}, got ${cnt}`);
+      if (cnt < 25) errors.push(`Expected >= 25 quiz questions in ${wkKey}, got ${cnt}`);
     }
     const examIds = new Set();
     const examStems = new Set();
@@ -851,26 +851,50 @@ function createDomHarness() {
       "Total Brasil",
       "58.545",
       "Tabela 3B — Polos Formadores",
-      "Tabela 3C — Distribuição completa nas 27 UFs"
+      "Tabela 3C — Distribuição completa nas 27 UFs",
+      "res-spec-reg-share-svg",
+      "res-spec-reg-cnrm-svg",
+      "res-spec-uf-top-svg",
+      "res-reg-cards-grid",
+      "res-year-timeline",
+      "res-spec-proc-svg",
+      "res-spec-prop-svg",
+      "res-section-jump-bar",
+      "obs-sp-prev",
+      "obs-sp-next"
     ]) {
       if (!detailSlice.includes(t3Tok)) {
-        errors.push(`Specialty Bloco 3 missing macroregion table token: ${t3Tok}`);
+        errors.push(`Specialty detail missing v50 chart/table/nav token: ${t3Tok}`);
       }
     }
     const indexHtmlSrc = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-    for (const navTok of ['id="quick-nav-open"', 'id="quick-nav-modal"', 'id="scroll-top-btn"', 'id="mobile-bottom-nav"']) {
+    for (const navTok of ['id="quick-nav-open"', 'id="quick-nav-modal"', 'id="quick-nav-filters"', 'id="nav-breadcrumb-bar"', 'id="scroll-top-btn"', 'id="mobile-bottom-nav"']) {
       if (!indexHtmlSrc.includes(navTok)) {
         errors.push(`index.html missing global navigability element: ${navTok}`);
       }
     }
-    if (typeof E.openQuickNav !== "function") {
-      errors.push("StudyEngine.openQuickNav is not exported");
+    if (typeof E.openQuickNav !== "function" || typeof E.goBack !== "function") {
+      errors.push("StudyEngine.openQuickNav or StudyEngine.goBack is not exported");
     }
     E.openWeek("cardiologia", 1);
     const weekCardioHtml = appMain.innerHTML || "";
-    if (!weekCardioHtml.includes("week-bottom-pager")) {
-      errors.push("openWeek('cardiologia', 1) missing week-bottom-pager");
+    if (!weekCardioHtml.includes("week-bottom-pager") || !weekCardioHtml.includes("week-area-switcher")) {
+      errors.push("openWeek('cardiologia', 1) missing week-bottom-pager or week-area-switcher");
     }
+    // Check adapted visual models across Estados, Bancas, Relatório, Home Report
+    store["clinmed_res_obs_ui_v1"] = JSON.stringify({ tab: "estados", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all", mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all" });
+    obsPlugin.render(appMain, R);
+    if (!(appMain.innerHTML || "").includes("res-cfm-uf-svg")) errors.push("Estados tab missing res-cfm-uf-svg chart");
+    store["clinmed_res_obs_ui_v1"] = JSON.stringify({ tab: "bancas", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all", mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all" });
+    obsPlugin.render(appMain, R);
+    if (!(appMain.innerHTML || "").includes("res-annul-svg") || !(appMain.innerHTML || "").includes("res-board-cards-grid")) errors.push("Bancas tab missing res-annul-svg or res-board-cards-grid");
+    store["clinmed_res_obs_ui_v1"] = JSON.stringify({ tab: "relatorio", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all", mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all" });
+    obsPlugin.render(appMain, R);
+    if (!(appMain.innerHTML || "").includes("res-cal-gantt") || !(appMain.innerHTML || "").includes("res-trend-cards")) errors.push("Relatório tab missing res-cal-gantt or res-trend-cards");
+    store["clinmed_home_ui_v1"] = JSON.stringify({ w: 1, tab: "relatorio", d: "d1", rd: "d1", allDays: false, hideSemesters: false });
+    E.openPlugin("painel_semanal");
+    if (!(appMain.innerHTML || "").includes("home-area-perf-svg")) errors.push("Home Relatório tab missing home-area-perf-svg chart");
+    delete store["clinmed_home_ui_v1"];
 
     store["clinmed_res_obs_ui_v1"] = JSON.stringify({
       tab: "especialidades", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all",
@@ -947,6 +971,9 @@ function createDomHarness() {
       "5. Perfil do Processo Seletivo",
       "6. Varredura das Provas",
       "7. Perfil da Banca",
+      "res-diff-board",
+      "res-dossier-weights-svg",
+      "res-distractor-grid",
       "20,91 c/v (1.192/57)",
       "57 vagas (2026)",
       "Anos Adicionais (R+)",
@@ -1019,6 +1046,7 @@ function createDomHarness() {
     specialtyProfileDeduplicated: true,
     mapSpecialtySearchAndProportionalAnalysis: true,
     regionalTablesAndNavAndQBankV3: true,
+    chartsAndNavAndQBankV4: true,
   };
 })();
 

@@ -1194,6 +1194,36 @@
             history.length
               ? `<div style="margin-top:24px">
                    <h3>Histórico Recente de Desempenho</h3>
+                   ${(function () {
+                     const recent = history.slice(0, 10).reverse();
+                     const W = 680, H = 190, padL = 42, padR = 24, padT = 18, padB = 34;
+                     const plotW = W - padL - padR;
+                     const plotH = H - padT - padB;
+                     const n = recent.length;
+                     const xAt = (idx) => (n === 1 ? padL + plotW / 2 : padL + (idx / (n - 1)) * plotW);
+                     const yAt = (pct) => padT + (1 - Math.max(0, Math.min(100, pct)) / 100) * plotH;
+                     const y85 = yAt(85).toFixed(1);
+                     const pts = recent.map((h, idx) => {
+                       const pct = Math.round((h.score / Math.max(1, h.total)) * 100);
+                       return { x: xAt(idx), y: yAt(pct), pct, lbl: new Date(h.date).toLocaleDateString("pt-BR").slice(0, 5) };
+                     });
+                     const poly = pts.length > 1 ? `<polyline fill="none" stroke="var(--primary)" stroke-width="2.5" points="${pts.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ")}"></polyline>` : "";
+                     const bars = pts.map((p) => `<rect x="${(p.x - 10).toFixed(1)}" y="${p.y.toFixed(1)}" width="20" height="${Math.max(2, padT + plotH - p.y).toFixed(1)}" rx="3" style="fill:${p.pct >= 85 ? "var(--ok)" : "var(--primary)"};opacity:0.28"></rect>`).join("");
+                     const dots = pts.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" style="fill:${p.pct >= 85 ? "var(--ok)" : "var(--primary)"}"><title>${escapeHtml(p.lbl)}: ${p.pct}%</title></circle><text class="res-svg-val-lbl" x="${p.x.toFixed(1)}" y="${Math.max(11, p.y - 8).toFixed(1)}" text-anchor="middle">${p.pct}%</text><text class="res-svg-sub-lbl" x="${p.x.toFixed(1)}" y="${H - 12}" text-anchor="middle">${escapeHtml(p.lbl)}</text>`).join("");
+                     return `<div class="res-nat-chart-wrap" style="margin-bottom:12px">
+                       <svg class="sim-history-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução percentual das sessões recentes de simulado">
+                         <line class="res-svg-grid" x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}"></line>
+                         <line class="res-svg-grid" x1="${padL}" y1="${padT + plotH / 2}" x2="${W - padR}" y2="${padT + plotH / 2}"></line>
+                         <line class="res-svg-grid" x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}"></line>
+                         <text class="res-svg-axis-lbl" x="${padL - 6}" y="${padT + 4}" text-anchor="end">100%</text>
+                         <text class="res-svg-axis-lbl" x="${padL - 6}" y="${padT + plotH / 2 + 4}" text-anchor="end">50%</text>
+                         <text class="res-svg-axis-lbl" x="${padL - 6}" y="${padT + plotH + 4}" text-anchor="end">0%</text>
+                         <line x1="${padL}" y1="${y85}" x2="${W - padR}" y2="${y85}" stroke="var(--err)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                         <text x="${W - padR}" y="${Number(y85) - 4}" text-anchor="end" style="fill:var(--err);font-size:10px;font-weight:700">Meta 85%</text>
+                         ${bars}${poly}${dots}
+                       </svg>
+                     </div>`;
+                   })()}
                    <div class="table-wrap">
                      <table class="data-table">
                        <thead><tr><th>Data</th><th>Modo</th><th>Filtro</th><th>Acertos</th><th>%</th><th>Tempo</th></tr></thead>

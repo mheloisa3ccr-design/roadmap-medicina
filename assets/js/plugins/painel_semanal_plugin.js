@@ -1341,7 +1341,52 @@
       "  </div>" +
       "</div>";
 
-    // 2) Desempenho por Área na Semana Selecionada
+    // 2) Desempenho por Área na Semana Selecionada (Gráfico + Tabela de Ação)
+    var areaPerfChartHtml = (function (reports) {
+      if (!Array.isArray(reports) || !reports.length) return "";
+      var W = 680, rowH = 52, padL = 126, padR = 54, padT = 18, padB = 22;
+      var H = padT + reports.length * rowH + padB;
+      var barArea = W - padL - padR;
+      var x85 = (padL + 0.85 * barArea).toFixed(1);
+      var rowsSvg = reports.map(function (ar, idx) {
+        var y = padT + idx * rowH;
+        var qPct = ar.answered > 0 && typeof ar.pct === "number" ? ar.pct : 0;
+        var fcPct = typeof ar.fcRetention === "number" ? ar.fcRetention : 0;
+        var tPct = ar.totalTopics > 0 ? Math.round((ar.doneTopics / ar.totalTopics) * 100) : 0;
+        var wQ = Math.max(qPct > 0 ? 3 : 0, (Math.min(100, qPct) / 100) * barArea);
+        var wF = Math.max(fcPct > 0 ? 3 : 0, (Math.min(100, fcPct) / 100) * barArea);
+        var wT = Math.max(tPct > 0 ? 3 : 0, (Math.min(100, tPct) / 100) * barArea);
+        var nm = ar.area && ar.area.name ? ar.area.name : ar.areaId;
+        return (
+          '<text class="res-svg-row-lbl" x="' + (padL - 8) + '" y="' + (y + 26) + '" text-anchor="end">' + esc(nm) + "</text>" +
+          '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 4) + '" width="' + barArea + '" height="10" rx="3"></rect>' +
+          '<rect style="fill:var(--primary)" x="' + padL + '" y="' + (y + 4) + '" width="' + wQ.toFixed(1) + '" height="10" rx="3"></rect>' +
+          '<text class="res-svg-val-lbl" x="' + (padL + barArea + 6) + '" y="' + (y + 12) + '" text-anchor="start">' + esc(ar.answered > 0 ? (qPct + "% Q") : "— Q") + "</text>" +
+          '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 18) + '" width="' + barArea + '" height="10" rx="3"></rect>' +
+          '<rect style="fill:var(--ok)" x="' + padL + '" y="' + (y + 18) + '" width="' + wF.toFixed(1) + '" height="10" rx="3"></rect>' +
+          '<text class="res-svg-val-lbl" x="' + (padL + barArea + 6) + '" y="' + (y + 26) + '" text-anchor="start">' + esc(typeof ar.fcRetention === "number" ? (fcPct + "% SRS") : "— SRS") + "</text>" +
+          '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 32) + '" width="' + barArea + '" height="10" rx="3"></rect>' +
+          '<rect style="fill:var(--warn)" x="' + padL + '" y="' + (y + 32) + '" width="' + wT.toFixed(1) + '" height="10" rx="3"></rect>' +
+          '<text class="res-svg-val-lbl" x="' + (padL + barArea + 6) + '" y="' + (y + 40) + '" text-anchor="start">' + esc(tPct + "% Tóp.") + "</text>"
+        );
+      }).join("");
+      return (
+        '<div class="res-nat-chart-wrap" style="margin-bottom:14px">' +
+        '  <div class="res-chart-legend">' +
+        '    <span><i class="res-legend-swatch" style="background:var(--primary)"></i>Questões (%)</span>' +
+        '    <span><i class="res-legend-swatch" style="background:var(--ok)"></i>Retenção SRS (%)</span>' +
+        '    <span><i class="res-legend-swatch" style="background:var(--warn)"></i>Tópicos Concluídos (%)</span>' +
+        '    <span><i class="res-legend-swatch" style="background:var(--err)"></i>Meta 85%</span>' +
+        "  </div>" +
+        '  <svg class="home-area-perf-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico comparativo de desempenho por especialidade na semana">' +
+        rowsSvg +
+        '    <line x1="' + x85 + '" y1="' + (padT - 4) + '" x2="' + x85 + '" y2="' + (H - padB + 4) + '" stroke="var(--err)" stroke-width="1.6" stroke-dasharray="4 3"></line>' +
+        '    <text x="' + x85 + '" y="' + (H - 5) + '" text-anchor="middle" style="fill:var(--err);font-size:10px;font-weight:700">Meta 85%</text>' +
+        "  </svg>" +
+        "</div>"
+      );
+    })(curReport.areaReports);
+
     var areaTableHtml =
       '<div class="panel">' +
       '  <div class="panel-header">' +
@@ -1350,6 +1395,7 @@
       '      <p class="muted">Cruzamento entre acertos em questões, retenção nos flashcards SRS e tópicos estudados.</p>' +
       "    </div>" +
       "  </div>" +
+      areaPerfChartHtml +
       '  <div class="table-wrap">' +
       '    <table class="data-table">' +
       "      <thead>" +
