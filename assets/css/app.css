@@ -3593,6 +3593,62 @@ p.topic-summary:last-child { margin-bottom: 0; }
   border: 1px solid var(--primary-border);
   background: var(--primary-soft);
 }
+.res-map-filter-grid {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.res-map-spec-bar,
+.res-map-spec-suggest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary-border);
+  background: var(--surface-2);
+}
+.res-map-spec-bar {
+  border-left: 3px solid var(--ok);
+}
+.res-map-spec-bar-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.res-map-pin-spec-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+.res-vagas-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--ok-soft);
+  color: var(--ok);
+  border: 1px solid rgba(126, 196, 155, 0.35);
+}
+.res-vagas-pill.is-prior {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary-border);
+}
+.res-rank-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.res-rank-list li + li {
+  margin-top: 4px;
+}
 .res-spec-mod-badge {
   display: inline-block;
   padding: 3px 8px;

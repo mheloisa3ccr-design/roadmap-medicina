@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-21T23:38:12.491Z",
+  "timestamp": "2026-12-28T04:15:23.040Z",
   "passed": true,
   "errorsCount": 0,
   "warningsCount": 0,
   "checks": {
     "static": {
-      "jsFilesChecked": 52,
-      "syntaxCount": 52,
+      "jsFilesChecked": 53,
+      "syntaxCount": 53,
       "btnMissingType": 0,
       "blankNoNoopener": 0,
       "es2017Violations": 0,
@@ -14,7 +14,7 @@
       "typoHits": 0,
       "cssBracesBalanced": true,
       "media960Count": 1,
-      "manifestCount": 42,
+      "manifestCount": 43,
       "missingInSwCount": 0
     },
     "data": {
@@ -36,7 +36,8 @@
       "specialtyProfiles63Catalog": true,
       "homeHideSemestersToggle": true,
       "cfm2026DemografiaProfiles": true,
-      "specialtyProfileDeduplicated": true
+      "specialtyProfileDeduplicated": true,
+      "mapSpecialtySearchAndProportionalAnalysis": true
     }
   },
   "errors": [],

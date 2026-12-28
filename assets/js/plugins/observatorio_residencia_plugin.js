@@ -44,6 +44,7 @@
   var specCatFilter = "all";
   var selectedSpecialtyId = "neurocirurgia";
   var specialtySearchQuery = "";
+  var selectedMapSpecialty = "";
 
   function loadUiState() {
     try {
@@ -79,6 +80,7 @@
       if (p && typeof p.spcat === "string") specCatFilter = p.spcat;
       if (p && typeof p.spid === "string" && p.spid) selectedSpecialtyId = p.spid;
       if (p && typeof p.spq === "string") specialtySearchQuery = p.spq;
+      if (p && typeof p.msp === "string") selectedMapSpecialty = p.msp;
     } catch (e) {}
   }
 
@@ -109,7 +111,8 @@
         spg: specGroupFilter,
         spcat: specCatFilter,
         spid: selectedSpecialtyId,
-        spq: specialtySearchQuery
+        spq: specialtySearchQuery,
+        msp: selectedMapSpecialty
       }));
     } catch (e) {}
   }
@@ -1994,14 +1997,124 @@
     }
 
     var q = normalizeText(mapSearch.trim());
+    var offersIdx = (obs && obs.specialtyOffersIndex) || {};
+    var activeSpecOffer = (selectedMapSpecialty && offersIdx[selectedMapSpecialty]) ? offersIdx[selectedMapSpecialty] : null;
+    var offerByPinId = {};
+    var ufHasOffer = {};
+    if (activeSpecOffer && Array.isArray(activeSpecOffer.offers)) {
+      for (i = 0; i < activeSpecOffer.offers.length; i++) {
+        var ofItem = activeSpecOffer.offers[i];
+        if (ofItem && ofItem.pinId) {
+          offerByPinId[ofItem.pinId] = ofItem;
+          if (ofItem.uf) ufHasOffer[ofItem.uf] = true;
+        }
+      }
+    }
+
+    var specSuggest = null;
+    if (!activeSpecOffer && q.length >= 3) {
+      var specKeys = Object.keys(offersIdx);
+      for (i = 0; i < specKeys.length; i++) {
+        var cand = offersIdx[specKeys[i]];
+        if (!cand) continue;
+        var normCand = normalizeText((cand.name || "") + " " + String(cand.id || "").replace(/_/g, " "));
+        if (normCand.indexOf(q) !== -1) {
+          specSuggest = cand;
+          break;
+        }
+      }
+    }
+
     var filteredPins = allPins.filter(function (pn) {
       if (!pn) return false;
+      if (activeSpecOffer && !offerByPinId[pn.id]) return false;
       if (selectedSphere !== "all" && pn.sphere !== selectedSphere) return false;
       if (selectedMapRegion !== "all" && regByUf[pn.uf] !== selectedMapRegion) return false;
-      if (!q) return true;
+      if (!q || specSuggest) return true;
       var hay = normalizeText((pn.label || "") + " " + (pn.shortLabel || "") + " " + (pn.city || "") + " " + (pn.uf || "") + " " + sphereLabel(pn.sphere));
       return hay.indexOf(q) !== -1;
     });
+
+    var mapSpecGroups = [
+      { id: "ad_clinica", label: "Acesso Direto · Clínicas & Diagnósticas" },
+      { id: "ad_cirurgica", label: "Acesso Direto · Cirúrgicas" },
+      { id: "ad_pediatria", label: "Acesso Direto · Pediatria" },
+      { id: "r_plus_clinica", label: "Anos Adicionais (R+) · Clínicas" },
+      { id: "r_plus_cirurgica", label: "Anos Adicionais (R+) · Cirúrgicas" },
+      { id: "r_plus_pediatria", label: "Anos Adicionais (R+) · Pediátricas" }
+    ];
+    var mapSpecOptions = ['<option value="">Todas as áreas (mapa completo)</option>'];
+    var catalogForMap = Array.isArray(obs.specialtyProfilesCatalog) ? obs.specialtyProfilesCatalog : [];
+    for (i = 0; i < mapSpecGroups.length; i++) {
+      var mg = mapSpecGroups[i];
+      var gItems = catalogForMap.filter(function (sp) { return sp && sp.category === mg.id && offersIdx[sp.id]; });
+      if (!gItems.length) continue;
+      mapSpecOptions.push('<optgroup label="' + esc(mg.label) + '">');
+      for (var gi = 0; gi < gItems.length; gi++) {
+        var gsp = gItems[gi];
+        var gAn = offersIdx[gsp.id].analytics || {};
+        var gTag = gAn.totalMappedVagas > 0 ? (" · " + gAn.totalMappedVagas + "v") : (" · " + (gAn.mappedOffersCount || 0) + " polos");
+        mapSpecOptions.push('<option value="' + esc(gsp.id) + '" ' + (selectedMapSpecialty === gsp.id ? "selected" : "") + ">" + esc(gsp.name + gTag) + "</option>");
+      }
+      mapSpecOptions.push("</optgroup>");
+    }
+    var mapSpecOptionsHtml = mapSpecOptions.join("");
+
+    var specBarHtml = "";
+    if (activeSpecOffer) {
+      var scopeVagas = 0;
+      var scopeNumericLocs = 0;
+      var scopePriorLocs = 0;
+      var scopeMinC = null;
+      var scopeMaxC = null;
+      var scopeUfs = {};
+      for (i = 0; i < filteredPins.length; i++) {
+        var ofRow = offerByPinId[filteredPins[i].id];
+        if (!ofRow) continue;
+        scopeUfs[ofRow.uf] = true;
+        if (typeof ofRow.vagas === "number" && ofRow.vagas > 0) {
+          scopeVagas += ofRow.vagas;
+          scopeNumericLocs++;
+          if (ofRow.isPriorYearRef) scopePriorLocs++;
+        }
+        if (typeof ofRow.concNum === "number") {
+          if (scopeMinC === null || ofRow.concNum < scopeMinC) scopeMinC = ofRow.concNum;
+          if (scopeMaxC === null || ofRow.concNum > scopeMaxC) scopeMaxC = ofRow.concNum;
+        }
+      }
+      var scopeName = hasSelection && folderStateUf !== "BR"
+        ? folderStateUf
+        : (selectedMapRegion !== "all" ? ("Região " + selectedMapRegion) : "Brasil");
+      var vagasText = scopeNumericLocs > 0
+        ? (formatInt(scopeVagas) + " vagas mapeadas" + (scopePriorLocs > 0 ? " (inclui ref. edital anterior 2025/2026)" : " (editais 2026/2027)"))
+        : "Vagas isoladas: N/D oficial aberto";
+      var concText = scopeMinC !== null
+        ? (" · Concorr.: " + formatDecPt(scopeMinC, 1) + (scopeMaxC !== null && scopeMaxC !== scopeMinC ? (" a " + formatDecPt(scopeMaxC, 1)) : "") + " c/v")
+        : "";
+      var enareNote = activeSpecOffer.enareNationalPool
+        ? (" · Pool ENARE nacional: " + activeSpecOffer.enareNationalPool.vagasLabel)
+        : "";
+
+      specBarHtml =
+        '<div class="res-map-spec-bar" role="status">' +
+        '  <div class="res-map-spec-bar-info">' +
+        '    <span class="res-spec-mod-badge">' + esc(activeSpecOffer.categoryLabel) + "</span>" +
+        '    <span class="small-txt"><strong>' + esc(activeSpecOffer.name) + "</strong> em <strong>" + esc(scopeName) + "</strong>: " + esc(filteredPins.length) + " locais em " + esc(Object.keys(scopeUfs).length) + " UF(s) · <strong>" + esc(vagasText) + "</strong>" + esc(concText) + esc(enareNote) + "</span>" +
+        "  </div>" +
+        '  <div class="res-obs-actions">' +
+        '    <button type="button" class="btn btn-soft btn-sm" data-open-spec-profile="' + esc(activeSpecOffer.id) + '">Análise proporcional &amp; perfil →</button>' +
+        '    <button type="button" class="btn btn-ghost btn-sm" data-map-spec-clear="1">✕ Limpar área</button>' +
+        "  </div>" +
+        "</div>";
+    } else if (specSuggest) {
+      var sugAn = specSuggest.analytics || {};
+      var sugInfo = (sugAn.mappedOffersCount || 0) + " locais" + (sugAn.totalMappedVagas > 0 ? (" · " + sugAn.totalMappedVagas + " vagas mapeadas") : "");
+      specBarHtml =
+        '<div class="res-map-spec-suggest">' +
+        '  <span class="small-txt">Você quis filtrar por área de residência? <strong>' + esc(specSuggest.name) + "</strong> (" + esc(sugInfo) + ")</span>" +
+        '  <button type="button" class="btn btn-primary btn-sm" data-map-apply-spec="' + esc(specSuggest.id) + '">Filtrar mapa por ' + esc(specSuggest.name) + " →</button>" +
+        "</div>";
+    }
 
     var sphereChips = [
       { id: "all", label: "Todos (" + allPins.length + ")", cls: "" },
@@ -2101,7 +2214,9 @@
 
     var statesSvgHtml = mapData.states.map(function (st) {
       var isSelUf = hasSelection && st.uf === folderStateUf;
-      var dimmed = (!hasSelection && selectedMapRegion !== "all" && st.region !== selectedMapRegion) ? " is-dimmed" : "";
+      var dimByRegion = !hasSelection && selectedMapRegion !== "all" && st.region !== selectedMapRegion;
+      var dimBySpec = !hasSelection && !!activeSpecOffer && !ufHasOffer[st.uf];
+      var dimmed = (dimByRegion || dimBySpec) ? " is-dimmed" : "";
       var selCls = isSelUf ? " is-selected" : "";
       var titleTxt = st.name + " (" + st.uf + ") — Clique para evidenciar e abrir subpasta de editais";
       return (
@@ -2114,8 +2229,9 @@
 
     var pinsSvgHtml = filteredPins.map(function (pn) {
       var pr = findProcessById(obs, pn.processId);
-      var concStr = pr ? pr.concorrenciaRecente : "Consultar";
-      var ttip = pn.label + " • " + pn.city + "/" + pn.uf + " (" + sphereLabel(pn.sphere) + ") — Concorr.: " + concStr;
+      var ofPin = activeSpecOffer ? offerByPinId[pn.id] : null;
+      var concStr = ofPin ? (ofPin.vagasLabel + " · " + ofPin.concorrencia) : (pr ? pr.concorrenciaRecente : "Consultar");
+      var ttip = pn.label + " • " + pn.city + "/" + pn.uf + " (" + sphereLabel(pn.sphere) + ") — " + (ofPin ? (activeSpecOffer.name + ": " + concStr) : ("Concorr.: " + concStr));
       var isPinSel = hasSelection && pn.id === activePinId;
       var isInUf = hasSelection && pn.uf === folderStateUf;
       var extraCls = (isPinSel ? " is-selected" : "") + (isInUf ? " is-in-state" : "");
@@ -2146,7 +2262,8 @@
       ? '<div class="muted small-txt" style="padding:16px;text-align:center">Nenhum edital encontrado para este filtro.</div>'
       : sidebarPins.map(function (pn) {
           var pr = findProcessById(obs, pn.processId);
-          var concStr = pr ? pr.concorrenciaRecente : "";
+          var ofRowSb = activeSpecOffer ? offerByPinId[pn.id] : null;
+          var concStr = ofRowSb ? ofRowSb.concorrencia : (pr ? pr.concorrenciaRecente : "");
           var isBtnSel = hasSelection && pn.id === activePinId;
           var isBtnDim = hasSelection && pn.uf !== folderStateUf;
           var dividerHtml = "";
@@ -2154,6 +2271,9 @@
             dividerAdded = true;
             dividerHtml = '<div class="res-map-sidebar-divider">Outras UFs (escurecidas no mapa)</div>';
           }
+          var vagasBadgeHtml = ofRowSb
+            ? '<span class="res-vagas-pill' + (ofRowSb.isPriorYearRef ? " is-prior" : "") + '">' + esc(ofRowSb.vagasLabel) + " · " + esc(ofRowSb.isPriorYearRef ? "Ref. ant." : "2026/27") + "</span>"
+            : "";
           return (
             dividerHtml +
             '<button type="button" class="res-map-pin-btn' + (isBtnSel ? " is-selected" : "") + (isBtnDim ? " is-dimmed" : "") + '" data-map-pin="' + esc(pn.id) + '">' +
@@ -2162,6 +2282,9 @@
             "    <strong>" + esc(pn.shortLabel) + "</strong>" +
             '    <span class="badge">' + esc(pn.city) + "/" + esc(pn.uf) + "</span>" +
             "  </div>" +
+            (ofRowSb
+              ? '  <div class="res-map-pin-spec-meta">' + vagasBadgeHtml + '<span class="small-txt muted">' + esc(ofRowSb.editalRef) + "</span></div>"
+              : "") +
             '  <div class="small-txt muted" style="display:flex;justify-content:space-between;gap:8px;width:100%">' +
             "    <span>" + esc(sphereLabel(pn.sphere)) + "</span>" +
             "    <span>" + esc(concStr) + "</span>" +
@@ -2189,10 +2312,14 @@
         ? '<div class="res-obs-actions"><button type="button" class="btn btn-primary btn-sm" data-map-back="1">✕ Limpar Seleção (Mostrar Todo o Brasil)</button></div>'
         : "") +
       "    </div>" +
-      '    <div class="filter-grid">' +
+      '    <div class="filter-grid res-map-filter-grid">' +
       "      <div>" +
-      '        <label class="field-lbl" for="obs-map-search">Buscar cidade, instituição ou UF</label>' +
-      '        <input type="search" class="input" id="obs-map-search" placeholder="Ex: São Paulo, Campinas, Joinville, Einstein, Mário Gatti, DF..." value="' + esc(mapSearch) + '" />' +
+      '        <label class="field-lbl" for="obs-map-search">Buscar cidade, instituição ou área</label>' +
+      '        <input type="search" class="input" id="obs-map-search" placeholder="Ex: Neurocirurgia, Recife, Campinas, USP..." value="' + esc(mapSearch) + '" />' +
+      "      </div>" +
+      "      <div>" +
+      '        <label class="field-lbl" for="obs-map-specialty">Área / Especialidade (63)</label>' +
+      '        <select class="input" id="obs-map-specialty">' + mapSpecOptionsHtml + "</select>" +
       "      </div>" +
       "      <div>" +
       '        <label class="field-lbl" for="obs-map-region">Região</label>' +
@@ -2204,6 +2331,7 @@
       "      </div>" +
       "    </div>" +
       '    <div class="res-map-legend" role="group" aria-label="Filtrar por esfera administrativa">' + sphereChips + "</div>" +
+      specBarHtml +
       (isZoomed
         ? '    <div class="res-map-zoom-bar">' +
           '      <span class="small-txt"><strong>Zoom ativo:</strong> ' + esc(zoomLabel) + " · território destacado no enquadramento</span>" +
@@ -3120,6 +3248,92 @@
       });
     }
 
+    var mapSpecEl = container.querySelector("#obs-map-specialty");
+    if (mapSpecEl) {
+      mapSpecEl.addEventListener("change", function () {
+        selectedMapSpecialty = this.value || "";
+        folderStateUf = "";
+        folderPinId = "";
+        folderProcessId = "";
+        focusedInstitutionId = "";
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    var mapSpecClearBtns = container.querySelectorAll("[data-map-spec-clear]");
+    for (i = 0; i < mapSpecClearBtns.length; i++) {
+      mapSpecClearBtns[i].addEventListener("click", function () {
+        selectedMapSpecialty = "";
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    var mapApplySpecBtns = container.querySelectorAll("[data-map-apply-spec]");
+    for (i = 0; i < mapApplySpecBtns.length; i++) {
+      mapApplySpecBtns[i].addEventListener("click", function () {
+        var targetId = this.getAttribute("data-map-apply-spec") || "";
+        if (!targetId) return;
+        selectedMapSpecialty = targetId;
+        mapSearch = "";
+        folderStateUf = "";
+        folderPinId = "";
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    var openSpecProfBtns = container.querySelectorAll("[data-open-spec-profile]");
+    for (i = 0; i < openSpecProfBtns.length; i++) {
+      openSpecProfBtns[i].addEventListener("click", function () {
+        var targetId = this.getAttribute("data-open-spec-profile") || "";
+        if (!targetId) return;
+        activeSubTab = "especialidades";
+        selectedSpecialtyId = targetId;
+        specCatFilter = "all";
+        saveUiState();
+        render(container, api);
+        scrollObsTarget(container.querySelector("#obs-spec-detail"));
+      });
+    }
+
+    var openSpecMapBtns = container.querySelectorAll("[data-open-spec-map]");
+    for (i = 0; i < openSpecMapBtns.length; i++) {
+      openSpecMapBtns[i].addEventListener("click", function () {
+        var targetId = this.getAttribute("data-open-spec-map") || "";
+        if (!targetId) return;
+        activeSubTab = "mapa";
+        selectedMapSpecialty = targetId;
+        selectedMapRegion = "all";
+        mapSearch = "";
+        folderStateUf = "";
+        folderPinId = "";
+        saveUiState();
+        render(container, api);
+        scrollObsTarget(container.querySelector("#obs-map-anchor"));
+      });
+    }
+
+    var openSpecMapUfBtns = container.querySelectorAll("[data-open-spec-map-uf]");
+    for (i = 0; i < openSpecMapUfBtns.length; i++) {
+      openSpecMapUfBtns[i].addEventListener("click", function () {
+        var parts = String(this.getAttribute("data-open-spec-map-uf") || "").split("|");
+        if (parts.length < 2) return;
+        activeSubTab = "mapa";
+        selectedMapSpecialty = parts[0];
+        folderStateUf = parts[1];
+        folderPinId = "";
+        folderProcessId = "";
+        focusedInstitutionId = "";
+        selectedMapRegion = "all";
+        mapSearch = "";
+        saveUiState();
+        render(container, api);
+        scrollObsTarget(container.querySelector("#obs-map-anchor"));
+      });
+    }
+
     bindCaretSearch("#obs-sp-search", function (val) { specialtySearchQuery = val; });
   }
 
@@ -3414,8 +3628,93 @@
       "      </table>" +
       "    </div>" +
       "  </div>" +
+      (function () {
+        var geoIdx = (obs && obs.specialtyOffersIndex) || {};
+        var geoData = geoIdx[activeSpec.id];
+        if (!geoData || !geoData.analytics) return "";
+        var an = geoData.analytics;
+        var cnrmMeta = obs.cnrmNationalSummary || {};
+
+        var renderRankList = function (arr, emptyMsg) {
+          if (!Array.isArray(arr) || !arr.length) {
+            return '<p class="small-txt muted">' + esc(emptyMsg) + "</p>";
+          }
+          return '<ol class="res-rank-list">' + arr.map(function (it) {
+            return (
+              "<li>" +
+              "<strong>" + esc(it.label) + "</strong>" +
+              ' <span class="muted">(' + esc(it.uf) + " · " + esc(it.vagasLabel) + ")</span>" +
+              " — <strong>" + esc(it.concorrencia) + "</strong>" +
+              "</li>"
+            );
+          }).join("") + "</ol>";
+        };
+
+        var topUf = an.topVagasState;
+        var topUfHtml = topUf
+          ? '<p class="res-dossier-p"><strong>' + esc(topUf.name + " (" + topUf.uf + ")") + "</strong> lidera com <strong>" + esc(formatInt(topUf.vagas)) + " vagas mapeadas</strong> em " + esc(topUf.processCount) + " processos (" + esc(formatDecPt(topUf.sharePct, 1)) + "% do total mapeado).</p>"
+          : '<p class="res-dossier-p">Sem contagem numérica isolada consolidada por UF (N/D oficial aberto).</p>';
+        var sumLineHtml = '<p class="res-dossier-p">Total mapeado (fora pool ENARE): <strong>' + esc(formatInt(an.totalMappedVagas)) + " vagas</strong> em " + esc(an.mappedOffersCount) + " locais / " + esc(an.ufsWithOffersCount) + " UFs (" + esc(an.currentEditalCount) + " editais 2026/27 · " + esc(an.priorYearRefCount) + " ref. 2025/26).</p>";
+        var enarePoolLine = geoData.enareNationalPool
+          ? '<p class="res-dossier-p">Pool nacional ENARE/ENAMED: <strong>' + esc(geoData.enareNationalPool.vagasLabel) + "</strong> (" + esc(geoData.enareNationalPool.concorrencia) + ").</p>"
+          : "";
+
+        var stRowsAll = Array.isArray(an.byStateProportional) ? an.byStateProportional : [];
+        var makeStateRow = function (sr) {
+          var vagasCell = sr.mappedVagas !== null
+            ? ("<strong>" + esc(formatInt(sr.mappedVagas)) + "</strong>" + (sr.shareMappedVagasPct !== null ? (' <span class="muted">(' + esc(formatDecPt(sr.shareMappedVagasPct, 1)) + "%)</span>") : ""))
+            : '<span class="muted">N/D oficial</span>';
+          var mapBtn = sr.mappedProcessCount > 0
+            ? '<div><button type="button" class="btn btn-ghost btn-sm" data-open-spec-map-uf="' + esc(activeSpec.id + "|" + sr.uf) + '">Mapa ' + esc(sr.uf) + " →</button></div>"
+            : "";
+          return (
+            "<tr>" +
+            '  <td><span class="res-obs-uf-badge">' + esc(sr.uf) + "</span> <strong>" + esc(sr.name) + '</strong><div class="small-txt muted">' + esc(sr.region) + "</div>" + mapBtn + "</td>" +
+            '  <td class="small-txt">' + (sr.processLabels && sr.processLabels.length ? esc(sr.processLabels.join(" · ")) : '<span class="muted">Sem processo isolado mapeado</span>') + "</td>" +
+            '  <td class="small-txt">' + vagasCell + "</td>" +
+            '  <td class="small-txt">' + esc(sr.editalRefTag) + "</td>" +
+            '  <td class="small-txt"><strong>' + esc(sr.concRange) + "</strong></td>" +
+            '  <td class="small-txt"><strong>' + esc(formatInt(sr.cnrmOccupied)) + "</strong> / " + esc(formatInt(sr.cnrmAuthorized)) + ' <span class="muted">(' + esc(formatDecPt(sr.cnrmOccupancyPct, 1)) + "%)</span>" + '<div class="muted">' + esc(formatDecPt(sr.cnrmShareBrazilPct, 1)) + "% do Brasil</div></td>" +
+            '  <td class="small-txt">' + esc(sr.proportionalInsight) + "</td>" +
+            "</tr>"
+          );
+        };
+
+        var primaryRows = stRowsAll.slice(0, 12).map(makeStateRow).join("");
+        var extraRows = stRowsAll.slice(12).map(makeStateRow).join("");
+        var extraDrawer = extraRows
+          ? ('<details class="didactic-drawer res-spec-uf-drawer">' +
+             "  <summary>Ver demais " + (stRowsAll.length - 12) + " estados com registros CNRM/CFM nesta área</summary>" +
+             '  <div class="res-table-wrap"><table class="res-table"><thead><tr><th>UF / Região</th><th>Processos Somados na UF</th><th>Vagas da Área (% mapeado)</th><th>Ref. Edital</th><th>Concorrência</th><th>Matriculados CNRM no Estado</th><th>Leitura Proporcional</th></tr></thead><tbody>' + extraRows + "</tbody></table></div>" +
+             "</details>")
+          : "";
+
+        return (
+          '  <div class="res-dossier-section">' +
+          '    <div class="res-panel-head">' +
+          "      <div>" +
+          "        <h3>5. Oferta Geográfica, Ranking de Concorrência &amp; Análise Proporcional por Estado</h3>" +
+          '        <p class="small-txt muted">Compara a soma de vagas dos processos em cada estado com o total oficial de matriculados CNRM/MEC no Brasil (<strong>' + esc(formatInt(cnrmMeta.totalOccupied || 58545)) + "</strong> matriculados / <strong>" + esc(formatInt(cnrmMeta.totalAuthorized || 80803)) + "</strong> vagas autorizadas · " + esc(formatDecPt(cnrmMeta.nationalOccupancyPct || 72.5, 1)) + "% ocupação). Onde o edital vigente não saiu, usa-se referência do edital anterior (2025/2026) explicitamente sinalizada.</p>" +
+          "      </div>" +
+          '      <button type="button" class="btn btn-primary btn-sm" data-open-spec-map="' + esc(activeSpec.id) + '">Explorar vagas no Mapa Interativo BR →</button>' +
+          "    </div>" +
+          '    <div class="res-dossier-grid-3" style="margin-bottom:12px">' +
+          '      <div class="res-dossier-card"><h4>Mais Concorridos (séries oficiais)</h4>' + renderRankList(an.mostCompetitive, "Série c/v numérica isolada ainda não divulgada (N/D oficial).") + "</div>" +
+          '      <div class="res-dossier-card"><h4>Menos Concorridos (séries oficiais)</h4>' + renderRankList(an.leastCompetitive, "Série c/v numérica isolada ainda não divulgada (N/D oficial).") + "</div>" +
+          '      <div class="res-dossier-card"><h4>Maior Volume de Vagas por Estado</h4>' + topUfHtml + sumLineHtml + enarePoolLine + "</div>" +
+          "    </div>" +
+          '    <div class="res-table-wrap">' +
+          '      <table class="res-table">' +
+          "        <thead><tr><th>UF / Região</th><th>Processos Somados na UF</th><th>Vagas da Área (% mapeado)</th><th>Ref. Edital</th><th>Concorrência</th><th>Matriculados CNRM no Estado</th><th>Leitura Proporcional</th></tr></thead>" +
+          "        <tbody>" + primaryRows + "</tbody>" +
+          "      </table>" +
+          "    </div>" +
+          extraDrawer +
+          "  </div>"
+        );
+      })() +
       '  <div class="res-dossier-section">' +
-      "    <h3>5. Leitura Estratégica &amp; Fontes Oficiais</h3>" +
+      "    <h3>6. Leitura Estratégica &amp; Fontes Oficiais</h3>" +
       '    <div class="res-dossier-card res-dossier-paragraphs">' + formatDossierParagraphsHtml(activeSpec.strategicSummary) + "</div>" +
       "  </div>" +
       "</div>";

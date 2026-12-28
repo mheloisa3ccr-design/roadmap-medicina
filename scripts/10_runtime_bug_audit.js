@@ -756,6 +756,57 @@ function createDomHarness() {
       errors.push("Found repeated 'Unificado Estadual BA' across multiple columns");
     }
 
+    // Feature check: Specialty geo-offers index + 27-UF CNRM enrollments + organic map filter + proportional analysis
+    const cnrmList = Array.isArray(obsData && obsData.cnrmSlotsByUf) ? obsData.cnrmSlotsByUf : [];
+    const offersIndex = (obsData && obsData.specialtyOffersIndex) || {};
+    const validPinIds = new Set((obsData && obsData.brazilMap && Array.isArray(obsData.brazilMap.pins) ? obsData.brazilMap.pins : []).map((pn) => pn.id));
+    if (cnrmList.length !== 27) {
+      errors.push(`Expected 27 UFs in cnrmSlotsByUf, got ${cnrmList.length}`);
+    }
+    const cnrmAuthSum = cnrmList.reduce((acc, u) => acc + (u.authorizedSlots || 0), 0);
+    const cnrmOccSum = cnrmList.reduce((acc, u) => acc + (u.occupiedSlots || 0), 0);
+    if (cnrmAuthSum !== 80803 || cnrmOccSum !== 58545) {
+      errors.push(`Unexpected CNRM sums: auth=${cnrmAuthSum}, occ=${cnrmOccSum}`);
+    }
+    if (Object.keys(offersIndex).length < 63) {
+      errors.push(`Expected >= 63 specialties in specialtyOffersIndex, got ${Object.keys(offersIndex).length}`);
+    }
+    let badOfferPins = 0;
+    for (const spKey of Object.keys(offersIndex)) {
+      for (const ofItem of (offersIndex[spKey].offers || [])) {
+        if (!validPinIds.has(ofItem.pinId)) badOfferPins++;
+      }
+    }
+    if (badOfferPins > 0) {
+      errors.push(`Found ${badOfferPins} offers referencing non-existent map pins`);
+    }
+    for (const pToken of [
+      "5. Oferta Geográfica, Ranking de Concorrência &amp; Análise Proporcional por Estado",
+      "Mais Concorridos",
+      "Menos Concorridos",
+      "17.856",
+      "Explorar vagas no Mapa Interativo BR"
+    ]) {
+      if (!detailSlice.includes(pToken)) {
+        errors.push(`Neurocirurgia proportional block missing token: ${pToken}`);
+      }
+    }
+    store["clinmed_res_obs_ui_v1"] = JSON.stringify({
+      tab: "mapa", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all",
+      mreg: "Nordeste", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all",
+      spcat: "all", spid: "neurocirurgia", spq: "", msp: "neurocirurgia"
+    });
+    obsPlugin.render(appMain, R);
+    const neMapHtml = appMain.innerHTML || "";
+    for (const mTok of ["res-map-spec-bar", "Neurocirurgia", "Região Nordeste", "SES-PE", "SUS-BA", "ref. edital anterior 2025/2026"]) {
+      if (!neMapHtml.includes(mTok)) {
+        errors.push(`Map specialty filter (Neurocirurgia/Nordeste) missing token: ${mTok}`);
+      }
+    }
+    if (/\bundefined\b/.test(neMapHtml) || /\bNaN\b/.test(neMapHtml)) {
+      errors.push("Map specialty filter rendered undefined or NaN");
+    }
+
     store["clinmed_res_obs_ui_v1"] = JSON.stringify({
       tab: "especialidades", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all",
       mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all",
@@ -901,6 +952,7 @@ function createDomHarness() {
     homeHideSemestersToggle: true,
     cfm2026DemografiaProfiles: true,
     specialtyProfileDeduplicated: true,
+    mapSpecialtySearchAndProportionalAnalysis: true,
   };
 })();
 
