@@ -20,7 +20,7 @@ const assert = require("assert");
 
 const ROOT = path.resolve(__dirname, "..");
 
-function createHarness() {
+function createHarness(navOverride) {
   const store = {};
   const elCache = {};
   const docListeners = {};
@@ -97,7 +97,7 @@ function createHarness() {
     clearInterval() {},
     scrollTo() {},
     print() {},
-    navigator: { userAgent: "DeepTest/1.0", onLine: true },
+    navigator: Object.assign({ userAgent: "DeepTest/1.0", onLine: true }, navOverride || {}),
     location: { protocol: "https:", hostname: "mheloisa3ccr-design.github.io" },
     innerWidth: 1280,
     innerHeight: 800,
@@ -400,6 +400,39 @@ runSuite("v60_safari_macbook_reader_layout", () => {
   assert.ok(css.includes("top: 0;\n  right: 0;\n  bottom: 0;\n  left: 0;\n  inset: 0;") || css.includes("top: 0;\r\n  right: 0;\r\n  bottom: 0;\r\n  left: 0;\r\n  inset: 0;"), "app.css must provide physical fallbacks before inset: 0");
   assert.ok(css.includes('"New York"') && css.includes('"SF Pro Text"'), "app.css must include Apple SF Pro Text / New York typography");
   assert.ok(css.includes(".resumo-page.is-layout-reader"), "app.css must style .resumo-page.is-layout-reader");
+});
+
+// Suite 10: v61 Focus Mode layout fix isolated strictly to Safari on MacBook (Windows untouched)
+runSuite("v61_safari_mac_focus_mode_isolation", () => {
+  const macSafari = createHarness({
+    platform: "MacIntel",
+    userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15",
+  });
+  assert.strictEqual(macSafari.ctx.document.documentElement.classList.contains("is-macos"), true, "Mac Safari must add is-macos");
+  assert.strictEqual(macSafari.ctx.document.body.classList.contains("is-safari-mac"), true, "Mac Safari must add is-safari-mac");
+  assert.strictEqual(macSafari.ctx.window.StudyEngine.isSafariMac(), true, "isSafariMac() must be true on Mac Safari");
+
+  const winFirefox = createHarness({
+    platform: "Win32",
+    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0",
+  });
+  assert.strictEqual(winFirefox.ctx.document.documentElement.classList.contains("is-macos"), false, "Windows Firefox must NOT add is-macos");
+  assert.strictEqual(winFirefox.ctx.document.body.classList.contains("is-safari-mac"), false, "Windows Firefox must NOT add is-safari-mac");
+  assert.strictEqual(winFirefox.ctx.window.StudyEngine.isSafariMac(), false, "isSafariMac() must be false on Windows Firefox");
+
+  const winChrome = createHarness({
+    platform: "Win32",
+    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36",
+  });
+  assert.strictEqual(winChrome.ctx.document.body.classList.contains("is-safari-mac"), false, "Windows Chrome must NOT add is-safari-mac");
+  assert.strictEqual(winChrome.ctx.window.StudyEngine.isSafariMac(), false, "isSafariMac() must be false on Windows Chrome");
+
+  const css = fs.readFileSync(path.join(ROOT, "assets/css/app.css"), "utf8");
+  const idx960 = css.indexOf("@media (max-width: 960px)");
+  const idxV61 = css.indexOf("body.is-safari-mac.is-focus-mode");
+  assert.ok(idx960 !== -1 && idxV61 > idx960, "v61 Safari Mac Focus Mode rules must appear after @media (max-width: 960px)");
+  assert.ok(css.includes("body.is-safari-mac.is-focus-mode .resumo-page:not(.is-layout-reader) .topic-level-tabs"), "Must scope 2x2 tabs grid to non-reader Safari Mac focus mode");
+  assert.ok(css.includes("body.is-focus-mode .main-content {\n  max-width: 820px;") || css.includes("body.is-focus-mode .main-content {\r\n  max-width: 820px;"), "Windows generic body.is-focus-mode .main-content must remain untouched at 820px");
 });
 
 console.log(JSON.stringify({ passed: true, suitesCount: results.length, suites: results }, null, 2));

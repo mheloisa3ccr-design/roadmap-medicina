@@ -382,14 +382,18 @@
 
   const isAppleOS = typeof navigator !== "undefined" && /(Mac|iPhone|iPad|iPod)/i.test(navigator.platform || navigator.userAgent || "");
   const isMacOS = typeof navigator !== "undefined" && /Mac/i.test(navigator.platform || navigator.userAgent || "") && !/(iPhone|iPad|iPod)/i.test(navigator.userAgent || "");
-  const isSafariBrowser = typeof navigator !== "undefined" && /Safari/i.test(navigator.userAgent || "") && !/(Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS)/i.test(navigator.userAgent || "");
+  const isSafariBrowser = typeof navigator !== "undefined" && /Safari/i.test(navigator.userAgent || "") && !/(Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS|Brave|Vivaldi)/i.test(navigator.userAgent || "");
+
+  function isSafariMac() {
+    return !!(isMacOS && isSafariBrowser);
+  }
 
   function applyAppleMacSafariHints() {
     if (typeof document === "undefined") return;
     if (isMacOS && document.documentElement && document.documentElement.classList) {
       document.documentElement.classList.add("is-macos");
     }
-    if (isMacOS && isSafariBrowser && document.body && document.body.classList) {
+    if (isSafariMac() && document.body && document.body.classList) {
       document.body.classList.add("is-safari-mac");
     }
     if (!isMacOS) return;
@@ -2962,5 +2966,6 @@
     setFocusMode: applyFocusMode,
     setVerticalLayout,
     isVerticalLayout,
+    isSafariMac,
   };
 })(window);

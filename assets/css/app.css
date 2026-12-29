@@ -6045,6 +6045,107 @@ body.is-vertical-layout .study-split-grid .study-read-pane,
   .topbar .nav-tab { min-height: 34px; padding: 5px 9px; font-size: 0.76rem; }
 }
 
+/* ==================== v61: MODO FOCO ADAPTADO EXCLUSIVAMENTE PARA SAFARI NO MACBOOK ==================== */
+body.is-safari-mac.is-focus-mode .nav-breadcrumb-bar,
+body.is-safari-mac.is-focus-mode .mobile-bottom-nav {
+  display: none !important;
+}
+body.is-safari-mac.is-focus-mode .topbar {
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 8px 16px;
+  min-height: 54px;
+  justify-content: space-between;
+  align-items: center;
+}
+body.is-safari-mac.is-focus-mode .focus-study-strip {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+body.is-safari-mac.is-focus-mode .focus-study-strip::-webkit-scrollbar {
+  display: none;
+}
+body.is-safari-mac.is-focus-mode .top-actions {
+  flex-shrink: 0;
+  gap: 6px;
+}
+body.is-safari-mac.is-focus-mode #vertical-layout-toggle {
+  display: none;
+}
+body.is-safari-mac.is-focus-mode .main-content {
+  max-width: 860px;
+  padding: 20px 22px 64px;
+  margin: 0 auto;
+}
+body.is-safari-mac.is-focus-mode .resumo-page .study-split-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 18px;
+}
+body.is-safari-mac.is-focus-mode .resumo-page .study-split-mobile-bar {
+  display: none !important;
+}
+body.is-safari-mac.is-focus-mode .resumo-page .study-split-grid .study-read-pane {
+  display: block !important;
+}
+body.is-safari-mac.is-focus-mode .resumo-page .study-split-grid:not(.is-visual-hidden) .study-visual-pane {
+  display: flex !important;
+  position: static !important;
+  top: auto !important;
+  max-height: none !important;
+  width: 100%;
+  margin-top: 4px;
+}
+body.is-safari-mac.is-focus-mode .resumo-page .study-visual-tabs {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+body.is-safari-mac.is-focus-mode .resumo-topic-card-head {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 12px;
+}
+body.is-safari-mac.is-focus-mode .resumo-topic-card-left {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+body.is-safari-mac.is-focus-mode .resumo-topic-badges {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+body.is-safari-mac.is-focus-mode .resumo-page:not(.is-layout-reader) .topic-level-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  overflow: visible;
+}
+body.is-safari-mac.is-focus-mode .resumo-page:not(.is-layout-reader) .topic-level-tab {
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.3;
+  padding: 8px 10px;
+}
+body.is-safari-mac.is-focus-mode .procon-compact-grid,
+body.is-safari-mac.is-focus-mode .mnemonic-items,
+body.is-safari-mac.is-focus-mode .tr-preset-grid,
+body.is-safari-mac.is-focus-mode .tr-area-grid,
+body.is-safari-mac.is-focus-mode .session-report-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+body.is-safari-mac.is-focus-mode .resumo-topic-card-body {
+  max-width: 68ch;
+  margin: 0 auto;
+}
+body.is-safari-mac.is-focus-mode .study-vis-svg-wrap svg {
+  min-width: 0;
+  width: 100%;
+  height: auto;
+}
+
 /* ==================== HUB DE EXPORTAÇÃO OCP ==================== */
 .export-scope-bar {
   display: flex;
