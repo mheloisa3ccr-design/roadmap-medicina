@@ -54,6 +54,7 @@
   var visualPanelVisible = true;
   var visualPinnedTop = false;
   var visualFolded = false;
+  var hideReadingBar = false;
   var acronymMode = "auto";      // auto | always | hidden
   var readingWidth = "confortavel"; // compacto | confortavel | amplo
   var layoutMode = "auto";       // auto | vertical | split | stacked
@@ -80,6 +81,7 @@
       if (parsed && typeof parsed.vp === "boolean") visualPanelVisible = parsed.vp;
       if (parsed && typeof parsed.vpin === "boolean") visualPinnedTop = parsed.vpin;
       if (parsed && typeof parsed.vfold === "boolean") visualFolded = parsed.vfold;
+      if (parsed && typeof parsed.hrb === "boolean") hideReadingBar = parsed.hrb;
       if (parsed && (parsed.ac === "auto" || parsed.ac === "always" || parsed.ac === "hidden")) acronymMode = parsed.ac;
       if (parsed && (parsed.wd === "compacto" || parsed.wd === "confortavel" || parsed.wd === "amplo")) readingWidth = parsed.wd;
       if (parsed && (parsed.lm === "auto" || parsed.lm === "vertical" || parsed.lm === "split" || parsed.lm === "stacked")) layoutMode = parsed.lm;
@@ -101,6 +103,7 @@
         vp: visualPanelVisible,
         vpin: visualPinnedTop,
         vfold: visualFolded,
+        hrb: hideReadingBar,
         ac: acronymMode,
         wd: readingWidth,
         lm: layoutMode
@@ -1265,6 +1268,14 @@
         render(container, api);
       });
     }
+    var rbarToggleBtns = container.querySelectorAll("[data-resumo-toggle-rbar]");
+    for (i = 0; i < rbarToggleBtns.length; i++) {
+      rbarToggleBtns[i].addEventListener("click", function () {
+        hideReadingBar = !hideReadingBar;
+        saveUiState();
+        render(container, api);
+      });
+    }
     var collapseAllBtn = container.querySelector("[data-resumo-collapse-all]");
     if (collapseAllBtn) {
       collapseAllBtn.addEventListener("click", function () {
@@ -1617,7 +1628,7 @@
       : renderWeekdayView(container, api, orderedAreas);
 
     var readingBarHtml =
-      '<div class="resumo-reading-bar" role="toolbar" aria-label="Preferências visuais de leitura">' +
+      '<div class="resumo-reading-bar" id="resumo-reading-bar" role="toolbar" aria-label="Preferências visuais de leitura"' + (hideReadingBar ? " hidden" : "") + ">" +
       '  <div class="read-ctrl-group">' +
       '    <span class="small-txt muted">Texto:</span>' +
       '    <button type="button" class="read-ctrl-btn ' + (readingFontSize === "sm" ? "is-active" : "") + '" data-read-fs="sm" aria-pressed="' + (readingFontSize === "sm" ? "true" : "false") + '" title="Fonte compacta">A-</button>' +
@@ -1646,6 +1657,7 @@
       '  <div class="read-ctrl-group">' +
       '    <button type="button" class="read-ctrl-btn" data-resumo-collapse-all="1">⊟ Recolher áreas</button>' +
       '    <button type="button" class="read-ctrl-btn" data-resumo-expand-all="1">⊞ Expandir áreas</button>' +
+      '    <button type="button" class="read-ctrl-btn" data-resumo-toggle-rbar="1" title="Ocultar barra de configurações" aria-label="Ocultar barra de configurações">✕</button>' +
       "  </div>" +
       "</div>";
 
@@ -1671,6 +1683,7 @@
       '      <div class="resumo-head-tools">' +
       '        <div class="seg-control">' + weekSegHtml + "</div>" +
       depthSegHtml +
+      '        <button type="button" class="btn btn-sm btn-ghost' + (hideReadingBar ? "" : " is-active") + '" data-resumo-toggle-rbar="1" aria-expanded="' + (hideReadingBar ? "false" : "true") + '" aria-controls="resumo-reading-bar" title="Mostrar ou ocultar opções de Texto, Largura, Siglas e Visão">' + (hideReadingBar ? "⚙ Mostrar config." : "⚙ Ocultar config.") + "</button>" +
       '        <button type="button" class="btn btn-sm btn-ghost" data-resumo-print="1" title="Imprimir ou Salvar em PDF">PDF</button>' +
       "      </div>" +
       "    </div>" +

@@ -1187,6 +1187,19 @@ function createDomHarness() {
     for (const vTok of ['data-read-lm="vertical"', 'data-resumo-vis-pin="1"', 'data-resumo-vis-fold="1"']) {
       if (!resHtml.includes(vTok)) errors.push(`v54 Resumos render missing vertical token: ${vTok}`);
     }
+
+    // v56 check: toggle to hide/show reading configuration bar (Texto, Largura, Siglas, Visão)
+    if (!resHtml.includes('data-resumo-toggle-rbar="1"') || !resHtml.includes('id="resumo-reading-bar"')) {
+      errors.push("v56 Resumos render missing data-resumo-toggle-rbar or #resumo-reading-bar");
+    }
+    store["clinmed_resumos_ui_v1"] = JSON.stringify({ w: 1, d: "d1", f: "all", dp: "completo", hrb: true });
+    const resHiddenTarget = ctx.document.createElement("DIV");
+    if (resPlugin) resPlugin.render(resHiddenTarget, R);
+    const resHiddenHtml = resHiddenTarget.innerHTML || "";
+    if (!/<div class="resumo-reading-bar" id="resumo-reading-bar"[^>]*\bhidden\b/.test(resHiddenHtml) || !resHiddenHtml.includes("Mostrar config.")) {
+      errors.push("v56 hrb=true did not hide #resumo-reading-bar or show 'Mostrar config.'");
+    }
+    delete store["clinmed_resumos_ui_v1"];
   }
 
   checks.data = {
@@ -1216,6 +1229,7 @@ function createDomHarness() {
     vacancyDatabase2027AndPortalsV52: true,
     v53VisualStudyAnd3Themes: true,
     v54VerticalScreenLayout: true,
+    v56HideReadingConfigToggle: true,
   };
 })();
 

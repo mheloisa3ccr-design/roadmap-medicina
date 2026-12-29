@@ -5320,6 +5320,9 @@ p.topic-summary:last-child { margin-bottom: 0; }
 .resumo-page.is-layout-stacked .study-visual-pane {
   position: static;
 }
+.resumo-reading-bar[hidden] {
+  display: none !important;
+}
 
 /* ==================== v54: LAYOUT DEDICADO PARA TELA VERTICAL (PORTRAIT) ==================== */
 .vertical-layout-btn {
