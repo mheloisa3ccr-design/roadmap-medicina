@@ -56,7 +56,7 @@
   var hideReadingBar = false;
   var acronymMode = "auto";      // auto | always | hidden
   var readingWidth = "confortavel"; // compacto | confortavel | amplo
-  var layoutMode = "auto";       // auto | vertical | split | stacked
+  var layoutMode = "auto";       // auto | vertical | split | stacked | reader
   var topicTabState = {};        // topicId -> base | procon | mec | conduta
   var areaVisTabState = {};      // areaId -> chart | map | compare | figs
   var collapsedAreas = {};       // areaId -> true
@@ -82,7 +82,7 @@
       if (parsed && typeof parsed.hrb === "boolean") hideReadingBar = parsed.hrb;
       if (parsed && (parsed.ac === "auto" || parsed.ac === "always" || parsed.ac === "hidden")) acronymMode = parsed.ac;
       if (parsed && (parsed.wd === "compacto" || parsed.wd === "confortavel" || parsed.wd === "amplo")) readingWidth = parsed.wd;
-      if (parsed && (parsed.lm === "auto" || parsed.lm === "vertical" || parsed.lm === "split" || parsed.lm === "stacked")) layoutMode = parsed.lm;
+      if (parsed && (parsed.lm === "auto" || parsed.lm === "vertical" || parsed.lm === "split" || parsed.lm === "stacked" || parsed.lm === "reader")) layoutMode = parsed.lm;
     } catch (e) {}
   }
 
@@ -484,9 +484,26 @@
       : "";
     var figs = collectFiguresForTopics(topics, api, week.images);
     var chartHtml = visPack && visPack.chartSvg
-      ? '<div class="study-vis-svg-wrap">' + visPack.chartSvg + "</div>" +
-        (visPack.chartCaption ? '<p class="study-vis-caption">' + esc(visPack.chartCaption) + "</p>" : "")
+      ? '<figure class="study-reader-figure">' +
+        '  <div class="study-vis-svg-wrap">' + visPack.chartSvg + "</div>" +
+        (visPack.chartCaption ? '<figcaption class="study-vis-caption">' + esc(visPack.chartCaption) + "</figcaption>" : "") +
+        "</figure>"
       : '<p class="muted small-txt">Gráfico vetorial da semana em preparação.</p>';
+    var panelId = "vis-panel-" + esc(panelKey);
+    if (layoutMode === "reader") {
+      return (
+        '<figure class="study-reader-figure is-reader-inline" id="' + panelId + '">' +
+        '  <div class="study-reader-figure-head">' +
+        '    <span class="study-visual-title">Diagrama Integrado · ' + esc(area.shortName || area.name) + "</span>" +
+        '    <button type="button" class="btn btn-ghost btn-sm topic-max-btn" data-maximize-el="' + panelId + '" data-maximize-title="' + esc((visPack && visPack.chartTitle) ? visPack.chartTitle : ("Diagrama — " + area.name)) + '" title="Maximizar diagrama">⤢ Maximizar</button>' +
+        "  </div>" +
+        (visPack && visPack.chartSvg
+          ? '<div class="study-vis-svg-wrap">' + visPack.chartSvg + "</div>" +
+            (visPack.chartCaption ? '<figcaption class="study-vis-caption">' + esc(visPack.chartCaption) + "</figcaption>" : "")
+          : '<figcaption class="muted small-txt">Diagrama da semana em preparação.</figcaption>') +
+        "</figure>"
+      );
+    }
     var mapHtml = mapSvg
       ? '<div class="study-vis-svg-wrap">' + mapSvg + '</div><p class="study-vis-caption">Mapa mental dinâmico dos tópicos exibidos nesta tela.</p>'
       : '<p class="muted small-txt">Sem tópicos para mapear.</p>';
@@ -507,7 +524,6 @@
         "</div>"
       : '<p class="muted small-txt">Sem gravuras externas vinculadas a estes tópicos.</p>';
 
-    var panelId = "vis-panel-" + esc(panelKey);
     var panelCls = "study-visual-pane" + (visualPinnedTop && !visualFolded ? " is-pinned-top" : "") + (visualFolded ? " is-folded" : "");
     return (
       '<aside class="' + panelCls + '" id="' + panelId + '" data-vis-panel-key="' + esc(panelKey) + '">' +
@@ -644,15 +660,16 @@
     }
 
     var activeLevel = topicTabState[topic.id] || "base";
+    var isReaderMode = layoutMode === "reader";
     var cardDomId = "topic-card-" + esc(topic.id);
 
     return (
-      '<article class="resumo-topic-card' + (done ? " is-topic-done" : "") + '" id="' + cardDomId + '" data-resumo-acc="' + esc(topic.id) + '">' +
+      '<article class="resumo-topic-card' + (done ? " is-topic-done" : "") + '" id="' + cardDomId + '" data-resumo-acc="' + esc(topic.id) + '" itemscope itemtype="https://schema.org/Article">' +
       '  <div class="resumo-topic-card-head">' +
       '    <div class="resumo-topic-card-left">' +
       '      <input type="checkbox" class="resumo-topic-cb" data-resumo-topic-done="' + esc(topic.id) + '" ' + (done ? "checked" : "") + ' title="Marcar tópico como estudado" />' +
       '      <div class="resumo-topic-acc-title-wrap">' +
-      '        <h4 class="resumo-topic-title">' + esc(topic.title) + "</h4>" +
+      '        <h4 class="resumo-topic-title" itemprop="headline">' + esc(topic.title) + "</h4>" +
       '        <span class="small-txt muted">Progressão: Fácil → Prova</span>' +
       "      </div>" +
       "    </div>" +
@@ -666,10 +683,10 @@
       '    <button type="button" role="tab" aria-selected="' + (activeLevel === "mec" ? "true" : "false") + '" class="topic-level-tab ' + (activeLevel === "mec" ? "is-active" : "") + '" data-level-tab="mec">3. Mecanismo &amp; Exame <span class="topic-level-badge">Interm.+</span></button>' +
       '    <button type="button" role="tab" aria-selected="' + (activeLevel === "conduta" ? "true" : "false") + '" class="topic-level-tab ' + (activeLevel === "conduta" ? "is-active" : "") + '" data-level-tab="conduta">4. Conduta &amp; Mnemônico <span class="topic-level-badge">Prova</span></button>' +
       "  </div>" +
-      '  <div class="resumo-topic-card-body" data-level-pane="base"' + (activeLevel === "base" ? "" : " hidden") + ">" + paneBase + "</div>" +
-      '  <div class="resumo-topic-card-body" data-level-pane="procon"' + (activeLevel === "procon" ? "" : " hidden") + ">" + paneProCon + "</div>" +
-      '  <div class="resumo-topic-card-body" data-level-pane="mec"' + (activeLevel === "mec" ? "" : " hidden") + ">" + paneMec + "</div>" +
-      '  <div class="resumo-topic-card-body" data-level-pane="conduta"' + (activeLevel === "conduta" ? "" : " hidden") + ">" + paneConduta + "</div>" +
+      '  <section class="resumo-topic-card-body" data-level-pane="base"' + ((isReaderMode || activeLevel === "base") ? "" : " hidden") + ">" + (isReaderMode ? '<h5 class="reader-layer-heading">1. Base &amp; Siglas — Essencial</h5>' : "") + paneBase + "</section>" +
+      '  <section class="resumo-topic-card-body" data-level-pane="procon"' + ((isReaderMode || activeLevel === "procon") ? "" : " hidden") + ">" + (isReaderMode ? '<h5 class="reader-layer-heading">2. Prós &amp; Contras · Diretrizes</h5>' : "") + paneProCon + "</section>" +
+      '  <section class="resumo-topic-card-body" data-level-pane="mec"' + ((isReaderMode || activeLevel === "mec") ? "" : " hidden") + ">" + (isReaderMode ? '<h5 class="reader-layer-heading">3. Mecanismo &amp; Exame Clínico</h5>' : "") + paneMec + "</section>" +
+      '  <section class="resumo-topic-card-body" data-level-pane="conduta"' + ((isReaderMode || activeLevel === "conduta") ? "" : " hidden") + ">" + (isReaderMode ? '<h5 class="reader-layer-heading">4. Conduta, Caso &amp; Mnemônico</h5>' : "") + paneConduta + "</section>" +
       "</article>"
     );
   }
@@ -1092,16 +1109,27 @@
     for (i = 0; i < lmBtns.length; i++) {
       lmBtns[i].addEventListener("click", function () {
         var val = this.getAttribute("data-read-lm");
-        if (val === "auto" || val === "vertical" || val === "split" || val === "stacked") {
+        if (val === "auto" || val === "vertical" || val === "split" || val === "stacked" || val === "reader") {
           layoutMode = val;
           if (global.StudyEngine && typeof global.StudyEngine.setVerticalLayout === "function") {
             if (val === "vertical") global.StudyEngine.setVerticalLayout("on");
-            else if (val === "split") global.StudyEngine.setVerticalLayout("off");
+            else if (val === "split" || val === "reader") global.StudyEngine.setVerticalLayout("off");
             else if (val === "auto") global.StudyEngine.setVerticalLayout("auto");
           }
           saveUiState();
           render(container, api);
         }
+      });
+    }
+    var readerToggleBtns = container.querySelectorAll("[data-resumo-reader-toggle]");
+    for (i = 0; i < readerToggleBtns.length; i++) {
+      readerToggleBtns[i].addEventListener("click", function () {
+        layoutMode = layoutMode === "reader" ? "auto" : "reader";
+        if (global.StudyEngine && typeof global.StudyEngine.setVerticalLayout === "function") {
+          global.StudyEngine.setVerticalLayout(layoutMode === "reader" ? "off" : "auto");
+        }
+        saveUiState();
+        render(container, api);
       });
     }
     var visPinBtns = container.querySelectorAll("[data-resumo-vis-pin]");
@@ -1487,6 +1515,10 @@
       '    <button type="button" class="read-ctrl-btn ' + (readingFontSize === "sm" ? "is-active" : "") + '" data-read-fs="sm" aria-pressed="' + (readingFontSize === "sm" ? "true" : "false") + '" title="Fonte compacta">A-</button>' +
       '    <button type="button" class="read-ctrl-btn ' + (readingFontSize === "md" ? "is-active" : "") + '" data-read-fs="md" aria-pressed="' + (readingFontSize === "md" ? "true" : "false") + '" title="Fonte padrão confortável">A</button>' +
       '    <button type="button" class="read-ctrl-btn ' + (readingFontSize === "lg" ? "is-active" : "") + '" data-read-fs="lg" aria-pressed="' + (readingFontSize === "lg" ? "true" : "false") + '" title="Fonte ampliada">A+</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingFontFamily === "sans" ? "is-active" : "") + '" data-read-ff="sans" aria-pressed="' + (readingFontFamily === "sans" ? "true" : "false") + '" title="Tipografia San Francisco / Sans-serif">Sans</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingFontFamily === "serif" ? "is-active" : "") + '" data-read-ff="serif" aria-pressed="' + (readingFontFamily === "serif" ? "true" : "false") + '" title="Tipografia New York / Serif estilo Safari Reader">Serifa</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingSpacing === "normal" ? "is-active" : "") + '" data-read-sp="normal" aria-pressed="' + (readingSpacing === "normal" ? "true" : "false") + '" title="Espaçamento padrão entre linhas">1.6</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingSpacing === "amplo" ? "is-active" : "") + '" data-read-sp="amplo" aria-pressed="' + (readingSpacing === "amplo" ? "true" : "false") + '" title="Espaçamento amplo para leitura longa">1.9</button>' +
       "  </div>" +
       '  <div class="read-ctrl-group">' +
       '    <span class="small-txt muted">Largura:</span>' +
@@ -1505,6 +1537,7 @@
       '    <button type="button" class="read-ctrl-btn ' + (layoutMode === "auto" ? "is-active" : "") + '" data-read-lm="auto" title="Detecta automaticamente PC horizontal ou tela vertical">Auto</button>' +
       '    <button type="button" class="read-ctrl-btn ' + (layoutMode === "vertical" ? "is-active" : "") + '" data-read-lm="vertical" title="Layout otimizado para tela vertical (gráfico no topo + abas 2x2)">▯ Vertical</button>' +
       '    <button type="button" class="read-ctrl-btn ' + (layoutMode === "split" ? "is-active" : "") + '" data-read-lm="split" title="Split-Pane lado a lado no PC">▭ Split PC</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (layoutMode === "reader" ? "is-active" : "") + '" data-read-lm="reader" title="Modo Leitor estilo Safari (MacBook) — coluna editorial contínua e compatível com Modo Leitor do Safari">📖 Leitor Safari</button>' +
       '    <button type="button" class="read-ctrl-btn ' + (layoutMode === "stacked" ? "is-active" : "") + '" data-read-lm="stacked">Empilhado</button>' +
       "  </div>" +
       '  <div class="read-ctrl-group">' +
@@ -1514,7 +1547,7 @@
       "  </div>" +
       "</div>";
 
-    var pageReadingCls = "resumo-page is-fs-" + esc(readingFontSize) + " is-sp-" + esc(readingSpacing) + " is-font-" + esc(readingFontFamily) + " is-wd-" + esc(readingWidth) + (layoutMode === "stacked" ? " is-layout-stacked" : "") + (layoutMode === "vertical" ? " is-layout-vertical" : "");
+    var pageReadingCls = "resumo-page is-fs-" + esc(readingFontSize) + " is-sp-" + esc(readingSpacing) + " is-font-" + esc(readingFontFamily) + " is-wd-" + esc(readingWidth) + (layoutMode === "stacked" ? " is-layout-stacked" : "") + (layoutMode === "vertical" ? " is-layout-vertical" : "") + (layoutMode === "reader" ? " is-layout-reader" : "");
     var activeDayObj = { fullLabel: "Segunda-feira" };
     for (var di = 0; di < DAYS.length; di++) {
       if (DAYS[di].id === selectedDay) {
@@ -1532,10 +1565,11 @@
       '      <span class="resumo-focus-day">' + esc(activeDayObj.fullLabel) + "</span>" +
       "    </div>" +
       '    <div class="resumo-top-row">' +
-      '      <h2 class="resumo-main-title">Resumos de Estudo <span class="resumo-week-label">· Semana ' + selectedWeek + "</span></h2>" +
+      '      <h1 class="resumo-main-title">Resumos de Estudo <span class="resumo-week-label">· Semana ' + selectedWeek + "</span></h1>" +
       '      <div class="resumo-head-tools">' +
       '        <div class="seg-control">' + weekSegHtml + "</div>" +
       depthSegHtml +
+      '        <button type="button" class="btn btn-sm btn-ghost' + (layoutMode === "reader" ? " is-active" : "") + '" data-resumo-reader-toggle="1" aria-pressed="' + (layoutMode === "reader" ? "true" : "false") + '" title="Modo Leitor estilo Safari no MacBook (coluna única editorial com todas as 4 camadas expandidas)">📖 Leitor</button>' +
       '        <button type="button" class="btn btn-sm btn-ghost' + (hideReadingBar ? "" : " is-active") + '" data-resumo-toggle-rbar="1" aria-expanded="' + (hideReadingBar ? "false" : "true") + '" aria-controls="resumo-reading-bar" title="Mostrar ou ocultar opções de Texto, Largura, Siglas e Visão">' + (hideReadingBar ? "⚙ Mostrar config." : "⚙ Ocultar config.") + "</button>" +
       '        <button type="button" class="btn btn-sm btn-ghost" data-resumo-print="1" title="Imprimir ou Salvar em PDF">PDF</button>' +
       "      </div>" +

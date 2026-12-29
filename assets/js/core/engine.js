@@ -381,6 +381,26 @@
   }
 
   const isAppleOS = typeof navigator !== "undefined" && /(Mac|iPhone|iPad|iPod)/i.test(navigator.platform || navigator.userAgent || "");
+  const isMacOS = typeof navigator !== "undefined" && /Mac/i.test(navigator.platform || navigator.userAgent || "") && !/(iPhone|iPad|iPod)/i.test(navigator.userAgent || "");
+  const isSafariBrowser = typeof navigator !== "undefined" && /Safari/i.test(navigator.userAgent || "") && !/(Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS)/i.test(navigator.userAgent || "");
+
+  function applyAppleMacSafariHints() {
+    if (typeof document === "undefined") return;
+    if (isMacOS && document.documentElement && document.documentElement.classList) {
+      document.documentElement.classList.add("is-macos");
+    }
+    if (isMacOS && isSafariBrowser && document.body && document.body.classList) {
+      document.body.classList.add("is-safari-mac");
+    }
+    if (!isMacOS) return;
+    const qnBtn = document.getElementById("quick-nav-open");
+    if (qnBtn) qnBtn.setAttribute("title", "Busca e salto rápido (⌘K ou /)");
+    const vBtn = document.getElementById("vertical-layout-toggle");
+    if (vBtn) vBtn.setAttribute("title", "Alternar layout para tela vertical (⌥V)");
+    const fCb = document.getElementById("focus-mode-cb");
+    const fLbl = fCb && typeof fCb.closest === "function" ? fCb.closest(".focus-mode-toggle") : null;
+    if (fLbl) fLbl.setAttribute("title", "Alternar Modo Foco (⌥F · Esc para sair)");
+  }
 
   function isPortraitViewport() {
     return typeof window !== "undefined" && window.innerHeight > 0 && window.innerWidth > 0 && window.innerHeight > window.innerWidth * 1.05;
@@ -2522,6 +2542,7 @@
     focusMode = !!global.StudyState.getPreference("focusMode", false);
     verticalLayoutPref = global.StudyState.getPreference("verticalLayout", "auto");
     applyVerticalLayout(verticalLayoutPref);
+    applyAppleMacSafariHints();
 
     (global.StudyState.getCustomExtensions() || []).forEach((b) => {
       global.StudyRoadmap.applyExtensionBundle(b);

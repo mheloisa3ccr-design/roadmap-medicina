@@ -368,4 +368,38 @@ runSuite("v59_cloud_sync_10min_and_topbar_guards", () => {
   assert.strictEqual(/backdrop-filter/.test(topbarBlockMatch[1]), false, ".topbar must not use backdrop-filter (prevents scroll flicker glitch)");
 });
 
+// Suite 9: v60 Safari MacBook Reader Mode & WebKit CSS guards
+runSuite("v60_safari_macbook_reader_layout", () => {
+  const resPlugin = R.getTabPlugins().find((p) => p && p.id === "resumos_diarios");
+  assert.ok(resPlugin, "resumos_diarios plugin must exist");
+
+  const c1 = makeEl("DIV", "");
+  resPlugin.render(c1, R);
+  const h1 = c1.innerHTML || "";
+  assert.ok(h1.includes('<h1 class="resumo-main-title">'), "resumos_diarios must expose semantic <h1> for Safari Reader");
+  assert.ok(h1.includes("data-resumo-reader-toggle="), "Must provide 1-click Reader Mode toggle");
+  assert.ok(h1.includes('data-read-lm="reader"'), "Must include Reader Safari option in Visão");
+  assert.ok(h1.includes('data-read-ff="serif"'), "Must include Serifa font option");
+
+  const prevPref = store.clinmed_resumos_ui_v1;
+  store.clinmed_resumos_ui_v1 = JSON.stringify({ lm: "reader", ff: "serif", w: 1, d: "d1" });
+  const c2 = makeEl("DIV", "");
+  resPlugin.render(c2, R);
+  const h2 = c2.innerHTML || "";
+  assert.ok(h2.includes("is-layout-reader"), "Reader mode must apply is-layout-reader");
+  assert.ok(h2.includes("is-font-serif"), "Serif font must apply is-font-serif");
+  assert.ok(!/data-level-pane="[^"]+"\s+hidden/.test(h2), "Reader mode must show all 4 progressive layers without hidden");
+  assert.ok(h2.includes('class="reader-layer-heading"'), "Reader mode must render layer headings");
+  assert.ok(h2.includes('class="study-reader-figure'), "Reader mode must render semantic <figure>");
+  assert.ok(h2.includes("<figcaption"), "Reader mode must render semantic <figcaption>");
+  if (prevPref === undefined) delete store.clinmed_resumos_ui_v1;
+  else store.clinmed_resumos_ui_v1 = prevPref;
+
+  const css = fs.readFileSync(path.join(ROOT, "assets/css/app.css"), "utf8");
+  assert.ok(css.includes("position: -webkit-sticky;"), "app.css must include -webkit-sticky for Safari");
+  assert.ok(css.includes("top: 0;\n  right: 0;\n  bottom: 0;\n  left: 0;\n  inset: 0;") || css.includes("top: 0;\r\n  right: 0;\r\n  bottom: 0;\r\n  left: 0;\r\n  inset: 0;"), "app.css must provide physical fallbacks before inset: 0");
+  assert.ok(css.includes('"New York"') && css.includes('"SF Pro Text"'), "app.css must include Apple SF Pro Text / New York typography");
+  assert.ok(css.includes(".resumo-page.is-layout-reader"), "app.css must style .resumo-page.is-layout-reader");
+});
+
 console.log(JSON.stringify({ passed: true, suitesCount: results.length, suites: results }, null, 2));
