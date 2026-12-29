@@ -51,6 +51,14 @@
   var readingFontFamily = "sans"; // sans | serif
   var expandAllLayers = false;
   var satExpandAll = false;
+  var visualPanelVisible = true;
+  var acronymMode = "auto";      // auto | always | hidden
+  var readingWidth = "confortavel"; // compacto | confortavel | amplo
+  var layoutMode = "auto";       // auto | split | stacked
+  var topicTabState = {};        // topicId -> base | procon | mec | conduta
+  var areaVisTabState = {};      // areaId -> chart | map | compare | figs
+  var collapsedAreas = {};       // areaId -> true
+  var areaMobPane = {};          // areaId -> text | visual
   var PREF_KEY = "clinmed_resumos_ui_v1";
 
   function loadSavedUiState() {
@@ -67,6 +75,10 @@
       if (parsed && (parsed.sp === "normal" || parsed.sp === "amplo")) readingSpacing = parsed.sp;
       if (parsed && (parsed.ff === "sans" || parsed.ff === "serif")) readingFontFamily = parsed.ff;
       if (parsed && typeof parsed.el === "boolean") expandAllLayers = parsed.el;
+      if (parsed && typeof parsed.vp === "boolean") visualPanelVisible = parsed.vp;
+      if (parsed && (parsed.ac === "auto" || parsed.ac === "always" || parsed.ac === "hidden")) acronymMode = parsed.ac;
+      if (parsed && (parsed.wd === "compacto" || parsed.wd === "confortavel" || parsed.wd === "amplo")) readingWidth = parsed.wd;
+      if (parsed && (parsed.lm === "auto" || parsed.lm === "split" || parsed.lm === "stacked")) layoutMode = parsed.lm;
     } catch (e) {}
   }
 
@@ -81,7 +93,11 @@
         fs: readingFontSize,
         sp: readingSpacing,
         ff: readingFontFamily,
-        el: expandAllLayers
+        el: expandAllLayers,
+        vp: visualPanelVisible,
+        ac: acronymMode,
+        wd: readingWidth,
+        lm: layoutMode
       }));
     } catch (e) {}
   }
@@ -473,7 +489,173 @@
     );
   }
 
-  function renderTopicBoxHtml(topic, api, startOpen, fallbackImgs, seenFigSrcs) {
+  function getVisualPack(areaId, weekNum) {
+    if (global.StudyVisualEnrichment && typeof global.StudyVisualEnrichment.getWeekVisual === "function") {
+      return global.StudyVisualEnrichment.getWeekVisual(areaId, weekNum);
+    }
+    return null;
+  }
+
+  function renderAcronymBoxHtml(rawText, isFirstInArea) {
+    if (!global.StudyVisualEnrichment || typeof global.StudyVisualEnrichment.extractAcronyms !== "function") {
+      return "";
+    }
+    var list = global.StudyVisualEnrichment.extractAcronyms(rawText, 12);
+    if (!list || !list.length) return "";
+    var startOpen = acronymMode === "always" ? true : (acronymMode === "hidden" ? false : !!isFirstInArea);
+    var lbl = startOpen ? "Ocultar legendas" : "Mostrar legendas";
+    var chips = list.map(function (item) {
+      return '<span class="acronym-chip"><strong>' + esc(item.abbr) + ":</strong> " + esc(item.full) + "</span>";
+    }).join("");
+    return (
+      '<div class="acronym-box">' +
+      '  <div class="acronym-head">' +
+      '    <span class="acronym-title">Legenda de Siglas do Tópico (' + list.length + ")</span>" +
+      '    <button type="button" class="acronym-toggle-btn" data-acronym-toggle="1" aria-expanded="' + (startOpen ? "true" : "false") + '">' +
+      '      <span data-acronym-lbl="1">' + lbl + "</span>" +
+      "    </button>" +
+      "  </div>" +
+      '  <div class="acronym-grid"' + (startOpen ? "" : " hidden") + ">" + chips + "</div>" +
+      "</div>"
+    );
+  }
+
+  function renderProsConsCompactHtml(visPack) {
+    if (!visPack || !Array.isArray(visPack.prosCons) || !visPack.prosCons.length) {
+      return '<p class="muted small-txt">Consulte os pontos-chave abaixo para comparar riscos e benefícios das condutas desta semana.</p>';
+    }
+    return (
+      '<div class="procon-compact-grid">' +
+      visPack.prosCons.map(function (pc) {
+        return (
+          '<div class="procon-compact-card">' +
+          '  <div class="procon-compact-title">' + esc(pc.title) + "</div>" +
+          '  <div class="procon-pro"><strong>+ Prós:</strong> ' + esc(pc.pro) + "</div>" +
+          '  <div class="procon-con"><strong>− Contras:</strong> ' + esc(pc.con) + "</div>" +
+          "</div>"
+        );
+      }).join("") +
+      "</div>"
+    );
+  }
+
+  function renderMnemonicsHtml(visPack) {
+    if (!visPack || !Array.isArray(visPack.mnemonics) || !visPack.mnemonics.length) return "";
+    return visPack.mnemonics.map(function (m) {
+      var itemsHtml = Array.isArray(m.items)
+        ? '<div class="mnemonic-items">' +
+          m.items.map(function (it) {
+            return (
+              '<div class="mnemonic-item">' +
+              '  <span class="mnemonic-letter">' + esc(it.letter) + "</span>" +
+              "  <span>" + esc(it.meaning) + "</span>" +
+              "</div>"
+            );
+          }).join("") +
+          "</div>"
+        : "";
+      var updHtml = m.updateNote
+        ? '<div class="mnemonic-update"><strong>Nota de Atualização:</strong> ' + esc(m.updateNote) + "</div>"
+        : "";
+      return (
+        '<div class="mnemonic-card">' +
+        '  <div class="mnemonic-head">' +
+        '    <span class="mnemonic-code">' + esc(m.code) + "</span>" +
+        '    <strong style="font-size:0.9rem;color:var(--text)">' + esc(m.title) + "</strong>" +
+        "  </div>" +
+        (m.context ? '<p class="mnemonic-context">' + esc(m.context) + "</p>" : "") +
+        itemsHtml +
+        updHtml +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  function collectFiguresForTopics(topics, api, fallbackImgs) {
+    var out = [];
+    var seen = {};
+    var i, j;
+    for (i = 0; i < topics.length; i++) {
+      var t = topics[i];
+      if (!t || !api || typeof api.getTopicGuide !== "function") continue;
+      var g = api.getTopicGuide(t.id);
+      if (!g || !Array.isArray(g.figures)) continue;
+      for (j = 0; j < g.figures.length; j++) {
+        var f = g.figures[j];
+        if (!f || !f.src || seen[f.src]) continue;
+        seen[f.src] = true;
+        out.push(f);
+      }
+    }
+    if (!out.length && Array.isArray(fallbackImgs)) {
+      for (i = 0; i < fallbackImgs.length; i++) {
+        var fi = fallbackImgs[i];
+        if (!fi || !fi.src || seen[fi.src]) continue;
+        seen[fi.src] = true;
+        out.push(fi);
+      }
+    }
+    return out;
+  }
+
+  function renderStickyVisualPanelHtml(area, week, topics, matchedTable, visPack, api, panelKey) {
+    var activeTab = areaVisTabState[panelKey] || "chart";
+    var branches = topics.slice(0, 5).map(function (t) { return t && t.title ? t.title : "Tópico"; });
+    var mapSvg = global.StudyVisualEnrichment && typeof global.StudyVisualEnrichment.buildConceptMapSvg === "function"
+      ? global.StudyVisualEnrichment.buildConceptMapSvg(area.shortName || area.name, "Semana " + selectedWeek + " · " + (week.title || ""), branches)
+      : "";
+    var figs = collectFiguresForTopics(topics, api, week.images);
+    var chartHtml = visPack && visPack.chartSvg
+      ? '<div class="study-vis-svg-wrap">' + visPack.chartSvg + "</div>" +
+        (visPack.chartCaption ? '<p class="study-vis-caption">' + esc(visPack.chartCaption) + "</p>" : "")
+      : '<p class="muted small-txt">Gráfico vetorial da semana em preparação.</p>';
+    var mapHtml = mapSvg
+      ? '<div class="study-vis-svg-wrap">' + mapSvg + '</div><p class="study-vis-caption">Mapa mental dinâmico dos tópicos exibidos nesta tela.</p>'
+      : '<p class="muted small-txt">Sem tópicos para mapear.</p>';
+    var compareHtml = "";
+    if (matchedTable) compareHtml += renderTableHtml(matchedTable);
+    if (visPack && visPack.quickCompare) compareHtml += renderTableHtml(visPack.quickCompare);
+    if (!compareHtml) compareHtml = '<p class="muted small-txt">Nenhum quadro comparativo cadastrado.</p>';
+    var figsHtml = figs.length
+      ? '<div class="study-vis-figs">' +
+        figs.slice(0, 4).map(function (fg) {
+          return (
+            '<button type="button" class="study-vis-fig-btn" data-inline-fig-src="' + esc(fg.src) + '" data-inline-fig-title="' + esc(fg.title || "Figura") + '" data-inline-fig-caption="' + esc(fg.caption || "") + '" data-inline-fig-license="' + esc(fg.license || "Open Access") + '">' +
+            '  <img src="' + esc(fg.src) + '" alt="' + esc(fg.title || "Figura") + '" loading="lazy" decoding="async" />' +
+            '  <div class="study-vis-fig-cap"><strong>' + esc(fg.title || "Figura") + "</strong>" + (fg.caption ? " — " + esc(fg.caption) : "") + "</div>" +
+            "</button>"
+          );
+        }).join("") +
+        "</div>"
+      : '<p class="muted small-txt">Sem gravuras externas vinculadas a estes tópicos.</p>';
+
+    var panelId = "vis-panel-" + esc(panelKey);
+    return (
+      '<aside class="study-visual-pane" id="' + panelId + '" data-vis-panel-key="' + esc(panelKey) + '">' +
+      '  <div class="study-visual-head">' +
+      '    <span class="study-visual-title">Painel Visual Fixo · ' + esc(area.shortName || area.name) + "</span>" +
+      '    <div class="study-visual-actions">' +
+      '      <button type="button" class="btn btn-ghost btn-sm topic-max-btn" data-maximize-el="' + panelId + '" data-maximize-title="' + esc((visPack && visPack.chartTitle) ? visPack.chartTitle : ("Painel Visual — " + area.name)) + '" title="Maximizar painel visual">⤢</button>' +
+      '      <button type="button" class="btn btn-ghost btn-sm topic-max-btn" data-resumo-vis-hide="1" title="Ocultar painel visual">✕</button>' +
+      "    </div>" +
+      "  </div>" +
+      '  <div class="study-visual-tabs" role="tablist" aria-label="Recursos visuais fixos">' +
+      '    <button type="button" role="tab" aria-selected="' + (activeTab === "chart" ? "true" : "false") + '" class="study-vis-tab ' + (activeTab === "chart" ? "is-active" : "") + '" data-vis-tab="chart">Gráfico</button>' +
+      '    <button type="button" role="tab" aria-selected="' + (activeTab === "map" ? "true" : "false") + '" class="study-vis-tab ' + (activeTab === "map" ? "is-active" : "") + '" data-vis-tab="map">Mapa Mental</button>' +
+      '    <button type="button" role="tab" aria-selected="' + (activeTab === "compare" ? "true" : "false") + '" class="study-vis-tab ' + (activeTab === "compare" ? "is-active" : "") + '" data-vis-tab="compare">Comparativo</button>' +
+      '    <button type="button" role="tab" aria-selected="' + (activeTab === "figs" ? "true" : "false") + '" class="study-vis-tab ' + (activeTab === "figs" ? "is-active" : "") + '" data-vis-tab="figs">Gravuras (' + figs.length + ")</button>" +
+      "  </div>" +
+      '  <div class="study-visual-body">' +
+      '    <div data-vis-pane="chart"' + (activeTab === "chart" ? "" : " hidden") + ">" + chartHtml + "</div>" +
+      '    <div data-vis-pane="map"' + (activeTab === "map" ? "" : " hidden") + ">" + mapHtml + "</div>" +
+      '    <div data-vis-pane="compare"' + (activeTab === "compare" ? "" : " hidden") + ">" + compareHtml + "</div>" +
+      '    <div data-vis-pane="figs"' + (activeTab === "figs" ? "" : " hidden") + ">" + figsHtml + "</div>" +
+      "  </div>" +
+      "</aside>"
+    );
+  }
+
+  function renderTopicBoxHtml(topic, api, startOpen, fallbackImgs, seenFigSrcs, visPack, isFirstInArea) {
     var done = global.StudyState && typeof global.StudyState.isTopicDone === "function"
       ? global.StudyState.isTopicDone(topic.id)
       : false;
@@ -495,51 +677,119 @@
       ? '<span class="badge-pill">' + esc(topic.tag) + "</span>"
       : "";
 
-    var bodyContent = "";
-    if (guide && selectedDepth === "completo") {
-      var leadHtml = topic.summary
-        ? '<div class="didactic-lead">' + formatParagraphsHtml(topic.summary) + "</div>"
-        : "";
-      var keyPointsBox = hasBullets
-        ? '<div class="resumo-key-box">' +
-          '  <div class="resumo-key-box-title">Ideia-chave em 3 pontos</div>' +
-          '  <ul class="resumo-key-list">' +
-          topic.bullets.slice(0, 3).map(function (b) { return "<li>" + formatDidacticHtml(b) + "</li>"; }).join("") +
-          "  </ul>" +
-          "</div>"
-        : "";
-      var bulletsDrawer = hasBullets
-        ? '<details class="didactic-drawer">' +
-          "  <summary>Pontos-Chave &amp; Diretrizes (" + topic.bullets.length + " itens)</summary>" +
-          '  <div class="didactic-drawer-body">' + bulletsList + "</div>" +
-          "</details>"
-        : "";
-      bodyContent = leadHtml + keyPointsBox + renderDidacticGuideHtml(guide, fallbackImgs, seenFigSrcs) + bulletsDrawer + alertHtml;
-    } else {
-      var summaryBlock = topic.summary ? formatParagraphsHtml(topic.summary, "topic-summary") : "";
-      var peekGuide = guide
-        ? '<details class="didactic-peek">' +
-          "  <summary>Abrir explicação completa (Primeiro Contato)</summary>" +
-          renderDidacticGuideHtml(guide, fallbackImgs, seenFigSrcs) +
-          "</details>"
-        : "";
-      bodyContent = summaryBlock + bulletsList + alertHtml + peekGuide;
+    var rawTextForAcronyms = [
+      topic.title || "",
+      topic.summary || "",
+      hasBullets ? topic.bullets.join(" ") : "",
+      topic.alert || "",
+      guide ? (guide.concept || "") + " " + (guide.physiology || "") : ""
+    ].join(" ");
+    var acronymBoxHtml = renderAcronymBoxHtml(rawTextForAcronyms, isFirstInArea);
+
+    var keyPointsBox = hasBullets
+      ? '<div class="resumo-key-box">' +
+        '  <div class="resumo-key-box-title">Ideia-chave em 3 pontos</div>' +
+        '  <ul class="resumo-key-list">' +
+        topic.bullets.slice(0, 3).map(function (b) { return "<li>" + formatDidacticHtml(b) + "</li>"; }).join("") +
+        "  </ul>" +
+        "</div>"
+      : "";
+
+    var leadHtml = topic.summary
+      ? '<div class="didactic-lead">' + formatParagraphsHtml(topic.summary) + "</div>"
+      : "";
+    var conceptHtml = guide && guide.concept
+      ? '<div class="didactic-sec"><h5 class="didactic-sec-title">Entendendo do Zero</h5>' + formatParagraphsHtml(guide.concept) + "</div>"
+      : "";
+
+    // Aba 1: Base & Siglas (Fácil)
+    var paneBase = keyPointsBox + leadHtml + acronymBoxHtml + (selectedDepth === "completo" ? conceptHtml : "");
+
+    // Aba 2: Prós & Contras (Intermediário)
+    var paneProCon =
+      (isFirstInArea ? renderProsConsCompactHtml(visPack) : "") +
+      (hasBullets
+        ? '<div class="didactic-sec"><h5 class="didactic-sec-title">Pontos-Chave &amp; Diretrizes</h5>' + bulletsList + "</div>"
+        : "");
+    if (!paneProCon) {
+      paneProCon = renderProsConsCompactHtml(visPack);
     }
 
+    // Aba 3: Mecanismo & Exame (Intermediário+)
+    var physHtml = guide && guide.physiology
+      ? '<div class="didactic-sec"><h5 class="didactic-sec-title">Fisiopatologia Passo a Passo</h5>' + formatParagraphsHtml(guide.physiology) + "</div>"
+      : "";
+    var semiologyHtml = guide && guide.semiology
+      ? '<div class="didactic-sec"><h5 class="didactic-sec-title">Na Beira do Leito (Semiologia &amp; Exames)</h5>' + formatParagraphsHtml(guide.semiology) + "</div>"
+      : "";
+    var glossaryHtml = guide && Array.isArray(guide.glossary) && guide.glossary.length
+      ? '<div class="didactic-glossary">' +
+        guide.glossary.map(function (g) {
+          return '<div class="didactic-glossary-item"><strong>' + esc(g.term) + ":</strong> <span>" + formatDidacticHtml(g.def) + "</span></div>";
+        }).join("") +
+        "</div>"
+      : "";
+    var paneMec = (physHtml + semiologyHtml + glossaryHtml) || '<p class="muted small-txt">Consulte as diretrizes na aba Base &amp; Siglas e o Painel Visual Fixo ao lado.</p>';
+
+    // Aba 4: Conduta & Mnemônico (Avançado / Prova)
+    var stepsHtml = guide && Array.isArray(guide.clinicalReasoning) && guide.clinicalReasoning.length
+      ? '<div class="didactic-sec">' +
+        '  <h5 class="didactic-sec-title">Como Diagnosticar e Tratar na Prática</h5>' +
+        '  <div class="didactic-timeline">' +
+        guide.clinicalReasoning.map(function (st, idx) {
+          var m = /^Passo\s+(\d+)\s*(?:[—–-]\s*([^:]+)|\(([^)]+)\)):\s*([\s\S]+)$/.exec(st);
+          var num = m ? m[1] : String(idx + 1);
+          var title = m ? (m[2] || m[3] || "").trim() : ("Etapa " + (idx + 1));
+          var body = m ? m[4].trim() : st;
+          return (
+            '<div class="didactic-step-item">' +
+            '  <span class="didactic-step-num">' + esc(num) + "</span>" +
+            '  <div class="didactic-step-content">' +
+            '    <strong class="didactic-step-title">' + esc(title) + "</strong>" +
+            formatParagraphsHtml(body) +
+            "  </div>" +
+            "</div>"
+          );
+        }).join("") +
+        "  </div>" +
+        "</div>"
+      : "";
+    var caseHtml = guide && guide.clinicalExample ? renderClinicalCaseHtml(guide.clinicalExample) : "";
+    var mnemonicHtml = isFirstInArea ? renderMnemonicsHtml(visPack) : "";
+    var paneConduta = mnemonicHtml + stepsHtml + caseHtml + alertHtml +
+      (guide && guide.sources ? '<div class="didactic-sources"><strong>Referências base:</strong> ' + esc(guide.sources) + "</div>" : "");
+    if (!paneConduta) {
+      paneConduta = renderMnemonicsHtml(visPack) + alertHtml + '<p class="muted small-txt">Pratique este conteúdo nas 10 questões diárias e nos flashcards.</p>';
+    }
+
+    var activeLevel = topicTabState[topic.id] || "base";
+    var cardDomId = "topic-card-" + esc(topic.id);
+
     return (
-      '<details class="resumo-topic-acc' + (done ? " is-topic-done" : "") + '"' + (startOpen ? " open" : "") + ' data-resumo-acc="' + esc(topic.id) + '">' +
-      '  <summary class="resumo-topic-acc-head">' +
-      '    <input type="checkbox" class="resumo-topic-cb" data-resumo-topic-done="' + esc(topic.id) + '" ' + (done ? "checked" : "") + ' title="Marcar tópico como estudado" />' +
-      '    <div class="resumo-topic-acc-title-wrap">' +
-      '      <h4 class="resumo-topic-title">' + esc(topic.title) + "</h4>" +
-      (topic.summary ? '<span class="resumo-topic-preview">' + esc(topic.summary) + "</span>" : "") +
+      '<article class="resumo-topic-card' + (done ? " is-topic-done" : "") + '" id="' + cardDomId + '" data-resumo-acc="' + esc(topic.id) + '">' +
+      '  <div class="resumo-topic-card-head">' +
+      '    <div class="resumo-topic-card-left">' +
+      '      <input type="checkbox" class="resumo-topic-cb" data-resumo-topic-done="' + esc(topic.id) + '" ' + (done ? "checked" : "") + ' title="Marcar tópico como estudado" />' +
+      '      <div class="resumo-topic-acc-title-wrap">' +
+      '        <h4 class="resumo-topic-title">' + esc(topic.title) + "</h4>" +
+      '        <span class="small-txt muted">Progressão: Fácil → Prova</span>' +
+      "      </div>" +
       "    </div>" +
-      '    <div class="resumo-topic-badges">' + tagPill + donePill + '<span class="resumo-acc-chevron">▾</span></div>' +
-      "  </summary>" +
-      '  <div class="resumo-topic-acc-body" data-annot-topic="' + esc(topic.id) + '">' +
-      bodyContent +
+      '    <div class="resumo-topic-badges">' + tagPill + donePill +
+      '      <button type="button" class="btn btn-ghost btn-sm topic-max-btn" data-maximize-el="' + cardDomId + '" data-maximize-title="' + esc(topic.title) + '" title="Maximizar este tópico">⤢</button>' +
+      "    </div>" +
       "  </div>" +
-      "</details>"
+      '  <div class="topic-level-tabs" role="tablist" aria-label="Níveis de estudo do tópico">' +
+      '    <button type="button" role="tab" aria-selected="' + (activeLevel === "base" ? "true" : "false") + '" class="topic-level-tab ' + (activeLevel === "base" ? "is-active" : "") + '" data-level-tab="base">1. Base &amp; Siglas <span class="topic-level-badge">Fácil</span></button>' +
+      '    <button type="button" role="tab" aria-selected="' + (activeLevel === "procon" ? "true" : "false") + '" class="topic-level-tab ' + (activeLevel === "procon" ? "is-active" : "") + '" data-level-tab="procon">2. Prós &amp; Contras <span class="topic-level-badge">Interm.</span></button>' +
+      '    <button type="button" role="tab" aria-selected="' + (activeLevel === "mec" ? "true" : "false") + '" class="topic-level-tab ' + (activeLevel === "mec" ? "is-active" : "") + '" data-level-tab="mec">3. Mecanismo &amp; Exame <span class="topic-level-badge">Interm.+</span></button>' +
+      '    <button type="button" role="tab" aria-selected="' + (activeLevel === "conduta" ? "true" : "false") + '" class="topic-level-tab ' + (activeLevel === "conduta" ? "is-active" : "") + '" data-level-tab="conduta">4. Conduta &amp; Mnemônico <span class="topic-level-badge">Prova</span></button>' +
+      "  </div>" +
+      '  <div class="resumo-topic-card-body" data-level-pane="base"' + (activeLevel === "base" ? "" : " hidden") + ">" + paneBase + "</div>" +
+      '  <div class="resumo-topic-card-body" data-level-pane="procon"' + (activeLevel === "procon" ? "" : " hidden") + ">" + paneProCon + "</div>" +
+      '  <div class="resumo-topic-card-body" data-level-pane="mec"' + (activeLevel === "mec" ? "" : " hidden") + ">" + paneMec + "</div>" +
+      '  <div class="resumo-topic-card-body" data-level-pane="conduta"' + (activeLevel === "conduta" ? "" : " hidden") + ">" + paneConduta + "</div>" +
+      "</article>"
     );
   }
 
@@ -638,8 +888,19 @@
       });
       var excerptsSection = renderExtractedExcerptsDrawerHtml(week.extractedExcerpts);
 
+      var visPack = getVisualPack(area.id, selectedWeek);
+      var cardId = "resumo-area-card-" + esc(area.id);
+      var isCollapsed = !!collapsedAreas[area.id];
+      var mobPane = areaMobPane[area.id] || "text";
+      var seenDayFigs = {};
+      var topicsHtml = matchedTopics.map(function (t, idx) {
+        var fb = (!hasMappedFigs && idx === 0) ? week.images : null;
+        return renderTopicBoxHtml(t, api, idx === 0, fb, seenDayFigs, visPack, idx === 0);
+      }).join("");
+      var stickyVisHtml = renderStickyVisualPanelHtml(area, week, matchedTopics, matchedTable, visPack, api, area.id);
+
       return (
-        '<section class="panel resumo-card" style="border-top: 4px solid ' + esc(area.color) + '">' +
+        '<section class="panel resumo-card' + (isCollapsed ? " is-collapsed" : "") + '" id="' + cardId + '" data-area-card="' + esc(area.id) + '" style="border-top: 4px solid ' + esc(area.color) + '">' +
         '  <div class="resumo-card-head">' +
         "    <div>" +
         '      <div class="resumo-card-kicker">' +
@@ -650,21 +911,22 @@
         '      <p class="muted small-txt">Tema da semana: ' + esc(week.title) + "</p>" +
         "    </div>" +
         '    <div class="resumo-card-actions">' +
+        (!visualPanelVisible ? '<button type="button" class="btn btn-sm btn-ghost" data-resumo-vis-show="1">◫ Painel Visual</button>' : "") +
         '      <button type="button" class="btn btn-sm btn-primary" data-resumo-q10="' + esc(area.id) + '">Treinar 10 Questões</button>' +
-        '      <button type="button" class="btn btn-sm btn-ghost" data-resumo-fc-day="' + esc(area.id) + '">Flashcards do Dia (' + dayFcCount + ")</button>" +
-        '      <button type="button" class="btn btn-sm btn-ghost" data-resumo-open-week="' + esc(area.id) + '">Abrir Semana Completa</button>' +
+        '      <button type="button" class="btn btn-sm btn-ghost" data-resumo-fc-day="' + esc(area.id) + '">Flashcards (' + dayFcCount + ")</button>" +
+        '      <button type="button" class="btn btn-sm btn-ghost" data-resumo-open-week="' + esc(area.id) + '">Semana Completa</button>' +
+        '      <button type="button" class="btn btn-sm btn-ghost" data-resumo-card-collapse="' + esc(area.id) + '">' + (isCollapsed ? "⊞ Expandir" : "⊟ Recolher") + "</button>" +
+        '      <button type="button" class="btn btn-sm btn-ghost" data-maximize-el="' + cardId + '" data-maximize-title="' + esc(area.name + " · " + (dayEntry ? dayEntry.focus : week.title)) + '">⤢ Maximizar</button>' +
         "    </div>" +
         "  </div>" +
-        '  <div class="resumo-topics-list">' +
-        (function () {
-          var seenDayFigs = {};
-          return matchedTopics.map(function (t, idx) {
-            var fb = (!hasMappedFigs && idx === 0) ? week.images : null;
-            return renderTopicBoxHtml(t, api, idx === 0, fb, seenDayFigs);
-          }).join("");
-        })() +
+        '  <div class="study-split-mobile-bar" role="tablist" aria-label="Alternar texto e painel visual">' +
+        '    <button type="button" class="study-split-mobile-btn ' + (mobPane === "text" ? "is-active" : "") + '" data-mob-switch="text" data-mob-area="' + esc(area.id) + '">📖 Leitura (Fácil → Prova)</button>' +
+        '    <button type="button" class="study-split-mobile-btn ' + (mobPane === "visual" ? "is-active" : "") + '" data-mob-switch="visual" data-mob-area="' + esc(area.id) + '">📊 Painel Visual Fixo</button>' +
         "  </div>" +
-        tableSection +
+        '  <div class="study-split-grid' + (visualPanelVisible ? "" : " is-visual-hidden") + '" data-mob-pane="' + esc(mobPane) + '">' +
+        '    <div class="study-read-pane resumo-topics-list">' + topicsHtml + "</div>" +
+        stickyVisHtml +
+        "  </div>" +
         excerptsSection +
         renderChecklistHtml(tasks) +
         renderReferencesDrawerHtml(week.references) +
@@ -801,9 +1063,28 @@
         var g = typeof api.getTopicGuide === "function" ? api.getTopicGuide(t.id) : null;
         return g && Array.isArray(g.figures) && g.figures.length > 0;
       });
-      var seenSatFigs = {};
+      var satVisPack = getVisualPack(area.id, selectedWeek);
+      var satSeenFigs = {};
+      var satCardId = "sat-area-" + esc(area.id);
+      var satCollapsed = !!collapsedAreas[area.id];
+      var satMobPane = areaMobPane[area.id] || "text";
+      var satTopicsHtml = regularSatTopics.map(function (t, topicIdx) {
+        var fb = (!hasMappedSatFigs && topicIdx === 0) ? week.images : null;
+        return renderTopicBoxHtml(t, api, satExpandAll || (areaIdx === 0 && topicIdx === 0), fb, satSeenFigs, satVisPack, topicIdx === 0);
+      }).join("");
+      var satCourseHtml = courseSatTopics.length
+        ? '<div class="course-track-section">' +
+          '  <div class="course-track-head"><span class="course-ecg-pill">Curso Diário Progressivo</span> <strong>Fundamentos Fisiológicos do ECG (5 Aulas da Semana ' + selectedWeek + ")</strong></div>" +
+          '  <div class="resumo-topics-list">' +
+          courseSatTopics.map(function (t) {
+            return renderTopicBoxHtml(t, api, satExpandAll, null, satSeenFigs, satVisPack, false);
+          }).join("") +
+          "  </div>" +
+          "</div>"
+        : "";
+      var satStickyVisHtml = renderStickyVisualPanelHtml(area, week, topics, (Array.isArray(week.tables) && week.tables.length ? week.tables[0] : null), satVisPack, api, "sat_" + area.id);
       return (
-        '<section id="sat-area-' + esc(area.id) + '" class="panel resumo-area-block" style="border-left: 5px solid ' + esc(area.color) + '">' +
+        '<section id="' + satCardId + '" data-area-card="' + esc(area.id) + '" class="panel resumo-area-block resumo-card' + (satCollapsed ? " is-collapsed" : "") + '" style="border-left: 5px solid ' + esc(area.color) + '">' +
         '  <div class="resumo-area-block-head">' +
         "    <div>" +
         '      <div class="resumo-card-kicker">' +
@@ -815,31 +1096,28 @@
         (week.subtitle ? '<p class="muted">' + esc(week.subtitle) + "</p>" : "") +
         "    </div>" +
         '    <div class="resumo-card-actions">' +
-        '      <button type="button" class="btn btn-sm btn-ghost" data-resumo-open-week="' + esc(area.id) + '">Abrir Semana no Roadmap</button>' +
+        (!visualPanelVisible ? '<button type="button" class="btn btn-sm btn-ghost" data-resumo-vis-show="1">◫ Painel Visual</button>' : "") +
+        '      <button type="button" class="btn btn-sm btn-ghost" data-resumo-open-week="' + esc(area.id) + '">Abrir Semana</button>' +
+        '      <button type="button" class="btn btn-sm btn-ghost" data-resumo-card-collapse="' + esc(area.id) + '">' + (satCollapsed ? "⊞ Expandir" : "⊟ Recolher") + "</button>" +
+        '      <button type="button" class="btn btn-sm btn-ghost" data-maximize-el="' + satCardId + '" data-maximize-title="' + esc(area.name + " · Semana " + selectedWeek) + '">⤢ Maximizar</button>' +
         "    </div>" +
         "  </div>" +
+        '  <div class="resumo-sat-card-body">' +
         practicalHtml +
-        '<div class="resumo-topics-list">' +
-        regularSatTopics.map(function (t, topicIdx) {
-          var fb = (!hasMappedSatFigs && topicIdx === 0) ? week.images : null;
-          return renderTopicBoxHtml(t, api, satExpandAll || (areaIdx === 0 && topicIdx === 0), fb, seenSatFigs);
-        }).join("") +
-        "</div>" +
-        (courseSatTopics.length
-          ? '<div class="course-track-section">' +
-            '  <div class="course-track-head"><span class="course-ecg-pill">Curso Diário Progressivo</span> <strong>Fundamentos Fisiológicos do ECG (5 Aulas da Semana ' + selectedWeek + ")</strong></div>" +
-            '  <div class="resumo-topics-list">' +
-            courseSatTopics.map(function (t, cIdx) {
-              return renderTopicBoxHtml(t, api, satExpandAll, null, seenSatFigs);
-            }).join("") +
-            "  </div>" +
-            "</div>"
-          : "") +
+        '    <div class="study-split-mobile-bar" role="tablist" aria-label="Alternar texto e painel visual">' +
+        '      <button type="button" class="study-split-mobile-btn ' + (satMobPane === "text" ? "is-active" : "") + '" data-mob-switch="text" data-mob-area="' + esc(area.id) + '">📖 Leitura (Fácil → Prova)</button>' +
+        '      <button type="button" class="study-split-mobile-btn ' + (satMobPane === "visual" ? "is-active" : "") + '" data-mob-switch="visual" data-mob-area="' + esc(area.id) + '">📊 Painel Visual Fixo</button>' +
+        "    </div>" +
+        '    <div class="study-split-grid' + (visualPanelVisible ? "" : " is-visual-hidden") + '" data-mob-pane="' + esc(satMobPane) + '">' +
+        '      <div class="study-read-pane resumo-topics-list">' + satTopicsHtml + satCourseHtml + "</div>" +
+        satStickyVisHtml +
+        "    </div>" +
         tablesHtml +
         pearlsHtml +
         renderExtractedExcerptsDrawerHtml(week.extractedExcerpts) +
         renderChecklistHtml(satTasks) +
         refsHtml +
+        "  </div>" +
         "</section>"
       );
     }).join("");
@@ -919,6 +1197,162 @@
         expandAllLayers = !expandAllLayers;
         saveUiState();
         render(container, api);
+      });
+    }
+
+    // v53: Siglas, Largura, Modo de Layout, Recolher/Expandir e Painel Visual Fixo
+    var acBtns = container.querySelectorAll("[data-read-ac]");
+    for (i = 0; i < acBtns.length; i++) {
+      acBtns[i].addEventListener("click", function () {
+        var val = this.getAttribute("data-read-ac");
+        if (val === "auto" || val === "always" || val === "hidden") {
+          acronymMode = val;
+          saveUiState();
+          render(container, api);
+        }
+      });
+    }
+    var wdBtns = container.querySelectorAll("[data-read-wd]");
+    for (i = 0; i < wdBtns.length; i++) {
+      wdBtns[i].addEventListener("click", function () {
+        var val = this.getAttribute("data-read-wd");
+        if (val === "compacto" || val === "confortavel" || val === "amplo") {
+          readingWidth = val;
+          saveUiState();
+          render(container, api);
+        }
+      });
+    }
+    var lmBtns = container.querySelectorAll("[data-read-lm]");
+    for (i = 0; i < lmBtns.length; i++) {
+      lmBtns[i].addEventListener("click", function () {
+        var val = this.getAttribute("data-read-lm");
+        if (val === "auto" || val === "split" || val === "stacked") {
+          layoutMode = val;
+          saveUiState();
+          render(container, api);
+        }
+      });
+    }
+    var collapseAllBtn = container.querySelector("[data-resumo-collapse-all]");
+    if (collapseAllBtn) {
+      collapseAllBtn.addEventListener("click", function () {
+        var cards = container.querySelectorAll("[data-area-card]");
+        for (var j = 0; j < cards.length; j++) {
+          collapsedAreas[cards[j].getAttribute("data-area-card")] = true;
+        }
+        render(container, api);
+      });
+    }
+    var expandAllBtn = container.querySelector("[data-resumo-expand-all]");
+    if (expandAllBtn) {
+      expandAllBtn.addEventListener("click", function () {
+        collapsedAreas = {};
+        render(container, api);
+      });
+    }
+    var cardColBtns = container.querySelectorAll("[data-resumo-card-collapse]");
+    for (i = 0; i < cardColBtns.length; i++) {
+      cardColBtns[i].addEventListener("click", function () {
+        var aId = this.getAttribute("data-resumo-card-collapse");
+        collapsedAreas[aId] = !collapsedAreas[aId];
+        render(container, api);
+      });
+    }
+    var visHideBtns = container.querySelectorAll("[data-resumo-vis-hide]");
+    for (i = 0; i < visHideBtns.length; i++) {
+      visHideBtns[i].addEventListener("click", function () {
+        visualPanelVisible = false;
+        saveUiState();
+        render(container, api);
+      });
+    }
+    var visShowBtns = container.querySelectorAll("[data-resumo-vis-show]");
+    for (i = 0; i < visShowBtns.length; i++) {
+      visShowBtns[i].addEventListener("click", function () {
+        visualPanelVisible = true;
+        saveUiState();
+        render(container, api);
+      });
+    }
+    var lvlTabBtns = container.querySelectorAll("[data-level-tab]");
+    for (i = 0; i < lvlTabBtns.length; i++) {
+      lvlTabBtns[i].addEventListener("click", function () {
+        var card = this.closest("[data-resumo-acc]");
+        if (!card) return;
+        var tid = card.getAttribute("data-resumo-acc");
+        var key = this.getAttribute("data-level-tab") || "base";
+        topicTabState[tid] = key;
+        var tabs = card.querySelectorAll("[data-level-tab]");
+        for (var j = 0; j < tabs.length; j++) {
+          var isAct = tabs[j] === this;
+          tabs[j].classList.toggle("is-active", isAct);
+          tabs[j].setAttribute("aria-selected", isAct ? "true" : "false");
+        }
+        var panes = card.querySelectorAll("[data-level-pane]");
+        for (var k = 0; k < panes.length; k++) {
+          panes[k].hidden = panes[k].getAttribute("data-level-pane") !== key;
+        }
+      });
+    }
+    var visTabBtns = container.querySelectorAll("[data-vis-tab]");
+    for (i = 0; i < visTabBtns.length; i++) {
+      visTabBtns[i].addEventListener("click", function () {
+        var panel = this.closest("[data-vis-panel-key]");
+        if (!panel) return;
+        var pKey = panel.getAttribute("data-vis-panel-key");
+        var vKey = this.getAttribute("data-vis-tab") || "chart";
+        areaVisTabState[pKey] = vKey;
+        var tabs = panel.querySelectorAll("[data-vis-tab]");
+        for (var j = 0; j < tabs.length; j++) {
+          var isAct = tabs[j] === this;
+          tabs[j].classList.toggle("is-active", isAct);
+          tabs[j].setAttribute("aria-selected", isAct ? "true" : "false");
+        }
+        var panes = panel.querySelectorAll("[data-vis-pane]");
+        for (var k = 0; k < panes.length; k++) {
+          panes[k].hidden = panes[k].getAttribute("data-vis-pane") !== vKey;
+        }
+      });
+    }
+    var mobSwitchBtns = container.querySelectorAll("[data-mob-switch]");
+    for (i = 0; i < mobSwitchBtns.length; i++) {
+      mobSwitchBtns[i].addEventListener("click", function () {
+        var areaKey = this.getAttribute("data-mob-area");
+        var pane = this.getAttribute("data-mob-switch") || "text";
+        areaMobPane[areaKey] = pane;
+        var card = this.closest("[data-area-card]");
+        if (!card) return;
+        var grid = card.querySelector(".study-split-grid");
+        if (grid) grid.setAttribute("data-mob-pane", pane);
+        var btns = card.querySelectorAll("[data-mob-switch]");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].classList.toggle("is-active", btns[j] === this);
+        }
+      });
+    }
+    var acrToggles = container.querySelectorAll("[data-acronym-toggle]");
+    for (i = 0; i < acrToggles.length; i++) {
+      acrToggles[i].addEventListener("click", function () {
+        var box = this.closest(".acronym-box");
+        var grid = box ? box.querySelector(".acronym-grid") : null;
+        if (!grid) return;
+        grid.hidden = !grid.hidden;
+        this.setAttribute("aria-expanded", String(!grid.hidden));
+        var lbl = this.querySelector("[data-acronym-lbl]");
+        if (lbl) lbl.textContent = grid.hidden ? "Mostrar legendas" : "Ocultar legendas";
+      });
+    }
+    var maxBtns = container.querySelectorAll("[data-maximize-el]");
+    for (i = 0; i < maxBtns.length; i++) {
+      maxBtns[i].addEventListener("click", function (e) {
+        e.stopPropagation();
+        var targetId = this.getAttribute("data-maximize-el");
+        var targetEl = targetId ? document.getElementById(targetId) : null;
+        var title = this.getAttribute("data-maximize-title") || "Visualização Maximizada";
+        if (targetEl && global.StudyEngine && typeof global.StudyEngine.openMaximizeModal === "function") {
+          global.StudyEngine.openMaximizeModal(title, targetEl);
+        }
       });
     }
 
@@ -1160,21 +1594,29 @@
       '    <button type="button" class="read-ctrl-btn ' + (readingFontSize === "lg" ? "is-active" : "") + '" data-read-fs="lg" aria-pressed="' + (readingFontSize === "lg" ? "true" : "false") + '" title="Fonte ampliada">A+</button>' +
       "  </div>" +
       '  <div class="read-ctrl-group">' +
-      '    <span class="small-txt muted">Espaço:</span>' +
-      '    <button type="button" class="read-ctrl-btn ' + (readingSpacing === "normal" ? "is-active" : "") + '" data-read-sp="normal" aria-pressed="' + (readingSpacing === "normal" ? "true" : "false") + '">Padrão</button>' +
-      '    <button type="button" class="read-ctrl-btn ' + (readingSpacing === "amplo" ? "is-active" : "") + '" data-read-sp="amplo" aria-pressed="' + (readingSpacing === "amplo" ? "true" : "false") + '">Amplo</button>' +
+      '    <span class="small-txt muted">Largura:</span>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingWidth === "compacto" ? "is-active" : "") + '" data-read-wd="compacto">Compacto</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingWidth === "confortavel" ? "is-active" : "") + '" data-read-wd="confortavel">Confortável</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingWidth === "amplo" ? "is-active" : "") + '" data-read-wd="amplo">Amplo</button>' +
       "  </div>" +
       '  <div class="read-ctrl-group">' +
-      '    <span class="small-txt muted">Fonte:</span>' +
-      '    <button type="button" class="read-ctrl-btn ' + (readingFontFamily === "sans" ? "is-active" : "") + '" data-read-ff="sans" aria-pressed="' + (readingFontFamily === "sans" ? "true" : "false") + '">Sans</button>' +
-      '    <button type="button" class="read-ctrl-btn ' + (readingFontFamily === "serif" ? "is-active" : "") + '" data-read-ff="serif" aria-pressed="' + (readingFontFamily === "serif" ? "true" : "false") + '">Serifa</button>' +
+      '    <span class="small-txt muted">Siglas:</span>' +
+      '    <button type="button" class="read-ctrl-btn ' + (acronymMode === "auto" ? "is-active" : "") + '" data-read-ac="auto" title="Mostra automaticamente no início do tema e oculta depois (com botão para reabrir)">Auto</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (acronymMode === "always" ? "is-active" : "") + '" data-read-ac="always">Sempre</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (acronymMode === "hidden" ? "is-active" : "") + '" data-read-ac="hidden">Ocultar</button>' +
       "  </div>" +
       '  <div class="read-ctrl-group">' +
-      '    <button type="button" class="read-ctrl-btn ' + (expandAllLayers ? "is-active" : "") + '" data-read-layers="toggle" aria-pressed="' + (expandAllLayers ? "true" : "false") + '">' + (expandAllLayers ? "▾ Camadas abertas" : "▸ Abrir todas camadas") + "</button>" +
+      '    <span class="small-txt muted">Visão:</span>' +
+      '    <button type="button" class="read-ctrl-btn ' + (layoutMode === "auto" ? "is-active" : "") + '" data-read-lm="auto" title="Split-Pane no PC e abas no tablet/celular">Auto</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (layoutMode === "stacked" ? "is-active" : "") + '" data-read-lm="stacked">Empilhado</button>' +
+      "  </div>" +
+      '  <div class="read-ctrl-group">' +
+      '    <button type="button" class="read-ctrl-btn" data-resumo-collapse-all="1">⊟ Recolher áreas</button>' +
+      '    <button type="button" class="read-ctrl-btn" data-resumo-expand-all="1">⊞ Expandir áreas</button>' +
       "  </div>" +
       "</div>";
 
-    var pageReadingCls = "resumo-page is-fs-" + esc(readingFontSize) + " is-sp-" + esc(readingSpacing) + " is-font-" + esc(readingFontFamily);
+    var pageReadingCls = "resumo-page is-fs-" + esc(readingFontSize) + " is-sp-" + esc(readingSpacing) + " is-font-" + esc(readingFontFamily) + " is-wd-" + esc(readingWidth) + (layoutMode === "stacked" ? " is-layout-stacked" : "");
     var activeDayObj = { fullLabel: "Segunda-feira" };
     for (var di = 0; di < DAYS.length; di++) {
       if (DAYS[di].id === selectedDay) {

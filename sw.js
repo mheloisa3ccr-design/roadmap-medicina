@@ -4,7 +4,7 @@
  */
 "use strict";
 
-var CACHE_NAME = "clinmed-roadmap-v52";
+var CACHE_NAME = "clinmed-roadmap-v53";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -25,6 +25,7 @@ var CORE_ASSETS = [
   "./data/modules/curso_ecg_fisiologia_cardiologia.js",
   "./data/modules/extracted_guidelines_overlay.js",
   "./data/modules/figuras_integradas_resumos.js",
+  "./data/modules/estudo_visual_enrichment.js",
   "./data/modules/resumos_didaticos_cardiologia.js",
   "./data/modules/resumos_didaticos_pneumologia.js",
   "./data/modules/resumos_didaticos_endocrinologia.js",

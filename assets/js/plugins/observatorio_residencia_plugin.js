@@ -2843,7 +2843,8 @@
           "    </div>"
         : "") +
       '    <div class="res-map-layout">' +
-      '      <div class="res-map-stage">' +
+      '      <div class="res-map-stage" id="obs-map-stage-box">' +
+      '        <div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button type="button" class="btn btn-ghost btn-sm topic-max-btn" data-maximize-obs="obs-map-stage-box" data-maximize-title="Mapa Interativo dos Editais no Brasil">⤢ Maximizar Mapa</button></div>' +
       '        <svg class="res-map-svg' + (hasSelection ? " has-selection" : "") + (isZoomed ? " is-zoomed" : "") + '" viewBox="' + esc(mapViewBox) + '" role="img" aria-label="Mapa interativo dos editais de Residência Médica no Brasil">' +
       statesSvgHtml +
       pinsSvgHtml +
@@ -3328,6 +3329,18 @@
         activeSubTab = this.getAttribute("data-obs-subtab") || "panorama";
         saveUiState();
         render(container, api);
+      });
+    }
+
+    var obsMaxBtns = container.querySelectorAll("[data-maximize-obs]");
+    for (i = 0; i < obsMaxBtns.length; i++) {
+      obsMaxBtns[i].addEventListener("click", function () {
+        var elId = this.getAttribute("data-maximize-obs");
+        var el = elId ? document.getElementById(elId) : null;
+        var title = this.getAttribute("data-maximize-title") || "Observatório Residência BR";
+        if (el && global.StudyEngine && typeof global.StudyEngine.openMaximizeModal === "function") {
+          global.StudyEngine.openMaximizeModal(title, el);
+        }
       });
     }
 
@@ -4699,6 +4712,7 @@
       '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s4">4. Bancas</button>' +
       '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s5">5. Oferta &amp; Proporção</button>' +
       '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s6">6. Estratégia</button>' +
+      '    <button type="button" class="btn btn-ghost btn-sm" data-maximize-obs="obs-spec-detail" data-maximize-title="' + esc("Perfil — " + activeSpec.name) + '">⤢ Maximizar</button>' +
       '    <button type="button" class="btn btn-primary btn-sm" data-open-v27-spec="' + esc(activeSpec.name) + '">Ver no Banco 2027 →</button>' +
       "  </div>" +
       cfmStripHtml +

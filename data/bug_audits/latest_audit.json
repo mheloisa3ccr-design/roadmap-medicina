@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-29T17:00:58.352Z",
+  "timestamp": "2026-12-29T18:54:26.128Z",
   "passed": true,
   "errorsCount": 0,
   "warningsCount": 0,
   "checks": {
     "static": {
-      "jsFilesChecked": 58,
-      "syntaxCount": 58,
+      "jsFilesChecked": 59,
+      "syntaxCount": 59,
       "btnMissingType": 0,
       "blankNoNoopener": 0,
       "es2017Violations": 0,
@@ -14,7 +14,7 @@
       "typoHits": 0,
       "cssBracesBalanced": true,
       "media960Count": 1,
-      "manifestCount": 48,
+      "manifestCount": 49,
       "missingInSwCount": 0
     },
     "data": {
@@ -41,7 +41,8 @@
       "regionalTablesAndNavAndQBankV3": true,
       "chartsAndNavAndQBankV4": true,
       "globalChartsCoverageV51": true,
-      "vacancyDatabase2027AndPortalsV52": true
+      "vacancyDatabase2027AndPortalsV52": true,
+      "v53VisualStudyAnd3Themes": true
     }
   },
   "errors": [],

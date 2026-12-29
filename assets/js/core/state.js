@@ -120,7 +120,7 @@
   function normalizeState(parsed) {
     const p = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
     const out = cloneDefault();
-    out.theme = p.theme === "light" ? "light" : "dark";
+    out.theme = p.theme === "light" || p.theme === "ocean" ? p.theme : "dark";
     out.sidebarCollapsed = typeof p.sidebarCollapsed === "boolean" ? p.sidebarCollapsed : null;
     out.roadmapGrouping = p.roadmapGrouping === "week_matrix" ? "week_matrix" : "blocks";
     out.focusMode = p.focusMode === true;
@@ -157,7 +157,8 @@
   function syncThemeColorMeta(theme) {
     var meta = document.getElementById("meta-theme-color");
     if (meta) {
-      meta.setAttribute("content", theme === "light" ? "#f3f5f3" : "#131819");
+      var color = theme === "light" ? "#f3f5f3" : (theme === "ocean" ? "#0e141b" : "#131819");
+      meta.setAttribute("content", color);
     }
   }
 
@@ -182,9 +183,10 @@
     get: () => state,
 
     setTheme(theme) {
-      state.theme = theme;
-      document.documentElement.setAttribute("data-theme", theme);
-      syncThemeColorMeta(theme);
+      var safeTheme = theme === "light" || theme === "ocean" ? theme : "dark";
+      state.theme = safeTheme;
+      document.documentElement.setAttribute("data-theme", safeTheme);
+      syncThemeColorMeta(safeTheme);
       saveState();
     },
 

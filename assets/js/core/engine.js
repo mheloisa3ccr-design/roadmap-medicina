@@ -21,6 +21,8 @@
   let sidebarCollapsed = false;
   let mobileDrawerOpen = false;
   let quickNavOpen = false;
+  let themeMenuOpen = false;
+  let maxModalOpen = false;
   let quickNavCategory = "all";
   let navHistoryStack = [];
   let lastNavSnapshotKey = "";
@@ -48,6 +50,67 @@
   let flushPendingNotes = null;
   let _searchIndex = [];
   let lastFocusedBeforeLightbox = null;
+  let lastFocusedBeforeMax = null;
+
+  function syncThemeMenuUI(activeTheme) {
+    const safe = activeTheme === "light" || activeTheme === "ocean" ? activeTheme : "dark";
+    const menu = document.getElementById("theme-menu");
+    if (!menu || typeof menu.querySelectorAll !== "function") return;
+    menu.querySelectorAll("[data-pick-theme]").forEach((btn) => {
+      const isAct = btn.getAttribute("data-pick-theme") === safe;
+      btn.classList.toggle("is-active", isAct);
+      btn.setAttribute("aria-checked", isAct ? "true" : "false");
+    });
+  }
+
+  function closeMaximizeModal() {
+    const modal = document.getElementById("content-max-modal");
+    const body = document.getElementById("content-max-body");
+    maxModalOpen = false;
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    if (body) body.innerHTML = "";
+    const prev = lastFocusedBeforeMax;
+    lastFocusedBeforeMax = null;
+    if (prev && typeof prev.focus === "function" && prev.isConnected !== false) {
+      try {
+        prev.focus();
+      } catch (_e) {}
+    }
+  }
+
+  function openMaximizeModal(title, sourceElOrHtml) {
+    const modal = document.getElementById("content-max-modal");
+    const titleEl = document.getElementById("content-max-title");
+    const body = document.getElementById("content-max-body");
+    if (!modal || !body) return;
+    lastFocusedBeforeMax = document.activeElement || null;
+    if (titleEl) titleEl.textContent = title ? String(title) : "Visualização Maximizada";
+    body.innerHTML = "";
+    if (typeof sourceElOrHtml === "string") {
+      body.innerHTML = sourceElOrHtml;
+    } else if (sourceElOrHtml && typeof sourceElOrHtml.cloneNode === "function") {
+      const clone = sourceElOrHtml.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("hidden");
+      if (clone.classList) clone.classList.remove("is-collapsed");
+      clone.querySelectorAll("[data-maximize-el], [data-maximize-card], [data-toggle-collapse], [data-resumo-vis-hide], [data-resumo-card-collapse]").forEach((b) => {
+        b.remove();
+      });
+      clone.querySelectorAll("[id]").forEach((el) => {
+        el.removeAttribute("id");
+      });
+      body.appendChild(clone);
+    }
+    maxModalOpen = true;
+    modal.hidden = false;
+    const closeBtn = document.getElementById("content-max-close");
+    if (closeBtn && typeof closeBtn.focus === "function") {
+      try {
+        closeBtn.focus();
+      } catch (_e) {}
+    }
+  }
 
   const NAV_SESSION_KEY = "clinmed_nav_session_v1";
 
@@ -1750,6 +1813,7 @@
               <div class="topic-trigger-right">
                 ${t.dayId && dayChipLabels[t.dayId] ? `<span class="course-ecg-pill">${esc(dayChipLabels[t.dayId])}</span>` : ""}
                 ${t.tag ? `<span class="badge">${esc(t.tag)}</span>` : ""}
+                <button type="button" class="btn btn-ghost btn-sm topic-max-btn" data-week-topic-max="${esc(t.id)}" title="Maximizar tópico">⤢</button>
                 <span class="topic-arrow">▾</span>
               </div>
             </div>
@@ -1967,6 +2031,20 @@
         const doneCount = topics.filter((t) => global.StudyState.isTopicDone(t.id)).length;
         const subTabBtn = mainEl().querySelector('[data-subtab="topics"]');
         if (subTabBtn) subTabBtn.textContent = `Resumo (${doneCount}/${topics.length})`;
+      });
+    });
+
+    mainEl().querySelectorAll("[data-week-topic-max]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const item = btn.closest(".topic-item");
+        const titleNode = item ? item.querySelector(".topic-title") : null;
+        if (item) {
+          const wasOpen = item.classList.contains("is-open");
+          item.classList.add("is-open");
+          openMaximizeModal(titleNode ? titleNode.textContent : "Tópico", item);
+          if (!wasOpen) item.classList.remove("is-open");
+        }
       });
     });
 
@@ -2426,12 +2504,44 @@
       window.addEventListener("scroll", updateFocusReadProgress, { passive: true });
     }
 
-    on(document.getElementById("theme-toggle"), "click", () => {
-      const cur = document.documentElement.getAttribute("data-theme") || "dark";
-      const next = cur === "dark" ? "light" : "dark";
-      global.StudyState.setTheme(next);
-      announceStatus("Tema alterado para " + (next === "dark" ? "escuro" : "claro") + ".");
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeMenu = document.getElementById("theme-menu");
+    const THEME_LABELS = {
+      dark: "Noturno Sálvia",
+      ocean: "Meia-Noite Oceano",
+      light: "Claro Clínico",
+    };
+    syncThemeMenuUI(global.StudyState.get().theme || "dark");
+    if (themeMenu) themeMenu.hidden = true;
+    const maxModalInit = document.getElementById("content-max-modal");
+    if (maxModalInit) maxModalInit.hidden = true;
+    on(themeToggle, "click", (e) => {
+      e.stopPropagation();
+      if (!themeMenu) return;
+      const toolsM = document.getElementById("tools-menu");
+      if (toolsM && !toolsM.hidden) {
+        toolsM.hidden = true;
+        const toolsT = document.getElementById("tools-toggle");
+        if (toolsT) toolsT.setAttribute("aria-expanded", "false");
+      }
+      themeMenuOpen = !themeMenuOpen;
+      themeMenu.hidden = !themeMenuOpen;
+      themeToggle.setAttribute("aria-expanded", String(themeMenuOpen));
     });
+    if (themeMenu && typeof themeMenu.querySelectorAll === "function") {
+      themeMenu.querySelectorAll("[data-pick-theme]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const chosen = btn.getAttribute("data-pick-theme") || "dark";
+          global.StudyState.setTheme(chosen);
+          syncThemeMenuUI(chosen);
+          themeMenuOpen = false;
+          themeMenu.hidden = true;
+          if (themeToggle) themeToggle.setAttribute("aria-expanded", "false");
+          announceStatus("Tema alterado para " + (THEME_LABELS[chosen] || chosen) + ".");
+        });
+      });
+    }
 
     on(document.getElementById("sidebar-toggle"), "click", () => {
       if (isMobileViewport()) {
@@ -2465,6 +2575,11 @@
     on(toolsToggle, "click", (e) => {
       e.stopPropagation();
       if (!toolsMenu) return;
+      if (themeMenuOpen && themeMenu) {
+        themeMenuOpen = false;
+        themeMenu.hidden = true;
+        if (themeToggle) themeToggle.setAttribute("aria-expanded", "false");
+      }
       toolsMenu.hidden = !toolsMenu.hidden;
       toolsToggle.setAttribute("aria-expanded", String(!toolsMenu.hidden));
     });
@@ -2472,6 +2587,11 @@
       if (toolsMenu && !toolsMenu.hidden) {
         toolsMenu.hidden = true;
         if (toolsToggle) toolsToggle.setAttribute("aria-expanded", "false");
+      }
+      if (themeMenuOpen && themeMenu) {
+        themeMenuOpen = false;
+        themeMenu.hidden = true;
+        if (themeToggle) themeToggle.setAttribute("aria-expanded", "false");
       }
     });
 
@@ -2486,6 +2606,11 @@
         return;
       }
       if (e.key === "Escape") {
+        const maxModal = document.getElementById("content-max-modal");
+        if (maxModalOpen && maxModal && !maxModal.hidden) {
+          closeMaximizeModal();
+          return;
+        }
         const qnModal = document.getElementById("quick-nav-modal");
         if (quickNavOpen && qnModal && !qnModal.hidden) {
           closeQuickNav();
@@ -2497,6 +2622,15 @@
         }
         if (mobileDrawerOpen && isMobileViewport()) {
           closeMobileDrawer(true);
+          return;
+        }
+        if (themeMenuOpen && themeMenu && !themeMenu.hidden) {
+          themeMenuOpen = false;
+          themeMenu.hidden = true;
+          if (themeToggle) {
+            themeToggle.setAttribute("aria-expanded", "false");
+            themeToggle.focus();
+          }
           return;
         }
         if (toolsMenu && !toolsMenu.hidden) {
@@ -2613,6 +2747,64 @@
 
     on(document.getElementById("lightbox-close"), "click", closeLightbox);
     on(document.getElementById("lightbox-close-bg"), "click", closeLightbox);
+    on(document.getElementById("content-max-close"), "click", closeMaximizeModal);
+    on(document.getElementById("content-max-backdrop"), "click", closeMaximizeModal);
+
+    // Delegação interativa dentro do Modal Maximizado (abas, siglas, mini-caso)
+    const maxBodyEl = document.getElementById("content-max-body");
+    on(maxBodyEl, "click", (e) => {
+      const target = e.target;
+      if (!target || typeof target.closest !== "function") return;
+      const lvlTab = target.closest("[data-level-tab]");
+      if (lvlTab) {
+        const scope = lvlTab.closest(".resumo-topic-card") || maxBodyEl;
+        const key = lvlTab.getAttribute("data-level-tab");
+        scope.querySelectorAll("[data-level-tab]").forEach((b) => {
+          const act = b === lvlTab;
+          b.classList.toggle("is-active", act);
+          b.setAttribute("aria-selected", act ? "true" : "false");
+        });
+        scope.querySelectorAll("[data-level-pane]").forEach((p) => {
+          p.hidden = p.getAttribute("data-level-pane") !== key;
+        });
+        return;
+      }
+      const visTab = target.closest("[data-vis-tab]");
+      if (visTab) {
+        const vScope = visTab.closest(".study-visual-pane") || maxBodyEl;
+        const vKey = visTab.getAttribute("data-vis-tab");
+        vScope.querySelectorAll("[data-vis-tab]").forEach((b) => {
+          const act = b === visTab;
+          b.classList.toggle("is-active", act);
+          b.setAttribute("aria-selected", act ? "true" : "false");
+        });
+        vScope.querySelectorAll("[data-vis-pane]").forEach((p) => {
+          p.hidden = p.getAttribute("data-vis-pane") !== vKey;
+        });
+        return;
+      }
+      const acrBtn = target.closest("[data-acronym-toggle]");
+      if (acrBtn) {
+        const acrBox = acrBtn.closest(".acronym-box");
+        const grid = acrBox ? acrBox.querySelector(".acronym-grid") : null;
+        if (grid) {
+          grid.hidden = !grid.hidden;
+          acrBtn.setAttribute("aria-expanded", String(!grid.hidden));
+          const lbl = acrBtn.querySelector("[data-acronym-lbl]");
+          if (lbl) lbl.textContent = grid.hidden ? "Mostrar legendas" : "Ocultar legendas";
+        }
+        return;
+      }
+      const figTrig = target.closest("[data-inline-fig-src]");
+      if (figTrig) {
+        openLightbox({
+          src: figTrig.getAttribute("data-inline-fig-src") || "",
+          title: figTrig.getAttribute("data-inline-fig-title") || "",
+          caption: figTrig.getAttribute("data-inline-fig-caption") || "",
+          license: figTrig.getAttribute("data-inline-fig-license") || "",
+        });
+      }
+    });
 
     const brandHome = document.getElementById("brand-home");
     const goBrandHome = () => {
@@ -2646,6 +2838,8 @@
     openQuickNav,
     goBack,
     openImageLightbox: openLightbox,
+    openMaximizeModal,
+    closeMaximizeModal,
     announceStatus,
     renderSidebar,
     setFocusMode: applyFocusMode,

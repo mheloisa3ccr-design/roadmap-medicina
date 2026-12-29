@@ -1117,6 +1117,52 @@ function createDomHarness() {
     }
     delete store["clinmed_home_ui_v1"];
     E.boot();
+
+    // v53 check: 3 themes only (no sepia / high-contrast), StudyVisualEnrichment, Split-Pane + Easy->Hard tabs + Acronyms + Mnemonics
+    const htmlSrc = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    for (const th of ["dark", "ocean", "light"]) {
+      if (!htmlSrc.includes('data-pick-theme="' + th + '"')) {
+        errors.push(`v53 theme dropdown missing data-pick-theme="${th}"`);
+      }
+    }
+    if (/data-pick-theme="(?:sepia|high-contrast)"/i.test(htmlSrc)) {
+      errors.push("v53 theme dropdown must NOT include sepia or high-contrast");
+    }
+    const VE = ctx.window.StudyVisualEnrichment;
+    if (!VE || typeof VE.getWeekVisual !== "function" || typeof VE.extractAcronyms !== "function") {
+      errors.push("v53 StudyVisualEnrichment module missing or incomplete");
+    } else {
+      const acrCount = Object.keys(VE.ACRONYM_DICT || {}).length;
+      if (acrCount < 100) errors.push(`v53 ACRONYM_DICT expected >=100 entries, got ${acrCount}`);
+      const wkVisCount = Object.keys(VE.WEEK_VISUALS || {}).length;
+      if (wkVisCount < 16) errors.push(`v53 WEEK_VISUALS expected >=16 weeks, got ${wkVisCount}`);
+      const p1 = VE.getWeekVisual("pneumologia", 1);
+      const p2 = VE.getWeekVisual("pneumologia", 2);
+      if (!p1 || !String(p1.chartSvg || "").includes("Espirometria") || !p2 || !String(p2.chartSvg || "").includes("Espirometria")) {
+        errors.push("v53 pneumologia::1/2 missing spirometry curve SVG");
+      }
+    }
+    const resPlugin = R.getTabPlugins().find((p) => p.id === "resumos_diarios");
+    const resTarget = ctx.document.createElement("DIV");
+    if (resPlugin) resPlugin.render(resTarget, R);
+    const resHtml = resTarget.innerHTML || "";
+    const v53Tokens = [
+      "study-split-grid",
+      "study-visual-pane",
+      "topic-level-tabs",
+      "acronym-box",
+      "procon-compact-card",
+      "mnemonic-card",
+      "data-maximize-el",
+      "data-resumo-vis-hide",
+      "data-read-ac"
+    ];
+    for (const tk of v53Tokens) {
+      if (!resHtml.includes(tk)) errors.push(`v53 Resumos render missing expected token: ${tk}`);
+    }
+    if (/\bundefined\b/.test(resHtml) || /\bNaN\b/.test(resHtml)) {
+      errors.push("v53 Resumos render contains undefined or NaN");
+    }
   }
 
   checks.data = {
@@ -1144,6 +1190,7 @@ function createDomHarness() {
     chartsAndNavAndQBankV4: true,
     globalChartsCoverageV51: true,
     vacancyDatabase2027AndPortalsV52: true,
+    v53VisualStudyAnd3Themes: true,
   };
 })();
 
