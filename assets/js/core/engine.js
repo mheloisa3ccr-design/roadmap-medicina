@@ -746,6 +746,7 @@
       `<div class="nav-bc-trail">${trailHtml}</div>` +
       `</div>` +
       `<div class="nav-bc-right">` +
+      `<button type="button" class="btn btn-ghost btn-sm" data-bc-quick="v27">Vagas 2027</button>` +
       `<button type="button" class="btn btn-ghost btn-sm" data-bc-quick="treino">⚡ Rápido</button>` +
       `<button type="button" class="btn btn-ghost btn-sm" data-bc-quick="search">🔍 Ctrl+K</button>` +
       `</div>`;
@@ -763,6 +764,7 @@
     bar.querySelectorAll("[data-bc-quick]").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (btn.dataset.bcQuick === "treino") openQuickStudy();
+        else if (btn.dataset.bcQuick === "v27") openObsTab("vagas2027");
         else openQuickNav();
       });
     });
@@ -778,6 +780,8 @@
       { cat: "study", kind: "Aba", title: "Quizzes Temáticos (400 questões)", sub: "25 questões por semana clínica", action: () => { openEstudos("quizzes"); } },
       { cat: "study", kind: "Aba", title: "Simulados Residência BR (2020–2026)", sub: "407 questões validadas + log de anuladas", action: () => { openSimulados(); } },
       { cat: "geo", kind: "Residência", title: "Observatório de Residência Médica (Panorama)", sub: "Tabelas, gráficos e radar semanal", action: () => { openObsTab("panorama"); } },
+      { cat: "geo", kind: "Residência", title: "Banco de Vagas & Editais 2027 (6 Unif. + 27 UFs)", sub: "Comparativo 2020–2027, 43 portais oficiais e calculadora c/v", action: () => { openObsTab("vagas2027"); } },
+      { cat: "spec", kind: "Residência", title: "Neurocirurgia Pública 2027 (Planilha & c/v)", sub: "26 programas públicos mapeados com exportação CSV", action: () => { openObsTab("vagas2027", { v27spec: "Neurocirurgia", v27nat: "publica", v27reg: "all", v27uf: "all", v27q: "" }); } },
       { cat: "geo", kind: "Residência", title: "Mapa Interativo BR (Editais & Busca por Área)", sub: "208 locais em 27 UFs com zoom e vagas", action: () => { openObsTab("mapa"); } },
       { cat: "geo", kind: "Residência", title: "Mapa 27 UFs & Demografia CFM 2026", sub: "Processos, bancas e estatísticas por estado", action: () => { openObsTab("estados"); } },
       { cat: "spec", kind: "Residência", title: "Perfis por Área (63 · Especialidades & R+)", sub: "CFM 2026, gráficos macrorregionais e proporção", action: () => { openObsTab("especialidades"); } },

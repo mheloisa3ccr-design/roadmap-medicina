@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "scheduleLabel": "Domingos às 21:00 (America/Sao_Paulo)",
-  "lastCheckedIso": "2026-12-14T14:51:36.446026-03:00",
-  "lastCheckedDate": "2026-12-14",
+  "lastCheckedIso": "2026-12-29T13:54:31.959354-03:00",
+  "lastCheckedDate": "2026-12-29",
   "portals": [
     {
-      "id": "portal_enare",
-      "name": "ENARE / EBSERH",
+      "id": "portal_enare_2026_fgv",
+      "name": "ENARE 2026/2027 (FGV)",
       "processId": "enare",
       "uf": "Nacional",
       "sphere": "federal",
@@ -19,7 +19,7 @@
         "Edital REDE HU+",
         "Prêmio de Avaliação de Tecnologias em Saúde - Edição 2026"
       ],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_cnrm_mec",
@@ -32,7 +32,402 @@
       "portalStatus": "Instável (The read operation timed out)",
       "pageTitle": "CNRM / MEC",
       "notices": [],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_aremg",
+      "name": "PSU-MG 2027 (AREMG)",
+      "processId": "psu_mg",
+      "uf": "MG",
+      "sphere": "estadual",
+      "url": "https://www.aremg.org.br/processos-atuais",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Processos Atuais | Residência Médica - Associação de Apoio a Residência Médica de Minas Gerais - AREMG",
+      "notices": [
+        "PROCESSO SELETIVO",
+        "Processo Seletivo de Residência Médica - Amil 2027",
+        "Processo Seletivo de Residência Médica - Amil - Rede Total Care 2027"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_psu_go_2027",
+      "name": "PSU-GO 2027 (Verbena/UFG)",
+      "processId": "psu_go",
+      "uf": "GO",
+      "sphere": "estadual",
+      "url": "https://sistemas.institutoverbena.ufg.br/2027/coreme-ses/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "IV - COREME - SES/GO - 2027",
+      "notices": [
+        "Edital de Abertura Nº 24/2026 - Consolidado pelo Edital Complementar Nº 02/2026",
+        "Edital Complementar Nº 02/2026",
+        "Edital Complementar Nº 01/2026"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_iaupe",
+      "name": "SUS-PE 2027 (UPENET/IAUPE)",
+      "processId": "ses_pe",
+      "uf": "PE",
+      "sphere": "estadual",
+      "url": "https://www.upenet.com.br/concursos/2027/27_RED_MED/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "UPENET | Residência Med 2027",
+      "notices": [
+        "PROCESSO SELETIVO DA RESIDÊNCIA MÉDICA 2027",
+        "residenciamedica2027@iaupe.com.br",
+        "NOTA INFORMATIVA Nº 001/2026"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_psu_pa_2027",
+      "name": "PSU-PA 2027 (PROSEL/UEPA)",
+      "processId": "psu_pa",
+      "uf": "PA",
+      "sphere": "estadual",
+      "url": "https://prosel.uepa.br/rm2027/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "PROCESSO SELETIVO UNIFICADO PARA OS PROGRAMAS DE RESIDÊNCIA MÉDICA DO ESTADO DO PARÁ EM 2027 (PSU/2027) – PROSEL – Pagin",
+      "notices": [
+        "PROCESSO SELETIVO UNIFICADO PARA OS PROGRAMAS DE RESIDÊNCIA MÉDICA DO ESTADO DO PARÁ EM 2027 (PSU/2027)",
+        "Edital 148/2026",
+        "Página do Candidato (Clique Aqui para Acompanhar sua inscrição) 13 a 26/11/2026"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_psu_al_2027",
+      "name": "PSU-AL 2027 (Strix Educação)",
+      "processId": "psu_al",
+      "uf": "AL",
+      "sphere": "estadual",
+      "url": "https://strixeducacao.com.br/evento/alaem-processo-seletivo-unificado-de-residencia-medica-alagoas-2027/",
+      "httpStatus": 0,
+      "portalStatus": "Instável (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certific)",
+      "pageTitle": "PSU-AL 2027 (Strix Educação)",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_palmas_mfc_2027",
+      "name": "SMS Palmas-TO (MFC 2027)",
+      "processId": "sms_palmas",
+      "uf": "TO",
+      "sphere": "municipal",
+      "url": "https://portal.palmas.to.gov.br/core/noticias/saude-abre-selecao-com-20-vagas-para-residencia-medica-em-medicina-de-familia-e-comunidade/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Prefeitura de Palmas",
+      "notices": [
+        "Educação de Palmas concede 1.234 progressões a servidores em 2026",
+        "Educação de Palmas reúne avanços na aprendizagem, valorização profissional e investimentos em 2026",
+        "Todos os resultado >"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_sesab_ba",
+      "name": "SESAB / SUS-BA",
+      "processId": "sus_ba",
+      "uf": "BA",
+      "sphere": "estadual",
+      "url": "https://www.saude.ba.gov.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Início | sesab",
+      "notices": [
+        "Residências em Saúde"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_esp_ce",
+      "name": "ESP-CE (Ceará)",
+      "processId": "psu_ce",
+      "uf": "CE",
+      "sphere": "estadual",
+      "url": "https://www.esp.ce.gov.br/",
+      "httpStatus": 0,
+      "portalStatus": "Instável (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certific)",
+      "pageTitle": "ESP-CE (Ceará)",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_surce",
+      "name": "SURCE / UFC-CE",
+      "processId": "psu_ce",
+      "uf": "CE",
+      "sphere": "estadual",
+      "url": "https://www.resmedceara.ufc.br/",
+      "httpStatus": 0,
+      "portalStatus": "Instável (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:101)",
+      "pageTitle": "SURCE / UFC-CE",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufpb_coreme",
+      "name": "COREME / UFPB (PB)",
+      "processId": "ufpb_pb",
+      "uf": "PB",
+      "sphere": "federal",
+      "url": "https://www.ccm.ufpb.br/residencia/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "COREME - Comissão de Residência Médica",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufcg_pb",
+      "name": "UFCG (PB)",
+      "processId": "ufcg_pb",
+      "uf": "PB",
+      "sphere": "federal",
+      "url": "https://www.ufcg.edu.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Universidade Federal de Campina Grande",
+      "notices": [
+        "UFCG publica edital de seleção para mestrado em História"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufpe_coreme",
+      "name": "COREME / UFPE (PE)",
+      "processId": "ufpe_pe",
+      "uf": "PE",
+      "sphere": "federal",
+      "url": "https://agencia.ufpe.br/cursos/residencias",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Programas de Residência - UFPE",
+      "notices": [
+        "Residência Pedagógica",
+        "Residências em Saúde",
+        "Inscrições Bolsistas / Acompanhamento On-line"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_upe_pe",
+      "name": "UPE (PE)",
+      "processId": "ses_pe",
+      "uf": "PE",
+      "sphere": "estadual",
+      "url": "https://www.upe.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "INÍCIO - Universidade De Pernambuco - UPE",
+      "notices": [
+        "Programa de Residência Pedagógica",
+        "UPE realiza o acolhimento dos primeiros colocados do SSA3 2027"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufpi_pi",
+      "name": "UFPI (PI)",
+      "processId": "ufpi_pi",
+      "uf": "PI",
+      "sphere": "federal",
+      "url": "https://www.ufpi.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Página Inicial - UFPI",
+      "notices": [
+        "Seu semestre começa aqui: confira o Calendário Acadêmico 2026",
+        "CTT/UFPI é a única escola técnica vinculada a uma universidade federal aprovada no PET-Saúde Digital 2026",
+        "SiSU 2027: UFPI ofertará 186 vagas específicas para estudantes indígenas"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_funcitern_uern_2027",
+      "name": "FUNCITERN / COREME UERN 2027",
+      "processId": "uern_rn",
+      "uf": "RN",
+      "sphere": "estadual",
+      "url": "https://www.funcitern.org.br/selecaocoreme",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "SELEÇÃO COREME | FUNCITERN",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufrn_rn",
+      "name": "UFRN (RN)",
+      "processId": "ufrn_rn",
+      "uf": "RN",
+      "sphere": "federal",
+      "url": "https://www.ufrn.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Portal da UFRN",
+      "notices": [
+        "Eventos de tecnologia e inovação para acompanhar em Natal em 2027",
+        "PLS 2024-2027"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufs_se",
+      "name": "UFS (SE)",
+      "processId": "ufs_se",
+      "uf": "SE",
+      "sphere": "federal",
+      "url": "https://www.ufs.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Portal UFS",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ses_df",
+      "name": "SES-DF (Distrito Federal)",
+      "processId": "ses_df",
+      "uf": "DF",
+      "sphere": "estadual",
+      "url": "https://www.saude.df.gov.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Secretaria de Saúde do Distrito Federal",
+      "notices": [
+        "Residência Médica"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufmt_mt",
+      "name": "UFMT (MT)",
+      "processId": "ufmt_mt",
+      "uf": "MT",
+      "sphere": "federal",
+      "url": "https://www.ufmt.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Portal da Universidade Federal de Mato Grosso - UFMT",
+      "notices": [
+        "Sisu 2027: inscrições serão abertas em 19 de janeiro",
+        "UFMT lança editais de bolsas de extensão para 2027"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufms_ms",
+      "name": "UFMS (MS)",
+      "processId": "ufms_ms",
+      "uf": "MS",
+      "sphere": "federal",
+      "url": "https://www.ufms.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "UFMS - Universidade Federal de Mato Grosso do Sul",
+      "notices": [
+        "Conselho Universitário aprova voto paritário na UFMS a partir de 2027",
+        "Curso de Capacitação em Biossegurança está com inscrições abertas para servidores da UFMS",
+        "Solenidade remota da UFMS Digital encerra ciclo de cerimônias de 2026"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_sesa_es",
+      "name": "SESA-ES (Espírito Santo)",
+      "processId": "sesa_es",
+      "uf": "ES",
+      "sphere": "estadual",
+      "url": "https://saude.es.gov.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "SESA - Secretaria de Estado da Saúde do Espírito Santo",
+      "notices": [
+        "Plano Anual 2026 - Gerência de Auditoria em Saúde - GAS",
+        "Plano Anual 2027 - Gerência de Auditoria em Saúde - GAS",
+        "Eleições 2024/2027"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_santacasa_jf_2027",
+      "name": "Santa Casa JF (PSU-MG 2027)",
+      "processId": "psu_mg",
+      "uf": "MG",
+      "sphere": "privado",
+      "url": "https://www.santacasajf.org.br/edital-psu-2027-programas-de-residencia-medica/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Santa Casa de Juiz de Fora",
+      "notices": [
+        "Residência Médica",
+        "Edital PSU 2027 – Programas de Residência Médica",
+        "Santa Casa de Misericórdia de Juiz de Fora – Edital PSU MG 2027"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_risoleta_mg_2027",
+      "name": "Hospital Risoleta Neves 2027",
+      "processId": "psu_mg",
+      "uf": "MG",
+      "sphere": "estadual",
+      "url": "https://www.hrtn.fundep.ufmg.br/detalhe-da-materia/info/26312/oportunidade-faca-sua-residencia-medica-no-risoleta-em-2027/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Hospital Risoleta Neves 2027",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_uerj_2027",
+      "name": "UERJ Edital 15/2026 (2027 PDF)",
+      "processId": "uerj",
+      "uf": "RJ",
+      "sphere": "estadual",
+      "url": "https://www.residenciamedica.com.br/wp-content/uploads/editais/2027/uerj-2027-edital-152026-acesso-direto-41627dc9.pdf",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Edital PDF oficial 2027",
+      "notices": [
+        "Documento PDF oficial disponível para consulta"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufrj_rj",
+      "name": "UFRJ Residência Médica",
+      "processId": "ufrj",
+      "uf": "RJ",
+      "sphere": "federal",
+      "url": "https://residencia.ufrj.br/",
+      "httpStatus": 0,
+      "portalStatus": "Instável (<urlopen error timed out>)",
+      "pageTitle": "UFRJ Residência Médica",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_vunesp",
+      "name": "SUS-SP 2027 (VUNESP SESA2601)",
+      "processId": "sus_sp",
+      "uf": "SP",
+      "sphere": "estadual",
+      "url": "https://www.vunesp.com.br/SESA2601",
+      "httpStatus": 403,
+      "portalStatus": "Protegido (HTTP 403)",
+      "pageTitle": "SUS-SP 2027 (VUNESP SESA2601)",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_fuvest_usp",
@@ -49,100 +444,54 @@
         "EDITAIS 39 a 42/2026 (NOVOS)",
         "EDITAIS 21 A 27 E 31/2026"
       ],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
     },
     {
-      "id": "portal_vunesp",
-      "name": "VUNESP (SUS-SP / UNESP / Einstein / Sírio)",
-      "processId": "sus_sp",
+      "id": "portal_fmusp_2027",
+      "name": "USP / FMUSP COREME 2027",
+      "processId": "usp_sp",
       "uf": "SP",
       "sphere": "estadual",
-      "url": "https://www.vunesp.com.br/",
-      "httpStatus": 403,
-      "portalStatus": "Protegido (HTTP 403)",
-      "pageTitle": "VUNESP (SUS-SP / UNESP / Einstein / Sírio)",
+      "url": "https://www.fm.usp.br/coreme/residencia/processo-seletivo",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": ":: FMUSP",
+      "notices": [
+        "Residência Médica",
+        "Processo seletivo",
+        "Programas de Residência Médica"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_fmusp_updates_2027",
+      "name": "FMUSP Atualizações 2027",
+      "processId": "usp_sp",
+      "uf": "SP",
+      "sphere": "estadual",
+      "url": "https://fm.usp.br/coreme/destaques/atualizacoes-processo-seletivo-de-residencia-medica-2027",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": ":: FMUSP",
+      "notices": [
+        "Residência Médica",
+        "Programas de Residência Médica",
+        "Processo seletivo"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_iamspe_2027",
+      "name": "IAMSPE 2027 (DOE-SP CEDEP 02/2026)",
+      "processId": "iamspe",
+      "uf": "SP",
+      "sphere": "estadual",
+      "url": "https://www.doe.sp.gov.br/executivo/secretaria-de-gestao-e-governo-digital/edital-de-abertura-de-inscricoes-cedep-n-02-2026-processo-seletivo-para-preenchimento-de-vagas-do-programa-de-residencia-medica-2027-2026100213271462179095",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Diário Oficial do Estado de São Paulo",
       "notices": [],
-      "lastCheckedDate": "2026-12-14"
-    },
-    {
-      "id": "portal_aremg",
-      "name": "AREMG / PSU-MG",
-      "processId": "psu_mg",
-      "uf": "MG",
-      "sphere": "estadual",
-      "url": "https://www.aremg.org.br/",
-      "httpStatus": 200,
-      "portalStatus": "Verificado (HTTP 200)",
-      "pageTitle": "Residência Médica - Associação de Apoio a Residência Médica de Minas Gerais - AREMG - Página Inicial",
-      "notices": [
-        "PROCESSO SELETIVO",
-        "Residência Médica"
-      ],
-      "lastCheckedDate": "2026-12-14"
-    },
-    {
-      "id": "portal_amrigs",
-      "name": "AMRIGS (RS/SC/MS)",
-      "processId": "amrigs",
-      "uf": "RS",
-      "sphere": "privado",
-      "url": "https://www.amrigs.org.br/",
-      "httpStatus": 200,
-      "portalStatus": "Verificado (HTTP 200)",
-      "pageTitle": "AMRIGS - Associação Médica do Rio Grande do Sul",
-      "notices": [
-        "Editais e Inscrições",
-        "Lançamento da Brain Week 2027 reúne lideranças em Porto Alegre",
-        "Edição Set e Out – 2026 (Download)"
-      ],
-      "lastCheckedDate": "2026-12-14"
-    },
-    {
-      "id": "portal_amp",
-      "name": "AMP-PR",
-      "processId": "amp_pr",
-      "uf": "PR",
-      "sphere": "privado",
-      "url": "https://www.amp.org.br/",
-      "httpStatus": 200,
-      "portalStatus": "Verificado (HTTP 200)",
-      "pageTitle": "AMP - Associação Médica do Paraná",
-      "notices": [
-        "Exame de Residência",
-        "R$ 180 de desconto na inscrição do Exame de Residência Médica",
-        "Conselho Deliberativo da AMP se reúne e debate ações para 2027"
-      ],
-      "lastCheckedDate": "2026-12-14"
-    },
-    {
-      "id": "portal_surce",
-      "name": "SURCE / UFC-CE",
-      "processId": "psu_ce",
-      "uf": "CE",
-      "sphere": "estadual",
-      "url": "https://www.resmedceara.ufc.br/",
-      "httpStatus": 502,
-      "portalStatus": "Instável (HTTP 502)",
-      "pageTitle": "SURCE / UFC-CE",
-      "notices": [],
-      "lastCheckedDate": "2026-12-14"
-    },
-    {
-      "id": "portal_iaupe",
-      "name": "IAUPE / SES-PE",
-      "processId": "ses_pe",
-      "uf": "PE",
-      "sphere": "estadual",
-      "url": "https://www.upenet.com.br/",
-      "httpStatus": 200,
-      "portalStatus": "Verificado (HTTP 200)",
-      "pageTitle": "UPENET",
-      "notices": [
-        "Inscrições abertas!!!",
-        "Concurso público - UPE - Advogados 2026",
-        "ATENÇÃO AOS CANDIDATOS DA RESIDÊNCIA MÉDICA E ÁREA PROFSSIONAL DE SAÚDE 2026"
-      ],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_unifesp",
@@ -159,7 +508,7 @@
         "REGIMENTO INTERNO DA COMISSÃO DE RESIDÊNCIA MÉDICA – COREME/EPM/UNIFESP",
         "Moradia Provisória da Residência Médica - 2026 - VAGAS REMANESCENTES - OUTUBRO 2026"
       ],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_unicamp",
@@ -172,20 +521,7 @@
       "portalStatus": "Instável (HTTP 404)",
       "pageTitle": "UNICAMP COREME",
       "notices": [],
-      "lastCheckedDate": "2026-12-14"
-    },
-    {
-      "id": "portal_hcpa",
-      "name": "HCPA / UFRGS",
-      "processId": "hcpa_ufrgs",
-      "uf": "RS",
-      "sphere": "federal",
-      "url": "https://www.hcpa.edu.br/ensino/residencias/residencia-medica",
-      "httpStatus": 404,
-      "portalStatus": "Instável (HTTP 404)",
-      "pageTitle": "HCPA / UFRGS",
-      "notices": [],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_einstein",
@@ -194,15 +530,11 @@
       "uf": "SP",
       "sphere": "privado",
       "url": "https://ensino.einstein.br/residencia-medica",
-      "httpStatus": 200,
-      "portalStatus": "Verificado (HTTP 200)",
-      "pageTitle": "Residencia-medica – einsteinbr",
-      "notices": [
-        "Ver todos os resultados",
-        "Extensivo R1 2027",
-        "Extensivo R1 2027 com Mentoria"
-      ],
-      "lastCheckedDate": "2026-12-14"
+      "httpStatus": 0,
+      "portalStatus": "Instável (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_)",
+      "pageTitle": "Albert Einstein",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_sirio",
@@ -211,11 +543,11 @@
       "uf": "SP",
       "sphere": "privado",
       "url": "https://iep.hospitalsiriolibanes.org.br/",
-      "httpStatus": 502,
-      "portalStatus": "Instável (HTTP 502)",
+      "httpStatus": 0,
+      "portalStatus": "Instável (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:101)",
       "pageTitle": "Sírio-Libanês",
       "notices": [],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_sms_sp",
@@ -231,10 +563,560 @@
         "COREMU SMS/SP Realiza cerimonia de encerramento das residências Multiprofissionais",
         "Cadernos de Competência da Comissão de Residência Médica em Rede (8ªCOREME)"
       ],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufpr_nc_2027",
+      "name": "UFPR NC (Residências 2026/2027)",
+      "processId": "ufpr_pr",
+      "uf": "PR",
+      "sphere": "federal",
+      "url": "https://app.nc.ufpr.br/concursos_institucionais/residencias/2027/curriculum_entrada.php",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Núcleo de Concursos / PROGRAD / UFPR",
+      "notices": [
+        "Observe atentamente no(s) edital(ais) do processo de seleção os prazos para efetuar o upload",
+        "Certifique-se de que os itens apresentados neste sistema são os mesmos que constam no edital do processo seletivo"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_uepg_2027",
+      "name": "UEPG 2027 (Editais & c/v)",
+      "processId": "uepg_pr",
+      "uf": "PR",
+      "sphere": "estadual",
+      "url": "https://hu.uepg.br/editais-dac/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Editais Dac – Hospitais Universitários da Universidade Estadual de Ponta Grossa",
+      "notices": [
+        "Residências Médicas",
+        "Residências Uni e Multiprofissionais",
+        "Escalas – Residências"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_amp",
+      "name": "AMP-PR 2027 (UCAMP/AMP)",
+      "processId": "amp_pr",
+      "uf": "PR",
+      "sphere": "privado",
+      "url": "https://ucamp.org.br/web/residencia-medica",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "UCAMP - Associação Médica do Paraná Universidade Corporativa",
+      "notices": [
+        "Residência Médica",
+        "Exame AMP - Prova Seletiva para Concurso de Residência Médica – 2026-2027",
+        "Confirmar Inscrição"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_amrigs",
+      "name": "AMRIGS 2027 (RS/SC/MS)",
+      "processId": "amrigs",
+      "uf": "RS",
+      "sphere": "privado",
+      "url": "https://www.amrigs.org.br/prova/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Prova AMB/AMRIGS - AMRIGS",
+      "notices": [
+        "Editais e Inscrições",
+        "Prova AMB/AMRIGS 2026",
+        "Resultado do Sorteio Público de Desempate - Prova AMB, AMRIGS, ACM E AMMS 01/2026, Edital de Abertura Unificado - Escola de Saúde Pública SES/RS"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_uffs_2027",
+      "name": "UFFS 2027 (via AMRIGS)",
+      "processId": "uffs_rs",
+      "uf": "RS",
+      "sphere": "federal",
+      "url": "https://site-prod.uffs.edu.br/uffs/processo-seletivo-2027/amrigs",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Universidade Federal da Fronteira Sul - UFFS",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_hcpa",
+      "name": "HCPA / UFRGS",
+      "processId": "hcpa_ufrgs",
+      "uf": "RS",
+      "sphere": "federal",
+      "url": "https://www.hcpa.edu.br/ensino/residencias/residencia-medica",
+      "httpStatus": 404,
+      "portalStatus": "Instável (HTTP 404)",
+      "pageTitle": "HCPA / UFRGS",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufsc_2027",
+      "name": "UFSC 2027 (Classif. Preliminar)",
+      "processId": "ufsc_sc",
+      "uf": "SC",
+      "sphere": "federal",
+      "url": "https://residenciamedica.ufsc.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Residência Médica do Hospital Universitário da Universidade Federal de Santa Catarina – HU/UFSC",
+      "notices": [
+        "Residência Médica do Hospital Universitário da Universidade Federal de Santa Catarina – HU/UFSC",
+        "COMISSÃO DA RESIDÊNCIA MÉDICA",
+        "PROGRAMAS DE RESIDÊNCIA MÉDICA – ESPECIALIDADES"
+      ],
+      "lastCheckedDate": "2026-12-29"
     }
   ],
   "openEditaisCatalog": [
+    {
+      "processId": "enare",
+      "institution": "ENARE 2026/2027 (FGV / EBSERH)",
+      "uf": "Nacional",
+      "sphere": "federal",
+      "cycle": "2026/2027",
+      "headline": "Portal FGV oficial com editais de acesso direto/pré-requisito, mapa de instituições e vagas, provas, gabaritos e matrículas.",
+      "portalStatus": "Portal oficial 2026/2027",
+      "url": "https://enare2026.conhecimento.fgv.br/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "psu_mg",
+      "institution": "PSU-MG 2027 (AREMG)",
+      "uf": "MG",
+      "sphere": "estadual",
+      "cycle": "2027",
+      "headline": "1.425 vagas divulgadas no processo unificado mineiro (editais, retificações, instituições participantes e convocações).",
+      "portalStatus": "Edital 2027 divulgado",
+      "url": "https://www.aremg.org.br/processos-atuais",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "psu_go",
+      "institution": "PSU-GO 2027 (Instituto Verbena/UFG · SES-GO)",
+      "uf": "GO",
+      "sphere": "estadual",
+      "cycle": "2027",
+      "headline": "219 vagas de residência médica ofertadas pela Secretaria Estadual de Saúde de Goiás.",
+      "portalStatus": "Edital 2027 divulgado",
+      "url": "https://sistemas.institutoverbena.ufg.br/2027/coreme-ses/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "ses_pe",
+      "institution": "SUS-PE 2027 (UPENET/IAUPE)",
+      "uf": "PE",
+      "sphere": "estadual",
+      "cycle": "2027",
+      "headline": "995 vagas com concorrência geral, lista de inscritos, provas e gabaritos já publicados.",
+      "portalStatus": "Concorrência publicada",
+      "url": "https://www.upenet.com.br/concursos/2027/27_RED_MED/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "psu_pa",
+      "institution": "PSU-PA 2027 (PROSEL/UEPA)",
+      "uf": "PA",
+      "sphere": "estadual",
+      "cycle": "2027",
+      "headline": "Edital nº 148/2026 (Belém, Santarém e Marabá): UEPA, Ophir Loyola, Santa Casa PA, Gaspar Vianna, H. Metropolitano e SMS Belém.",
+      "portalStatus": "Edital 148/2026 publicado",
+      "url": "https://prosel.uepa.br/rm2027/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "psu_al",
+      "institution": "PSU-AL 2027 (Strix Educação)",
+      "uf": "AL",
+      "sphere": "estadual",
+      "cycle": "2027",
+      "headline": "Hospital Metropolitano de Alagoas confirmou 10 vagas; inscrições até 06/01/2027.",
+      "portalStatus": "Inscrições abertas",
+      "url": "https://strixeducacao.com.br/evento/alaem-processo-seletivo-unificado-de-residencia-medica-alagoas-2027/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "sus_sp",
+      "institution": "SUS-SP 2027 (VUNESP SESA2601)",
+      "uf": "SP",
+      "sphere": "estadual",
+      "cycle": "2027",
+      "headline": "1.405 vagas anunciadas na VUNESP vs 1.385 no edital inicial publicado no DOE-SP (conferir retificações).",
+      "portalStatus": "Acompanhar retificações",
+      "url": "https://www.vunesp.com.br/SESA2601",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "sms_palmas",
+      "institution": "SMS Palmas-TO (MFC 2027)",
+      "uf": "TO",
+      "sphere": "municipal",
+      "cycle": "2027",
+      "headline": "20 vagas para Medicina de Família e Comunidade; inscrições de 07/12/2026 a 04/01/2027.",
+      "portalStatus": "Inscrições abertas",
+      "url": "https://portal.palmas.to.gov.br/core/noticias/saude-abre-selecao-com-20-vagas-para-residencia-medica-em-medicina-de-familia-e-comunidade/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "ufsc_sc",
+      "institution": "UFSC 2027 (SC)",
+      "uf": "SC",
+      "sphere": "federal",
+      "cycle": "2027",
+      "headline": "Classificação preliminar por especialidade publicada em 28/12/2026, junto ao edital e retificações.",
+      "portalStatus": "Classificação publicada",
+      "url": "https://residenciamedica.ufsc.br/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "uepg_pr",
+      "institution": "UEPG / AMP 2027 (PR)",
+      "uf": "PR",
+      "sphere": "estadual",
+      "cycle": "2027",
+      "headline": "Documento Candidato-Vaga Exame 2026-2027, editais e resultados disponíveis no portal DAC/UEPG.",
+      "portalStatus": "Concorrência publicada",
+      "url": "https://hu.uepg.br/editais-dac/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "uern_rn",
+      "institution": "COREME / UERN 2027 (FUNCITERN)",
+      "uf": "RN",
+      "sphere": "estadual",
+      "cycle": "2027",
+      "headline": "Editais, inscrições homologadas, ensalamento e gabaritos disponíveis em funcitern.org.br.",
+      "portalStatus": "Inscrições homologadas",
+      "url": "https://www.funcitern.org.br/selecaocoreme",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "iamspe",
+      "institution": "IAMSPE 2027 (Edital CEDEP nº 02/2026)",
+      "uf": "SP",
+      "sphere": "estadual",
+      "cycle": "2027",
+      "headline": "Edital de abertura de inscrições publicado no Diário Oficial do Estado de São Paulo (DOE-SP).",
+      "portalStatus": "Edital publicado DOE",
+      "url": "https://www.doe.sp.gov.br/executivo/secretaria-de-gestao-e-governo-digital/edital-de-abertura-de-inscricoes-cedep-n-02-2026-processo-seletivo-para-preenchimento-de-vagas-do-programa-de-residencia-medica-2027-2026100213271462179095",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "uerj",
+      "institution": "UERJ 2027 (Edital nº 15/2026)",
+      "uf": "RJ",
+      "sphere": "estadual",
+      "cycle": "2027",
+      "headline": "Edital oficial de Residência Médica 2027 (Acesso Direto) disponível em PDF.",
+      "portalStatus": "Edital PDF publicado",
+      "url": "https://www.residenciamedica.com.br/wp-content/uploads/editais/2027/uerj-2027-edital-152026-acesso-direto-41627dc9.pdf",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "enare",
+      "institution": "ENARE 2026/2027 (FGV)",
+      "uf": "Nacional",
+      "sphere": "federal",
+      "cycle": "2026/2027",
+      "headline": "Exame Nacional de Residência (Enare)",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://enare.ebserh.gov.br/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "psu_mg",
+      "institution": "PSU-MG 2027 (AREMG)",
+      "uf": "MG",
+      "sphere": "estadual",
+      "cycle": "2026/2027",
+      "headline": "PROCESSO SELETIVO",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.aremg.org.br/processos-atuais",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "psu_go",
+      "institution": "PSU-GO 2027 (Verbena/UFG)",
+      "uf": "GO",
+      "sphere": "estadual",
+      "cycle": "2026/2027",
+      "headline": "Edital de Abertura Nº 24/2026 - Consolidado pelo Edital Complementar Nº 02/2026",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://sistemas.institutoverbena.ufg.br/2027/coreme-ses/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "ses_pe",
+      "institution": "SUS-PE 2027 (UPENET/IAUPE)",
+      "uf": "PE",
+      "sphere": "estadual",
+      "cycle": "2026/2027",
+      "headline": "PROCESSO SELETIVO DA RESIDÊNCIA MÉDICA 2027",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.upenet.com.br/concursos/2027/27_RED_MED/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "psu_pa",
+      "institution": "PSU-PA 2027 (PROSEL/UEPA)",
+      "uf": "PA",
+      "sphere": "estadual",
+      "cycle": "2026/2027",
+      "headline": "PROCESSO SELETIVO UNIFICADO PARA OS PROGRAMAS DE RESIDÊNCIA MÉDICA DO ESTADO DO PARÁ EM 2027 (PSU/2027)",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://prosel.uepa.br/rm2027/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "sms_palmas",
+      "institution": "SMS Palmas-TO (MFC 2027)",
+      "uf": "TO",
+      "sphere": "municipal",
+      "cycle": "2026/2027",
+      "headline": "Educação de Palmas concede 1.234 progressões a servidores em 2026",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://portal.palmas.to.gov.br/core/noticias/saude-abre-selecao-com-20-vagas-para-residencia-medica-em-medicina-de-familia-e-comunidade/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "sus_ba",
+      "institution": "SESAB / SUS-BA",
+      "uf": "BA",
+      "sphere": "estadual",
+      "cycle": "2026/2027",
+      "headline": "Residências em Saúde",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.saude.ba.gov.br/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "ufcg_pb",
+      "institution": "UFCG (PB)",
+      "uf": "PB",
+      "sphere": "federal",
+      "cycle": "2026/2027",
+      "headline": "UFCG publica edital de seleção para mestrado em História",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.ufcg.edu.br/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "ufpe_pe",
+      "institution": "COREME / UFPE (PE)",
+      "uf": "PE",
+      "sphere": "federal",
+      "cycle": "2026/2027",
+      "headline": "Residência Pedagógica",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://agencia.ufpe.br/cursos/residencias",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "ses_pe",
+      "institution": "UPE (PE)",
+      "uf": "PE",
+      "sphere": "estadual",
+      "cycle": "2026/2027",
+      "headline": "Programa de Residência Pedagógica",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.upe.br/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "ufpi_pi",
+      "institution": "UFPI (PI)",
+      "uf": "PI",
+      "sphere": "federal",
+      "cycle": "2026/2027",
+      "headline": "Seu semestre começa aqui: confira o Calendário Acadêmico 2026",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.ufpi.br/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "ufrn_rn",
+      "institution": "UFRN (RN)",
+      "uf": "RN",
+      "sphere": "federal",
+      "cycle": "2026/2027",
+      "headline": "Eventos de tecnologia e inovação para acompanhar em Natal em 2027",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.ufrn.br/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "ses_df",
+      "institution": "SES-DF (Distrito Federal)",
+      "uf": "DF",
+      "sphere": "estadual",
+      "cycle": "2026/2027",
+      "headline": "Residência Médica",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.saude.df.gov.br/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "ufmt_mt",
+      "institution": "UFMT (MT)",
+      "uf": "MT",
+      "sphere": "federal",
+      "cycle": "2026/2027",
+      "headline": "Sisu 2027: inscrições serão abertas em 19 de janeiro",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.ufmt.br/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "ufms_ms",
+      "institution": "UFMS (MS)",
+      "uf": "MS",
+      "sphere": "federal",
+      "cycle": "2026/2027",
+      "headline": "Conselho Universitário aprova voto paritário na UFMS a partir de 2027",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.ufms.br/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "sesa_es",
+      "institution": "SESA-ES (Espírito Santo)",
+      "uf": "ES",
+      "sphere": "estadual",
+      "cycle": "2026/2027",
+      "headline": "Plano Anual 2026 - Gerência de Auditoria em Saúde - GAS",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://saude.es.gov.br/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "psu_mg",
+      "institution": "Santa Casa JF (PSU-MG 2027)",
+      "uf": "MG",
+      "sphere": "privado",
+      "cycle": "2026/2027",
+      "headline": "Residência Médica",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.santacasajf.org.br/edital-psu-2027-programas-de-residencia-medica/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "uerj",
+      "institution": "UERJ Edital 15/2026 (2027 PDF)",
+      "uf": "RJ",
+      "sphere": "estadual",
+      "cycle": "2026/2027",
+      "headline": "Documento PDF oficial disponível para consulta",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.residenciamedica.com.br/wp-content/uploads/editais/2027/uerj-2027-edital-152026-acesso-direto-41627dc9.pdf",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "usp_sp",
+      "institution": "FUVEST / USP-SP",
+      "uf": "SP",
+      "sphere": "estadual",
+      "cycle": "2026/2027",
+      "headline": "Instrução Normativa – USP – Publicado no DOE de 03/12/2026",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.fuvest.br/residencia-medica/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "usp_sp",
+      "institution": "USP / FMUSP COREME 2027",
+      "uf": "SP",
+      "sphere": "estadual",
+      "cycle": "2026/2027",
+      "headline": "Residência Médica",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.fm.usp.br/coreme/residencia/processo-seletivo",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "unifesp",
+      "institution": "UNIFESP COREME",
+      "uf": "SP",
+      "sphere": "federal",
+      "cycle": "2026/2027",
+      "headline": "Comissão de Residência Médica Escola Paulista de Medicina",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://coreme.unifesp.br/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "sms_sp_sus",
+      "institution": "SMS-SP / COREME",
+      "uf": "SP",
+      "sphere": "municipal",
+      "cycle": "2026/2027",
+      "headline": "COREMU SMS/SP Realiza cerimonia de encerramento das residências Multiprofissionais",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.prefeitura.sp.gov.br/cidade/secretarias/saude/ems/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "ufpr_pr",
+      "institution": "UFPR NC (Residências 2026/2027)",
+      "uf": "PR",
+      "sphere": "federal",
+      "cycle": "2026/2027",
+      "headline": "Observe atentamente no(s) edital(ais) do processo de seleção os prazos para efetuar o upload",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://app.nc.ufpr.br/concursos_institucionais/residencias/2027/curriculum_entrada.php",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "uepg_pr",
+      "institution": "UEPG 2027 (Editais & c/v)",
+      "uf": "PR",
+      "sphere": "estadual",
+      "cycle": "2026/2027",
+      "headline": "Residências Médicas",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://hu.uepg.br/editais-dac/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "amp_pr",
+      "institution": "AMP-PR 2027 (UCAMP/AMP)",
+      "uf": "PR",
+      "sphere": "privado",
+      "cycle": "2026/2027",
+      "headline": "Residência Médica",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://ucamp.org.br/web/residencia-medica",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "amrigs",
+      "institution": "AMRIGS 2027 (RS/SC/MS)",
+      "uf": "RS",
+      "sphere": "privado",
+      "cycle": "2026/2027",
+      "headline": "Editais e Inscrições",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://www.amrigs.org.br/prova/",
+      "detectedAt": "2026-12-29"
+    },
+    {
+      "processId": "ufsc_sc",
+      "institution": "UFSC 2027 (Classif. Preliminar)",
+      "uf": "SC",
+      "sphere": "federal",
+      "cycle": "2026/2027",
+      "headline": "Residência Médica do Hospital Universitário da Universidade Federal de Santa Catarina – HU/UFSC",
+      "portalStatus": "Verificado (HTTP 200)",
+      "url": "https://residenciamedica.ufsc.br/",
+      "detectedAt": "2026-12-29"
+    },
     {
       "processId": "enare",
       "institution": "ENARE / ENAMED (EBSERH + INEP)",
@@ -302,50 +1184,6 @@
       "detectedAt": "2026-12-14"
     },
     {
-      "processId": "enare",
-      "institution": "ENARE / EBSERH",
-      "uf": "Nacional",
-      "sphere": "federal",
-      "cycle": "2026/2027",
-      "headline": "Exame Nacional de Residência (Enare)",
-      "portalStatus": "Verificado (HTTP 200)",
-      "url": "https://enare.ebserh.gov.br/",
-      "detectedAt": "2026-12-14"
-    },
-    {
-      "processId": "usp_sp",
-      "institution": "FUVEST / USP-SP",
-      "uf": "SP",
-      "sphere": "estadual",
-      "cycle": "2026/2027",
-      "headline": "Instrução Normativa – USP – Publicado no DOE de 03/12/2026",
-      "portalStatus": "Verificado (HTTP 200)",
-      "url": "https://www.fuvest.br/residencia-medica/",
-      "detectedAt": "2026-12-14"
-    },
-    {
-      "processId": "psu_mg",
-      "institution": "AREMG / PSU-MG",
-      "uf": "MG",
-      "sphere": "estadual",
-      "cycle": "2026/2027",
-      "headline": "PROCESSO SELETIVO",
-      "portalStatus": "Verificado (HTTP 200)",
-      "url": "https://www.aremg.org.br/",
-      "detectedAt": "2026-12-14"
-    },
-    {
-      "processId": "amrigs",
-      "institution": "AMRIGS (RS/SC/MS)",
-      "uf": "RS",
-      "sphere": "privado",
-      "cycle": "2026/2027",
-      "headline": "Editais e Inscrições",
-      "portalStatus": "Verificado (HTTP 200)",
-      "url": "https://www.amrigs.org.br/",
-      "detectedAt": "2026-12-14"
-    },
-    {
       "processId": "amp_pr",
       "institution": "AMP-PR",
       "uf": "PR",
@@ -368,17 +1206,6 @@
       "detectedAt": "2026-12-14"
     },
     {
-      "processId": "unifesp",
-      "institution": "UNIFESP COREME",
-      "uf": "SP",
-      "sphere": "federal",
-      "cycle": "2026/2027",
-      "headline": "Comissão de Residência Médica Escola Paulista de Medicina",
-      "portalStatus": "Verificado (HTTP 200)",
-      "url": "https://coreme.unifesp.br/",
-      "detectedAt": "2026-12-14"
-    },
-    {
       "processId": "albert_einstein",
       "institution": "Albert Einstein",
       "uf": "SP",
@@ -387,17 +1214,6 @@
       "headline": "Ver todos os resultados",
       "portalStatus": "Verificado (HTTP 200)",
       "url": "https://ensino.einstein.br/residencia-medica",
-      "detectedAt": "2026-12-14"
-    },
-    {
-      "processId": "sms_sp_sus",
-      "institution": "SMS-SP / COREME",
-      "uf": "SP",
-      "sphere": "municipal",
-      "cycle": "2026/2027",
-      "headline": "COREMU SMS/SP Realiza cerimonia de encerramento das residências Multiprofissionais",
-      "portalStatus": "Verificado (HTTP 200)",
-      "url": "https://www.prefeitura.sp.gov.br/cidade/secretarias/saude/ems/",
       "detectedAt": "2026-12-14"
     }
   ],

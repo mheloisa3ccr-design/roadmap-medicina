@@ -1,6 +1,6 @@
 {
-  "generatedAtIso": "2026-12-14T14:51:36.446026-03:00",
-  "date": "2026-12-14",
+  "generatedAtIso": "2026-12-29T13:54:31.959354-03:00",
+  "date": "2026-12-29",
   "knownPmidsCount": 21,
   "sourcesStatus": [
     {
@@ -12,10 +12,10 @@
     },
     {
       "source": "Europe PMC (Open Access)",
-      "status": "partial",
-      "checkedQueries": 0,
-      "itemsFound": 0,
-      "error": "The read operation timed out"
+      "status": "ok",
+      "checkedQueries": 4,
+      "itemsFound": 12,
+      "error": ""
     },
     {
       "source": "SciELO / OpenAlex (Periódicos BR)",
@@ -41,9 +41,9 @@
     {
       "source": "Portais Oficiais de Residência Médica (Editais & Bancas BR)",
       "status": "partial",
-      "checkedQueries": 15,
-      "itemsFound": 9,
-      "error": "9/15 portais responderam HTTP 200"
+      "checkedQueries": 44,
+      "itemsFound": 28,
+      "error": "34/44 portais responderam HTTP 2xx/3xx"
     }
   ],
   "publicPages": [
@@ -104,32 +104,52 @@
     {
       "source": "PubMed",
       "areaId": "cardiologia",
-      "id": "PMID:42705705",
+      "id": "PMID:43235709",
       "alreadyIndexed": false,
-      "title": "European Respiratory Society clinical practice guidelines update for the treatment of pulmonary arterial hypertension.",
-      "journal": "Eur Respir J",
-      "pubDate": "2026 Nov",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42705705/"
+      "title": "[Expert consensus on the management of hypertension in patients with atrial fibrillation].",
+      "journal": "Zhonghua Xin Xue Guan Bing Za Zhi",
+      "pubDate": "2026 Dec 24",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43235709/"
     },
     {
       "source": "PubMed",
       "areaId": "cardiologia",
-      "id": "PMID:42848488",
+      "id": "PMID:43245103",
       "alreadyIndexed": false,
-      "title": "Correction to: Implementation of guideline-directed medical therapy in patients with heart failure and obesity: European Journal of Heart Failure expert consensus document.",
+      "title": "Left atrial hypertension and postcapillary pulmonary hypertension in infants, children, and young adults with congenital and acquired heart diseases. 2026 consensus statement from the European Pediatric Pulmonary Vascular Disease Network (EPPVDN), endorsed by AEPC, EACTS, ESPR, ISHLT, PASCAR, PCS and PICS.",
+      "journal": "J Heart Lung Transplant",
+      "pubDate": "2026 Dec 22",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43245103/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "cardiologia",
+      "id": "PMID:42397084",
+      "alreadyIndexed": false,
+      "title": "Prevention of heart failure in women: an expert consensus statement on sex-specific risk factors.",
       "journal": "Eur J Heart Fail",
-      "pubDate": "2026 Dec 2",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42848488/"
+      "pubDate": "2026 Dec 22",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42397084/"
     },
     {
       "source": "PubMed",
-      "areaId": "cardiologia",
-      "id": "PMID:43114790",
+      "areaId": "pneumologia",
+      "id": "PMID:43234562",
       "alreadyIndexed": false,
-      "title": "Expert consensus on best practice for prior authorization in pulmonary arterial hypertension using a modified Delphi method.",
-      "journal": "J Manag Care Spec Pharm",
-      "pubDate": "2026 Dec",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43114790/"
+      "title": "Vulnerable yet invisible: A brief report on tuberculosis care among LGBTQIA+ community in India.",
+      "journal": "Indian J Tuberc",
+      "pubDate": "2027 Jan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43234562/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "pneumologia",
+      "id": "PMID:43234550",
+      "alreadyIndexed": false,
+      "title": "Automated tuberculosis detection using YOLOv9-E and Bio-GPT: A deep learning framework for computer-aided diagnosis and medical report generation.",
+      "journal": "Indian J Tuberc",
+      "pubDate": "2027 Jan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43234550/"
     },
     {
       "source": "PubMed",
@@ -150,26 +170,6 @@
       "journal": "IDCases",
       "pubDate": "2027",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43182424/"
-    },
-    {
-      "source": "PubMed",
-      "areaId": "pneumologia",
-      "id": "PMID:43141040",
-      "alreadyIndexed": false,
-      "title": "Double aortic arch mimicking refractory asthma and cow's milk protein allergy in a young child: A multimodality imaging case report.",
-      "journal": "Radiol Case Rep",
-      "pubDate": "2027 Jan-Feb",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43141040/"
-    },
-    {
-      "source": "PubMed",
-      "areaId": "pneumologia",
-      "id": "PMID:43144860",
-      "alreadyIndexed": false,
-      "title": "[Management of community-acquired pneumonia in adults: 2026 clinical practice guidelines by the Chinese Thoracic Society].",
-      "journal": "Zhonghua Jie He He Hu Xi Za Zhi",
-      "pubDate": "2026 Dec 12",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43144860/"
     },
     {
       "source": "PubMed",
@@ -214,12 +214,32 @@
     {
       "source": "PubMed",
       "areaId": "nefrologia",
+      "id": "PMID:42867193",
+      "alreadyIndexed": false,
+      "title": "Associations of base excess and alactic base excess with KDIGO stage 2 - 3 acute kidney injury in patients with acute ischemic stroke.",
+      "journal": "Clin Nephrol",
+      "pubDate": "2027 Jan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42867193/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "nefrologia",
       "id": "PMID:42530571",
       "alreadyIndexed": false,
       "title": "Comparison of KDIGO and nRIFLE criteria for acute kidney injury in neonates with hypoxic-ischemic encephalopathy.",
       "journal": "Pediatr Nephrol",
       "pubDate": "2027 Jan",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42530571/"
+    },
+    {
+      "source": "PubMed",
+      "areaId": "nefrologia",
+      "id": "PMID:43247054",
+      "alreadyIndexed": false,
+      "title": "Association between CRRT initiation timing and changes in multiorgan dysfunction in critically ill patients with KDIGO stage 3 acute kidney injury.",
+      "journal": "Front Med (Lausanne)",
+      "pubDate": "2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43247054/"
     },
     {
       "source": "PubMed",
@@ -232,54 +252,164 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43137051/"
     },
     {
-      "source": "PubMed",
+      "source": "Europe PMC (Open Access)",
+      "areaId": "cardiologia",
+      "id": "PMCID:PMC13876972",
+      "alreadyIndexed": false,
+      "title": "Retrospective validation of an automated decision engine for guideline-directed medical therapy in heart failure: a post-hoc analysis of a real-world heart failure population.",
+      "journal": "Eur Heart J Digit Health",
+      "pubDate": "2026-12-08",
+      "url": "https://europepmc.org/article/MED/43202214"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "cardiologia",
+      "id": "PMCID:PMC13869975",
+      "alreadyIndexed": false,
+      "title": "Guideline-directed medical therapy use in elderly patients with heart failure: A population-based study from Saudi Arabia.",
+      "journal": "Saudi Pharm J",
+      "pubDate": "2026-12-14",
+      "url": "https://europepmc.org/article/MED/43184814"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "cardiologia",
+      "id": "PMCID:PMC13843536",
+      "alreadyIndexed": false,
+      "title": "Brazilian Guideline for Heart Failure - 2026.",
+      "journal": "Arq Bras Cardiol",
+      "pubDate": "2026-12-07",
+      "url": "https://europepmc.org/article/MED/43171593"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "pneumologia",
+      "id": "PMCID:PMC13896214",
+      "alreadyIndexed": false,
+      "title": "General practitioners' barriers to implementing COPD guideline‑based care for their patients: the Greek COPD COCARE study.",
+      "journal": "NPJ Prim Care Respir Med",
+      "pubDate": "2026-12-22",
+      "url": "https://europepmc.org/article/MED/43228762"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "pneumologia",
+      "id": "PMCID:PMC13875451",
+      "alreadyIndexed": false,
+      "title": "Guideline adherence for paediatric pneumonia management in Rwanda: a multicentre retrospective study.",
+      "journal": "BMJ Paediatr Open",
+      "pubDate": "2026-12-15",
+      "url": "https://europepmc.org/article/MED/43193198"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "pneumologia",
+      "id": "PMCID:PMC13879764",
+      "alreadyIndexed": false,
+      "title": "2026 Global Initiative for Asthma (GINA) Strategy Report: Executive Summary and Key Changes. From Population Evidence to Personalized Asthma Care.",
+      "journal": "Respirology",
+      "pubDate": "2026-12-09",
+      "url": "https://europepmc.org/article/MED/43162116"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "endocrinologia",
+      "id": "PMCID:PMC13863716",
+      "alreadyIndexed": false,
+      "title": "Developing a global monitoring framework for diabetes prevention and control: a rapid review and modified Delphi consensus study",
+      "journal": "EClinicalMedicine",
+      "pubDate": "2026-12-01",
+      "url": "https://europepmc.org/article/PMC/PMC13863716"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "endocrinologia",
+      "id": "PMCID:PMC13844990",
+      "alreadyIndexed": false,
+      "title": "Spanish national multidisciplinary GRADE-informed Delphi consensus on acquired hypothalamic obesity: clinical recommendations and care pathway across the lifespan.",
+      "journal": "Pituitary",
+      "pubDate": "2026-12-07",
+      "url": "https://europepmc.org/article/MED/43147456"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "endocrinologia",
+      "id": "PMCID:PMC13843555",
+      "alreadyIndexed": true,
+      "title": "2026 ETA consensus statement on the interpretation and management of calcitonin levels in patients with thyroid nodules.",
+      "journal": "Eur Thyroid J",
+      "pubDate": "2026-12-01",
+      "url": "https://europepmc.org/article/MED/43023873"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
       "areaId": "nefrologia",
-      "id": "PMID:42410341",
+      "id": "PMCID:PMC13347847",
       "alreadyIndexed": false,
       "title": "ICU-acquired acute kidney injury in critically ill adults: a retrospective cohort study of risk factors and KDIGO stage dynamics in a Brazilian ICU.",
       "journal": "Ren Fail",
-      "pubDate": "2026 Dec",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42410341/"
+      "pubDate": "2026-07-06",
+      "url": "https://europepmc.org/article/MED/42410341"
     },
     {
-      "source": "PubMed",
+      "source": "Europe PMC (Open Access)",
       "areaId": "nefrologia",
-      "id": "PMID:41803650",
+      "id": "PMCID:PMC12978183",
       "alreadyIndexed": false,
       "title": "MedFusion-gP-AKI: development and multicenter validation of a machine learning fusion model for early prediction of KDIGO stage 3 acute kidney injury in critically ill traumatic cervicothoracic spinal cord injury patients.",
       "journal": "Ren Fail",
-      "pubDate": "2026 Dec",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41803650/"
+      "pubDate": "2026-03-09",
+      "url": "https://europepmc.org/article/MED/41803650"
+    },
+    {
+      "source": "Europe PMC (Open Access)",
+      "areaId": "nefrologia",
+      "id": "PMCID:PMC13723086",
+      "alreadyIndexed": false,
+      "title": "Factors associated with KDIGO stage 3 acute kidney injury in pediatric leptospirosis.",
+      "journal": "BMC Nephrol",
+      "pubDate": "2026-10-13",
+      "url": "https://europepmc.org/article/MED/42963733"
     },
     {
       "source": "SciELO / OpenAlex",
       "areaId": "cardiologia",
-      "id": "DOI:10.56238/iimedcientifica-185",
+      "id": "DOI:10.25248/artigos.e25865.2026",
       "alreadyIndexed": false,
-      "title": "FIBRILAÇÃO ATRIAL DE INÍCIO RECENTE: CONTROLE DE FREQUÊNCIA VERSUS CONTROLE DE RITMO EM PACIENTES ESTÁVEIS",
-      "journal": "Periódico Open Access",
-      "pubDate": "2026-12-09",
-      "url": "https://doi.org/10.56238/iimedcientifica-185"
+      "title": "Atuação da medicina de família e comunidade e da Atenção Primária à Saúde na prevenção de doenças cardiovasculares",
+      "journal": "Revista Artigos Com",
+      "pubDate": "2026-12-26",
+      "url": "https://doi.org/10.25248/artigos.e25865.2026"
     },
     {
       "source": "SciELO / OpenAlex",
       "areaId": "cardiologia",
-      "id": "DOI:10.54899/dcs.v23i102.141",
+      "id": "DOI:10.23900/ra.v24i125.098",
       "alreadyIndexed": false,
-      "title": "FLUTTER ATRIAL: DIAGNÓSTICO E MANEJO CLÍNICO",
-      "journal": "Derecho y cambio social",
-      "pubDate": "2026-12-09",
-      "url": "https://doi.org/10.54899/dcs.v23i102.141"
+      "title": "HIPERTENSÃO ARTERIAL RESISTENTE: ANÁLISE DA DISFUNÇÃO VASCULAR, DA RETENÇÃO HIDROSSALINA E DA ATIVAÇÃO NEURO-HORMONAL ASSOCIADAS À RESISTÊNCIA TERAPÊUTICA E À EFICÁCIA DOS ANTI-HIPERTENSIVOS",
+      "journal": "Aposta",
+      "pubDate": "2026-12-23",
+      "url": "https://doi.org/10.23900/ra.v24i125.098"
     },
     {
       "source": "SciELO / OpenAlex",
       "areaId": "cardiologia",
-      "id": "DOI:10.56238/sevened2026.038-093",
+      "id": "DOI:10.48075/xqrzv912",
       "alreadyIndexed": false,
-      "title": "FIBRILAÇÃO ATRIAL DE INÍCIO RECENTE: CONTROLE DE FREQUÊNCIA VERSUS CONTROLE DE RITMO EM PACIENTES ESTÁVEIS",
-      "journal": "Seven Editora eBooks",
-      "pubDate": "2026-12-09",
-      "url": "https://doi.org/10.56238/sevened2026.038-093"
+      "title": "PERFIL CLÍNICO DOS PACIENTES COM INSUFICIÊNCIA CARDÍACA COM FRAÇÃO DE EJEÇÃO REDUZIDA ATENDIDOS EM HOSPITAL UNIVERSITÁRIO",
+      "journal": "Varia Scientia - Ciências da Saúde",
+      "pubDate": "2026-12-22",
+      "url": "https://doi.org/10.48075/xqrzv912"
+    },
+    {
+      "source": "SciELO / OpenAlex",
+      "areaId": "pneumologia",
+      "id": "https://openalex.org/W7253065206",
+      "alreadyIndexed": false,
+      "title": "Indicadores hospitalares da tuberculose pulmonar no Brasil (2014–2023)",
+      "journal": "Inova Saúde",
+      "pubDate": "2026-12-14",
+      "url": "https://periodicos.unesc.net/ojs/index.php/Inovasaude/article/view/9760"
     },
     {
       "source": "SciELO / OpenAlex",
@@ -303,13 +433,13 @@
     },
     {
       "source": "SciELO / OpenAlex",
-      "areaId": "pneumologia",
-      "id": "DOI:10.56238/livrosindi2026102-001",
+      "areaId": "endocrinologia",
+      "id": "DOI:10.29327/51029241",
       "alreadyIndexed": false,
-      "title": "Doenças Respiratórias no Clima Subtropical",
-      "journal": "Seven Editora eBooks",
-      "pubDate": "2026-09-14",
-      "url": "https://doi.org/10.56238/livrosindi2026102-001"
+      "title": "SAÚDE DA MULHER Prevenção e Tratamento ao Longo da Vida",
+      "journal": "Even3 Publicações eBooks",
+      "pubDate": "2026-12-17",
+      "url": "https://doi.org/10.29327/51029241"
     },
     {
       "source": "SciELO / OpenAlex",
@@ -333,49 +463,39 @@
     },
     {
       "source": "SciELO / OpenAlex",
-      "areaId": "endocrinologia",
-      "id": "DOI:10.70773/revistatopicos/790738566",
-      "alreadyIndexed": false,
-      "title": "PREVALÊNCIA DA SÍNDROME METABÓLICA EM PACIENTES COM HIPOTIREOIDISMO: UM ESTUDO TRANSVERSAL EM UM AMBULATÓRIO DE ENDOCRINOLOGIA NO PARÁ",
-      "journal": "Revista Tópicos",
-      "pubDate": "2026-10-01",
-      "url": "https://doi.org/10.70773/revistatopicos/790738566"
-    },
-    {
-      "source": "SciELO / OpenAlex",
       "areaId": "nefrologia",
-      "id": "DOI:10.5281/zenodo.25076195",
+      "id": "DOI:10.5281/zenodo.25685662",
       "alreadyIndexed": false,
-      "title": "A Fisiopatologia e o Manejo da Rabdomiólise em Contextos Traumático e Não Traumático: Revisão Narrativa",
+      "title": "Doença renal crônica de etiologia não tradicional em trabalhadores rurais: o papel do estresse térmico, da desidratação recorrente e da exposição ocupacional",
       "journal": "Journal of Social Issues and Health Sciences (JSIHS)",
-      "pubDate": "2026-12-11",
-      "url": "https://ojs.thesiseditora.com.br/index.php/jsihs/article/view/803"
+      "pubDate": "2026-12-27",
+      "url": "https://ojs.thesiseditora.com.br/index.php/jsihs/article/view/859"
     },
     {
       "source": "SciELO / OpenAlex",
       "areaId": "nefrologia",
-      "id": "DOI:10.36557/2674-8169.2026v8n12p411-420",
+      "id": "DOI:10.5281/zenodo.25555565",
       "alreadyIndexed": false,
-      "title": "SÍNDROME NEFRÓTICA NO LÚPUS ERITEMATOSO SISTÊMICO: UMA REVISÃO DE LITERATURA",
-      "journal": "Brazilian Journal of Implantology and Health Sciences",
-      "pubDate": "2026-12-11",
-      "url": "https://doi.org/10.36557/2674-8169.2026v8n12p411-420"
+      "title": "Anais do I Congresso Nacional de Saúde Humana e Bem-Estar (ICONSAHUBE)",
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "pubDate": "2026-12-23",
+      "url": "https://doi.org/10.5281/zenodo.25555565"
     },
     {
       "source": "SciELO / OpenAlex",
       "areaId": "nefrologia",
-      "id": "DOI:10.54751/revistafoco.v19n13-076",
+      "id": "DOI:10.54899/dcs.v23i103.124",
       "alreadyIndexed": false,
-      "title": "RESPOSTAS INFLAMATÓRIAS E COMPLICAÇÕES ASSOCIADAS AO USO DE POLIMETILMETACRILATO EM PROCEDIMENTOS ESTÉTICOS FACIAIS: UMA REVISÃO INTEGRATIVA DA LITERATURA",
-      "journal": "Revista Foco",
-      "pubDate": "2026-12-10",
-      "url": "https://doi.org/10.54751/revistafoco.v19n13-076"
+      "title": "RELATO DE CASO: HEMORRAGIA DIGESTIVA ALTA",
+      "journal": "Derecho y cambio social",
+      "pubDate": "2026-12-23",
+      "url": "https://doi.org/10.54899/dcs.v23i103.124"
     }
   ],
   "residencyPortals": [
     {
-      "id": "portal_enare",
-      "name": "ENARE / EBSERH",
+      "id": "portal_enare_2026_fgv",
+      "name": "ENARE 2026/2027 (FGV)",
       "processId": "enare",
       "uf": "Nacional",
       "sphere": "federal",
@@ -388,7 +508,7 @@
         "Edital REDE HU+",
         "Prêmio de Avaliação de Tecnologias em Saúde - Edição 2026"
       ],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_cnrm_mec",
@@ -401,7 +521,402 @@
       "portalStatus": "Instável (The read operation timed out)",
       "pageTitle": "CNRM / MEC",
       "notices": [],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_aremg",
+      "name": "PSU-MG 2027 (AREMG)",
+      "processId": "psu_mg",
+      "uf": "MG",
+      "sphere": "estadual",
+      "url": "https://www.aremg.org.br/processos-atuais",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Processos Atuais | Residência Médica - Associação de Apoio a Residência Médica de Minas Gerais - AREMG",
+      "notices": [
+        "PROCESSO SELETIVO",
+        "Processo Seletivo de Residência Médica - Amil 2027",
+        "Processo Seletivo de Residência Médica - Amil - Rede Total Care 2027"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_psu_go_2027",
+      "name": "PSU-GO 2027 (Verbena/UFG)",
+      "processId": "psu_go",
+      "uf": "GO",
+      "sphere": "estadual",
+      "url": "https://sistemas.institutoverbena.ufg.br/2027/coreme-ses/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "IV - COREME - SES/GO - 2027",
+      "notices": [
+        "Edital de Abertura Nº 24/2026 - Consolidado pelo Edital Complementar Nº 02/2026",
+        "Edital Complementar Nº 02/2026",
+        "Edital Complementar Nº 01/2026"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_iaupe",
+      "name": "SUS-PE 2027 (UPENET/IAUPE)",
+      "processId": "ses_pe",
+      "uf": "PE",
+      "sphere": "estadual",
+      "url": "https://www.upenet.com.br/concursos/2027/27_RED_MED/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "UPENET | Residência Med 2027",
+      "notices": [
+        "PROCESSO SELETIVO DA RESIDÊNCIA MÉDICA 2027",
+        "residenciamedica2027@iaupe.com.br",
+        "NOTA INFORMATIVA Nº 001/2026"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_psu_pa_2027",
+      "name": "PSU-PA 2027 (PROSEL/UEPA)",
+      "processId": "psu_pa",
+      "uf": "PA",
+      "sphere": "estadual",
+      "url": "https://prosel.uepa.br/rm2027/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "PROCESSO SELETIVO UNIFICADO PARA OS PROGRAMAS DE RESIDÊNCIA MÉDICA DO ESTADO DO PARÁ EM 2027 (PSU/2027) – PROSEL – Pagin",
+      "notices": [
+        "PROCESSO SELETIVO UNIFICADO PARA OS PROGRAMAS DE RESIDÊNCIA MÉDICA DO ESTADO DO PARÁ EM 2027 (PSU/2027)",
+        "Edital 148/2026",
+        "Página do Candidato (Clique Aqui para Acompanhar sua inscrição) 13 a 26/11/2026"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_psu_al_2027",
+      "name": "PSU-AL 2027 (Strix Educação)",
+      "processId": "psu_al",
+      "uf": "AL",
+      "sphere": "estadual",
+      "url": "https://strixeducacao.com.br/evento/alaem-processo-seletivo-unificado-de-residencia-medica-alagoas-2027/",
+      "httpStatus": 0,
+      "portalStatus": "Instável (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certific)",
+      "pageTitle": "PSU-AL 2027 (Strix Educação)",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_palmas_mfc_2027",
+      "name": "SMS Palmas-TO (MFC 2027)",
+      "processId": "sms_palmas",
+      "uf": "TO",
+      "sphere": "municipal",
+      "url": "https://portal.palmas.to.gov.br/core/noticias/saude-abre-selecao-com-20-vagas-para-residencia-medica-em-medicina-de-familia-e-comunidade/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Prefeitura de Palmas",
+      "notices": [
+        "Educação de Palmas concede 1.234 progressões a servidores em 2026",
+        "Educação de Palmas reúne avanços na aprendizagem, valorização profissional e investimentos em 2026",
+        "Todos os resultado >"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_sesab_ba",
+      "name": "SESAB / SUS-BA",
+      "processId": "sus_ba",
+      "uf": "BA",
+      "sphere": "estadual",
+      "url": "https://www.saude.ba.gov.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Início | sesab",
+      "notices": [
+        "Residências em Saúde"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_esp_ce",
+      "name": "ESP-CE (Ceará)",
+      "processId": "psu_ce",
+      "uf": "CE",
+      "sphere": "estadual",
+      "url": "https://www.esp.ce.gov.br/",
+      "httpStatus": 0,
+      "portalStatus": "Instável (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certific)",
+      "pageTitle": "ESP-CE (Ceará)",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_surce",
+      "name": "SURCE / UFC-CE",
+      "processId": "psu_ce",
+      "uf": "CE",
+      "sphere": "estadual",
+      "url": "https://www.resmedceara.ufc.br/",
+      "httpStatus": 0,
+      "portalStatus": "Instável (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:101)",
+      "pageTitle": "SURCE / UFC-CE",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufpb_coreme",
+      "name": "COREME / UFPB (PB)",
+      "processId": "ufpb_pb",
+      "uf": "PB",
+      "sphere": "federal",
+      "url": "https://www.ccm.ufpb.br/residencia/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "COREME - Comissão de Residência Médica",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufcg_pb",
+      "name": "UFCG (PB)",
+      "processId": "ufcg_pb",
+      "uf": "PB",
+      "sphere": "federal",
+      "url": "https://www.ufcg.edu.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Universidade Federal de Campina Grande",
+      "notices": [
+        "UFCG publica edital de seleção para mestrado em História"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufpe_coreme",
+      "name": "COREME / UFPE (PE)",
+      "processId": "ufpe_pe",
+      "uf": "PE",
+      "sphere": "federal",
+      "url": "https://agencia.ufpe.br/cursos/residencias",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Programas de Residência - UFPE",
+      "notices": [
+        "Residência Pedagógica",
+        "Residências em Saúde",
+        "Inscrições Bolsistas / Acompanhamento On-line"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_upe_pe",
+      "name": "UPE (PE)",
+      "processId": "ses_pe",
+      "uf": "PE",
+      "sphere": "estadual",
+      "url": "https://www.upe.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "INÍCIO - Universidade De Pernambuco - UPE",
+      "notices": [
+        "Programa de Residência Pedagógica",
+        "UPE realiza o acolhimento dos primeiros colocados do SSA3 2027"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufpi_pi",
+      "name": "UFPI (PI)",
+      "processId": "ufpi_pi",
+      "uf": "PI",
+      "sphere": "federal",
+      "url": "https://www.ufpi.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Página Inicial - UFPI",
+      "notices": [
+        "Seu semestre começa aqui: confira o Calendário Acadêmico 2026",
+        "CTT/UFPI é a única escola técnica vinculada a uma universidade federal aprovada no PET-Saúde Digital 2026",
+        "SiSU 2027: UFPI ofertará 186 vagas específicas para estudantes indígenas"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_funcitern_uern_2027",
+      "name": "FUNCITERN / COREME UERN 2027",
+      "processId": "uern_rn",
+      "uf": "RN",
+      "sphere": "estadual",
+      "url": "https://www.funcitern.org.br/selecaocoreme",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "SELEÇÃO COREME | FUNCITERN",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufrn_rn",
+      "name": "UFRN (RN)",
+      "processId": "ufrn_rn",
+      "uf": "RN",
+      "sphere": "federal",
+      "url": "https://www.ufrn.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Portal da UFRN",
+      "notices": [
+        "Eventos de tecnologia e inovação para acompanhar em Natal em 2027",
+        "PLS 2024-2027"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufs_se",
+      "name": "UFS (SE)",
+      "processId": "ufs_se",
+      "uf": "SE",
+      "sphere": "federal",
+      "url": "https://www.ufs.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Portal UFS",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ses_df",
+      "name": "SES-DF (Distrito Federal)",
+      "processId": "ses_df",
+      "uf": "DF",
+      "sphere": "estadual",
+      "url": "https://www.saude.df.gov.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Secretaria de Saúde do Distrito Federal",
+      "notices": [
+        "Residência Médica"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufmt_mt",
+      "name": "UFMT (MT)",
+      "processId": "ufmt_mt",
+      "uf": "MT",
+      "sphere": "federal",
+      "url": "https://www.ufmt.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Portal da Universidade Federal de Mato Grosso - UFMT",
+      "notices": [
+        "Sisu 2027: inscrições serão abertas em 19 de janeiro",
+        "UFMT lança editais de bolsas de extensão para 2027"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufms_ms",
+      "name": "UFMS (MS)",
+      "processId": "ufms_ms",
+      "uf": "MS",
+      "sphere": "federal",
+      "url": "https://www.ufms.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "UFMS - Universidade Federal de Mato Grosso do Sul",
+      "notices": [
+        "Conselho Universitário aprova voto paritário na UFMS a partir de 2027",
+        "Curso de Capacitação em Biossegurança está com inscrições abertas para servidores da UFMS",
+        "Solenidade remota da UFMS Digital encerra ciclo de cerimônias de 2026"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_sesa_es",
+      "name": "SESA-ES (Espírito Santo)",
+      "processId": "sesa_es",
+      "uf": "ES",
+      "sphere": "estadual",
+      "url": "https://saude.es.gov.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "SESA - Secretaria de Estado da Saúde do Espírito Santo",
+      "notices": [
+        "Plano Anual 2026 - Gerência de Auditoria em Saúde - GAS",
+        "Plano Anual 2027 - Gerência de Auditoria em Saúde - GAS",
+        "Eleições 2024/2027"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_santacasa_jf_2027",
+      "name": "Santa Casa JF (PSU-MG 2027)",
+      "processId": "psu_mg",
+      "uf": "MG",
+      "sphere": "privado",
+      "url": "https://www.santacasajf.org.br/edital-psu-2027-programas-de-residencia-medica/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Santa Casa de Juiz de Fora",
+      "notices": [
+        "Residência Médica",
+        "Edital PSU 2027 – Programas de Residência Médica",
+        "Santa Casa de Misericórdia de Juiz de Fora – Edital PSU MG 2027"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_risoleta_mg_2027",
+      "name": "Hospital Risoleta Neves 2027",
+      "processId": "psu_mg",
+      "uf": "MG",
+      "sphere": "estadual",
+      "url": "https://www.hrtn.fundep.ufmg.br/detalhe-da-materia/info/26312/oportunidade-faca-sua-residencia-medica-no-risoleta-em-2027/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Hospital Risoleta Neves 2027",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_uerj_2027",
+      "name": "UERJ Edital 15/2026 (2027 PDF)",
+      "processId": "uerj",
+      "uf": "RJ",
+      "sphere": "estadual",
+      "url": "https://www.residenciamedica.com.br/wp-content/uploads/editais/2027/uerj-2027-edital-152026-acesso-direto-41627dc9.pdf",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Edital PDF oficial 2027",
+      "notices": [
+        "Documento PDF oficial disponível para consulta"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufrj_rj",
+      "name": "UFRJ Residência Médica",
+      "processId": "ufrj",
+      "uf": "RJ",
+      "sphere": "federal",
+      "url": "https://residencia.ufrj.br/",
+      "httpStatus": 0,
+      "portalStatus": "Instável (<urlopen error timed out>)",
+      "pageTitle": "UFRJ Residência Médica",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_vunesp",
+      "name": "SUS-SP 2027 (VUNESP SESA2601)",
+      "processId": "sus_sp",
+      "uf": "SP",
+      "sphere": "estadual",
+      "url": "https://www.vunesp.com.br/SESA2601",
+      "httpStatus": 403,
+      "portalStatus": "Protegido (HTTP 403)",
+      "pageTitle": "SUS-SP 2027 (VUNESP SESA2601)",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_fuvest_usp",
@@ -418,100 +933,54 @@
         "EDITAIS 39 a 42/2026 (NOVOS)",
         "EDITAIS 21 A 27 E 31/2026"
       ],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
     },
     {
-      "id": "portal_vunesp",
-      "name": "VUNESP (SUS-SP / UNESP / Einstein / Sírio)",
-      "processId": "sus_sp",
+      "id": "portal_fmusp_2027",
+      "name": "USP / FMUSP COREME 2027",
+      "processId": "usp_sp",
       "uf": "SP",
       "sphere": "estadual",
-      "url": "https://www.vunesp.com.br/",
-      "httpStatus": 403,
-      "portalStatus": "Protegido (HTTP 403)",
-      "pageTitle": "VUNESP (SUS-SP / UNESP / Einstein / Sírio)",
+      "url": "https://www.fm.usp.br/coreme/residencia/processo-seletivo",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": ":: FMUSP",
+      "notices": [
+        "Residência Médica",
+        "Processo seletivo",
+        "Programas de Residência Médica"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_fmusp_updates_2027",
+      "name": "FMUSP Atualizações 2027",
+      "processId": "usp_sp",
+      "uf": "SP",
+      "sphere": "estadual",
+      "url": "https://fm.usp.br/coreme/destaques/atualizacoes-processo-seletivo-de-residencia-medica-2027",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": ":: FMUSP",
+      "notices": [
+        "Residência Médica",
+        "Programas de Residência Médica",
+        "Processo seletivo"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_iamspe_2027",
+      "name": "IAMSPE 2027 (DOE-SP CEDEP 02/2026)",
+      "processId": "iamspe",
+      "uf": "SP",
+      "sphere": "estadual",
+      "url": "https://www.doe.sp.gov.br/executivo/secretaria-de-gestao-e-governo-digital/edital-de-abertura-de-inscricoes-cedep-n-02-2026-processo-seletivo-para-preenchimento-de-vagas-do-programa-de-residencia-medica-2027-2026100213271462179095",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Diário Oficial do Estado de São Paulo",
       "notices": [],
-      "lastCheckedDate": "2026-12-14"
-    },
-    {
-      "id": "portal_aremg",
-      "name": "AREMG / PSU-MG",
-      "processId": "psu_mg",
-      "uf": "MG",
-      "sphere": "estadual",
-      "url": "https://www.aremg.org.br/",
-      "httpStatus": 200,
-      "portalStatus": "Verificado (HTTP 200)",
-      "pageTitle": "Residência Médica - Associação de Apoio a Residência Médica de Minas Gerais - AREMG - Página Inicial",
-      "notices": [
-        "PROCESSO SELETIVO",
-        "Residência Médica"
-      ],
-      "lastCheckedDate": "2026-12-14"
-    },
-    {
-      "id": "portal_amrigs",
-      "name": "AMRIGS (RS/SC/MS)",
-      "processId": "amrigs",
-      "uf": "RS",
-      "sphere": "privado",
-      "url": "https://www.amrigs.org.br/",
-      "httpStatus": 200,
-      "portalStatus": "Verificado (HTTP 200)",
-      "pageTitle": "AMRIGS - Associação Médica do Rio Grande do Sul",
-      "notices": [
-        "Editais e Inscrições",
-        "Lançamento da Brain Week 2027 reúne lideranças em Porto Alegre",
-        "Edição Set e Out – 2026 (Download)"
-      ],
-      "lastCheckedDate": "2026-12-14"
-    },
-    {
-      "id": "portal_amp",
-      "name": "AMP-PR",
-      "processId": "amp_pr",
-      "uf": "PR",
-      "sphere": "privado",
-      "url": "https://www.amp.org.br/",
-      "httpStatus": 200,
-      "portalStatus": "Verificado (HTTP 200)",
-      "pageTitle": "AMP - Associação Médica do Paraná",
-      "notices": [
-        "Exame de Residência",
-        "R$ 180 de desconto na inscrição do Exame de Residência Médica",
-        "Conselho Deliberativo da AMP se reúne e debate ações para 2027"
-      ],
-      "lastCheckedDate": "2026-12-14"
-    },
-    {
-      "id": "portal_surce",
-      "name": "SURCE / UFC-CE",
-      "processId": "psu_ce",
-      "uf": "CE",
-      "sphere": "estadual",
-      "url": "https://www.resmedceara.ufc.br/",
-      "httpStatus": 502,
-      "portalStatus": "Instável (HTTP 502)",
-      "pageTitle": "SURCE / UFC-CE",
-      "notices": [],
-      "lastCheckedDate": "2026-12-14"
-    },
-    {
-      "id": "portal_iaupe",
-      "name": "IAUPE / SES-PE",
-      "processId": "ses_pe",
-      "uf": "PE",
-      "sphere": "estadual",
-      "url": "https://www.upenet.com.br/",
-      "httpStatus": 200,
-      "portalStatus": "Verificado (HTTP 200)",
-      "pageTitle": "UPENET",
-      "notices": [
-        "Inscrições abertas!!!",
-        "Concurso público - UPE - Advogados 2026",
-        "ATENÇÃO AOS CANDIDATOS DA RESIDÊNCIA MÉDICA E ÁREA PROFSSIONAL DE SAÚDE 2026"
-      ],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_unifesp",
@@ -528,7 +997,7 @@
         "REGIMENTO INTERNO DA COMISSÃO DE RESIDÊNCIA MÉDICA – COREME/EPM/UNIFESP",
         "Moradia Provisória da Residência Médica - 2026 - VAGAS REMANESCENTES - OUTUBRO 2026"
       ],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_unicamp",
@@ -541,20 +1010,7 @@
       "portalStatus": "Instável (HTTP 404)",
       "pageTitle": "UNICAMP COREME",
       "notices": [],
-      "lastCheckedDate": "2026-12-14"
-    },
-    {
-      "id": "portal_hcpa",
-      "name": "HCPA / UFRGS",
-      "processId": "hcpa_ufrgs",
-      "uf": "RS",
-      "sphere": "federal",
-      "url": "https://www.hcpa.edu.br/ensino/residencias/residencia-medica",
-      "httpStatus": 404,
-      "portalStatus": "Instável (HTTP 404)",
-      "pageTitle": "HCPA / UFRGS",
-      "notices": [],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_einstein",
@@ -563,15 +1019,11 @@
       "uf": "SP",
       "sphere": "privado",
       "url": "https://ensino.einstein.br/residencia-medica",
-      "httpStatus": 200,
-      "portalStatus": "Verificado (HTTP 200)",
-      "pageTitle": "Residencia-medica – einsteinbr",
-      "notices": [
-        "Ver todos os resultados",
-        "Extensivo R1 2027",
-        "Extensivo R1 2027 com Mentoria"
-      ],
-      "lastCheckedDate": "2026-12-14"
+      "httpStatus": 0,
+      "portalStatus": "Instável (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_)",
+      "pageTitle": "Albert Einstein",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_sirio",
@@ -580,11 +1032,11 @@
       "uf": "SP",
       "sphere": "privado",
       "url": "https://iep.hospitalsiriolibanes.org.br/",
-      "httpStatus": 502,
-      "portalStatus": "Instável (HTTP 502)",
+      "httpStatus": 0,
+      "portalStatus": "Instável (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:101)",
       "pageTitle": "Sírio-Libanês",
       "notices": [],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
     },
     {
       "id": "portal_sms_sp",
@@ -600,7 +1052,117 @@
         "COREMU SMS/SP Realiza cerimonia de encerramento das residências Multiprofissionais",
         "Cadernos de Competência da Comissão de Residência Médica em Rede (8ªCOREME)"
       ],
-      "lastCheckedDate": "2026-12-14"
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufpr_nc_2027",
+      "name": "UFPR NC (Residências 2026/2027)",
+      "processId": "ufpr_pr",
+      "uf": "PR",
+      "sphere": "federal",
+      "url": "https://app.nc.ufpr.br/concursos_institucionais/residencias/2027/curriculum_entrada.php",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Núcleo de Concursos / PROGRAD / UFPR",
+      "notices": [
+        "Observe atentamente no(s) edital(ais) do processo de seleção os prazos para efetuar o upload",
+        "Certifique-se de que os itens apresentados neste sistema são os mesmos que constam no edital do processo seletivo"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_uepg_2027",
+      "name": "UEPG 2027 (Editais & c/v)",
+      "processId": "uepg_pr",
+      "uf": "PR",
+      "sphere": "estadual",
+      "url": "https://hu.uepg.br/editais-dac/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Editais Dac – Hospitais Universitários da Universidade Estadual de Ponta Grossa",
+      "notices": [
+        "Residências Médicas",
+        "Residências Uni e Multiprofissionais",
+        "Escalas – Residências"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_amp",
+      "name": "AMP-PR 2027 (UCAMP/AMP)",
+      "processId": "amp_pr",
+      "uf": "PR",
+      "sphere": "privado",
+      "url": "https://ucamp.org.br/web/residencia-medica",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "UCAMP - Associação Médica do Paraná Universidade Corporativa",
+      "notices": [
+        "Residência Médica",
+        "Exame AMP - Prova Seletiva para Concurso de Residência Médica – 2026-2027",
+        "Confirmar Inscrição"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_amrigs",
+      "name": "AMRIGS 2027 (RS/SC/MS)",
+      "processId": "amrigs",
+      "uf": "RS",
+      "sphere": "privado",
+      "url": "https://www.amrigs.org.br/prova/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Prova AMB/AMRIGS - AMRIGS",
+      "notices": [
+        "Editais e Inscrições",
+        "Prova AMB/AMRIGS 2026",
+        "Resultado do Sorteio Público de Desempate - Prova AMB, AMRIGS, ACM E AMMS 01/2026, Edital de Abertura Unificado - Escola de Saúde Pública SES/RS"
+      ],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_uffs_2027",
+      "name": "UFFS 2027 (via AMRIGS)",
+      "processId": "uffs_rs",
+      "uf": "RS",
+      "sphere": "federal",
+      "url": "https://site-prod.uffs.edu.br/uffs/processo-seletivo-2027/amrigs",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Universidade Federal da Fronteira Sul - UFFS",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_hcpa",
+      "name": "HCPA / UFRGS",
+      "processId": "hcpa_ufrgs",
+      "uf": "RS",
+      "sphere": "federal",
+      "url": "https://www.hcpa.edu.br/ensino/residencias/residencia-medica",
+      "httpStatus": 404,
+      "portalStatus": "Instável (HTTP 404)",
+      "pageTitle": "HCPA / UFRGS",
+      "notices": [],
+      "lastCheckedDate": "2026-12-29"
+    },
+    {
+      "id": "portal_ufsc_2027",
+      "name": "UFSC 2027 (Classif. Preliminar)",
+      "processId": "ufsc_sc",
+      "uf": "SC",
+      "sphere": "federal",
+      "url": "https://residenciamedica.ufsc.br/",
+      "httpStatus": 200,
+      "portalStatus": "Verificado (HTTP 200)",
+      "pageTitle": "Residência Médica do Hospital Universitário da Universidade Federal de Santa Catarina – HU/UFSC",
+      "notices": [
+        "Residência Médica do Hospital Universitário da Universidade Federal de Santa Catarina – HU/UFSC",
+        "COMISSÃO DA RESIDÊNCIA MÉDICA",
+        "PROGRAMAS DE RESIDÊNCIA MÉDICA – ESPECIALIDADES"
+      ],
+      "lastCheckedDate": "2026-12-29"
     }
   ]
 }

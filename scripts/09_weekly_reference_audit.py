@@ -14,6 +14,7 @@ Gera:
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import datetime as dt
 import html
 import json
@@ -70,14 +71,15 @@ UPTODATE_WHATS_NEW_URLS = [
 ]
 
 RESIDENCY_OFFICIAL_PORTALS = [
+    # --- 6 PROCESSOS NACIONAIS & UNIFICADOS (2026/2027) ---
     {
-        "id": "portal_enare",
-        "name": "ENARE / EBSERH",
+        "id": "portal_enare_2026_fgv",
+        "name": "ENARE 2026/2027 (FGV)",
         "processId": "enare",
         "uf": "Nacional",
         "sphere": "federal",
-        "url": "https://enare.ebserh.gov.br/",
-        "fallbackUrl": "https://www.gov.br/ebserh/pt-br/ensino-e-pesquisa/exame-nacional-de-residencia-enare",
+        "url": "https://enare2026.conhecimento.fgv.br/",
+        "fallbackUrl": "https://enare.ebserh.gov.br/",
     },
     {
         "id": "portal_cnrm_mec",
@@ -88,44 +90,72 @@ RESIDENCY_OFFICIAL_PORTALS = [
         "url": "https://www.gov.br/mec/pt-br/acesso-a-informacao/institucional/estrutura-organizacional/orgaos-especificos-singulares/secretaria-de-educacao-superior/residencia-medica",
     },
     {
-        "id": "portal_fuvest_usp",
-        "name": "FUVEST / USP-SP",
-        "processId": "usp_sp",
-        "uf": "SP",
-        "sphere": "estadual",
-        "url": "https://www.fuvest.br/residencia-medica/",
-    },
-    {
-        "id": "portal_vunesp",
-        "name": "VUNESP (SUS-SP / UNESP / Einstein / Sírio)",
-        "processId": "sus_sp",
-        "uf": "SP",
-        "sphere": "estadual",
-        "url": "https://www.vunesp.com.br/",
-    },
-    {
         "id": "portal_aremg",
-        "name": "AREMG / PSU-MG",
+        "name": "PSU-MG 2027 (AREMG)",
         "processId": "psu_mg",
         "uf": "MG",
         "sphere": "estadual",
-        "url": "https://www.aremg.org.br/",
+        "url": "https://www.aremg.org.br/processos-atuais",
+        "fallbackUrl": "https://www.aremg.org.br/",
     },
     {
-        "id": "portal_amrigs",
-        "name": "AMRIGS (RS/SC/MS)",
-        "processId": "amrigs",
-        "uf": "RS",
-        "sphere": "privado",
-        "url": "https://www.amrigs.org.br/",
+        "id": "portal_psu_go_2027",
+        "name": "PSU-GO 2027 (Verbena/UFG)",
+        "processId": "psu_go",
+        "uf": "GO",
+        "sphere": "estadual",
+        "url": "https://sistemas.institutoverbena.ufg.br/2027/coreme-ses/",
     },
     {
-        "id": "portal_amp",
-        "name": "AMP-PR",
-        "processId": "amp_pr",
-        "uf": "PR",
-        "sphere": "privado",
-        "url": "https://www.amp.org.br/",
+        "id": "portal_iaupe",
+        "name": "SUS-PE 2027 (UPENET/IAUPE)",
+        "processId": "ses_pe",
+        "uf": "PE",
+        "sphere": "estadual",
+        "url": "https://www.upenet.com.br/concursos/2027/27_RED_MED/",
+        "fallbackUrl": "https://www.upenet.com.br/",
+    },
+    {
+        "id": "portal_psu_pa_2027",
+        "name": "PSU-PA 2027 (PROSEL/UEPA)",
+        "processId": "psu_pa",
+        "uf": "PA",
+        "sphere": "estadual",
+        "url": "https://prosel.uepa.br/rm2027/",
+    },
+    {
+        "id": "portal_psu_al_2027",
+        "name": "PSU-AL 2027 (Strix Educação)",
+        "processId": "psu_al",
+        "uf": "AL",
+        "sphere": "estadual",
+        "url": "https://strixeducacao.com.br/evento/alaem-processo-seletivo-unificado-de-residencia-medica-alagoas-2027/",
+    },
+    # --- REGIÃO NORTE ---
+    {
+        "id": "portal_palmas_mfc_2027",
+        "name": "SMS Palmas-TO (MFC 2027)",
+        "processId": "sms_palmas",
+        "uf": "TO",
+        "sphere": "municipal",
+        "url": "https://portal.palmas.to.gov.br/core/noticias/saude-abre-selecao-com-20-vagas-para-residencia-medica-em-medicina-de-familia-e-comunidade/",
+    },
+    # --- REGIÃO NORDESTE ---
+    {
+        "id": "portal_sesab_ba",
+        "name": "SESAB / SUS-BA",
+        "processId": "sus_ba",
+        "uf": "BA",
+        "sphere": "estadual",
+        "url": "https://www.saude.ba.gov.br/",
+    },
+    {
+        "id": "portal_esp_ce",
+        "name": "ESP-CE (Ceará)",
+        "processId": "psu_ce",
+        "uf": "CE",
+        "sphere": "estadual",
+        "url": "https://www.esp.ce.gov.br/",
     },
     {
         "id": "portal_surce",
@@ -136,12 +166,175 @@ RESIDENCY_OFFICIAL_PORTALS = [
         "url": "https://www.resmedceara.ufc.br/",
     },
     {
-        "id": "portal_iaupe",
-        "name": "IAUPE / SES-PE",
+        "id": "portal_ufpb_coreme",
+        "name": "COREME / UFPB (PB)",
+        "processId": "ufpb_pb",
+        "uf": "PB",
+        "sphere": "federal",
+        "url": "https://www.ccm.ufpb.br/residencia/",
+    },
+    {
+        "id": "portal_ufcg_pb",
+        "name": "UFCG (PB)",
+        "processId": "ufcg_pb",
+        "uf": "PB",
+        "sphere": "federal",
+        "url": "https://www.ufcg.edu.br/",
+    },
+    {
+        "id": "portal_ufpe_coreme",
+        "name": "COREME / UFPE (PE)",
+        "processId": "ufpe_pe",
+        "uf": "PE",
+        "sphere": "federal",
+        "url": "https://agencia.ufpe.br/cursos/residencias",
+    },
+    {
+        "id": "portal_upe_pe",
+        "name": "UPE (PE)",
         "processId": "ses_pe",
         "uf": "PE",
         "sphere": "estadual",
-        "url": "https://www.upenet.com.br/",
+        "url": "https://www.upe.br/",
+    },
+    {
+        "id": "portal_ufpi_pi",
+        "name": "UFPI (PI)",
+        "processId": "ufpi_pi",
+        "uf": "PI",
+        "sphere": "federal",
+        "url": "https://www.ufpi.br/",
+    },
+    {
+        "id": "portal_funcitern_uern_2027",
+        "name": "FUNCITERN / COREME UERN 2027",
+        "processId": "uern_rn",
+        "uf": "RN",
+        "sphere": "estadual",
+        "url": "https://www.funcitern.org.br/selecaocoreme",
+    },
+    {
+        "id": "portal_ufrn_rn",
+        "name": "UFRN (RN)",
+        "processId": "ufrn_rn",
+        "uf": "RN",
+        "sphere": "federal",
+        "url": "https://www.ufrn.br/",
+    },
+    {
+        "id": "portal_ufs_se",
+        "name": "UFS (SE)",
+        "processId": "ufs_se",
+        "uf": "SE",
+        "sphere": "federal",
+        "url": "https://www.ufs.br/",
+    },
+    # --- REGIÃO CENTRO-OESTE ---
+    {
+        "id": "portal_ses_df",
+        "name": "SES-DF (Distrito Federal)",
+        "processId": "ses_df",
+        "uf": "DF",
+        "sphere": "estadual",
+        "url": "https://www.saude.df.gov.br/",
+    },
+    {
+        "id": "portal_ufmt_mt",
+        "name": "UFMT (MT)",
+        "processId": "ufmt_mt",
+        "uf": "MT",
+        "sphere": "federal",
+        "url": "https://www.ufmt.br/",
+    },
+    {
+        "id": "portal_ufms_ms",
+        "name": "UFMS (MS)",
+        "processId": "ufms_ms",
+        "uf": "MS",
+        "sphere": "federal",
+        "url": "https://www.ufms.br/",
+    },
+    # --- REGIÃO SUDESTE ---
+    {
+        "id": "portal_sesa_es",
+        "name": "SESA-ES (Espírito Santo)",
+        "processId": "sesa_es",
+        "uf": "ES",
+        "sphere": "estadual",
+        "url": "https://saude.es.gov.br/",
+    },
+    {
+        "id": "portal_santacasa_jf_2027",
+        "name": "Santa Casa JF (PSU-MG 2027)",
+        "processId": "psu_mg",
+        "uf": "MG",
+        "sphere": "privado",
+        "url": "https://www.santacasajf.org.br/edital-psu-2027-programas-de-residencia-medica/",
+    },
+    {
+        "id": "portal_risoleta_mg_2027",
+        "name": "Hospital Risoleta Neves 2027",
+        "processId": "psu_mg",
+        "uf": "MG",
+        "sphere": "estadual",
+        "url": "https://www.hrtn.fundep.ufmg.br/detalhe-da-materia/info/26312/oportunidade-faca-sua-residencia-medica-no-risoleta-em-2027/",
+    },
+    {
+        "id": "portal_uerj_2027",
+        "name": "UERJ Edital 15/2026 (2027 PDF)",
+        "processId": "uerj",
+        "uf": "RJ",
+        "sphere": "estadual",
+        "url": "https://www.residenciamedica.com.br/wp-content/uploads/editais/2027/uerj-2027-edital-152026-acesso-direto-41627dc9.pdf",
+    },
+    {
+        "id": "portal_ufrj_rj",
+        "name": "UFRJ Residência Médica",
+        "processId": "ufrj",
+        "uf": "RJ",
+        "sphere": "federal",
+        "url": "https://residencia.ufrj.br/",
+    },
+    {
+        "id": "portal_vunesp",
+        "name": "SUS-SP 2027 (VUNESP SESA2601)",
+        "processId": "sus_sp",
+        "uf": "SP",
+        "sphere": "estadual",
+        "url": "https://www.vunesp.com.br/SESA2601",
+        "fallbackUrl": "https://www.vunesp.com.br/",
+    },
+    {
+        "id": "portal_fuvest_usp",
+        "name": "FUVEST / USP-SP",
+        "processId": "usp_sp",
+        "uf": "SP",
+        "sphere": "estadual",
+        "url": "https://www.fuvest.br/residencia-medica/",
+    },
+    {
+        "id": "portal_fmusp_2027",
+        "name": "USP / FMUSP COREME 2027",
+        "processId": "usp_sp",
+        "uf": "SP",
+        "sphere": "estadual",
+        "url": "https://www.fm.usp.br/coreme/residencia/processo-seletivo",
+    },
+    {
+        "id": "portal_fmusp_updates_2027",
+        "name": "FMUSP Atualizações 2027",
+        "processId": "usp_sp",
+        "uf": "SP",
+        "sphere": "estadual",
+        "url": "https://fm.usp.br/coreme/destaques/atualizacoes-processo-seletivo-de-residencia-medica-2027",
+    },
+    {
+        "id": "portal_iamspe_2027",
+        "name": "IAMSPE 2027 (DOE-SP CEDEP 02/2026)",
+        "processId": "iamspe",
+        "uf": "SP",
+        "sphere": "estadual",
+        "url": "https://www.doe.sp.gov.br/executivo/secretaria-de-gestao-e-governo-digital/edital-de-abertura-de-inscricoes-cedep-n-02-2026-processo-seletivo-para-preenchimento-de-vagas-do-programa-de-residencia-medica-2027-2026100213271462179095",
     },
     {
         "id": "portal_unifesp",
@@ -158,14 +351,6 @@ RESIDENCY_OFFICIAL_PORTALS = [
         "uf": "SP",
         "sphere": "estadual",
         "url": "https://www.fcm.unicamp.br/ensino-extensao/residencias-em-saude/residencia-medica",
-    },
-    {
-        "id": "portal_hcpa",
-        "name": "HCPA / UFRGS",
-        "processId": "hcpa_ufrgs",
-        "uf": "RS",
-        "sphere": "federal",
-        "url": "https://www.hcpa.edu.br/ensino/residencias/residencia-medica",
     },
     {
         "id": "portal_einstein",
@@ -190,6 +375,65 @@ RESIDENCY_OFFICIAL_PORTALS = [
         "uf": "SP",
         "sphere": "municipal",
         "url": "https://www.prefeitura.sp.gov.br/cidade/secretarias/saude/ems/",
+    },
+    # --- REGIÃO SUL ---
+    {
+        "id": "portal_ufpr_nc_2027",
+        "name": "UFPR NC (Residências 2026/2027)",
+        "processId": "ufpr_pr",
+        "uf": "PR",
+        "sphere": "federal",
+        "url": "https://app.nc.ufpr.br/concursos_institucionais/residencias/2027/curriculum_entrada.php",
+    },
+    {
+        "id": "portal_uepg_2027",
+        "name": "UEPG 2027 (Editais & c/v)",
+        "processId": "uepg_pr",
+        "uf": "PR",
+        "sphere": "estadual",
+        "url": "https://hu.uepg.br/editais-dac/",
+    },
+    {
+        "id": "portal_amp",
+        "name": "AMP-PR 2027 (UCAMP/AMP)",
+        "processId": "amp_pr",
+        "uf": "PR",
+        "sphere": "privado",
+        "url": "https://ucamp.org.br/web/residencia-medica",
+        "fallbackUrl": "https://www.amp.org.br/",
+    },
+    {
+        "id": "portal_amrigs",
+        "name": "AMRIGS 2027 (RS/SC/MS)",
+        "processId": "amrigs",
+        "uf": "RS",
+        "sphere": "privado",
+        "url": "https://www.amrigs.org.br/prova/",
+        "fallbackUrl": "https://www.amrigs.org.br/",
+    },
+    {
+        "id": "portal_uffs_2027",
+        "name": "UFFS 2027 (via AMRIGS)",
+        "processId": "uffs_rs",
+        "uf": "RS",
+        "sphere": "federal",
+        "url": "https://site-prod.uffs.edu.br/uffs/processo-seletivo-2027/amrigs",
+    },
+    {
+        "id": "portal_hcpa",
+        "name": "HCPA / UFRGS",
+        "processId": "hcpa_ufrgs",
+        "uf": "RS",
+        "sphere": "federal",
+        "url": "https://www.hcpa.edu.br/ensino/residencias/residencia-medica",
+    },
+    {
+        "id": "portal_ufsc_2027",
+        "name": "UFSC 2027 (Classif. Preliminar)",
+        "processId": "ufsc_sc",
+        "uf": "SC",
+        "sphere": "federal",
+        "url": "https://residenciamedica.ufsc.br/",
     },
 ]
 
@@ -396,11 +640,93 @@ def extract_edital_notices(html_body: str, limit: int = 4) -> list[str]:
     return notices
 
 
+def _check_single_residency_portal(spec: dict, today_str: str) -> tuple[dict, dict | None, bool]:
+    target_url = spec["url"]
+    http_status = 0
+    page_title = ""
+    notices: list[str] = []
+    err_msg = ""
+    is_ok = False
+
+    urls_to_try = [target_url]
+    if spec.get("fallbackUrl"):
+        urls_to_try.append(spec["fallbackUrl"])
+
+    for u in urls_to_try:
+        try:
+            if u.lower().split("?", 1)[0].endswith(".pdf"):
+                req = urllib.request.Request(u, headers={"User-Agent": USER_AGENT}, method="HEAD")
+                ctx = ssl.create_default_context()
+                try:
+                    with urllib.request.urlopen(req, timeout=8, context=ctx) as resp:
+                        http_status = resp.status
+                except urllib.error.HTTPError as he:
+                    if he.code in (405, 403):
+                        req2 = urllib.request.Request(u, headers={"User-Agent": USER_AGENT, "Range": "bytes=0-1023"})
+                        with urllib.request.urlopen(req2, timeout=8, context=ctx) as resp2:
+                            http_status = resp2.status
+                    else:
+                        raise
+                target_url = u
+                page_title = "Edital PDF oficial 2027"
+                notices = ["Documento PDF oficial disponível para consulta"]
+                err_msg = ""
+                is_ok = True
+                break
+            st_code, body = http_get_text(u, timeout=8)
+            http_status = st_code
+            target_url = u
+            m_t = re.search(r"<title[^>]*>([\s\S]*?)</title>", body, re.I)
+            page_title = html.unescape(re.sub(r"\s+", " ", m_t.group(1)).strip()) if m_t else spec["name"]
+            notices = extract_edital_notices(body, limit=3)
+            err_msg = ""
+            is_ok = True
+            break
+        except urllib.error.HTTPError as herr:
+            http_status = herr.code
+            err_msg = f"HTTP {herr.code}"
+        except Exception as exc:
+            err_msg = str(exc)[:110]
+
+    portal_status = (
+        f"Verificado (HTTP {http_status})"
+        if 200 <= http_status < 400
+        else (f"Protegido ({err_msg})" if http_status in (401, 403) else f"Instável ({err_msg or 'timeout'})")
+    )
+    row = {
+        "id": spec["id"],
+        "name": spec["name"],
+        "processId": spec["processId"],
+        "uf": spec["uf"],
+        "sphere": spec["sphere"],
+        "url": target_url,
+        "httpStatus": http_status,
+        "portalStatus": portal_status,
+        "pageTitle": page_title[:120] if page_title else spec["name"],
+        "notices": notices,
+        "lastCheckedDate": today_str,
+    }
+    det = None
+    if notices:
+        det = {
+            "processId": spec["processId"],
+            "institution": spec["name"],
+            "uf": spec["uf"],
+            "sphere": spec["sphere"],
+            "cycle": "2026/2027",
+            "headline": notices[0],
+            "portalStatus": portal_status,
+            "url": target_url,
+            "detectedAt": today_str,
+        }
+    return row, det, is_ok
+
+
 def scan_residency_official_portals(today_str: str) -> dict:
     meta = {
         "source": "Portais Oficiais de Residência Médica (Editais & Bancas BR)",
         "status": "ok",
-        "checkedQueries": 0,
+        "checkedQueries": len(RESIDENCY_OFFICIAL_PORTALS),
         "itemsFound": 0,
         "error": "",
     }
@@ -408,70 +734,23 @@ def scan_residency_official_portals(today_str: str) -> dict:
     detected_open: list[dict] = []
     ok_count = 0
 
-    for spec in RESIDENCY_OFFICIAL_PORTALS:
-        meta["checkedQueries"] += 1
-        target_url = spec["url"]
-        http_status = 0
-        page_title = ""
-        notices: list[str] = []
-        err_msg = ""
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda s: _check_single_residency_portal(s, today_str), RESIDENCY_OFFICIAL_PORTALS))
 
-        urls_to_try = [target_url]
-        if spec.get("fallbackUrl"):
-            urls_to_try.append(spec["fallbackUrl"])
-
-        for u in urls_to_try:
-            try:
-                st_code, body = http_get_text(u, timeout=10)
-                http_status = st_code
-                target_url = u
-                m_t = re.search(r"<title[^>]*>([\s\S]*?)</title>", body, re.I)
-                page_title = html.unescape(re.sub(r"\s+", " ", m_t.group(1)).strip()) if m_t else spec["name"]
-                notices = extract_edital_notices(body, limit=3)
-                err_msg = ""
-                ok_count += 1
-                if notices:
-                    meta["itemsFound"] += 1
-                break
-            except urllib.error.HTTPError as herr:
-                http_status = herr.code
-                err_msg = f"HTTP {herr.code}"
-            except Exception as exc:
-                err_msg = str(exc)[:110]
-
-        portal_status = "Verificado (HTTP 200)" if http_status == 200 else (f"Protegido ({err_msg})" if http_status in (401, 403) else f"Instável ({err_msg or 'timeout'})")
-        portal_rows.append({
-            "id": spec["id"],
-            "name": spec["name"],
-            "processId": spec["processId"],
-            "uf": spec["uf"],
-            "sphere": spec["sphere"],
-            "url": target_url,
-            "httpStatus": http_status,
-            "portalStatus": portal_status,
-            "pageTitle": page_title[:120] if page_title else spec["name"],
-            "notices": notices,
-            "lastCheckedDate": today_str,
-        })
-        if notices:
-            detected_open.append({
-                "processId": spec["processId"],
-                "institution": spec["name"],
-                "uf": spec["uf"],
-                "sphere": spec["sphere"],
-                "cycle": "2026/2027",
-                "headline": notices[0],
-                "portalStatus": portal_status,
-                "url": target_url,
-                "detectedAt": today_str,
-            })
+    for row, det, is_ok in results:
+        portal_rows.append(row)
+        if is_ok:
+            ok_count += 1
+        if det:
+            meta["itemsFound"] += 1
+            detected_open.append(det)
 
     if ok_count == 0:
         meta["status"] = "partial"
         meta["error"] = "Sem resposta HTTP 200 direta dos portais nesta execução"
     elif ok_count < len(RESIDENCY_OFFICIAL_PORTALS):
         meta["status"] = "partial"
-        meta["error"] = f"{ok_count}/{len(RESIDENCY_OFFICIAL_PORTALS)} portais responderam HTTP 200"
+        meta["error"] = f"{ok_count}/{len(RESIDENCY_OFFICIAL_PORTALS)} portais responderam HTTP 2xx/3xx"
     return {"meta": meta, "portals": portal_rows, "detectedOpen": detected_open}
 
 
@@ -758,13 +1037,163 @@ def main() -> None:
     res_scan = scan_residency_official_portals(today_str)
 
     # Merge newly detected residency notices with curated open editais ledger without duplicates
+    curated_2027 = [
+        {
+            "processId": "enare",
+            "institution": "ENARE 2026/2027 (FGV / EBSERH)",
+            "uf": "Nacional",
+            "sphere": "federal",
+            "cycle": "2026/2027",
+            "headline": "Portal FGV oficial com editais de acesso direto/pré-requisito, mapa de instituições e vagas, provas, gabaritos e matrículas.",
+            "portalStatus": "Portal oficial 2026/2027",
+            "url": "https://enare2026.conhecimento.fgv.br/",
+            "detectedAt": today_str,
+        },
+        {
+            "processId": "psu_mg",
+            "institution": "PSU-MG 2027 (AREMG)",
+            "uf": "MG",
+            "sphere": "estadual",
+            "cycle": "2027",
+            "headline": "1.425 vagas divulgadas no processo unificado mineiro (editais, retificações, instituições participantes e convocações).",
+            "portalStatus": "Edital 2027 divulgado",
+            "url": "https://www.aremg.org.br/processos-atuais",
+            "detectedAt": today_str,
+        },
+        {
+            "processId": "psu_go",
+            "institution": "PSU-GO 2027 (Instituto Verbena/UFG · SES-GO)",
+            "uf": "GO",
+            "sphere": "estadual",
+            "cycle": "2027",
+            "headline": "219 vagas de residência médica ofertadas pela Secretaria Estadual de Saúde de Goiás.",
+            "portalStatus": "Edital 2027 divulgado",
+            "url": "https://sistemas.institutoverbena.ufg.br/2027/coreme-ses/",
+            "detectedAt": today_str,
+        },
+        {
+            "processId": "ses_pe",
+            "institution": "SUS-PE 2027 (UPENET/IAUPE)",
+            "uf": "PE",
+            "sphere": "estadual",
+            "cycle": "2027",
+            "headline": "995 vagas com concorrência geral, lista de inscritos, provas e gabaritos já publicados.",
+            "portalStatus": "Concorrência publicada",
+            "url": "https://www.upenet.com.br/concursos/2027/27_RED_MED/",
+            "detectedAt": today_str,
+        },
+        {
+            "processId": "psu_pa",
+            "institution": "PSU-PA 2027 (PROSEL/UEPA)",
+            "uf": "PA",
+            "sphere": "estadual",
+            "cycle": "2027",
+            "headline": "Edital nº 148/2026 (Belém, Santarém e Marabá): UEPA, Ophir Loyola, Santa Casa PA, Gaspar Vianna, H. Metropolitano e SMS Belém.",
+            "portalStatus": "Edital 148/2026 publicado",
+            "url": "https://prosel.uepa.br/rm2027/",
+            "detectedAt": today_str,
+        },
+        {
+            "processId": "psu_al",
+            "institution": "PSU-AL 2027 (Strix Educação)",
+            "uf": "AL",
+            "sphere": "estadual",
+            "cycle": "2027",
+            "headline": "Hospital Metropolitano de Alagoas confirmou 10 vagas; inscrições até 06/01/2027.",
+            "portalStatus": "Inscrições abertas",
+            "url": "https://strixeducacao.com.br/evento/alaem-processo-seletivo-unificado-de-residencia-medica-alagoas-2027/",
+            "detectedAt": today_str,
+        },
+        {
+            "processId": "sus_sp",
+            "institution": "SUS-SP 2027 (VUNESP SESA2601)",
+            "uf": "SP",
+            "sphere": "estadual",
+            "cycle": "2027",
+            "headline": "1.405 vagas anunciadas na VUNESP vs 1.385 no edital inicial publicado no DOE-SP (conferir retificações).",
+            "portalStatus": "Acompanhar retificações",
+            "url": "https://www.vunesp.com.br/SESA2601",
+            "detectedAt": today_str,
+        },
+        {
+            "processId": "sms_palmas",
+            "institution": "SMS Palmas-TO (MFC 2027)",
+            "uf": "TO",
+            "sphere": "municipal",
+            "cycle": "2027",
+            "headline": "20 vagas para Medicina de Família e Comunidade; inscrições de 07/12/2026 a 04/01/2027.",
+            "portalStatus": "Inscrições abertas",
+            "url": "https://portal.palmas.to.gov.br/core/noticias/saude-abre-selecao-com-20-vagas-para-residencia-medica-em-medicina-de-familia-e-comunidade/",
+            "detectedAt": today_str,
+        },
+        {
+            "processId": "ufsc_sc",
+            "institution": "UFSC 2027 (SC)",
+            "uf": "SC",
+            "sphere": "federal",
+            "cycle": "2027",
+            "headline": "Classificação preliminar por especialidade publicada em 28/12/2026, junto ao edital e retificações.",
+            "portalStatus": "Classificação publicada",
+            "url": "https://residenciamedica.ufsc.br/",
+            "detectedAt": today_str,
+        },
+        {
+            "processId": "uepg_pr",
+            "institution": "UEPG / AMP 2027 (PR)",
+            "uf": "PR",
+            "sphere": "estadual",
+            "cycle": "2027",
+            "headline": "Documento Candidato-Vaga Exame 2026-2027, editais e resultados disponíveis no portal DAC/UEPG.",
+            "portalStatus": "Concorrência publicada",
+            "url": "https://hu.uepg.br/editais-dac/",
+            "detectedAt": today_str,
+        },
+        {
+            "processId": "uern_rn",
+            "institution": "COREME / UERN 2027 (FUNCITERN)",
+            "uf": "RN",
+            "sphere": "estadual",
+            "cycle": "2027",
+            "headline": "Editais, inscrições homologadas, ensalamento e gabaritos disponíveis em funcitern.org.br.",
+            "portalStatus": "Inscrições homologadas",
+            "url": "https://www.funcitern.org.br/selecaocoreme",
+            "detectedAt": today_str,
+        },
+        {
+            "processId": "iamspe",
+            "institution": "IAMSPE 2027 (Edital CEDEP nº 02/2026)",
+            "uf": "SP",
+            "sphere": "estadual",
+            "cycle": "2027",
+            "headline": "Edital de abertura de inscrições publicado no Diário Oficial do Estado de São Paulo (DOE-SP).",
+            "portalStatus": "Edital publicado DOE",
+            "url": "https://www.doe.sp.gov.br/executivo/secretaria-de-gestao-e-governo-digital/edital-de-abertura-de-inscricoes-cedep-n-02-2026-processo-seletivo-para-preenchimento-de-vagas-do-programa-de-residencia-medica-2027-2026100213271462179095",
+            "detectedAt": today_str,
+        },
+        {
+            "processId": "uerj",
+            "institution": "UERJ 2027 (Edital nº 15/2026)",
+            "uf": "RJ",
+            "sphere": "estadual",
+            "cycle": "2027",
+            "headline": "Edital oficial de Residência Médica 2027 (Acesso Direto) disponível em PDF.",
+            "portalStatus": "Edital PDF publicado",
+            "url": "https://www.residenciamedica.com.br/wp-content/uploads/editais/2027/uerj-2027-edital-152026-acesso-direto-41627dc9.pdf",
+            "detectedAt": today_str,
+        },
+    ]
     existing_catalog = [c for c in residency_live.get("openEditaisCatalog", []) if isinstance(c, dict)]
-    cat_by_key = {(c.get("processId", ""), c.get("headline", "")): c for c in existing_catalog}
+    cat_by_key = {(c.get("processId", ""), c.get("headline", "")): c for c in curated_2027}
     for det in res_scan["detectedOpen"]:
         k = (det.get("processId", ""), det.get("headline", ""))
-        cat_by_key[k] = det
-    # Keep live detected notices first, followed by remaining monitored entries
-    merged_catalog = list(cat_by_key.values())[:50]
+        if k not in cat_by_key:
+            cat_by_key[k] = det
+    for c in existing_catalog:
+        k = (c.get("processId", ""), c.get("headline", ""))
+        if k not in cat_by_key:
+            cat_by_key[k] = c
+    # Keep curated 2027 headlines first, followed by live detected notices
+    merged_catalog = list(cat_by_key.values())[:60]
 
     residency_live["lastCheckedIso"] = now.isoformat()
     residency_live["lastCheckedDate"] = today_str

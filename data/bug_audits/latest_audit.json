@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-28T04:51:37.278Z",
+  "timestamp": "2026-12-29T16:57:33.217Z",
   "passed": true,
   "errorsCount": 0,
   "warningsCount": 0,
   "checks": {
     "static": {
-      "jsFilesChecked": 57,
-      "syntaxCount": 57,
+      "jsFilesChecked": 58,
+      "syntaxCount": 58,
       "btnMissingType": 0,
       "blankNoNoopener": 0,
       "es2017Violations": 0,
@@ -14,7 +14,7 @@
       "typoHits": 0,
       "cssBracesBalanced": true,
       "media960Count": 1,
-      "manifestCount": 47,
+      "manifestCount": 48,
       "missingInSwCount": 0
     },
     "data": {
@@ -40,7 +40,8 @@
       "mapSpecialtySearchAndProportionalAnalysis": true,
       "regionalTablesAndNavAndQBankV3": true,
       "chartsAndNavAndQBankV4": true,
-      "globalChartsCoverageV51": true
+      "globalChartsCoverageV51": true,
+      "vacancyDatabase2027AndPortalsV52": true
     }
   },
   "errors": [],

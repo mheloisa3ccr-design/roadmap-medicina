@@ -45,6 +45,12 @@
   var selectedSpecialtyId = "neurocirurgia";
   var specialtySearchQuery = "";
   var selectedMapSpecialty = "";
+  var v27RegionFilter = "all";
+  var v27UfFilter = "all";
+  var v27NatureFilter = "all";
+  var v27SpecFilter = "all";
+  var v27StatusFilter = "all";
+  var v27Query = "";
 
   function loadUiState() {
     try {
@@ -52,7 +58,7 @@
       var raw = global.localStorage.getItem(PREF_KEY);
       if (!raw) return;
       var p = JSON.parse(raw);
-      if (p && (p.tab === "panorama" || p.tab === "mapa" || p.tab === "estados" || p.tab === "processos" || p.tab === "bancas" || p.tab === "especialidades" || p.tab === "relatorio")) {
+      if (p && (p.tab === "panorama" || p.tab === "mapa" || p.tab === "estados" || p.tab === "processos" || p.tab === "bancas" || p.tab === "especialidades" || p.tab === "vagas2027" || p.tab === "relatorio")) {
         activeSubTab = p.tab;
       }
       if (p && typeof p.cat === "string") selectedCategory = p.cat;
@@ -81,6 +87,12 @@
       if (p && typeof p.spid === "string" && p.spid) selectedSpecialtyId = p.spid;
       if (p && typeof p.spq === "string") specialtySearchQuery = p.spq;
       if (p && typeof p.msp === "string") selectedMapSpecialty = p.msp;
+      if (p && typeof p.v27reg === "string") v27RegionFilter = p.v27reg;
+      if (p && typeof p.v27uf === "string") v27UfFilter = p.v27uf;
+      if (p && typeof p.v27nat === "string") v27NatureFilter = p.v27nat;
+      if (p && typeof p.v27spec === "string") v27SpecFilter = p.v27spec;
+      if (p && typeof p.v27st === "string") v27StatusFilter = p.v27st;
+      if (p && typeof p.v27q === "string") v27Query = p.v27q;
     } catch (e) {}
   }
 
@@ -112,7 +124,13 @@
         spcat: specCatFilter,
         spid: selectedSpecialtyId,
         spq: specialtySearchQuery,
-        msp: selectedMapSpecialty
+        msp: selectedMapSpecialty,
+        v27reg: v27RegionFilter,
+        v27uf: v27UfFilter,
+        v27nat: v27NatureFilter,
+        v27spec: v27SpecFilter,
+        v27st: v27StatusFilter,
+        v27q: v27Query
       }));
     } catch (e) {}
   }
@@ -3882,6 +3900,510 @@
     }
 
     bindCaretSearch("#obs-sp-search", function (val) { specialtySearchQuery = val; });
+
+    var jumpV27Btn = container.querySelector("#obs-jump-v27");
+    if (jumpV27Btn) {
+      jumpV27Btn.addEventListener("click", function () {
+        activeSubTab = "vagas2027";
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    var openV27SpecBtns = container.querySelectorAll("[data-open-v27-spec]");
+    for (i = 0; i < openV27SpecBtns.length; i++) {
+      openV27SpecBtns[i].addEventListener("click", function () {
+        var spName = this.getAttribute("data-open-v27-spec") || "all";
+        activeSubTab = "vagas2027";
+        v27SpecFilter = spName;
+        v27RegionFilter = "all";
+        v27UfFilter = "all";
+        v27Query = "";
+        saveUiState();
+        render(container, api);
+        scrollObsTarget(container.querySelector("#obs-v27-s2"));
+      });
+    }
+
+    var v27RegEl = container.querySelector("#v27-reg");
+    if (v27RegEl) {
+      v27RegEl.addEventListener("change", function () {
+        v27RegionFilter = this.value || "all";
+        saveUiState();
+        render(container, api);
+      });
+    }
+    var v27UfEl = container.querySelector("#v27-uf");
+    if (v27UfEl) {
+      v27UfEl.addEventListener("change", function () {
+        v27UfFilter = this.value || "all";
+        saveUiState();
+        render(container, api);
+      });
+    }
+    var v27NatEl = container.querySelector("#v27-nat");
+    if (v27NatEl) {
+      v27NatEl.addEventListener("change", function () {
+        v27NatureFilter = this.value || "all";
+        saveUiState();
+        render(container, api);
+      });
+    }
+    var v27SpecEl = container.querySelector("#v27-spec");
+    if (v27SpecEl) {
+      v27SpecEl.addEventListener("change", function () {
+        v27SpecFilter = this.value || "all";
+        saveUiState();
+        render(container, api);
+      });
+    }
+    var v27StEl = container.querySelector("#v27-status");
+    if (v27StEl) {
+      v27StEl.addEventListener("change", function () {
+        v27StatusFilter = this.value || "all";
+        saveUiState();
+        render(container, api);
+      });
+    }
+    var v27Presets = container.querySelectorAll("[data-v27-preset]");
+    for (i = 0; i < v27Presets.length; i++) {
+      v27Presets[i].addEventListener("click", function () {
+        var pr = this.getAttribute("data-v27-preset") || "reset";
+        if (pr === "neuro_pub") {
+          v27SpecFilter = "Neurocirurgia";
+          v27NatureFilter = "publica";
+          v27StatusFilter = "all";
+          v27RegionFilter = "all";
+          v27UfFilter = "all";
+          v27Query = "";
+        } else if (pr === "pub_only") {
+          v27NatureFilter = "publica";
+        } else if (pr === "cv_pub") {
+          v27StatusFilter = "publicada";
+        } else {
+          v27RegionFilter = "all";
+          v27UfFilter = "all";
+          v27NatureFilter = "all";
+          v27SpecFilter = "all";
+          v27StatusFilter = "all";
+          v27Query = "";
+        }
+        saveUiState();
+        render(container, api);
+      });
+    }
+    bindCaretSearch("#v27-search", function (val) { v27Query = val; });
+
+    var v27CsvBtn = container.querySelector("#v27-export-csv");
+    if (v27CsvBtn) {
+      v27CsvBtn.addEventListener("click", function () {
+        var obsNow = api && typeof api.getResidencyObservatory === "function" ? api.getResidencyObservatory() : null;
+        var dbNow = obsNow && obsNow.vacancyDatabase2027;
+        if (!dbNow || !Array.isArray(dbNow.structuredRecords13Cols)) return;
+        var rowsNow = filterV27Records(dbNow.structuredRecords13Cols);
+        var hdr = ["UF", "Cidade", "Regiao", "Instituicao_Hospital", "Natureza", "Processo_Banca", "Especialidade", "Modalidade", "Vagas_2027", "Vagas_2026", "Homologados_2027", "Candidato_Vaga", "Nota_Corte", "Data_Prova", "Link_Edital", "Link_Concorrencia", "Observacao"];
+        var csvLines = [hdr.join(";")];
+        for (var ci = 0; ci < rowsNow.length; ci++) {
+          var r = rowsNow[ci];
+          var vals = [
+            r.uf, r.cidade, r.regiao, r.instituicaoHospital, r.natureza, r.processoBanca,
+            r.especialidade, r.modalidade, r.vagas2027Label, r.vagas2026 == null ? "" : r.vagas2026,
+            r.homologados2027 == null ? "" : r.homologados2027, r.candidatoVaga,
+            r.notaCorteClassificacao, r.dataProva, r.linkEdital, r.linkConcorrencia, r.observacao
+          ].map(function (cell) {
+            return '"' + String(cell == null ? "" : cell).replace(/"/g, '""') + '"';
+          });
+          csvLines.push(vals.join(";"));
+        }
+        try {
+          var blob = new Blob(["\uFEFF" + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+          var href = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = href;
+          a.download = "banco-vagas-editais-2027.csv";
+          if (document.body && typeof document.body.appendChild === "function") document.body.appendChild(a);
+          if (typeof a.click === "function") a.click();
+          if (a.parentNode && typeof a.parentNode.removeChild === "function") a.parentNode.removeChild(a);
+          setTimeout(function () { try { URL.revokeObjectURL(href); } catch (_e) {} }, 800);
+        } catch (_err) {}
+      });
+    }
+
+    var calcHom = container.querySelector("#v27-calc-homologados");
+    var calcVag = container.querySelector("#v27-calc-vagas");
+    var calcOut = container.querySelector("#v27-calc-out");
+    function updateCvCalc() {
+      if (!calcHom || !calcVag || !calcOut) return;
+      var h = Number(calcHom.value || 0);
+      var v = Number(calcVag.value || 0);
+      if (!isFinite(h) || !isFinite(v) || v <= 0 || h < 0) {
+        calcOut.textContent = "Informe valores válidos (vagas > 0).";
+        return;
+      }
+      var res = h / v;
+      calcOut.textContent = formatDecPt(res, 2) + " candidatos / vaga (" + formatInt(h) + " ÷ " + formatInt(v) + ")";
+    }
+    if (calcHom) calcHom.addEventListener("input", updateCvCalc);
+    if (calcVag) calcVag.addEventListener("input", updateCvCalc);
+  }
+
+  function filterV27Records(records) {
+    var nq = normalizeText(v27Query).trim();
+    return (Array.isArray(records) ? records : []).filter(function (r) {
+      if (!r) return false;
+      if (v27RegionFilter !== "all" && r.regiao !== v27RegionFilter) return false;
+      if (v27UfFilter !== "all" && r.uf !== v27UfFilter) return false;
+      if (v27NatureFilter === "publica" && r.natureza !== "Pública") return false;
+      if (v27NatureFilter === "mista" && r.natureza === "Pública") return false;
+      if (v27SpecFilter !== "all" && r.especialidade !== v27SpecFilter) return false;
+      if (v27StatusFilter !== "all" && r.statusConcorrencia !== v27StatusFilter) return false;
+      if (!nq) return true;
+      var hay = normalizeText([r.uf, r.cidade, r.instituicaoHospital, r.processoBanca, r.especialidade, r.observacao].join(" "));
+      return hay.indexOf(nq) !== -1;
+    });
+  }
+
+  function renderV27YoyChartSvg(hist) {
+    var rows = (Array.isArray(hist) ? hist : []).filter(function (h) {
+      return typeof h.vagas2026 === "number" && h.vagas2026 > 0 && typeof h.vagas2027 === "number" && h.vagas2027 > 0;
+    });
+    if (!rows.length) return "";
+    var maxV = 100;
+    var i;
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].vagas2026 > maxV) maxV = rows[i].vagas2026;
+      if (rows[i].vagas2027 > maxV) maxV = rows[i].vagas2027;
+    }
+    var W = 680, rowH = 44, padL = 185, padR = 96, padT = 10;
+    var H = padT + rows.length * rowH + 14;
+    var barArea = W - padL - padR;
+    var bars = rows.map(function (rw, idx) {
+      var y = padT + idx * rowH;
+      var w26 = Math.max(4, (rw.vagas2026 / maxV) * barArea);
+      var w27 = Math.max(4, (rw.vagas2027 / maxV) * barArea);
+      var nm = rw.processo.length > 26 ? rw.processo.slice(0, 25) + "…" : rw.processo;
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 8) + '" y="' + (y + 24) + '" text-anchor="end">' + esc(nm) + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 6) + '" width="' + barArea + '" height="11" rx="4"></rect>' +
+        '<rect class="res-bar-specialists" x="' + padL + '" y="' + (y + 6) + '" width="' + w26.toFixed(1) + '" height="11" rx="4"></rect>' +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 8) + '" y="' + (y + 15) + '" text-anchor="start">' + esc(formatInt(rw.vagas2026) + " (2026)") + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 21) + '" width="' + barArea + '" height="11" rx="4"></rect>' +
+        '<rect class="res-nat-bar-occ" x="' + padL + '" y="' + (y + 21) + '" width="' + w27.toFixed(1) + '" height="11" rx="4"></rect>' +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 8) + '" y="' + (y + 30) + '" text-anchor="start">' + esc(formatInt(rw.vagas2027) + " (2027)") + "</text>"
+      );
+    }).join("");
+    return (
+      '<div class="res-nat-chart-wrap" style="margin-bottom:14px">' +
+      "  <div><strong>Comparativo de Vagas: Ciclo 2026 × Ciclo 2027 (Editais com Quadro Numérico Divulgado)</strong></div>" +
+      '  <div class="res-chart-legend">' +
+      '    <span><i class="res-legend-swatch" style="background:var(--primary)"></i>Vagas 2026</span>' +
+      '    <span><i class="res-legend-swatch" style="background:var(--ok)"></i>Vagas 2027</span>' +
+      "  </div>" +
+      '  <svg class="v27-yoy-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Comparativo de vagas entre 2026 e 2027">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderVagas2027Tab(obs) {
+    var db = obs && obs.vacancyDatabase2027;
+    if (!db) {
+      return '<div class="panel empty-state"><h3>Banco de Vagas &amp; Editais 2027 indisponível.</h3><p class="muted">Verifique se data/modules/banco_vagas_editais_2027.js está listado em data/manifest.js.</p></div>';
+    }
+    var sf = global.StudyFormatters;
+    var meta = db.meta || {};
+    var portals = Array.isArray(db.portalsDirectory2027) ? db.portalsDirectory2027 : [];
+    var hist = Array.isArray(db.historicalComparison2020_2027) ? db.historicalComparison2020_2027 : [];
+    var regDist = Array.isArray(db.regionalDistribution2027) ? db.regionalDistribution2027 : [];
+    var allRecords = Array.isArray(db.structuredRecords13Cols) ? db.structuredRecords13Cols : [];
+    var filteredRecords = filterV27Records(allRecords);
+
+    var liveOk = 0, liveWarn = 0, liveOther = 0;
+    var i;
+    for (i = 0; i < portals.length; i++) {
+      var hc = Number(portals[i].liveHttpStatus || 0);
+      if (hc >= 200 && hc < 400) liveOk++;
+      else if (hc === 401 || hc === 403) liveWarn++;
+      else liveOther++;
+    }
+
+    var regionSvg = sf && typeof sf.buildHorizontalBarChartSvg === "function"
+      ? sf.buildHorizontalBarChartSvg({
+          title: "Distribuição das Vagas 2027 Confirmadas por Região",
+          svgClass: "v27-region-svg",
+          ariaLabel: "Distribuição regional de vagas confirmadas em editais 2027",
+          items: regDist.filter(function (r) { return r.vagas2027Confirmed > 0 || r.portalsCount > 0; }).map(function (r) {
+            return {
+              label: r.region,
+              value: r.vagas2027Confirmed,
+              valueLabel: r.vagas2027Confirmed > 0 ? (formatInt(r.vagas2027Confirmed) + "v · " + r.portalsCount + "p") : (r.portalsCount + " portais"),
+              color: r.vagas2027Confirmed > 0 ? "var(--primary)" : "var(--warn)"
+            };
+          }),
+          labelWidth: 108,
+          valueWidth: 106,
+          heightPerRow: 26
+        })
+      : "";
+
+    var statusDonutSvg = sf && typeof sf.buildDonutChartSvg === "function"
+      ? sf.buildDonutChartSvg({
+          title: "Status HTTP ao Vivo dos Portais 2027",
+          svgClass: "v27-status-donut-svg",
+          ariaLabel: "Status ao vivo dos portais oficiais 2027",
+          segments: [
+            { label: "Respondendo (2xx/3xx)", value: liveOk, color: "var(--ok)" },
+            { label: "Protegido (401/403)", value: liveWarn, color: "var(--warn)" },
+            { label: "Acompanhar / Instável", value: liveOther, color: "var(--err)" }
+          ],
+          centerLabel: String(portals.length),
+          centerSub: "portais"
+        })
+      : "";
+
+    var histRowsHtml = hist.map(function (h) {
+      var dCls = "v27-delta-flat";
+      if (typeof h.deltaPct === "number") {
+        dCls = h.deltaPct > 0 ? "v27-delta-up" : (h.deltaPct < 0 ? "v27-delta-down" : "v27-delta-flat");
+      }
+      var deltaStr = h.delta2026to2027 + (typeof h.deltaPct === "number" ? " (" + (h.deltaPct > 0 ? "+" : "") + formatDecPt(h.deltaPct, 1) + "%)" : "");
+      return (
+        "<tr>" +
+        "  <td><strong>" + esc(h.processo) + '</strong> <span class="res-obs-uf-badge">' + esc(h.uf) + "</span></td>" +
+        '  <td class="small-txt">' + esc(h.natureza) + "</td>" +
+        '  <td class="small-txt">' + esc(h.vagas2020_2023) + "</td>" +
+        '  <td class="small-txt">' + esc(h.vagas2024 == null ? "N/D" : formatInt(h.vagas2024)) + "</td>" +
+        '  <td class="small-txt">' + esc(h.vagas2025 == null ? "N/D" : formatInt(h.vagas2025)) + "</td>" +
+        '  <td class="small-txt">' + esc(h.vagas2026 == null ? "N/D" : formatInt(h.vagas2026)) + "</td>" +
+        '  <td class="small-txt"><strong>' + esc(h.vagas2027 == null ? "Aguard." : formatInt(h.vagas2027)) + "</strong></td>" +
+        '  <td class="small-txt"><span class="' + dCls + '">' + esc(deltaStr) + "</span></td>" +
+        '  <td class="small-txt">' + esc(h.concorrencia2027) + "</td>" +
+        '  <td class="small-txt muted">' + esc(h.observacaoOficial) + "</td>" +
+        "</tr>"
+      );
+    }).join("");
+
+    // Distinct filter options
+    var ufSet = {};
+    var specSet = {};
+    for (i = 0; i < allRecords.length; i++) {
+      ufSet[allRecords[i].uf] = true;
+      specSet[allRecords[i].especialidade] = true;
+    }
+    var ufOpts = ['<option value="all">Todas as UFs</option>'].concat(
+      Object.keys(ufSet).sort().map(function (u) {
+        return '<option value="' + esc(u) + '"' + (v27UfFilter === u ? " selected" : "") + ">" + esc(u) + "</option>";
+      })
+    ).join("");
+    var specOpts = ['<option value="all">Todas as Especialidades</option>'].concat(
+      Object.keys(specSet).sort().map(function (sp) {
+        return '<option value="' + esc(sp) + '"' + (v27SpecFilter === sp ? " selected" : "") + ">" + esc(sp) + "</option>";
+      })
+    ).join("");
+
+    var filteredChartHtml = "";
+    if (sf && typeof sf.buildHorizontalBarChartSvg === "function" && filteredRecords.length) {
+      var chartRows = filteredRecords.filter(function (r) {
+        return (typeof r.vagas2027 === "number" && r.vagas2027 > 0) || (typeof r.vagas2026 === "number" && r.vagas2026 > 0);
+      }).slice(0, 12).map(function (r) {
+        var v = r.vagas2027 != null ? r.vagas2027 : r.vagas2026;
+        var isRef = r.vagas2027 == null;
+        return {
+          label: r.uf + " · " + r.instituicaoHospital,
+          value: v,
+          valueLabel: v + (isRef ? "v (ref. 26)" : "v (2027)"),
+          color: isRef ? "var(--warn)" : "var(--ok)"
+        };
+      });
+      if (chartRows.length) {
+        filteredChartHtml = sf.buildHorizontalBarChartSvg({
+          title: "Distribuição das Vagas no Filtro Atual (Top " + chartRows.length + " · Verde=2027, Amarelo=Ref. 2026)",
+          svgClass: "v27-filtered-svg",
+          ariaLabel: "Gráfico das vagas filtradas no Banco 2027",
+          items: chartRows,
+          labelWidth: 196,
+          valueWidth: 96,
+          heightPerRow: 24
+        });
+      }
+    }
+
+    var recRowsHtml = filteredRecords.length
+      ? filteredRecords.map(function (r) {
+          var links = [];
+          if (r.linkEdital) links.push('<a class="res-obs-src-link" href="' + esc(r.linkEdital) + '" target="_blank" rel="noopener noreferrer">Edital ↗</a>');
+          if (r.linkConcorrencia) links.push('<a class="res-obs-src-link" href="' + esc(r.linkConcorrencia) + '" target="_blank" rel="noopener noreferrer">c/v ↗</a>');
+          if (r.linkResultado) links.push('<a class="res-obs-src-link" href="' + esc(r.linkResultado) + '" target="_blank" rel="noopener noreferrer">Result. ↗</a>');
+          var stBadge = r.statusConcorrencia === "publicada"
+            ? '<span class="badge badge-ok">Publicada</span>'
+            : (r.statusConcorrencia === "edital_aberto" ? '<span class="badge">Edital 2027</span>' : '<span class="badge">Acompanhar</span>');
+          return (
+            "<tr>" +
+            '  <td class="small-txt"><span class="res-obs-uf-badge">' + esc(r.uf) + "</span> <strong>" + esc(r.cidade) + "</strong></td>" +
+            '  <td class="small-txt"><strong>' + esc(r.instituicaoHospital) + '</strong><div class="muted">' + esc(r.natureza) + "</div></td>" +
+            '  <td class="small-txt">' + esc(r.processoBanca) + "</td>" +
+            '  <td class="small-txt"><strong>' + esc(r.especialidade) + '</strong><div class="muted">' + esc(r.modalidade) + "</div></td>" +
+            '  <td class="small-txt"><strong>' + esc(r.vagas2027Label) + "</strong>" + (r.vagas2026 != null ? '<div class="muted">2026: ' + esc(r.vagas2026) + "v</div>" : "") + "</td>" +
+            '  <td class="small-txt">' + esc(r.homologados2027 == null ? "N/D" : formatInt(r.homologados2027)) + "</td>" +
+            '  <td class="small-txt"><strong>' + esc(r.candidatoVaga) + "</strong> " + stBadge + "</td>" +
+            '  <td class="small-txt">' + esc(r.notaCorteClassificacao) + "</td>" +
+            '  <td class="small-txt">' + esc(r.dataProva) + "</td>" +
+            '  <td class="small-txt">' + (links.join(" · ") || "—") + "</td>" +
+            "</tr>"
+          );
+        }).join("")
+      : '<tr><td colspan="10" class="muted" style="text-align:center">Nenhum registro encontrado para os filtros selecionados.</td></tr>';
+
+    var unifiedCardsHtml = portals.filter(function (p) { return p.group === "nacional_unificado"; }).map(function (p) {
+      var httpOk = p.liveHttpStatus >= 200 && p.liveHttpStatus < 400;
+      return (
+        '<div class="res-dossier-card v27-portal-card">' +
+        '  <div class="res-topic-scan-head"><strong>' + esc(p.processName) + '</strong><span class="badge ' + (httpOk ? "badge-ok" : "") + '">' + esc(p.liveHttpStatus ? ("HTTP " + p.liveHttpStatus) : "Monitorado") + "</span></div>" +
+        '  <div class="small-txt"><strong>' + esc(p.institution) + "</strong> · " + esc(p.uf) + "</div>" +
+        '  <div class="small-txt"><strong>Vagas 2027:</strong> ' + esc(p.vagas2027Label) + "</div>" +
+        '  <div class="small-txt muted">' + esc(p.deadlineOrStatus) + "</div>" +
+        (p.isMixedPublicPrivate ? '  <div><span class="res-spec-mod-badge">Misto — filtrar públicas no anexo</span></div>' : "") +
+        '  <div class="res-spec-header-meta">' +
+        (p.editalUrl ? '<a class="btn btn-primary btn-sm" href="' + esc(p.editalUrl) + '" target="_blank" rel="noopener noreferrer">Edital / Portal ↗</a>' : "") +
+        (p.concorrenciaUrl ? '<a class="btn btn-ghost btn-sm" href="' + esc(p.concorrenciaUrl) + '" target="_blank" rel="noopener noreferrer">Concorrência ↗</a>' : "") +
+        "  </div>" +
+        "</div>"
+      );
+    }).join("");
+
+    var cvHubCardsHtml = portals.filter(function (p) { return p.hasConcorrenciaLink; }).map(function (p) {
+      return (
+        '<div class="res-highlight-card">' +
+        '  <span class="res-highlight-num">' + esc(p.uf) + " · c/v disponível</span>" +
+        '  <div><strong>' + esc(p.processName) + "</strong></div>" +
+        '  <p class="small-txt muted">' + esc(p.deadlineOrStatus) + "</p>" +
+        '  <a class="res-obs-src-link" href="' + esc(p.concorrenciaUrl) + '" target="_blank" rel="noopener noreferrer">Abrir candidato/vaga ↗</a>' +
+        "</div>"
+      );
+    }).join("");
+
+    var regOrder = ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"];
+    var stateDirHtml = regOrder.map(function (rn) {
+      var list = portals.filter(function (p) { return p.group === "estadual_publico" && p.region === rn; });
+      if (!list.length) return "";
+      var cards = list.map(function (p) {
+        var httpOk = p.liveHttpStatus >= 200 && p.liveHttpStatus < 400;
+        return (
+          '<div class="res-mini-list-card">' +
+          '  <div class="res-topic-scan-head"><span><span class="res-obs-uf-badge">' + esc(p.uf) + "</span> <strong>" + esc(p.institution) + '</strong></span><span class="badge ' + (httpOk ? "badge-ok" : "") + '">' + esc(p.liveHttpStatus ? ("HTTP " + p.liveHttpStatus) : "OK") + "</span></div>" +
+          '  <div class="small-txt muted">' + esc(p.city) + " · " + esc(p.vagas2027Label) + "</div>" +
+          '  <div class="small-txt">' + (p.editalUrl ? '<a class="res-obs-src-link" href="' + esc(p.editalUrl) + '" target="_blank" rel="noopener noreferrer">Abrir portal ↗</a>' : "") +
+          (p.concorrenciaUrl ? ' · <a class="res-obs-src-link" href="' + esc(p.concorrenciaUrl) + '" target="_blank" rel="noopener noreferrer">c/v ↗</a>' : "") + "</div>" +
+          "</div>"
+        );
+      }).join("");
+      return '<div style="margin-bottom:14px"><h4 class="res-subtable-title">Região ' + esc(rn) + " (" + list.length + " portais)</h4><div class=\"res-reg-cards-grid\">" + cards + "</div></div>";
+    }).join("");
+
+    return (
+      '<div class="res-obs-stack">' +
+      '  <section class="panel">' +
+      '    <div class="panel-header">' +
+      "      <div>" +
+      '        <span class="hero-kicker">MONITORAMENTO AO VIVO · ' + esc(meta.updatedDate || "2026-12-29") + " · " + esc(meta.totalPortalsMonitored || portals.length) + " PORTAIS OFICIAIS</span>" +
+      "        <h2>Banco de Vagas, Editais &amp; Concorrência — Ciclo 2027</h2>" +
+      '        <p class="muted">Reúne os 6 processos nacionais/unificados, os portais públicos das 27 UFs, os 6 links diretos de candidato/vaga e o levantamento nacional público de <strong>Neurocirurgia 2027</strong> (com comparativo 2020–2027).</p>' +
+      "      </div>" +
+      "    </div>" +
+      '    <div class="res-section-jump-bar" role="navigation" aria-label="Seções do Banco de Vagas 2027">' +
+      '      <button type="button" class="chip-btn" data-obs-jump="obs-v27-s1">1. Gráficos &amp; Comparativo 2020–2027</button>' +
+      '      <button type="button" class="chip-btn" data-obs-jump="obs-v27-s2">2. Banco 13 Colunas &amp; Neurocirurgia</button>' +
+      '      <button type="button" class="chip-btn" data-obs-jump="obs-v27-s3">3. Portais Oficiais (6 Unif. + 27 UFs)</button>' +
+      '      <button type="button" class="chip-btn" data-obs-jump="obs-v27-s4">4. Calculadora c/v &amp; Metodologia</button>' +
+      "    </div>" +
+      '    <div class="kpi-strip">' +
+      '      <div class="kpi-card"><div class="kpi-val">' + esc(meta.totalUnifiedPortals || 6) + '</div><div class="kpi-lbl">Processos Nacionais &amp; Unificados</div></div>' +
+      '      <div class="kpi-card"><div class="kpi-val">' + esc(meta.totalPortalsMonitored || portals.length) + '</div><div class="kpi-lbl">Portais Oficiais 2027 Monitorados</div></div>' +
+      '      <div class="kpi-card"><div class="kpi-val">' + esc(liveOk) + '</div><div class="kpi-lbl">Respondendo HTTP 2xx/3xx ao vivo</div></div>' +
+      '      <div class="kpi-card"><div class="kpi-val">' + esc((db.neurocirurgiaPublic2027 || []).length) + '</div><div class="kpi-lbl">Programas Públicos de Neurocirurgia</div></div>' +
+      "    </div>" +
+      "  </section>" +
+      '  <section class="panel" id="obs-v27-s1">' +
+      "    <h3>1. Distribuição Regional &amp; Comparativo Histórico de Vagas (2020–2027)</h3>" +
+      '    <div class="res-chart-grid-2" style="margin:12px 0">' + regionSvg + statusDonutSvg + "</div>" +
+      renderV27YoyChartSvg(hist) +
+      '    <div class="callout callout-warn" style="margin:12px 0"><strong>Atenção a retificações (SUS-SP 2027):</strong> a VUNESP anuncia <strong>1.405 vagas</strong>, enquanto o edital inicial publicado no Diário Oficial de SP indicou <strong>1.385 vagas</strong>. Confira sempre as retificações vigentes antes de calcular a concorrência.</div>' +
+      '    <div class="table-wrap">' +
+      '      <table class="data-table">' +
+      "        <thead><tr><th>Processo / UF</th><th>Natureza</th><th>2020–2023</th><th>2024</th><th>2025</th><th>2026</th><th>2027</th><th>Δ 26→27</th><th>c/v 2027</th><th>Observação Oficial</th></tr></thead>" +
+      "        <tbody>" + histRowsHtml + "</tbody>" +
+      "      </table>" +
+      "    </div>" +
+      "  </section>" +
+      '  <section class="panel" id="obs-v27-s2">' +
+      '    <div class="panel-header">' +
+      "      <div>" +
+      "        <h3>2. Banco Estruturado (13 Colunas) &amp; Neurocirurgia Pública 2027 (" + filteredRecords.length + " de " + allRecords.length + ")</h3>" +
+      '        <p class="muted small-txt">Campos ainda não divulgados pelos editais aparecem explicitamente como <strong>N/D</strong> / <strong>Acompanhar</strong> (zero dados inventados).</p>' +
+      "      </div>" +
+      '      <button type="button" class="btn btn-primary btn-sm" id="v27-export-csv">⬇ Exportar CSV (Filtro Atual)</button>' +
+      "    </div>" +
+      '    <div class="v27-preset-bar">' +
+      '      <button type="button" class="chip-btn ' + (v27SpecFilter === "Neurocirurgia" ? "is-active" : "") + '" data-v27-preset="neuro_pub">Neurocirurgia Pública 2027</button>' +
+      '      <button type="button" class="chip-btn ' + (v27NatureFilter === "publica" ? "is-active" : "") + '" data-v27-preset="pub_only">Somente Públicas</button>' +
+      '      <button type="button" class="chip-btn ' + (v27StatusFilter === "publicada" ? "is-active" : "") + '" data-v27-preset="cv_pub">Com Concorrência Publicada</button>' +
+      '      <button type="button" class="chip-btn" data-v27-preset="reset">↺ Limpar Filtros</button>' +
+      "    </div>" +
+      '    <div class="filter-row" style="margin:10px 0 14px">' +
+      '      <select id="v27-reg" class="input" aria-label="Filtrar região">' +
+      '        <option value="all">Todas as Regiões</option>' +
+      ["Nacional", "Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"].map(function (rg) {
+        return '<option value="' + rg + '"' + (v27RegionFilter === rg ? " selected" : "") + ">" + rg + "</option>";
+      }).join("") +
+      "      </select>" +
+      '      <select id="v27-uf" class="input" aria-label="Filtrar UF">' + ufOpts + "</select>" +
+      '      <select id="v27-nat" class="input" aria-label="Filtrar natureza">' +
+      '        <option value="all"' + (v27NatureFilter === "all" ? " selected" : "") + ">Todas as Naturezas</option>" +
+      '        <option value="publica"' + (v27NatureFilter === "publica" ? " selected" : "") + ">Somente Públicas</option>" +
+      '        <option value="mista"' + (v27NatureFilter === "mista" ? " selected" : "") + ">Mista (filtrar anexo)</option>" +
+      "      </select>" +
+      '      <select id="v27-spec" class="input" aria-label="Filtrar especialidade">' + specOpts + "</select>" +
+      '      <select id="v27-status" class="input" aria-label="Filtrar status de concorrência">' +
+      '        <option value="all"' + (v27StatusFilter === "all" ? " selected" : "") + ">Todos os Status</option>" +
+      '        <option value="publicada"' + (v27StatusFilter === "publicada" ? " selected" : "") + ">Concorrência Publicada</option>" +
+      '        <option value="edital_aberto"' + (v27StatusFilter === "edital_aberto" ? " selected" : "") + ">Edital 2027 Aberto</option>" +
+      '        <option value="acompanhar"' + (v27StatusFilter === "acompanhar" ? " selected" : "") + ">Acompanhar</option>" +
+      "      </select>" +
+      '      <input type="search" id="v27-search" class="res-input" placeholder="Buscar hospital, banca, cidade..." value="' + esc(v27Query) + '" />' +
+      "    </div>" +
+      filteredChartHtml +
+      '    <div class="table-wrap" style="margin-top:12px">' +
+      '      <table class="data-table">' +
+      "        <thead><tr><th>UF / Cidade</th><th>Instituição / Hospital</th><th>Processo / Banca</th><th>Especialidade / Mod.</th><th>Vagas 2027</th><th>Homolog.</th><th>Candidato/Vaga</th><th>Nota Corte / Classif.</th><th>Prova</th><th>Links Oficiais</th></tr></thead>" +
+      "        <tbody>" + recRowsHtml + "</tbody>" +
+      "      </table>" +
+      "    </div>" +
+      "  </section>" +
+      '  <section class="panel" id="obs-v27-s3">' +
+      "    <h3>3. Diretório Oficial de Portais 2027 (6 Nacionais/Unificados + 6 Links c/v + 27 UFs)</h3>" +
+      '    <h4 class="res-subtable-title">Processos Nacionais e Unificados</h4>' +
+      '    <div class="res-reg-cards-grid v27-portal-cards">' + unifiedCardsHtml + "</div>" +
+      '    <h4 class="res-subtable-title">Links Diretos para Candidato/Vaga (Concorrência Publicada)</h4>' +
+      '    <div class="res-highlight-grid">' + cvHubCardsHtml + "</div>" +
+      stateDirHtml +
+      "  </section>" +
+      '  <section class="panel" id="obs-v27-s4">' +
+      "    <h3>4. Calculadora Interativa de Candidato/Vaga &amp; Metodologia</h3>" +
+      '    <div class="v27-calc-card">' +
+      '      <div class="res-dossier-grid-2">' +
+      '        <label class="field-lbl">Inscrições homologadas<input type="number" id="v27-calc-homologados" class="input" min="0" value="240" /></label>' +
+      '        <label class="field-lbl">Vagas disponíveis<input type="number" id="v27-calc-vagas" class="input" min="1" value="6" /></label>' +
+      "      </div>" +
+      '      <div class="v27-calc-result"><span>Resultado:</span> <strong id="v27-calc-out">40,00 candidatos / vaga (240 ÷ 6)</strong></div>' +
+      "    </div>" +
+      '    <div class="callout info" style="margin-top:12px">' +
+      '      <strong>Fórmula oficial:</strong> ' + esc(meta.formulaNote || "") + "<br>" +
+      '      <strong>Distinção público × privado:</strong> ' + esc(meta.publicOnlyFilterNote || "") +
+      "    </div>" +
+      "  </section>" +
+      "</div>"
+    );
   }
 
   function renderEspecialidadesTab(obs) {
@@ -4177,6 +4699,7 @@
       '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s4">4. Bancas</button>' +
       '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s5">5. Oferta &amp; Proporção</button>' +
       '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s6">6. Estratégia</button>' +
+      '    <button type="button" class="btn btn-primary btn-sm" data-open-v27-spec="' + esc(activeSpec.name) + '">Ver no Banco 2027 →</button>' +
       "  </div>" +
       cfmStripHtml +
       '  <div class="res-dossier-section" id="obs-sp-s1">' +
@@ -4437,6 +4960,7 @@
     var specCatalogCount = Array.isArray(obs.specialtyProfilesCatalog) ? obs.specialtyProfilesCatalog.length : 63;
     var subTabsHtml = [
       { id: "panorama", label: "Panorama & Tabelas (2020–2026)" },
+      { id: "vagas2027", label: "Banco de Vagas & Editais 2027" },
       { id: "mapa", label: "Mapa Interativo BR" },
       { id: "estados", label: "Mapa " + (statesCount || 27) + " UFs (Estados + DF)" },
       { id: "processos", label: "Processos & Editais (" + procsCount + ")" },
@@ -4448,7 +4972,8 @@
     }).join("");
 
     var bodyHtml = "";
-    if (activeSubTab === "mapa") bodyHtml = renderMapaTab(obs);
+    if (activeSubTab === "vagas2027") bodyHtml = renderVagas2027Tab(obs);
+    else if (activeSubTab === "mapa") bodyHtml = renderMapaTab(obs);
     else if (activeSubTab === "estados") bodyHtml = renderEstadosTab(obs);
     else if (activeSubTab === "processos") bodyHtml = renderProcessosTab(obs);
     else if (activeSubTab === "bancas") bodyHtml = renderBancasTab(obs);
@@ -4465,7 +4990,7 @@
       '        <h1 class="home-main-title">' + esc(obs.title) + "</h1>" +
       '        <p class="muted">' + esc(obs.subtitle) + " — " + esc(obs.updatedLabel) + (portalsCount ? " · Radar semanal ativo (" + portalsCount + " portais)" : "") + ".</p>" +
       "      </div>" +
-      '      <div><button type="button" class="btn btn-ghost btn-sm" id="obs-hero-home">← Voltar ao Início</button></div>' +
+      '      <div class="res-obs-actions"><button type="button" class="btn btn-primary btn-sm" id="obs-jump-v27">Banco 2027 →</button><button type="button" class="btn btn-ghost btn-sm" id="obs-hero-home">← Voltar ao Início</button></div>' +
       "    </div>" +
       '    <div class="kpi-strip home-kpi-strip">' +
       '      <div class="kpi-card"><div class="kpi-val">' + esc(procsCount) + " / " + esc(statesCount || 27) + '</div><div class="kpi-lbl">Certames &amp; Editais em ' + esc(statesCount || 27) + " UFs (Estados + DF)</div></div>" +

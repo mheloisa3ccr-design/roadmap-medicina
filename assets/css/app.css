@@ -4690,6 +4690,51 @@ p.topic-summary:last-child { margin-bottom: 0; }
   font-weight: 600;
 }
 
+/* ==================== BANCO DE VAGAS & EDITAIS 2027 (v52) ==================== */
+.v27-preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.v27-portal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v27-calc-card {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.v27-calc-result {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  border-left: 3px solid var(--primary);
+  font-size: 1.02rem;
+}
+.v27-delta-up { color: var(--ok); font-weight: 700; }
+.v27-delta-down { color: var(--err); font-weight: 700; }
+.v27-delta-flat { color: var(--muted); }
+.v27-yoy-svg,
+.v27-region-svg,
+.v27-filtered-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.v27-status-donut-svg {
+  width: 128px;
+  height: 128px;
+  flex: 0 0 128px;
+  display: block;
+}
+
 @media (max-width: 960px) {
   .nav-breadcrumb-bar { padding: 8px 12px; }
   .res-cal-gantt-head, .res-cal-gantt-row { grid-template-columns: 1fr; gap: 6px; }

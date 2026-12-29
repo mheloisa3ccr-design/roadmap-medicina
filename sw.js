@@ -4,7 +4,7 @@
  */
 "use strict";
 
-var CACHE_NAME = "clinmed-roadmap-v51";
+var CACHE_NAME = "clinmed-roadmap-v52";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -42,6 +42,7 @@ var CORE_ASSETS = [
   "./data/modules/mapa_brasil_editais_residencia.js",
   "./data/modules/varredura_estados_editais_anulacoes_2020_2026.js",
   "./data/modules/editais_residencia_live_updates.js",
+  "./data/modules/banco_vagas_editais_2027.js",
   "./data/modules/roteiro_objetivos_semanais.js",
   "./data/modules/changelog_atualizacoes_semanais.js",
   "./data/modules/quizzes_bloco1_cardio_pneumo.js",

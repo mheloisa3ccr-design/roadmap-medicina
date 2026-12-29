@@ -936,6 +936,59 @@ function createDomHarness() {
     store["clinmed_res_obs_ui_v1"] = JSON.stringify({ tab: "bancas", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all", mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all" });
     obsPlugin.render(appMain, R);
     if (!(appMain.innerHTML || "").includes("res-trans-sphere-svg")) errors.push("Observatório Bancas missing res-trans-sphere-svg");
+
+    // Feature check: Banco de Vagas & Editais 2027 + 43 official portals + Neurocirurgia 2027 (v52)
+    const v27Db = obsData && obsData.vacancyDatabase2027;
+    if (!v27Db) {
+      errors.push("obsData.vacancyDatabase2027 is missing");
+    } else {
+      const pDir = Array.isArray(v27Db.portalsDirectory2027) ? v27Db.portalsDirectory2027 : [];
+      const hCmp = Array.isArray(v27Db.historicalComparison2020_2027) ? v27Db.historicalComparison2020_2027 : [];
+      const sRecs = Array.isArray(v27Db.structuredRecords13Cols) ? v27Db.structuredRecords13Cols : [];
+      const nPub = Array.isArray(v27Db.neurocirurgiaPublic2027) ? v27Db.neurocirurgiaPublic2027 : [];
+      if (pDir.length < 38) errors.push(`Expected >= 38 portals in portalsDirectory2027, got ${pDir.length}`);
+      if (hCmp.length < 12) errors.push(`Expected >= 12 rows in historicalComparison2020_2027, got ${hCmp.length}`);
+      if (sRecs.length < 35) errors.push(`Expected >= 35 rows in structuredRecords13Cols, got ${sRecs.length}`);
+      if (nPub.length < 18) errors.push(`Expected >= 18 public Neurocirurgia rows, got ${nPub.length}`);
+      const serializedDb = JSON.stringify(v27Db);
+      if (serializedDb.includes("utm_source=") || serializedDb.includes("sck=")) {
+        errors.push("vacancyDatabase2027 contains stripped tracking params (utm_source/sck)");
+      }
+    }
+    const livePortalsArr = (ctx.ROADMAP_RESIDENCY_LIVE_UPDATES && Array.isArray(ctx.ROADMAP_RESIDENCY_LIVE_UPDATES.portals))
+      ? ctx.ROADMAP_RESIDENCY_LIVE_UPDATES.portals
+      : [];
+    if (livePortalsArr.length < 38) {
+      errors.push(`Expected >= 38 monitored portals in editais_residencia_live_updates.js, got ${livePortalsArr.length}`);
+    }
+    store["clinmed_res_obs_ui_v1"] = JSON.stringify({
+      tab: "vagas2027", cat: "all", reg: "all", sreg: "all", enare: "all", sph: "all",
+      mreg: "all", fuf: "", fproc: "", fpin: "", fsph: "all", sort: "default", tr: "all", spg: "all",
+      v27reg: "all", v27uf: "all", v27nat: "all", v27spec: "all", v27st: "all", v27q: ""
+    });
+    obsPlugin.render(appMain, R);
+    const v27Html = appMain.innerHTML || "";
+    for (const vTok of [
+      "Banco de Vagas, Editais &amp; Concorrência — Ciclo 2027",
+      "v27-region-svg",
+      "v27-status-donut-svg",
+      "v27-yoy-svg",
+      "1.425",
+      "995",
+      "219",
+      "1.405",
+      "1.385",
+      "Neurocirurgia",
+      "v27-calc-homologados",
+      "v27-export-csv"
+    ]) {
+      if (!v27Html.includes(vTok)) {
+        errors.push(`vagas2027 tab missing expected token: ${vTok}`);
+      }
+    }
+    if (/\bundefined\b/.test(v27Html) || /\bNaN\b/.test(v27Html)) {
+      errors.push("vagas2027 tab rendered undefined or NaN");
+    }
     delete store["clinmed_nav_session_v1"];
 
     store["clinmed_res_obs_ui_v1"] = JSON.stringify({
@@ -1090,6 +1143,7 @@ function createDomHarness() {
     regionalTablesAndNavAndQBankV3: true,
     chartsAndNavAndQBankV4: true,
     globalChartsCoverageV51: true,
+    vacancyDatabase2027AndPortalsV52: true,
   };
 })();
 
