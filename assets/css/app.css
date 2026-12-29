@@ -5324,6 +5324,103 @@ p.topic-summary:last-child { margin-bottom: 0; }
   display: none !important;
 }
 
+/* ==================== v57: RESIDÊNCIA BR (OCULTAR NÃO SELECIONADAS, RECOLHER TÓPICOS, GRÁFICOS C/V) ==================== */
+.res-topic-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.res-topic-head-row .didactic-sec-title,
+.res-topic-head-row h3 {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 200px;
+}
+.res-sec-collapse-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  min-height: 30px;
+}
+.res-dossier-section.is-collapsed .res-dossier-body {
+  display: none;
+}
+.res-chip-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.res-chip-multi-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px;
+}
+.res-chip-multi-wrap .filter-chip {
+  border: none;
+  background: transparent;
+  margin: 0;
+}
+.res-chip-multi-wrap .filter-chip.is-active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.res-chip-pin-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.res-chip-pin-btn:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+.res-chip-pin-btn.is-pinned {
+  color: var(--primary-fg);
+  background: var(--primary);
+}
+.res-chart-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+.res-chart-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.res-spec-cv-svg {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+}
+
 /* ==================== v54: LAYOUT DEDICADO PARA TELA VERTICAL (PORTRAIT) ==================== */
 .vertical-layout-btn {
   white-space: nowrap;

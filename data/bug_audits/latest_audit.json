@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-29T19:34:48.736Z",
+  "timestamp": "2026-12-29T19:55:17.986Z",
   "passed": true,
   "errorsCount": 0,
   "warningsCount": 0,
@@ -44,7 +44,8 @@
       "vacancyDatabase2027AndPortalsV52": true,
       "v53VisualStudyAnd3Themes": true,
       "v54VerticalScreenLayout": true,
-      "v56HideReadingConfigToggle": true
+      "v56HideReadingConfigToggle": true,
+      "v57ResidenciaCollapsibleAndCvCharts": true
     }
   },
   "errors": [],

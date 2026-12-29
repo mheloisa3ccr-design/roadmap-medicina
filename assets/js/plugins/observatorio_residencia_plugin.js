@@ -51,6 +51,11 @@
   var v27SpecFilter = "all";
   var v27StatusFilter = "all";
   var v27Query = "";
+  var hideOtherInsts = false;
+  var hideOtherPins = false;
+  var selectedInstIds = [];
+  var selectedPinIds = [];
+  var collapsedObsSections = {};
 
   function loadUiState() {
     try {
@@ -93,6 +98,11 @@
       if (p && typeof p.v27spec === "string") v27SpecFilter = p.v27spec;
       if (p && typeof p.v27st === "string") v27StatusFilter = p.v27st;
       if (p && typeof p.v27q === "string") v27Query = p.v27q;
+      if (p && typeof p.hoi === "boolean") hideOtherInsts = p.hoi;
+      if (p && typeof p.hop === "boolean") hideOtherPins = p.hop;
+      if (p && Array.isArray(p.sinsts)) selectedInstIds = p.sinsts.filter(function (x) { return typeof x === "string" && x; }).slice(0, 40);
+      if (p && Array.isArray(p.spins)) selectedPinIds = p.spins.filter(function (x) { return typeof x === "string" && x; }).slice(0, 40);
+      if (p && p.csec && typeof p.csec === "object" && !Array.isArray(p.csec)) collapsedObsSections = p.csec;
     } catch (e) {}
   }
 
@@ -130,7 +140,12 @@
         v27nat: v27NatureFilter,
         v27spec: v27SpecFilter,
         v27st: v27StatusFilter,
-        v27q: v27Query
+        v27q: v27Query,
+        hoi: hideOtherInsts,
+        hop: hideOtherPins,
+        sinsts: selectedInstIds,
+        spins: selectedPinIds,
+        csec: collapsedObsSections
       }));
     } catch (e) {}
   }
@@ -960,6 +975,109 @@
       "  </div>" +
       '  <svg class="res-spec-prop-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Análise proporcional por estado em ' + esc(specName) + '">' +
       bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderObsTopicHead(secId, titleHtml, tagName) {
+    var tag = tagName === "h3" ? "h3" : "div";
+    var clsAttr = tag === "div" ? ' class="didactic-sec-title"' : "";
+    var isCol = !!collapsedObsSections[secId];
+    return (
+      '<div class="res-topic-head-row">' +
+      "  <" + tag + clsAttr + ">" + titleHtml + "</" + tag + ">" +
+      '  <button type="button" class="btn btn-ghost btn-sm res-sec-collapse-btn" data-obs-sec-toggle="' + esc(secId) + '" aria-expanded="' + (isCol ? "false" : "true") + '">' +
+      (isCol ? "⊞ Expandir" : "⊟ Recolher") +
+      "  </button>" +
+      "</div>"
+    );
+  }
+
+  function parseLatestSpecCv(sr) {
+    var yrs = ["y2026", "y2025", "y2024", "y2023", "y2022", "y2021", "y2020"];
+    for (var yi = 0; yi < yrs.length; yi++) {
+      var raw = sr && sr[yrs[yi]];
+      if (!raw || typeof raw !== "string") continue;
+      if (/N\/D/i.test(raw)) continue;
+      var m = /(\d+(?:[.,]\d+)?)\s*c\/v/i.exec(raw);
+      if (m) {
+        var val = parseFloat(m[1].replace(",", "."));
+        if (isFinite(val) && val > 0) return { val: val, year: yrs[yi].slice(1), raw: raw };
+      }
+      var mNum = /^(\d+(?:[.,]\d+)?)$/.exec(raw.trim());
+      if (mNum) {
+        var val2 = parseFloat(mNum[1].replace(",", "."));
+        if (isFinite(val2) && val2 > 0) return { val: val2, year: yrs[yi].slice(1), raw: raw + " c/v" };
+      }
+    }
+    return null;
+  }
+
+  function renderDossierSpecCvChartSvg(specRows) {
+    var list = Array.isArray(specRows) ? specRows : [];
+    if (!list.length) return "";
+    var parsed = list.map(function (sr) {
+      var cv = parseLatestSpecCv(sr);
+      var grp = (sr && sr.group) || "";
+      var colorVar = "var(--primary)";
+      if (grp === "ad_cirurgica") colorVar = "var(--err)";
+      else if (grp === "ad_pediatria") colorVar = "var(--ok)";
+      else if (grp.indexOf("r_plus") === 0) colorVar = "var(--warn)";
+      var shortMod = grp.indexOf("r_plus") === 0 ? "R+" : "AD";
+      return {
+        area: (sr && sr.area) || "-",
+        shortMod: shortMod,
+        vagas: (sr && sr.vagas) || "N/D",
+        cv: cv,
+        color: colorVar
+      };
+    });
+    // Sort numeric entries descending first, N/D entries after
+    parsed.sort(function (a, b) {
+      var av = a.cv ? a.cv.val : -1;
+      var bv = b.cv ? b.cv.val : -1;
+      return bv - av;
+    });
+    var maxVal = 10;
+    for (var mi = 0; mi < parsed.length; mi++) {
+      if (parsed[mi].cv && parsed[mi].cv.val > maxVal) maxVal = parsed[mi].cv.val;
+    }
+    var scaleMax = Math.ceil(maxVal * 1.12);
+    var W = 740, rowH = 29, padL = 235, padR = 165, padT = 10;
+    var H = padT + parsed.length * rowH + 12;
+    var barArea = W - padL - padR;
+
+    var barsHtml = parsed.map(function (it, idx) {
+      var y = padT + idx * rowH;
+      var nm = it.area.length > 26 ? it.area.slice(0, 25) + "…" : it.area;
+      var lbl = "[" + it.shortMod + "] " + nm;
+      if (it.cv) {
+        var bw = Math.max(8, (it.cv.val / scaleMax) * barArea);
+        var valTxt = it.cv.val.toFixed(1).replace(".", ",") + " c/v (" + it.cv.year + ") · " + it.vagas;
+        return (
+          '<text fill="var(--text-soft)" font-size="11.5" font-weight="600" x="' + (padL - 8) + '" y="' + (y + 18) + '" text-anchor="end">' + esc(lbl) + "</text>" +
+          '<rect fill="var(--surface)" x="' + padL + '" y="' + (y + 6) + '" width="' + barArea + '" height="16" rx="5"></rect>' +
+          '<rect fill="' + it.color + '" x="' + padL + '" y="' + (y + 6) + '" width="' + bw.toFixed(1) + '" height="16" rx="5"></rect>' +
+          '<text fill="var(--text)" font-size="11.5" font-weight="700" x="' + (padL + barArea + 8) + '" y="' + (y + 18) + '" text-anchor="start">' + esc(valTxt) + "</text>"
+        );
+      }
+      return (
+        '<text fill="var(--text-soft)" font-size="11.5" font-weight="600" x="' + (padL - 8) + '" y="' + (y + 18) + '" text-anchor="end">' + esc(lbl) + "</text>" +
+        '<rect fill="none" stroke="var(--border-strong)" stroke-dasharray="4 3" x="' + padL + '" y="' + (y + 6) + '" width="' + Math.round(barArea * 0.42) + '" height="16" rx="5"></rect>' +
+        '<text fill="var(--muted)" font-size="11" x="' + (padL + 8) + '" y="' + (y + 18) + '" text-anchor="start">N/D oficial</text>' +
+        '<text fill="var(--muted)" font-size="11.5" x="' + (padL + barArea + 8) + '" y="' + (y + 18) + '" text-anchor="start">' + esc(it.vagas) + "</text>"
+      );
+    }).join("");
+
+    return (
+      '<div class="res-chart-card" id="obs-spec-cv-chart-box">' +
+      '  <div class="res-chart-card-head">' +
+      '    <div><strong>Gráfico · Candidato por Vaga por Especialidade</strong> <span class="small-txt muted">(última série oficial numérica disponível · ' + parsed.length + " áreas)</span></div>" +
+      '    <button type="button" class="btn btn-ghost btn-sm topic-max-btn" data-maximize-obs="obs-spec-cv-chart-box" data-maximize-title="Candidato por Vaga por Especialidade">⤢ Maximizar</button>' +
+      "  </div>" +
+      '  <svg class="res-spec-cv-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico horizontal de candidato por vaga por especialidade">' +
+      barsHtml +
       "  </svg>" +
       "</div>"
     );
@@ -2063,24 +2181,54 @@
       return it && it.uf === folderStateUf;
     });
 
-    var instChipsHtml = stateInsts.map(function (it) {
+    var activeInstSet = {};
+    if (activeInst && activeInst.id) activeInstSet[activeInst.id] = true;
+    for (i = 0; i < selectedInstIds.length; i++) activeInstSet[selectedInstIds[i]] = true;
+    var selectedInstCount = 0;
+    for (i = 0; i < stateInsts.length; i++) {
+      if (stateInsts[i] && activeInstSet[stateInsts[i].id]) selectedInstCount++;
+    }
+    var visibleStateInsts = (hideOtherInsts && selectedInstCount > 0)
+      ? stateInsts.filter(function (it) { return it && activeInstSet[it.id]; })
+      : stateInsts;
+
+    var instChipsHtml = visibleStateInsts.map(function (it) {
       var isAct = activeInst && it.id === activeInst.id;
+      var isPinned = !!activeInstSet[it.id];
       var dotCls = it.sphere === "forcas_armadas" ? "federal" : (it.sphere === "sociedade_amb" ? "estadual" : it.sphere);
       return (
-        '<button type="button" class="filter-chip ' + (isAct ? "is-active" : "") + '" data-folder-inst="' + esc(it.id) + '">' +
-        '  <span class="res-sphere-dot is-' + esc(dotCls) + '"></span>' +
-        "  <span>" + esc(it.name) + "</span>" +
-        "</button>"
+        '<span class="res-chip-multi-wrap">' +
+        '  <button type="button" class="filter-chip ' + (isAct ? "is-active" : "") + '" data-folder-inst="' + esc(it.id) + '">' +
+        '    <span class="res-sphere-dot is-' + esc(dotCls) + '"></span>' +
+        "    <span>" + esc(it.name) + "</span>" +
+        "  </button>" +
+        '  <button type="button" class="res-chip-pin-btn' + (isPinned ? " is-pinned" : "") + '" data-pin-inst="' + esc(it.id) + '" title="' + (isPinned ? "Remover da seleção múltipla" : "Manter visível na seleção múltipla") + '" aria-label="Selecionar ' + esc(it.name) + '">' + (isPinned ? "✓" : "+") + "</button>" +
+        "</span>"
       );
     }).join("");
 
-    var pinChipsHtml = statePins.map(function (pn) {
+    var activePinSet = {};
+    if (selectedPin && selectedPin.id) activePinSet[selectedPin.id] = true;
+    for (i = 0; i < selectedPinIds.length; i++) activePinSet[selectedPinIds[i]] = true;
+    var selectedPinCount = 0;
+    for (i = 0; i < statePins.length; i++) {
+      if (statePins[i] && activePinSet[statePins[i].id]) selectedPinCount++;
+    }
+    var visibleStatePins = (hideOtherPins && selectedPinCount > 0)
+      ? statePins.filter(function (pn) { return pn && activePinSet[pn.id]; })
+      : statePins;
+
+    var pinChipsHtml = visibleStatePins.map(function (pn) {
       var isAct = selectedPin && pn.id === selectedPin.id;
+      var isPinned = !!activePinSet[pn.id];
       return (
-        '<button type="button" class="filter-chip ' + (isAct ? "is-active" : "") + '" data-folder-pin="' + esc(pn.id) + '">' +
-        '  <span class="res-sphere-dot is-' + esc(pn.sphere) + '"></span>' +
-        "  <span>" + esc(pn.shortLabel) + " (" + esc(pn.city) + ")</span>" +
-        "</button>"
+        '<span class="res-chip-multi-wrap">' +
+        '  <button type="button" class="filter-chip ' + (isAct ? "is-active" : "") + '" data-folder-pin="' + esc(pn.id) + '">' +
+        '    <span class="res-sphere-dot is-' + esc(pn.sphere) + '"></span>' +
+        "    <span>" + esc(pn.shortLabel) + " (" + esc(pn.city) + ")</span>" +
+        "  </button>" +
+        '  <button type="button" class="res-chip-pin-btn' + (isPinned ? " is-pinned" : "") + '" data-pin-map-edital="' + esc(pn.id) + '" title="' + (isPinned ? "Remover edital da seleção" : "Manter edital visível na seleção") + '" aria-label="Selecionar ' + esc(pn.shortLabel) + '">' + (isPinned ? "✓" : "+") + "</button>" +
+        "</span>"
       );
     }).join("");
 
@@ -2111,24 +2259,26 @@
 
     var newsHtml = formatDossierParagraphsHtml(prof.serviceQualityNews || "-");
     var dossierProfileTableHtml =
-      '<div class="res-dossier-section" id="obs-dos-s1">' +
-      '  <div class="didactic-sec-title">1. Perfil da Instituição, Produção Científica &amp; Alerta de Qualidade (Notícias)</div>' +
-      '  <div class="table-wrap">' +
-      '    <table class="data-table">' +
-      "      <thead><tr><th>Dimensão Institucional</th><th>Registro Compilado</th></tr></thead>" +
-      "      <tbody>" +
-      "        <tr><td><strong>Instituição / Unidade</strong></td><td class=\"small-txt\"><strong>" + esc((activeInst && activeInst.name) || (focusedProc && focusedProc.name) || "-") + "</strong>" + (activeInst ? " — " + esc(activeInst.city + "/" + activeInst.uf + " (" + activeInst.sphereLabel + ")") : "") + "</td></tr>" +
-      "        <tr><td><strong>História Breve</strong></td><td class=\"small-txt\">" + esc(prof.history || "-") + "</td></tr>" +
-      "        <tr><td><strong>Curiosidades &amp; Marcos</strong></td><td class=\"small-txt\">" + esc(prof.curiosities || "-") + "</td></tr>" +
-      "        <tr><td><strong>Produção Científica &amp; Linhas de Pesquisa</strong></td><td class=\"small-txt\">" + esc(prof.scientificProduction || "-") + "</td></tr>" +
-      "        <tr><td><strong>Contato Oficial / COREME</strong></td><td class=\"small-txt\">" + esc(prof.contact || "-") + "</td></tr>" +
-      "        <tr><td><strong>Destaques Relevantes</strong></td><td class=\"small-txt\">" + esc(prof.highlights || "-") + "</td></tr>" +
-      "      </tbody>" +
-      "    </table>" +
-      "  </div>" +
-      '  <div class="' + (hasQualityAlert ? "res-quality-alert" : "res-dossier-note") + '">' +
-      '    <div class="res-dossier-note-title">Notícias &amp; Resumo sobre Qualidade do Serviço / Preceptoria:</div>' +
+      '<div class="res-dossier-section' + (collapsedObsSections["obs-dos-s1"] ? " is-collapsed" : "") + '" id="obs-dos-s1">' +
+      renderObsTopicHead("obs-dos-s1", "1. Perfil da Instituição, Produção Científica &amp; Alerta de Qualidade (Notícias)", "div") +
+      '  <div class="res-dossier-body">' +
+      '    <div class="table-wrap">' +
+      '      <table class="data-table">' +
+      "        <thead><tr><th>Dimensão Institucional</th><th>Registro Compilado</th></tr></thead>" +
+      "        <tbody>" +
+      "          <tr><td><strong>Instituição / Unidade</strong></td><td class=\"small-txt\"><strong>" + esc((activeInst && activeInst.name) || (focusedProc && focusedProc.name) || "-") + "</strong>" + (activeInst ? " — " + esc(activeInst.city + "/" + activeInst.uf + " (" + activeInst.sphereLabel + ")") : "") + "</td></tr>" +
+      "          <tr><td><strong>História Breve</strong></td><td class=\"small-txt\">" + esc(prof.history || "-") + "</td></tr>" +
+      "          <tr><td><strong>Curiosidades &amp; Marcos</strong></td><td class=\"small-txt\">" + esc(prof.curiosities || "-") + "</td></tr>" +
+      "          <tr><td><strong>Produção Científica &amp; Linhas de Pesquisa</strong></td><td class=\"small-txt\">" + esc(prof.scientificProduction || "-") + "</td></tr>" +
+      "          <tr><td><strong>Contato Oficial / COREME</strong></td><td class=\"small-txt\">" + esc(prof.contact || "-") + "</td></tr>" +
+      "          <tr><td><strong>Destaques Relevantes</strong></td><td class=\"small-txt\">" + esc(prof.highlights || "-") + "</td></tr>" +
+      "        </tbody>" +
+      "      </table>" +
+      "    </div>" +
+      '    <div class="' + (hasQualityAlert ? "res-quality-alert" : "res-dossier-note") + '">' +
+      '      <div class="res-dossier-note-title">Notícias &amp; Resumo sobre Qualidade do Serviço / Preceptoria:</div>' +
       newsHtml +
+      "    </div>" +
       "  </div>" +
       "</div>";
 
@@ -2179,18 +2329,26 @@
         }).join("");
 
     var dossierSpecTableHtml =
-      '<div class="res-dossier-section" id="obs-dos-s3">' +
-      '  <div class="didactic-sec-title">3. Candidato por Vaga por Especialidade / Área (2020–2026) — Individualizado (Acesso Direto &amp; R+)</div>' +
-      '  <div class="resumo-filter-row" role="group" aria-label="Filtrar especialidades por categoria" style="margin:8px 0 12px">' + specFilterChipsHtml + "</div>" +
-      '  <div class="table-wrap">' +
-      '    <table class="data-table">' +
-      "      <thead><tr><th>Modalidade / Grupo</th><th>Especialidade / Área</th><th>Vagas</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th><th>Observação Oficial</th></tr></thead>" +
-      "      <tbody>" + specRowsHtml + "</tbody>" +
-      "    </table>" +
-      "  </div>" +
-      '  <div class="res-dossier-note">' +
-      '    <div class="res-dossier-note-title">Transparência Estatística:</div>' +
+      '<div class="res-dossier-section' + (collapsedObsSections["obs-dos-s3"] ? " is-collapsed" : "") + '" id="obs-dos-s3">' +
+      renderObsTopicHead("obs-dos-s3", "3. Candidato por Vaga por Especialidade / Área (2020–2026) — Individualizado (Acesso Direto &amp; R+)", "div") +
+      '  <div class="res-dossier-body">' +
+      '    <div class="resumo-filter-row" role="group" aria-label="Filtrar especialidades por categoria" style="margin:8px 0 12px">' + specFilterChipsHtml + "</div>" +
+      renderDossierSpecCvChartSvg(specRows) +
+      '    <details class="didactic-drawer">' +
+      "      <summary>Ver tabela numérica completa (2020–2026 · " + specRows.length + " especialidades)</summary>" +
+      '      <div class="didactic-drawer-body">' +
+      '        <div class="table-wrap">' +
+      '          <table class="data-table">' +
+      "            <thead><tr><th>Modalidade / Grupo</th><th>Especialidade / Área</th><th>Vagas</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th><th>Observação Oficial</th></tr></thead>" +
+      "            <tbody>" + specRowsHtml + "</tbody>" +
+      "          </table>" +
+      "        </div>" +
+      "      </div>" +
+      "    </details>" +
+      '    <div class="res-dossier-note">' +
+      '      <div class="res-dossier-note-title">Transparência Estatística:</div>' +
       formatDossierParagraphsHtml((dossier.specBlock && dossier.specBlock.sourceNotice) || "N/D oficial.") +
+      "    </div>" +
       "  </div>" +
       "</div>";
 
@@ -2202,18 +2360,20 @@
       occNoteCombined = (activeInst && activeInst.vacancyOccupancyNote) || occ.abandonmentObservation || "-";
     }
     var dossierOccTableHtml =
-      '<div class="res-dossier-section" id="obs-dos-s4">' +
-      '  <div class="didactic-sec-title">4. Relação de Vagas Ocupadas por Candidato &amp; Observação de Abandono/Ociosidade</div>' +
+      '<div class="res-dossier-section' + (collapsedObsSections["obs-dos-s4"] ? " is-collapsed" : "") + '" id="obs-dos-s4">' +
+      renderObsTopicHead("obs-dos-s4", "4. Relação de Vagas Ocupadas por Candidato &amp; Observação de Abandono/Ociosidade", "div") +
+      '  <div class="res-dossier-body">' +
       renderDossierOccupancyGaugeSvg(occ) +
-      '  <div class="kpi-strip res-dossier-kpi-strip">' +
-      '    <div class="kpi-card"><div class="kpi-val">' + esc(occ.ratioOccupiedPerCandidate || "-") + '</div><div class="kpi-lbl">Vagas Ocupadas / Candidato</div></div>' +
-      '    <div class="kpi-card"><div class="kpi-val">' + esc(occ.occupancyPct2023 || "N/D") + '</div><div class="kpi-lbl">Ocupação Ref. 2023</div></div>' +
-      '    <div class="kpi-card"><div class="kpi-val">' + esc(occ.occupancyPct2024 || "N/D") + '</div><div class="kpi-lbl">Ocupação Ref. 2024</div></div>' +
-      '    <div class="kpi-card"><div class="kpi-val small-txt">' + esc((activeInst && activeInst.enareStatus) || occ.migrationObservation || "-") + '</div><div class="kpi-lbl">Status Migração / ENARE</div></div>' +
-      "  </div>" +
-      '  <div class="res-dossier-note">' +
-      '    <div class="res-dossier-note-title">Observação sobre Abandono de Vagas, Desistência em Cascata &amp; Ociosidade:</div>' +
+      '    <div class="kpi-strip res-dossier-kpi-strip">' +
+      '      <div class="kpi-card"><div class="kpi-val">' + esc(occ.ratioOccupiedPerCandidate || "-") + '</div><div class="kpi-lbl">Vagas Ocupadas / Candidato</div></div>' +
+      '      <div class="kpi-card"><div class="kpi-val">' + esc(occ.occupancyPct2023 || "N/D") + '</div><div class="kpi-lbl">Ocupação Ref. 2023</div></div>' +
+      '      <div class="kpi-card"><div class="kpi-val">' + esc(occ.occupancyPct2024 || "N/D") + '</div><div class="kpi-lbl">Ocupação Ref. 2024</div></div>' +
+      '      <div class="kpi-card"><div class="kpi-val small-txt">' + esc((activeInst && activeInst.enareStatus) || occ.migrationObservation || "-") + '</div><div class="kpi-lbl">Status Migração / ENARE</div></div>' +
+      "    </div>" +
+      '    <div class="res-dossier-note">' +
+      '      <div class="res-dossier-note-title">Observação sobre Abandono de Vagas, Desistência em Cascata &amp; Ociosidade:</div>' +
       formatDossierParagraphsHtml(occNoteCombined) +
+      "    </div>" +
       "  </div>" +
       "</div>";
 
@@ -2227,11 +2387,13 @@
       ? remArr.map(function (c) { return '<div class="res-diff-item is-remained"><span class="res-diff-dot">✓</span><span>' + esc(c) + "</span></div>"; }).join("")
       : '<p class="small-txt muted">Mantém formato tradicional de seleção.</p>';
     var dossierTrendsTableHtml =
-      '<div class="res-dossier-section" id="obs-dos-s5">' +
-      '  <div class="didactic-sec-title">5. Perfil do Processo Seletivo: O que Mudou vs. O que Permanece (2020–2026)</div>' +
-      '  <div class="res-diff-board">' +
-      '    <div class="res-diff-col is-changed"><h4>O que Mudou (2020–2026)</h4>' + changedListHtml + "</div>" +
-      '    <div class="res-diff-col is-remained"><h4>O que Permanece Consistente</h4>' + remainedListHtml + "</div>" +
+      '<div class="res-dossier-section' + (collapsedObsSections["obs-dos-s5"] ? " is-collapsed" : "") + '" id="obs-dos-s5">' +
+      renderObsTopicHead("obs-dos-s5", "5. Perfil do Processo Seletivo: O que Mudou vs. O que Permanece (2020–2026)", "div") +
+      '  <div class="res-dossier-body">' +
+      '    <div class="res-diff-board">' +
+      '      <div class="res-diff-col is-changed"><h4>O que Mudou (2020–2026)</h4>' + changedListHtml + "</div>" +
+      '      <div class="res-diff-col is-remained"><h4>O que Permanece Consistente</h4>' + remainedListHtml + "</div>" +
+      "    </div>" +
       "  </div>" +
       "</div>";
 
@@ -2248,10 +2410,12 @@
           );
         }).join("") + "</div>";
     var dossierScanTableHtml =
-      '<div class="res-dossier-section" id="obs-dos-s6">' +
-      '  <div class="didactic-sec-title">6. Varredura das Provas: Assuntos Mais Cobrados (' + esc(bp.name || "Banca") + ")</div>" +
+      '<div class="res-dossier-section' + (collapsedObsSections["obs-dos-s6"] ? " is-collapsed" : "") + '" id="obs-dos-s6">' +
+      renderObsTopicHead("obs-dos-s6", "6. Varredura das Provas: Assuntos Mais Cobrados (" + esc(bp.name || "Banca") + ")", "div") +
+      '  <div class="res-dossier-body">' +
       renderDossierTopicWeightsSvg(scanArr, bp.name || "Banca") +
       scanCardsHtml +
+      "  </div>" +
       "</div>";
 
     var bpd = bp.boardProfileAndDistractors || {};
@@ -2267,10 +2431,12 @@
           );
         }).join("") + "</div>";
     var dossierBoardTableHtml =
-      '<div class="res-dossier-section" id="obs-dos-s7">' +
-      '  <div class="didactic-sec-title">7. Perfil da Banca &amp; Distratores Mais Comuns</div>' +
-      '  <div class="res-dossier-note" style="margin-bottom:10px"><strong>Estilo da Banca (' + esc(bp.name || "-") + "):</strong> " + esc(bpd.styleSummary || "-") + "</div>" +
+      '<div class="res-dossier-section' + (collapsedObsSections["obs-dos-s7"] ? " is-collapsed" : "") + '" id="obs-dos-s7">' +
+      renderObsTopicHead("obs-dos-s7", "7. Perfil da Banca &amp; Distratores Mais Comuns", "div") +
+      '  <div class="res-dossier-body">' +
+      '    <div class="res-dossier-note" style="margin-bottom:10px"><strong>Estilo da Banca (' + esc(bp.name || "-") + "):</strong> " + esc(bpd.styleSummary || "-") + "</div>" +
       distCardsHtml +
+      "  </div>" +
       "</div>";
 
     // Tabela Ficha Técnica do Edital Selecionado
@@ -2413,29 +2579,62 @@
       '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s5">5. Mudanças</button>' +
       '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s6">6. Assuntos</button>' +
       '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s7">7. Banca</button>' +
+      '      <button type="button" class="btn btn-ghost btn-sm" data-obs-sec-all="collapse" data-obs-sec-scope="dos">⊟ Recolher tópicos</button>' +
+      '      <button type="button" class="btn btn-ghost btn-sm" data-obs-sec-all="expand" data-obs-sec-scope="dos">⊞ Expandir todos</button>' +
       "    </div>" +
-      (instChipsHtml
+      (stateInsts.length
         ? '    <div style="margin-top:14px">' +
-          '      <div class="small-txt muted" style="margin-bottom:6px"><strong>Instituições cadastradas em ' + esc(stateInfo ? stateInfo.state : folderStateUf) + " (" + stateInsts.length + " unidades — clique para abrir o dossiê completo):</strong></div>" +
+          '      <div class="res-chip-bar-head">' +
+          '        <span class="small-txt muted"><strong>Instituições cadastradas em ' + esc(stateInfo ? stateInfo.state : folderStateUf) + " (" + stateInsts.length + " unidades · " + selectedInstCount + " selecionada(s)):</strong></span>" +
+          '        <button type="button" class="btn btn-ghost btn-sm' + (hideOtherInsts ? " is-active" : "") + '" data-obs-toggle-hoi="1">' +
+          (hideOtherInsts ? ("👁 Mostrar todas (" + stateInsts.length + ")") : "🎯 Ocultar não selecionadas") +
+          "        </button>" +
+          "      </div>" +
           '      <div class="res-inst-chips">' + instChipsHtml + "</div>" +
           "    </div>"
         : "") +
-      (pinChipsHtml
+      (statePins.length
         ? '    <div style="margin-top:12px">' +
-          '      <div class="small-txt muted" style="margin-bottom:6px"><strong>Editais mapeados no mapa (' + esc(stateInfo ? stateInfo.state : folderStateUf) + "):</strong></div>" +
+          '      <div class="res-chip-bar-head">' +
+          '        <span class="small-txt muted"><strong>Editais mapeados no mapa (' + esc(stateInfo ? stateInfo.state : folderStateUf) + " · " + statePins.length + " editais · " + selectedPinCount + " selecionado(s)):</strong></span>" +
+          '        <button type="button" class="btn btn-ghost btn-sm' + (hideOtherPins ? " is-active" : "") + '" data-obs-toggle-hop="1">' +
+          (hideOtherPins ? ("👁 Mostrar todos (" + statePins.length + ")") : "🎯 Ocultar outros editais") +
+          "        </button>" +
+          "      </div>" +
           '      <div class="resumo-filter-row">' + pinChipsHtml + "</div>" +
           "    </div>"
         : "") +
       dossierProfileTableHtml +
       (focusedProc
-        ? '    <div class="res-dossier-section" id="obs-dos-s2">' +
-          '      <div class="didactic-sec-title">2. Candidato/Vaga Geral (2020–2026+) &amp; Evolução do Processo</div>' +
-          evoChartHtml +
-          '      <div class="table-wrap" style="margin-top:16px">' +
-          '        <table class="data-table"><thead><tr><th>Ano</th><th>Banca</th><th>Vagas</th><th>Inscritos / Inscrições</th><th>Concorrência</th><th>Ocupação</th><th>Destaque</th></tr></thead><tbody>' + procRowsHtml + "</tbody></table>" +
-          "      </div>" +
-          '      <div class="res-dossier-note"><strong>Observação de Vigência &amp; Migração ENARE/ENAMED:</strong> ' + esc((dossier.specBlock && dossier.specBlock.migrationNote) || (activeInst && activeInst.enareStatus) || "-") + "</div>" +
-          "    </div>"
+        ? (function () {
+            var latestTl = tl.length ? tl[tl.length - 1] : null;
+            var latestKpiHtml = latestTl
+              ? '      <div class="kpi-strip res-dossier-kpi-strip" style="margin-top:10px">' +
+                '        <div class="kpi-card"><div class="kpi-val">' + esc(latestTl.ano || "-") + '</div><div class="kpi-lbl">Último Ano</div></div>' +
+                '        <div class="kpi-card"><div class="kpi-val">' + esc(latestTl.concorrencia || "-") + '</div><div class="kpi-lbl">Concorrência</div></div>' +
+                '        <div class="kpi-card"><div class="kpi-val">' + esc(latestTl.vagas || "-") + '</div><div class="kpi-lbl">Vagas</div></div>' +
+                '        <div class="kpi-card"><div class="kpi-val">' + esc(latestTl.ocupacao || "-") + '</div><div class="kpi-lbl">Ocupação</div></div>' +
+                "      </div>"
+              : "";
+            return (
+              '    <div class="res-dossier-section' + (collapsedObsSections["obs-dos-s2"] ? " is-collapsed" : "") + '" id="obs-dos-s2">' +
+              renderObsTopicHead("obs-dos-s2", "2. Candidato/Vaga Geral (2020–2026+) &amp; Evolução do Processo", "div") +
+              '      <div class="res-dossier-body">' +
+              evoChartHtml +
+              latestKpiHtml +
+              '        <details class="didactic-drawer" style="margin-top:10px">' +
+              "          <summary>Ver tabela anual detalhada (2020–2026)</summary>" +
+              '          <div class="didactic-drawer-body">' +
+              '            <div class="table-wrap">' +
+              '              <table class="data-table"><thead><tr><th>Ano</th><th>Banca</th><th>Vagas</th><th>Inscritos / Inscrições</th><th>Concorrência</th><th>Ocupação</th><th>Destaque</th></tr></thead><tbody>' + procRowsHtml + "</tbody></table>" +
+              "            </div>" +
+              "          </div>" +
+              "        </details>" +
+              '        <div class="res-dossier-note"><strong>Observação de Vigência &amp; Migração ENARE/ENAMED:</strong> ' + esc((dossier.specBlock && dossier.specBlock.migrationNote) || (activeInst && activeInst.enareStatus) || "-") + "</div>" +
+              "      </div>" +
+              "    </div>"
+            );
+          })()
         : "") +
       dossierSpecTableHtml +
       dossierOccTableHtml +
@@ -2463,12 +2662,17 @@
       "    </div>" +
       medianBarHtml +
       (rankHtml ? '    <div class="res-comp-list">' + rankHtml + "</div>" : "") +
-      '    <div class="table-wrap" style="margin-top:18px">' +
-      '      <table class="data-table">' +
-      "        <thead><tr><th>Processo (Cidade/UF)</th><th>Esfera</th>" + yearHeadersHtml + "<th>Ação</th></tr></thead>" +
-      "        <tbody>" + matrixRows + "</tbody>" +
-      "      </table>" +
-      "    </div>" +
+      '    <details class="didactic-drawer" style="margin-top:14px">' +
+      "      <summary>Ver tabela completa ano a ano (" + compList.length + " processos)</summary>" +
+      '      <div class="didactic-drawer-body">' +
+      '        <div class="table-wrap">' +
+      '          <table class="data-table">' +
+      "            <thead><tr><th>Processo (Cidade/UF)</th><th>Esfera</th>" + yearHeadersHtml + "<th>Ação</th></tr></thead>" +
+      "            <tbody>" + matrixRows + "</tbody>" +
+      "          </table>" +
+      "        </div>" +
+      "      </div>" +
+      "    </details>" +
       "  </section>" +
       "</div>"
     );
@@ -3802,7 +4006,82 @@
       obsJumpBtns[i].addEventListener("click", function () {
         var tid = this.getAttribute("data-obs-jump") || "";
         if (!tid) return;
+        if (collapsedObsSections[tid]) {
+          delete collapsedObsSections[tid];
+          saveUiState();
+          render(container, api);
+        }
         scrollObsTarget(container.querySelector("#" + tid));
+      });
+    }
+
+    var toggleHoiBtns = container.querySelectorAll("[data-obs-toggle-hoi]");
+    for (i = 0; i < toggleHoiBtns.length; i++) {
+      toggleHoiBtns[i].addEventListener("click", function () {
+        hideOtherInsts = !hideOtherInsts;
+        saveUiState();
+        render(container, api);
+      });
+    }
+    var toggleHopBtns = container.querySelectorAll("[data-obs-toggle-hop]");
+    for (i = 0; i < toggleHopBtns.length; i++) {
+      toggleHopBtns[i].addEventListener("click", function () {
+        hideOtherPins = !hideOtherPins;
+        saveUiState();
+        render(container, api);
+      });
+    }
+    var pinInstBtns = container.querySelectorAll("[data-pin-inst]");
+    for (i = 0; i < pinInstBtns.length; i++) {
+      pinInstBtns[i].addEventListener("click", function (e) {
+        e.stopPropagation();
+        var pid = this.getAttribute("data-pin-inst") || "";
+        if (!pid) return;
+        var idx = selectedInstIds.indexOf(pid);
+        if (idx >= 0) selectedInstIds.splice(idx, 1);
+        else selectedInstIds.push(pid);
+        saveUiState();
+        render(container, api);
+      });
+    }
+    var pinMapBtns = container.querySelectorAll("[data-pin-map-edital]");
+    for (i = 0; i < pinMapBtns.length; i++) {
+      pinMapBtns[i].addEventListener("click", function (e) {
+        e.stopPropagation();
+        var pid = this.getAttribute("data-pin-map-edital") || "";
+        if (!pid) return;
+        var idx = selectedPinIds.indexOf(pid);
+        if (idx >= 0) selectedPinIds.splice(idx, 1);
+        else selectedPinIds.push(pid);
+        saveUiState();
+        render(container, api);
+      });
+    }
+    var secToggleBtns = container.querySelectorAll("[data-obs-sec-toggle]");
+    for (i = 0; i < secToggleBtns.length; i++) {
+      secToggleBtns[i].addEventListener("click", function () {
+        var sid = this.getAttribute("data-obs-sec-toggle") || "";
+        if (!sid) return;
+        if (collapsedObsSections[sid]) delete collapsedObsSections[sid];
+        else collapsedObsSections[sid] = true;
+        saveUiState();
+        render(container, api);
+      });
+    }
+    var secAllBtns = container.querySelectorAll("[data-obs-sec-all]");
+    for (i = 0; i < secAllBtns.length; i++) {
+      secAllBtns[i].addEventListener("click", function () {
+        var act = this.getAttribute("data-obs-sec-all");
+        var scope = this.getAttribute("data-obs-sec-scope");
+        var ids = scope === "sp"
+          ? ["obs-sp-s1", "obs-sp-s2", "obs-sp-s3", "obs-sp-s4", "obs-sp-s5", "obs-sp-s6"]
+          : ["obs-dos-s1", "obs-dos-s2", "obs-dos-s3", "obs-dos-s4", "obs-dos-s5", "obs-dos-s6", "obs-dos-s7"];
+        for (var j = 0; j < ids.length; j++) {
+          if (act === "collapse") collapsedObsSections[ids[j]] = true;
+          else delete collapsedObsSections[ids[j]];
+        }
+        saveUiState();
+        render(container, api);
       });
     }
 
@@ -4712,12 +4991,15 @@
       '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s4">4. Bancas</button>' +
       '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s5">5. Oferta &amp; Proporção</button>' +
       '    <button type="button" class="chip-btn" data-obs-jump="obs-sp-s6">6. Estratégia</button>' +
+      '    <button type="button" class="btn btn-ghost btn-sm" data-obs-sec-all="collapse" data-obs-sec-scope="sp">⊟ Recolher tópicos</button>' +
+      '    <button type="button" class="btn btn-ghost btn-sm" data-obs-sec-all="expand" data-obs-sec-scope="sp">⊞ Expandir todos</button>' +
       '    <button type="button" class="btn btn-ghost btn-sm" data-maximize-obs="obs-spec-detail" data-maximize-title="' + esc("Perfil — " + activeSpec.name) + '">⤢ Maximizar</button>' +
       '    <button type="button" class="btn btn-primary btn-sm" data-open-v27-spec="' + esc(activeSpec.name) + '">Ver no Banco 2027 →</button>' +
       "  </div>" +
       cfmStripHtml +
-      '  <div class="res-dossier-section" id="obs-sp-s1">' +
-      "    <h3>1. Demografia, Tempo Médio para Aprovação, Faixa Etária &amp; Mercado (CFM 2026)</h3>" +
+      '  <div class="res-dossier-section' + (collapsedObsSections["obs-sp-s1"] ? " is-collapsed" : "") + '" id="obs-sp-s1">' +
+      renderObsTopicHead("obs-sp-s1", "1. Demografia, Tempo Médio para Aprovação, Faixa Etária &amp; Mercado (CFM 2026)", "h3") +
+      '    <div class="res-dossier-body">' +
       '    <div class="res-dossier-grid-2">' +
       '      <div class="res-dossier-card">' +
       "        <h4>Tempo Médio de Formatura até a Aprovação</h4>" +
@@ -4733,9 +5015,11 @@
       '      <div class="res-dossier-card"><h4>Via de Titulação (RM vs AMB)</h4><p class="res-dossier-p">' + esc(demo.titulationShare || "63,7% RM / 36,3% AMB") + "</p></div>" +
       "    </div>" +
       pyramidHtml +
+      "    </div>" +
       "  </div>" +
-      '  <div class="res-dossier-section" id="obs-sp-s2">' +
-      "    <h3>2. Perfil Nacional Anual da Área (2020–2027)</h3>" +
+      '  <div class="res-dossier-section' + (collapsedObsSections["obs-sp-s2"] ? " is-collapsed" : "") + '" id="obs-sp-s2">' +
+      renderObsTopicHead("obs-sp-s2", "2. Perfil Nacional Anual da Área (2020–2027)", "h3") +
+      '    <div class="res-dossier-body">' +
       '    <div class="res-year-timeline">' + natTimelineHtml + "</div>" +
       '    <details class="didactic-drawer" style="margin-top:10px">' +
       "      <summary>Ver tabela compacta anual (2020–2027)</summary>" +
@@ -4748,9 +5032,11 @@
       "        </table>" +
       "      </div>" +
       "    </details>" +
+      "    </div>" +
       "  </div>" +
-      '  <div class="res-dossier-section" id="obs-sp-s3">' +
-      "    <h3>3. Perfil Estadual &amp; Regional por Macrorregião</h3>" +
+      '  <div class="res-dossier-section' + (collapsedObsSections["obs-sp-s3"] ? " is-collapsed" : "") + '" id="obs-sp-s3">' +
+      renderObsTopicHead("obs-sp-s3", "3. Perfil Estadual &amp; Regional por Macrorregião", "h3") +
+      '    <div class="res-dossier-body">' +
       (function () {
         var regionNames = ["Sudeste", "Sul", "Nordeste", "Centro-Oeste", "Norte"];
         var cfmRegMap = {};
@@ -4853,15 +5139,18 @@
       '    <h4 class="res-subtable-title">Tabela 3B — Polos Formadores &amp; Dinâmica Regional de Editais</h4>' +
       '    <div class="res-reg-cards-grid">' + regCardsHtml + "</div>" +
       ufDrawerHtml +
+      "    </div>" +
       "  </div>" +
-      '  <div class="res-dossier-section" id="obs-sp-s4">' +
-      "    <h3>4. Comparativo por Grande Processo Seletivo (ENARE, Unificados Estaduais &amp; Mais Concorridos · 2020–2027)</h3>" +
+      '  <div class="res-dossier-section' + (collapsedObsSections["obs-sp-s4"] ? " is-collapsed" : "") + '" id="obs-sp-s4">' +
+      renderObsTopicHead("obs-sp-s4", "4. Comparativo por Grande Processo Seletivo (ENARE, Unificados Estaduais &amp; Mais Concorridos · 2020–2027)", "h3") +
+      '    <div class="res-dossier-body">' +
       renderSpecProcessCompareChartSvg(procRows, activeSpec.name) +
       '    <div class="res-table-wrap">' +
       '      <table class="res-table">' +
       "        <thead><tr><th>Processo Seletivo</th><th>Abrangência</th><th>2020–2023</th><th>2024</th><th>2025</th><th>2026</th><th>2027</th><th>Vagas &amp; Observações Oficiais</th></tr></thead>" +
       "        <tbody>" + procHtml + "</tbody>" +
       "      </table>" +
+      "    </div>" +
       "    </div>" +
       "  </div>" +
       (function () {
@@ -4926,10 +5215,11 @@
           : "";
 
         return (
-          '  <div class="res-dossier-section" id="obs-sp-s5">' +
+          '  <div class="res-dossier-section' + (collapsedObsSections["obs-sp-s5"] ? " is-collapsed" : "") + '" id="obs-sp-s5">' +
+          renderObsTopicHead("obs-sp-s5", "5. Oferta Geográfica, Ranking de Concorrência &amp; Análise Proporcional por Estado", "h3") +
+          '    <div class="res-dossier-body">' +
           '    <div class="res-panel-head">' +
           "      <div>" +
-          "        <h3>5. Oferta Geográfica, Ranking de Concorrência &amp; Análise Proporcional por Estado</h3>" +
           '        <p class="small-txt muted">Compara a soma de vagas dos processos em cada estado com o total oficial de matriculados CNRM/MEC no Brasil (<strong>' + esc(formatInt(cnrmMeta.totalOccupied || 58545)) + "</strong> matriculados / <strong>" + esc(formatInt(cnrmMeta.totalAuthorized || 80803)) + "</strong> vagas autorizadas · " + esc(formatDecPt(cnrmMeta.nationalOccupancyPct || 72.5, 1)) + "% ocupação). Onde o edital vigente não saiu, usa-se referência do edital anterior (2025/2026) explicitamente sinalizada.</p>" +
           "      </div>" +
           '      <button type="button" class="btn btn-primary btn-sm" data-open-spec-map="' + esc(activeSpec.id) + '">Explorar vagas no Mapa Interativo BR →</button>' +
@@ -4947,12 +5237,15 @@
           "      </table>" +
           "    </div>" +
           extraDrawer +
+          "    </div>" +
           "  </div>"
         );
       })() +
-      '  <div class="res-dossier-section" id="obs-sp-s6">' +
-      "    <h3>6. Leitura Estratégica &amp; Fontes Oficiais</h3>" +
-      '    <div class="res-dossier-card res-dossier-paragraphs">' + formatDossierParagraphsHtml(activeSpec.strategicSummary) + "</div>" +
+      '  <div class="res-dossier-section' + (collapsedObsSections["obs-sp-s6"] ? " is-collapsed" : "") + '" id="obs-sp-s6">' +
+      renderObsTopicHead("obs-sp-s6", "6. Leitura Estratégica &amp; Fontes Oficiais", "h3") +
+      '    <div class="res-dossier-body">' +
+      '      <div class="res-dossier-card res-dossier-paragraphs">' + formatDossierParagraphsHtml(activeSpec.strategicSummary) + "</div>" +
+      "    </div>" +
       "  </div>" +
       specPagerHtml +
       "</div>";
