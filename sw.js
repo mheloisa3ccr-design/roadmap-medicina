@@ -4,7 +4,7 @@
  */
 "use strict";
 
-var CACHE_NAME = "clinmed-roadmap-v54";
+var CACHE_NAME = "clinmed-roadmap-v55";
 var CORE_ASSETS = [
   "./",
   "./index.html",

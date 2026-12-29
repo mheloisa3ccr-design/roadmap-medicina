@@ -5437,9 +5437,15 @@ body.is-vertical-layout .brand-sub {
   display: none;
 }
 body.is-vertical-layout .top-nav {
-  max-width: 48vw;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
   overflow-x: auto;
   flex-wrap: nowrap;
+}
+body.is-vertical-layout .nav-tab {
+  padding: 6px 10px;
+  font-size: 0.78rem;
 }
 body.is-vertical-layout .main-content {
   max-width: 780px;
@@ -5510,9 +5516,17 @@ body.is-vertical-layout .mobile-bnav-btn.is-active {
   }
 }
 
+body.is-vertical-layout .study-split-grid:not(.is-visual-hidden) .study-visual-pane,
+.resumo-page.is-layout-vertical .study-split-grid:not(.is-visual-hidden) .study-visual-pane {
+  display: flex;
+}
+body.is-vertical-layout .study-split-grid .study-read-pane,
+.resumo-page.is-layout-vertical .study-split-grid .study-read-pane {
+  display: block;
+}
 @media (max-width: 960px) {
-  .study-split-grid[data-mob-pane="text"] .study-visual-pane { display: none; }
-  .study-split-grid[data-mob-pane="visual"] .study-read-pane { display: none; }
+  body:not(.is-vertical-layout) .resumo-page:not(.is-layout-vertical) .study-split-grid[data-mob-pane="text"] .study-visual-pane { display: none; }
+  body:not(.is-vertical-layout) .resumo-page:not(.is-layout-vertical) .study-split-grid[data-mob-pane="visual"] .study-read-pane { display: none; }
   .study-visual-pane { position: static; }
   .topic-level-tabs { padding: 7px 9px; }
   .procon-compact-grid { grid-template-columns: 1fr; }
