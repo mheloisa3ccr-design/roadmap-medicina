@@ -45,19 +45,19 @@
     </nav>
 
     <div class="top-actions">
-      <button type="button" class="btn btn-ghost btn-sm quick-nav-trigger" id="quick-nav-open" title="Busca e salto rápido (Ctrl+K ou /)" aria-label="Abrir navegação rápida">🔍 Buscar</button>
+      <button type="button" class="btn btn-ghost btn-sm quick-nav-trigger" id="quick-nav-open" title="Busca e salto rápido (Ctrl+K ou /)" aria-label="Abrir navegação rápida">🔍 <span class="topbar-btn-label">Buscar</span></button>
       <div class="focus-timer-wrap" id="focus-timer-wrap" hidden>
         <button type="button" class="btn btn-ghost btn-sm focus-timer-btn" id="focus-timer-btn" title="Iniciar ou pausar sessão Pomodoro de 25 min" aria-label="Cronômetro de foco 25 minutos">⏱ 25:00</button>
         <button type="button" class="icon-btn focus-timer-reset" id="focus-timer-reset" title="Reiniciar cronômetro de foco" aria-label="Reiniciar cronômetro" hidden>↺</button>
       </div>
-      <button type="button" class="btn btn-ghost btn-sm vertical-layout-btn" id="vertical-layout-toggle" aria-pressed="false" title="Alternar layout para tela vertical (Alt+V)">▯ Vertical</button>
+      <button type="button" class="btn btn-ghost btn-sm vertical-layout-btn" id="vertical-layout-toggle" aria-pressed="false" title="Alternar layout para tela vertical (Alt+V)" aria-label="Alternar layout para tela vertical">▯ <span class="topbar-btn-label">Vertical</span></button>
       <label class="focus-mode-toggle" for="focus-mode-cb" title="Alternar Modo Foco (Alt+F · Esc para sair)">
         <input type="checkbox" id="focus-mode-cb" aria-label="Alternar Modo Foco" />
         <span class="focus-switch-track" aria-hidden="true"><span class="focus-switch-thumb"></span></span>
         <span class="focus-toggle-label">Foco</span>
       </label>
       <div class="dropdown" id="tools-dropdown">
-        <button type="button" class="btn btn-ghost btn-sm" id="tools-toggle" aria-haspopup="menu" aria-controls="tools-menu" aria-expanded="false">Ferramentas ▾</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="tools-toggle" aria-haspopup="menu" aria-controls="tools-menu" aria-expanded="false" aria-label="Abrir ferramentas">⚙ <span class="topbar-btn-label">Ferramentas</span> ▾</button>
         <div class="dropdown-menu" id="tools-menu" role="menu" hidden></div>
       </div>
       <div class="dropdown theme-dropdown" id="theme-dropdown">

@@ -325,4 +325,47 @@ runSuite("css_vars_and_dead_code_clean", () => {
   assert.deepStrictEqual(dead, [], `Dead unused functions found: ${dead.join(", ")}`);
 });
 
+// Suite 8: v59 Cloud Sync 10-min cadence (no infinite loop) & Topbar layout guards
+runSuite("v59_cloud_sync_10min_and_topbar_guards", () => {
+  const CS = ctx.window.StudyCloudSync;
+  assert.ok(CS, "StudyCloudSync must be exposed");
+  assert.strictEqual(CS.SYNC_INTERVAL_MS, 600000, "Cloud sync interval must be exactly 10 minutes (600000 ms)");
+
+  const cur = ctx.window.StudyState.get();
+  const sample = Object.assign({}, cur, { verticalLayout: "on" });
+  const merged = CS.mergeStates(sample, sample, true);
+  assert.strictEqual(merged.verticalLayout, "on", "mergeStates must preserve verticalLayout='on'");
+  assert.strictEqual(
+    JSON.stringify(merged),
+    JSON.stringify(sample),
+    "mergeStates(s, s, true) must be strictly idempotent to avoid infinite sync loops"
+  );
+  const mergedOff = CS.mergeStates(
+    Object.assign({}, cur, { verticalLayout: "off" }),
+    Object.assign({}, cur, { verticalLayout: "auto" }),
+    true
+  );
+  assert.strictEqual(mergedOff.verticalLayout, "off", "mergeStates must keep explicit verticalLayout preference");
+
+  const syncBefore = CS.getSyncState();
+  for (let i = 0; i < 5; i++) {
+    ctx.window.StudyState.toggleTopic("__v59_throttle_test__");
+  }
+  const syncAfter = CS.getSyncState();
+  assert.strictEqual(syncAfter.hasPendingChanges, true, "Local changes must mark hasPendingChanges=true");
+  assert.strictEqual(syncAfter.lastPushMs, syncBefore.lastPushMs, "Rapid toggles must NOT trigger immediate cloud push");
+  ctx.window.StudyState.toggleTopic("__v59_throttle_test__");
+
+  const cloudSrc = fs.readFileSync(path.join(ROOT, "assets/js/plugins/cloud_sync_plugin.js"), "utf8");
+  assert.strictEqual(/\.onSnapshot\s*\(/.test(cloudSrc), false, "cloud_sync_plugin.js must not use onSnapshot loop");
+  assert.strictEqual(/\}\s*,\s*900\s*\)/.test(cloudSrc), false, "cloud_sync_plugin.js must not use 900ms debounce push");
+
+  const css = fs.readFileSync(path.join(ROOT, "assets/css/app.css"), "utf8");
+  assert.ok(/--topbar-h\s*:/.test(css), "app.css must define --topbar-h");
+  assert.ok(css.includes("top: calc(var(--topbar-h, 64px) + 6px)"), ".study-visual-pane.is-pinned-top must use --topbar-h");
+  const topbarBlockMatch = css.match(/\/\* ==================== TOPBAR ==================== \*\/([\s\S]*?)\.topbar-left/);
+  assert.ok(topbarBlockMatch, "Topbar CSS block must exist");
+  assert.strictEqual(/backdrop-filter/.test(topbarBlockMatch[1]), false, ".topbar must not use backdrop-filter (prevents scroll flicker glitch)");
+});
+
 console.log(JSON.stringify({ passed: true, suitesCount: results.length, suites: results }, null, 2));

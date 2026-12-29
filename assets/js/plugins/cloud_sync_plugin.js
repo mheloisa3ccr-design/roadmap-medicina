@@ -33,6 +33,7 @@
   var LOCAL_TS_KEY = "clinmed_cloud_local_ts_v1";
   var SHARE_PREF_KEY = "clinmed_cloud_share_enabled_v1";
   var SHARED_TS_KEY = "clinmed_cloud_shared_ts_v1";
+  var SYNC_INTERVAL_MS = 10 * 60 * 1000; // 10 minutos
 
   var sdkState = "idle"; // idle | loading | ready | offline | error
   var sdkPromise = null;
@@ -42,12 +43,15 @@
 
   var currentUser = null;
   var syncStatus = "local"; // local | syncing | synced | offline | error
-  var syncMessage = "Todo progresso feito na conta mheloisa3ccr@gmail.com é sincronizado entre Windows, MacBook, iPhone e Android e exibido automaticamente para quem abrir o link público.";
+  var syncMessage = "Todo progresso feito na conta mheloisa3ccr@gmail.com é salvo localmente na hora e sincronizado na nuvem automaticamente a cada 10 minutos de uso (ou imediatamente ao clicar em 'Sincronizar Agora').";
   var lastSyncIso = "";
   var applyingRemote = false;
-  var pushTimer = null;
-  var snapshotUnsub = null;
-  var sharedUnsub = null;
+  var periodicSyncTimer = null;
+  var publicRefreshTimer = null;
+  var hasPendingChanges = false;
+  var isPushing = false;
+  var lastPushMs = 0;
+  var lastSyncedHash = "";
   var hasSharedLiveSnapshot = false;
   var activeContainer = null;
 
@@ -303,11 +307,26 @@
       extOut.push(ex);
     }
 
+    var safeTheme = (ls.theme === "light" || ls.theme === "ocean" || ls.theme === "dark")
+      ? ls.theme
+      : ((rs.theme === "light" || rs.theme === "ocean") ? rs.theme : "dark");
+    var safeSidebar = typeof ls.sidebarCollapsed === "boolean"
+      ? ls.sidebarCollapsed
+      : (typeof rs.sidebarCollapsed === "boolean" ? rs.sidebarCollapsed : null);
+    var safeGrouping = (ls.roadmapGrouping === "week_matrix" || ls.roadmapGrouping === "blocks")
+      ? ls.roadmapGrouping
+      : (rs.roadmapGrouping === "week_matrix" ? "week_matrix" : "blocks");
+    var safeFocus = typeof ls.focusMode === "boolean" ? ls.focusMode : (rs.focusMode === true);
+    var safeVertical = (ls.verticalLayout === "on" || ls.verticalLayout === "off")
+      ? ls.verticalLayout
+      : ((rs.verticalLayout === "on" || rs.verticalLayout === "off") ? rs.verticalLayout : "auto");
+
     return {
-      theme: ls.theme || rs.theme || "dark",
-      sidebarCollapsed: typeof ls.sidebarCollapsed === "boolean" ? ls.sidebarCollapsed : rs.sidebarCollapsed,
-      roadmapGrouping: ls.roadmapGrouping || rs.roadmapGrouping || "blocks",
-      focusMode: typeof ls.focusMode === "boolean" ? ls.focusMode : !!rs.focusMode,
+      theme: safeTheme,
+      sidebarCollapsed: safeSidebar,
+      roadmapGrouping: safeGrouping,
+      focusMode: safeFocus,
+      verticalLayout: safeVertical,
       completedTopics: mergeBooleanMap(ls.completedTopics, rs.completedTopics),
       completedWeeks: mergeBooleanMap(ls.completedWeeks, rs.completedWeeks),
       completedDailyTasks: mergeBooleanMap(ls.completedDailyTasks, rs.completedDailyTasks),
@@ -322,6 +341,10 @@
       notes: mergedNotes,
       customExtensions: extOut
     };
+  }
+
+  function computePayloadHash(stateObj, marksArr) {
+    return JSON.stringify(stateObj || {}) + "\n" + JSON.stringify(Array.isArray(marksArr) ? marksArr : []);
   }
 
   function mergeMarks(localM, remoteM, remoteIsNewer) {
@@ -417,37 +440,43 @@
     if (typeof document === "undefined" || typeof document.querySelector !== "function") return;
     var btn = ensureTopbarButton();
     if (!btn) return;
+    var label = "Entrar";
+    var cls = "btn btn-ghost btn-sm cloud-auth-btn";
+    var tip = "Entrar para sincronizar entre aparelhos a cada 10 minutos e publicar no link compartilhado";
     if (!currentUser) {
       if (hasSharedLiveSnapshot) {
-        btn.textContent = "☁ Ao Vivo · Entrar";
-        btn.className = "btn btn-ghost btn-sm cloud-auth-btn is-synced";
-        btn.title = "Exibindo progresso compartilhado ao vivo. Entre com sua conta para sincronizar e publicar alterações.";
-      } else {
-        btn.textContent = "☁ Entrar";
-        btn.className = "btn btn-ghost btn-sm cloud-auth-btn";
-        btn.title = "Entrar para sincronizar entre aparelhos e publicar no link compartilhado";
+        label = "Ao Vivo";
+        cls = "btn btn-ghost btn-sm cloud-auth-btn is-synced";
+        tip = "Exibindo progresso compartilhado ao vivo. Entre com sua conta para sincronizar a cada 10 min.";
       }
     } else if (syncStatus === "syncing") {
-      btn.textContent = "☁ Salvando...";
-      btn.className = "btn btn-ghost btn-sm cloud-auth-btn is-syncing";
-      btn.title = "Sincronizando dados com a nuvem";
+      label = "Salvando";
+      cls = "btn btn-ghost btn-sm cloud-auth-btn is-syncing";
+      tip = "Sincronizando dados com a nuvem";
     } else if (syncStatus === "offline") {
-      btn.textContent = "☁ Offline";
-      btn.className = "btn btn-ghost btn-sm cloud-auth-btn is-offline";
-      btn.title = "Offline — alterações salvas localmente e serão sincronizadas ao reconectar";
+      label = "Offline";
+      cls = "btn btn-ghost btn-sm cloud-auth-btn is-offline";
+      tip = "Offline — alterações salvas localmente e serão enviadas na próxima sincronização";
     } else if (syncStatus === "error") {
-      btn.textContent = "☁ Atenção";
-      btn.className = "btn btn-ghost btn-sm cloud-auth-btn is-error";
-      btn.title = syncMessage || "Erro de sincronização";
+      label = "Atenção";
+      cls = "btn btn-ghost btn-sm cloud-auth-btn is-error";
+      tip = syncMessage || "Erro de sincronização";
     } else if (isOwnerUser(currentUser) && isShareEnabled()) {
-      btn.textContent = "☁ Ao Vivo";
-      btn.className = "btn btn-ghost btn-sm cloud-auth-btn is-synced";
-      btn.title = "Conectado como " + (currentUser.email || currentUser.uid) + " — publicado ao vivo no link compartilhado";
+      label = "Ao Vivo";
+      cls = "btn btn-ghost btn-sm cloud-auth-btn is-synced";
+      tip = "Conectado como " + (currentUser.email || currentUser.uid) + " — backup automático a cada 10 min e link público ativo";
     } else {
-      btn.textContent = "☁ Nuvem";
-      btn.className = "btn btn-ghost btn-sm cloud-auth-btn is-synced";
-      btn.title = "Conectado como " + (currentUser.email || currentUser.uid) + " — progresso sincronizado";
+      label = "Nuvem";
+      cls = "btn btn-ghost btn-sm cloud-auth-btn is-synced";
+      tip = "Conectado como " + (currentUser.email || currentUser.uid) + " — backup automático a cada 10 min";
     }
+    var nextHtml = '☁ <span class="topbar-btn-label">' + esc(label) + "</span>";
+    if (btn.className !== cls) btn.className = cls;
+    if (btn.title !== tip) btn.title = tip;
+    if (typeof btn.getAttribute !== "function" || btn.getAttribute("aria-label") !== tip) {
+      btn.setAttribute("aria-label", tip);
+    }
+    if (btn.innerHTML !== nextHtml) btn.innerHTML = nextHtml;
   }
 
   function ensureTopbarButton() {
@@ -460,7 +489,7 @@
     btn.type = "button";
     btn.id = "cloud-auth-btn";
     btn.className = "btn btn-ghost btn-sm cloud-auth-btn";
-    btn.textContent = "☁ Entrar";
+    btn.innerHTML = '☁ <span class="topbar-btn-label">Entrar</span>';
     btn.addEventListener("click", function () {
       if (global.StudyEngine && typeof global.StudyEngine.openPlugin === "function") {
         global.StudyEngine.openPlugin("cloud_sync");
@@ -479,6 +508,17 @@
     updateTopbarBtn();
     if (activeContainer && typeof document !== "undefined" && activeContainer.isConnected !== false) {
       if (activeContainer.querySelector("#cloud-sync-root")) {
+        var emailEl = activeContainer.querySelector("#cloud-email");
+        var passEl = activeContainer.querySelector("#cloud-password");
+        var activeEl = document.activeElement;
+        var editingForm =
+          (emailEl && (activeEl === emailEl || String(emailEl.value || "").length > 0)) ||
+          (passEl && (activeEl === passEl || String(passEl.value || "").length > 0));
+        if (editingForm) {
+          var fb = activeContainer.querySelector("#cloud-feedback");
+          if (fb && fb.textContent !== syncMessage) fb.textContent = syncMessage;
+          return;
+        }
         render(activeContainer, R);
       }
     }
@@ -509,18 +549,30 @@
   }
 
   function detachListeners() {
-    if (snapshotUnsub) {
-      try { snapshotUnsub(); } catch (e) {}
-      snapshotUnsub = null;
+    if (periodicSyncTimer) {
+      clearInterval(periodicSyncTimer);
+      periodicSyncTimer = null;
     }
-    if (sharedUnsub) {
-      try { sharedUnsub(); } catch (e) {}
-      sharedUnsub = null;
+    if (publicRefreshTimer) {
+      clearInterval(publicRefreshTimer);
+      publicRefreshTimer = null;
     }
   }
 
-  function pushLocalToCloud() {
-    if (!currentUser || !fbDb || !global.StudyState || applyingRemote) return Promise.resolve();
+  function startPeriodicSync() {
+    if (periodicSyncTimer) {
+      clearInterval(periodicSyncTimer);
+      periodicSyncTimer = null;
+    }
+    periodicSyncTimer = setInterval(function () {
+      if (currentUser && hasPendingChanges && !isPushing) {
+        pushLocalToCloud(false);
+      }
+    }, SYNC_INTERVAL_MS);
+  }
+
+  function pushLocalToCloud(forceManual) {
+    if (!currentUser || !fbDb || !global.StudyState || applyingRemote || isPushing) return Promise.resolve();
     var docRef = getDocRef(currentUser.uid);
     if (!docRef) return Promise.resolve();
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
@@ -533,6 +585,11 @@
     var marksArr = loadLocalMarks();
     var stateJsonStr = JSON.stringify(stateObj);
     var marksJsonStr = JSON.stringify(marksArr);
+    var payloadHash = computePayloadHash(stateObj, marksArr);
+    if (!forceManual && lastSyncedHash && payloadHash === lastSyncedHash) {
+      hasPendingChanges = false;
+      return Promise.resolve();
+    }
     if (stateJsonStr.length > 680000 || marksJsonStr.length > 190000) {
       syncStatus = "error";
       syncMessage = "Limite máximo de tamanho de sincronização excedido. Exporte backup e limpe anotações antigas.";
@@ -542,6 +599,7 @@
     var nowMs = Date.now();
     var srvTs = global.firebase.firestore.FieldValue.serverTimestamp();
     setLocalUpdatedMs(nowMs);
+    isPushing = true;
     syncStatus = "syncing";
     refreshViewIfNeeded();
 
@@ -575,17 +633,22 @@
     }
 
     return Promise.all(writes).then(function () {
+      isPushing = false;
+      hasPendingChanges = false;
+      lastPushMs = nowMs;
+      lastSyncedHash = payloadHash;
       syncStatus = "synced";
       lastSyncIso = new Date().toLocaleTimeString("pt-BR");
       if (willPublishShared) {
         setSharedAppliedMs(nowMs);
         hasSharedLiveSnapshot = true;
-        syncMessage = "Sincronizado na sua conta e publicado ao vivo para quem abrir o link.";
+        syncMessage = "Sincronizado na sua conta e publicado no link público. Próxima verificação automática em 10 minutos.";
       } else {
-        syncMessage = "Progresso sincronizado com a nuvem.";
+        syncMessage = "Progresso sincronizado com a nuvem. Próxima verificação automática em 10 minutos.";
       }
       refreshViewIfNeeded();
     }).catch(function (err) {
+      isPushing = false;
       syncStatus = "error";
       syncMessage = translateAuthError(err);
       refreshViewIfNeeded();
@@ -595,25 +658,22 @@
   function schedulePush() {
     if (applyingRemote) return;
     setLocalUpdatedMs(Date.now());
-    if (!currentUser || !fbDb) return;
-    if (pushTimer) clearTimeout(pushTimer);
-    pushTimer = setTimeout(function () {
-      pushTimer = null;
-      pushLocalToCloud();
-    }, 900);
+    hasPendingChanges = true;
+    if (activeContainer && typeof document !== "undefined" && activeContainer.isConnected !== false) {
+      var fb = activeContainer.querySelector("#cloud-feedback");
+      if (fb && currentUser && syncStatus !== "syncing") {
+        fb.textContent = "Alterações salvas neste aparelho. Elas serão enviadas para a nuvem no próximo ciclo automático de 10 minutos (ou clique em 'Sincronizar Agora').";
+      }
+    }
   }
 
-  function attachSharedPublicListener() {
-    if (sharedUnsub) {
-      try { sharedUnsub(); } catch (e) {}
-      sharedUnsub = null;
-    }
+  function pullSharedPublicOnce() {
     var sharedRef = getSharedDocRef();
-    if (!sharedRef || currentUser) return;
+    if (!sharedRef || currentUser) return Promise.resolve();
 
-    sharedUnsub = sharedRef.onSnapshot(function (snap) {
+    return sharedRef.get().then(function (snap) {
       if (currentUser) return;
-      if (!snap.exists) {
+      if (!snap || !snap.exists) {
         hasSharedLiveSnapshot = false;
         refreshViewIfNeeded();
         return;
@@ -649,66 +709,60 @@
           applyingRemote = false;
         }
         lastSyncIso = new Date(remoteMs).toLocaleTimeString("pt-BR");
-        syncMessage = "Progresso compartilhado atualizado em tempo real (" + lastSyncIso + "). Entre como dona para enviar alterações deste aparelho.";
+        syncMessage = "Progresso compartilhado atualizado às " + lastSyncIso + " (verificação automática a cada 10 minutos). Entre como dona para enviar alterações deste aparelho.";
         refreshStudyViewsAfterCloudPull();
       }
       refreshViewIfNeeded();
-    }, function () {
+    }).catch(function () {
       // Leitura publica opcional: falha silenciosa offline ou se ainda nao publicado
     });
   }
 
-  function attachRealtimeSync(user) {
+  function syncUserOnSignIn(user) {
     detachListeners();
     if (!user || !fbDb) return;
     var docRef = getDocRef(user.uid);
     if (!docRef) return;
 
     syncStatus = "syncing";
-    syncMessage = "Conectando aos seus dados na nuvem...";
+    syncMessage = "Carregando seus dados da nuvem...";
     refreshViewIfNeeded();
 
-    var didInitialSync = false;
-    snapshotUnsub = docRef.onSnapshot(function (snap) {
+    docRef.get().then(function (snap) {
       var localState = global.StudyState ? global.StudyState.get() : {};
       var localMarks = loadLocalMarks();
       var localMs = getLocalUpdatedMs();
 
-      if (!snap.exists) {
-        if (!didInitialSync) {
-          didInitialSync = true;
-          if (isOwnerUser(user)) {
-            var sRef = getSharedDocRef();
-            if (sRef) {
-              sRef.get().then(function (sSnap) {
-                if (sSnap && sSnap.exists) {
-                  var sData = sSnap.data() || {};
+      if (!snap || !snap.exists) {
+        if (isOwnerUser(user)) {
+          var sRef = getSharedDocRef();
+          if (sRef) {
+            return sRef.get().then(function (sSnap) {
+              if (sSnap && sSnap.exists) {
+                var sData = sSnap.data() || {};
+                try {
+                  var sState = sData.stateJson ? JSON.parse(sData.stateJson) : {};
+                  var sMarks = sData.resumoMarksJson ? JSON.parse(sData.resumoMarksJson) : [];
+                  var mState = mergeStates(localState, sState, Number(sData.updatedAtMs || 0) >= localMs);
+                  var mMarks = mergeMarks(localMarks, sMarks, Number(sData.updatedAtMs || 0) >= localMs);
+                  applyingRemote = true;
                   try {
-                    var sState = sData.stateJson ? JSON.parse(sData.stateJson) : {};
-                    var sMarks = sData.resumoMarksJson ? JSON.parse(sData.resumoMarksJson) : [];
-                    var mState = mergeStates(localState, sState, Number(sData.updatedAtMs || 0) >= localMs);
-                    var mMarks = mergeMarks(localMarks, sMarks, Number(sData.updatedAtMs || 0) >= localMs);
-                    applyingRemote = true;
-                    try {
-                      if (global.StudyState && typeof global.StudyState.replaceFromCloud === "function") {
-                        global.StudyState.replaceFromCloud(mState);
-                      }
-                      saveLocalMarks(mMarks);
-                    } finally {
-                      applyingRemote = false;
+                    if (global.StudyState && typeof global.StudyState.replaceFromCloud === "function") {
+                      global.StudyState.replaceFromCloud(mState);
                     }
-                  } catch (e) {}
-                }
-                pushLocalToCloud();
-              }).catch(function () {
-                pushLocalToCloud();
-              });
-              return;
-            }
+                    saveLocalMarks(mMarks);
+                  } finally {
+                    applyingRemote = false;
+                  }
+                } catch (e) {}
+              }
+              return pushLocalToCloud(true);
+            }).catch(function () {
+              return pushLocalToCloud(true);
+            });
           }
-          pushLocalToCloud();
         }
-        return;
+        return pushLocalToCloud(true);
       }
 
       var data = snap.data() || {};
@@ -725,9 +779,15 @@
         remoteMarks = [];
       }
       var remoteMs = Number(data.updatedAtMs || 0);
-      var remoteIsNewer = !didInitialSync ? (remoteMs >= localMs) : true;
+      var remoteIsNewer = remoteMs >= localMs;
+      var normalizedRemoteState = mergeStates(remoteState, remoteState, true);
+      var normalizedRemoteMarks = mergeMarks(remoteMarks, remoteMarks, true);
       var mergedState = mergeStates(localState, remoteState, remoteIsNewer);
       var mergedMarks = mergeMarks(localMarks, remoteMarks, remoteIsNewer);
+
+      var remoteHash = computePayloadHash(normalizedRemoteState, normalizedRemoteMarks);
+      var mergedHash = computePayloadHash(mergedState, mergedMarks);
+      lastSyncedHash = remoteHash;
 
       applyingRemote = true;
       try {
@@ -740,26 +800,26 @@
         applyingRemote = false;
       }
 
-      var changedComparedToRemote =
-        JSON.stringify(mergedState) !== JSON.stringify(remoteState) ||
-        JSON.stringify(mergedMarks) !== JSON.stringify(remoteMarks);
-
-      didInitialSync = true;
+      hasPendingChanges = mergedHash !== remoteHash;
       syncStatus = "synced";
       lastSyncIso = new Date().toLocaleTimeString("pt-BR");
       syncMessage = (isOwnerUser(user) && isShareEnabled())
-        ? "Sincronizado na sua conta e publicado ao vivo no link compartilhado."
-        : "Progresso sincronizado com a nuvem.";
+        ? "Sincronizado na sua conta e publicado no link público. Sincronização automática a cada 10 minutos."
+        : "Progresso sincronizado com a nuvem. Sincronização automática a cada 10 minutos.";
       refreshStudyViewsAfterCloudPull();
       refreshViewIfNeeded();
 
-      if ((changedComparedToRemote || (isOwnerUser(user) && isShareEnabled() && !hasSharedLiveSnapshot)) && !snap.metadata.hasPendingWrites) {
-        pushLocalToCloud();
+      if (hasPendingChanges || (isOwnerUser(user) && isShareEnabled() && !hasSharedLiveSnapshot)) {
+        return pushLocalToCloud(true);
       }
-    }, function (err) {
+    }).catch(function (err) {
       syncStatus = "error";
       syncMessage = translateAuthError(err);
       refreshViewIfNeeded();
+    }).then(function () {
+      if (currentUser && fbDb) {
+        startPeriodicSync();
+      }
     });
   }
 
@@ -795,12 +855,15 @@
         fbAuth.onAuthStateChanged(function (user) {
           currentUser = user || null;
           if (currentUser) {
-            attachRealtimeSync(currentUser);
+            syncUserOnSignIn(currentUser);
           } else {
             detachListeners();
             syncStatus = "local";
-            syncMessage = "Todo progresso feito na conta mheloisa3ccr@gmail.com é sincronizado entre Windows, MacBook, iPhone e Android e exibido automaticamente para quem abrir o link público.";
-            attachSharedPublicListener();
+            syncMessage = "Todo progresso feito na conta mheloisa3ccr@gmail.com é salvo localmente na hora e sincronizado na nuvem automaticamente a cada 10 minutos de uso (ou imediatamente ao clicar em 'Sincronizar Agora').";
+            pullSharedPublicOnce();
+            publicRefreshTimer = setInterval(function () {
+              if (!currentUser) pullSharedPublicOnce();
+            }, SYNC_INTERVAL_MS);
             refreshViewIfNeeded();
           }
         });
@@ -828,7 +891,9 @@
     });
     global.addEventListener("online", function () {
       ensureFirebaseReady().then(function (ok) {
-        if (ok && currentUser) pushLocalToCloud();
+        if (ok && currentUser && hasPendingChanges && (Date.now() - lastPushMs >= SYNC_INTERVAL_MS)) {
+          pushLocalToCloud(false);
+        }
       });
     });
     global.addEventListener("offline", function () {
@@ -931,7 +996,7 @@
       "    <div>" +
       '      <span class="hero-kicker">PROJETO MEDICINA 1–12 · BACKUP AUTOMÁTICO FIREBASE</span>' +
       "      <h2>Sincronização na Nuvem (iPhone · Mac · Windows)</h2>" +
-      '      <p class="muted">Todo progresso feito na conta <strong>mheloisa3ccr@gmail.com</strong> é sincronizado entre Windows, MacBook, iPhone e Android e exibido automaticamente para quem abrir o link público.</p>' +
+      '      <p class="muted">Todo progresso feito na conta <strong>mheloisa3ccr@gmail.com</strong> é salvo na hora neste aparelho e sincronizado automaticamente na nuvem a cada <strong>10 minutos de uso</strong>' + (hasPendingChanges && currentUser ? " (há alterações pendentes para o próximo envio)." : ".") + "</p>" +
       "    </div>" +
       '    <span class="cloud-status-pill ' + statusCls + '">' + esc(statusLabel) + "</span>" +
       "  </div>" +
@@ -1061,7 +1126,7 @@
     var syncNowBtn = container.querySelector("#cloud-sync-now");
     if (syncNowBtn) {
       syncNowBtn.addEventListener("click", function () {
-        pushLocalToCloud();
+        pushLocalToCloud(true);
       });
     }
 
@@ -1071,9 +1136,9 @@
         var nextVal = !isShareEnabled();
         setShareEnabled(nextVal);
         if (nextVal) {
-          pushLocalToCloud();
+          pushLocalToCloud(true);
         } else {
-          syncMessage = "Publicação automática no link público pausada neste aparelho (sincronização privada continua ativa).";
+          syncMessage = "Publicação automática no link público pausada neste aparelho (sincronização privada continua ativa a cada 10 minutos).";
           refreshViewIfNeeded();
         }
       });
@@ -1091,7 +1156,16 @@
   }
 
   global.StudyCloudSync = {
-    mergeStates: mergeStates
+    mergeStates: mergeStates,
+    SYNC_INTERVAL_MS: SYNC_INTERVAL_MS,
+    getSyncState: function () {
+      return {
+        intervalMs: SYNC_INTERVAL_MS,
+        hasPendingChanges: hasPendingChanges,
+        syncStatus: syncStatus,
+        lastPushMs: lastPushMs
+      };
+    }
   };
 
   R.registerTabPlugin({

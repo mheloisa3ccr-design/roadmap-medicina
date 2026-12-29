@@ -367,6 +367,7 @@
     syncFocusStrip();
     syncFocusTimerUi();
     updateFocusReadProgress();
+    syncTopbarHeightVar();
     if (routed && hasBooted) {
       renderAll();
       if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
@@ -389,6 +390,18 @@
     return !!(document.body && document.body.classList && document.body.classList.contains("is-vertical-layout"));
   }
 
+  function syncTopbarHeightVar() {
+    try {
+      if (typeof document === "undefined" || !document.documentElement || !document.documentElement.style || typeof document.documentElement.style.setProperty !== "function") return;
+      const tb = typeof document.querySelector === "function" ? document.querySelector(".topbar") : null;
+      if (!tb || typeof tb.getBoundingClientRect !== "function") return;
+      const rect = tb.getBoundingClientRect();
+      if (rect && rect.height > 20) {
+        document.documentElement.style.setProperty("--topbar-h", Math.round(rect.height) + "px");
+      }
+    } catch (_e) {}
+  }
+
   function applyVerticalLayout(pref) {
     if (pref === "auto" || pref === "on" || pref === "off") {
       verticalLayoutPref = pref;
@@ -401,8 +414,14 @@
     if (btn) {
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.textContent = verticalLayoutPref === "on" ? "▯ Vertical ✓" : "▯ Vertical";
+      const lbl = typeof btn.querySelector === "function" ? btn.querySelector(".topbar-btn-label") : null;
+      if (lbl) {
+        lbl.textContent = verticalLayoutPref === "on" ? "Vertical ✓" : "Vertical";
+      } else {
+        btn.textContent = verticalLayoutPref === "on" ? "▯ Vertical ✓" : "▯ Vertical";
+      }
     }
+    syncTopbarHeightVar();
     return active;
   }
 
@@ -564,6 +583,10 @@
     hasBooted = true;
     renderAll();
     updateFocusReadProgress();
+    syncTopbarHeightVar();
+    if (typeof setTimeout === "function") {
+      setTimeout(syncTopbarHeightVar, 60);
+    }
   }
 
   function openFlashcards(areaId, weekNum, dayId) {
@@ -591,6 +614,10 @@
     hasBooted = true;
     renderAll();
     updateFocusReadProgress();
+    syncTopbarHeightVar();
+    if (typeof setTimeout === "function") {
+      setTimeout(syncTopbarHeightVar, 60);
+    }
   }
 
   function openEstudos(subTab, opts) {
@@ -621,6 +648,10 @@
     hasBooted = true;
     renderAll();
     updateFocusReadProgress();
+    syncTopbarHeightVar();
+    if (typeof setTimeout === "function") {
+      setTimeout(syncTopbarHeightVar, 60);
+    }
   }
 
   function isEstudosActiveView(view) {
@@ -2386,6 +2417,10 @@
     hasBooted = true;
     renderAll();
     updateFocusReadProgress();
+    syncTopbarHeightVar();
+    if (typeof setTimeout === "function") {
+      setTimeout(syncTopbarHeightVar, 60);
+    }
   }
 
   function renderEstudosHub(subTab, opts) {
@@ -2609,11 +2644,13 @@
             mobileDrawerOpen = false;
           }
           renderSidebar();
+          syncTopbarHeightVar();
         }, 140);
       });
       window.addEventListener("orientationchange", () => {
         applyVerticalLayout();
         renderSidebar();
+        syncTopbarHeightVar();
       });
     }
 
@@ -2878,6 +2915,10 @@
     hasBooted = true;
     renderAll();
     updateFocusReadProgress();
+    syncTopbarHeightVar();
+    if (typeof setTimeout === "function") {
+      setTimeout(syncTopbarHeightVar, 60);
+    }
   }
 
   global.StudyEngine = {
