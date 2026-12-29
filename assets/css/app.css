@@ -4939,19 +4939,19 @@ p.topic-summary:last-child { margin-bottom: 0; }
 }
 
 @media (min-width: 1024px) {
-  .resumo-page:not(.is-layout-stacked) .study-split-grid {
+  body:not(.is-vertical-layout) .resumo-page:not(.is-layout-stacked):not(.is-layout-vertical) .study-split-grid {
     grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
     gap: 18px;
     align-items: start;
   }
-  .resumo-page:not(.is-layout-stacked) .study-split-grid.is-visual-hidden {
+  body:not(.is-vertical-layout) .resumo-page:not(.is-layout-stacked):not(.is-layout-vertical) .study-split-grid.is-visual-hidden {
     grid-template-columns: minmax(0, 1fr);
   }
-  .resumo-page:not(.is-layout-stacked) .study-visual-pane {
+  body:not(.is-vertical-layout) .resumo-page:not(.is-layout-stacked):not(.is-layout-vertical) .study-visual-pane {
     position: sticky;
     top: 76px;
   }
-  .resumo-page:not(.is-layout-stacked) .study-split-mobile-bar {
+  body:not(.is-vertical-layout) .resumo-page:not(.is-layout-stacked):not(.is-layout-vertical) .study-split-mobile-bar {
     display: none;
   }
 }
@@ -5319,6 +5319,195 @@ p.topic-summary:last-child { margin-bottom: 0; }
 }
 .resumo-page.is-layout-stacked .study-visual-pane {
   position: static;
+}
+
+/* ==================== v54: LAYOUT DEDICADO PARA TELA VERTICAL (PORTRAIT) ==================== */
+.vertical-layout-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.vertical-layout-btn.is-active {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+.study-vis-pin-btn.is-active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.study-visual-pane.is-folded .study-visual-tabs,
+.study-visual-pane.is-folded .study-visual-body {
+  display: none;
+}
+
+/* Regras de estudo vertical (tanto via botão ▯ Vertical quanto na barra de Visão) */
+body.is-vertical-layout .study-split-grid,
+.resumo-page.is-layout-vertical .study-split-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+body.is-vertical-layout .study-visual-pane,
+.resumo-page.is-layout-vertical .study-visual-pane {
+  order: -1;
+  position: static;
+}
+body.is-vertical-layout .study-visual-pane.is-pinned-top,
+.resumo-page.is-layout-vertical .study-visual-pane.is-pinned-top {
+  position: sticky;
+  top: 64px;
+  z-index: 30;
+  max-height: 44vh;
+  overflow-y: auto;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+body.is-vertical-layout .study-split-mobile-bar,
+.resumo-page.is-layout-vertical .study-split-mobile-bar {
+  display: none;
+}
+body.is-vertical-layout .topic-level-tabs,
+.resumo-page.is-layout-vertical .topic-level-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  overflow: visible;
+}
+body.is-vertical-layout .topic-level-tab,
+.resumo-page.is-layout-vertical .topic-level-tab {
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.25;
+  padding: 7px 8px;
+}
+body.is-vertical-layout .resumo-card-actions,
+.resumo-page.is-layout-vertical .resumo-card-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px;
+  padding-bottom: 4px;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+body.is-vertical-layout .resumo-card-actions .btn,
+.resumo-page.is-layout-vertical .resumo-card-actions .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+body.is-vertical-layout .resumo-card-head,
+.resumo-page.is-layout-vertical .resumo-card-head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+body.is-vertical-layout .procon-compact-grid,
+.resumo-page.is-layout-vertical .procon-compact-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+body.is-vertical-layout .mnemonic-items,
+.resumo-page.is-layout-vertical .mnemonic-items {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Regras globais do app quando Modo Tela Vertical está ativo */
+body.is-vertical-layout .layout {
+  display: block;
+}
+body.is-vertical-layout .sidebar {
+  position: fixed;
+  top: 58px;
+  bottom: 0;
+  left: 0;
+  z-index: 120;
+  width: min(300px, 86vw);
+  transform: translateX(-105%);
+  transition: transform 0.2s ease;
+  box-shadow: 12px 0 36px rgba(0, 0, 0, 0.35);
+}
+body.is-vertical-layout .sidebar.is-open {
+  transform: translateX(0);
+}
+body.is-vertical-layout .topbar {
+  gap: 8px;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+body.is-vertical-layout .brand-sub {
+  display: none;
+}
+body.is-vertical-layout .top-nav {
+  max-width: 48vw;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+}
+body.is-vertical-layout .main-content {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 14px 14px 88px;
+}
+body.is-vertical-layout .kpi-strip,
+body.is-vertical-layout .home-kpi-strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+body.is-vertical-layout .res-map-layout,
+body.is-vertical-layout .audit-diff-grid,
+body.is-vertical-layout .filter-grid,
+body.is-vertical-layout .res-obs-grid,
+body.is-vertical-layout .v27-charts-row,
+body.is-vertical-layout .res-cal-gantt-head,
+body.is-vertical-layout .res-cal-gantt-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+body.is-vertical-layout .res-timeline-card {
+  flex-direction: column;
+  gap: 8px;
+}
+body.is-vertical-layout .mobile-bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 105;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-strong);
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.2);
+  padding: 6px 6px max(8px, env(safe-area-inset-bottom));
+  gap: 2px;
+}
+body.is-vertical-layout .mobile-bnav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.is-vertical-layout .mobile-bnav-btn.is-active {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+@media (min-width: 680px) {
+  body.is-vertical-layout .procon-compact-grid,
+  .resumo-page.is-layout-vertical .procon-compact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.is-vertical-layout .mnemonic-items,
+  .resumo-page.is-layout-vertical .mnemonic-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 960px) {

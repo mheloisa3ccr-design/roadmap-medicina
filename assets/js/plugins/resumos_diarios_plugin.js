@@ -52,9 +52,11 @@
   var expandAllLayers = false;
   var satExpandAll = false;
   var visualPanelVisible = true;
+  var visualPinnedTop = false;
+  var visualFolded = false;
   var acronymMode = "auto";      // auto | always | hidden
   var readingWidth = "confortavel"; // compacto | confortavel | amplo
-  var layoutMode = "auto";       // auto | split | stacked
+  var layoutMode = "auto";       // auto | vertical | split | stacked
   var topicTabState = {};        // topicId -> base | procon | mec | conduta
   var areaVisTabState = {};      // areaId -> chart | map | compare | figs
   var collapsedAreas = {};       // areaId -> true
@@ -76,9 +78,11 @@
       if (parsed && (parsed.ff === "sans" || parsed.ff === "serif")) readingFontFamily = parsed.ff;
       if (parsed && typeof parsed.el === "boolean") expandAllLayers = parsed.el;
       if (parsed && typeof parsed.vp === "boolean") visualPanelVisible = parsed.vp;
+      if (parsed && typeof parsed.vpin === "boolean") visualPinnedTop = parsed.vpin;
+      if (parsed && typeof parsed.vfold === "boolean") visualFolded = parsed.vfold;
       if (parsed && (parsed.ac === "auto" || parsed.ac === "always" || parsed.ac === "hidden")) acronymMode = parsed.ac;
       if (parsed && (parsed.wd === "compacto" || parsed.wd === "confortavel" || parsed.wd === "amplo")) readingWidth = parsed.wd;
-      if (parsed && (parsed.lm === "auto" || parsed.lm === "split" || parsed.lm === "stacked")) layoutMode = parsed.lm;
+      if (parsed && (parsed.lm === "auto" || parsed.lm === "vertical" || parsed.lm === "split" || parsed.lm === "stacked")) layoutMode = parsed.lm;
     } catch (e) {}
   }
 
@@ -95,6 +99,8 @@
         ff: readingFontFamily,
         el: expandAllLayers,
         vp: visualPanelVisible,
+        vpin: visualPinnedTop,
+        vfold: visualFolded,
         ac: acronymMode,
         wd: readingWidth,
         lm: layoutMode
@@ -630,11 +636,14 @@
       : '<p class="muted small-txt">Sem gravuras externas vinculadas a estes tópicos.</p>';
 
     var panelId = "vis-panel-" + esc(panelKey);
+    var panelCls = "study-visual-pane" + (visualPinnedTop && !visualFolded ? " is-pinned-top" : "") + (visualFolded ? " is-folded" : "");
     return (
-      '<aside class="study-visual-pane" id="' + panelId + '" data-vis-panel-key="' + esc(panelKey) + '">' +
+      '<aside class="' + panelCls + '" id="' + panelId + '" data-vis-panel-key="' + esc(panelKey) + '">' +
       '  <div class="study-visual-head">' +
       '    <span class="study-visual-title">Painel Visual Fixo · ' + esc(area.shortName || area.name) + "</span>" +
       '    <div class="study-visual-actions">' +
+      '      <button type="button" class="btn btn-ghost btn-sm topic-max-btn study-vis-pin-btn' + (visualPinnedTop ? " is-active" : "") + '" data-resumo-vis-pin="1" aria-pressed="' + (visualPinnedTop ? "true" : "false") + '" title="Fixar painel visual no topo durante a rolagem vertical">📌</button>' +
+      '      <button type="button" class="btn btn-ghost btn-sm topic-max-btn study-vis-fold-btn" data-resumo-vis-fold="1" aria-expanded="' + (visualFolded ? "false" : "true") + '" title="' + (visualFolded ? "Abrir painel visual" : "Minimizar painel visual em 1 linha") + '">' + (visualFolded ? "⊞" : "⊟") + "</button>" +
       '      <button type="button" class="btn btn-ghost btn-sm topic-max-btn" data-maximize-el="' + panelId + '" data-maximize-title="' + esc((visPack && visPack.chartTitle) ? visPack.chartTitle : ("Painel Visual — " + area.name)) + '" title="Maximizar painel visual">⤢</button>' +
       '      <button type="button" class="btn btn-ghost btn-sm topic-max-btn" data-resumo-vis-hide="1" title="Ocultar painel visual">✕</button>' +
       "    </div>" +
@@ -1227,11 +1236,33 @@
     for (i = 0; i < lmBtns.length; i++) {
       lmBtns[i].addEventListener("click", function () {
         var val = this.getAttribute("data-read-lm");
-        if (val === "auto" || val === "split" || val === "stacked") {
+        if (val === "auto" || val === "vertical" || val === "split" || val === "stacked") {
           layoutMode = val;
+          if (global.StudyEngine && typeof global.StudyEngine.setVerticalLayout === "function") {
+            if (val === "vertical") global.StudyEngine.setVerticalLayout("on");
+            else if (val === "split") global.StudyEngine.setVerticalLayout("off");
+            else if (val === "auto") global.StudyEngine.setVerticalLayout("auto");
+          }
           saveUiState();
           render(container, api);
         }
+      });
+    }
+    var visPinBtns = container.querySelectorAll("[data-resumo-vis-pin]");
+    for (i = 0; i < visPinBtns.length; i++) {
+      visPinBtns[i].addEventListener("click", function () {
+        visualPinnedTop = !visualPinnedTop;
+        if (visualPinnedTop) visualFolded = false;
+        saveUiState();
+        render(container, api);
+      });
+    }
+    var visFoldBtns = container.querySelectorAll("[data-resumo-vis-fold]");
+    for (i = 0; i < visFoldBtns.length; i++) {
+      visFoldBtns[i].addEventListener("click", function () {
+        visualFolded = !visualFolded;
+        saveUiState();
+        render(container, api);
       });
     }
     var collapseAllBtn = container.querySelector("[data-resumo-collapse-all]");
@@ -1607,7 +1638,9 @@
       "  </div>" +
       '  <div class="read-ctrl-group">' +
       '    <span class="small-txt muted">Visão:</span>' +
-      '    <button type="button" class="read-ctrl-btn ' + (layoutMode === "auto" ? "is-active" : "") + '" data-read-lm="auto" title="Split-Pane no PC e abas no tablet/celular">Auto</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (layoutMode === "auto" ? "is-active" : "") + '" data-read-lm="auto" title="Detecta automaticamente PC horizontal ou tela vertical">Auto</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (layoutMode === "vertical" ? "is-active" : "") + '" data-read-lm="vertical" title="Layout otimizado para tela vertical (gráfico no topo + abas 2x2)">▯ Vertical</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (layoutMode === "split" ? "is-active" : "") + '" data-read-lm="split" title="Split-Pane lado a lado no PC">▭ Split PC</button>' +
       '    <button type="button" class="read-ctrl-btn ' + (layoutMode === "stacked" ? "is-active" : "") + '" data-read-lm="stacked">Empilhado</button>' +
       "  </div>" +
       '  <div class="read-ctrl-group">' +
@@ -1616,7 +1649,7 @@
       "  </div>" +
       "</div>";
 
-    var pageReadingCls = "resumo-page is-fs-" + esc(readingFontSize) + " is-sp-" + esc(readingSpacing) + " is-font-" + esc(readingFontFamily) + " is-wd-" + esc(readingWidth) + (layoutMode === "stacked" ? " is-layout-stacked" : "");
+    var pageReadingCls = "resumo-page is-fs-" + esc(readingFontSize) + " is-sp-" + esc(readingSpacing) + " is-font-" + esc(readingFontFamily) + " is-wd-" + esc(readingWidth) + (layoutMode === "stacked" ? " is-layout-stacked" : "") + (layoutMode === "vertical" ? " is-layout-vertical" : "");
     var activeDayObj = { fullLabel: "Segunda-feira" };
     for (var di = 0; di < DAYS.length; di++) {
       if (DAYS[di].id === selectedDay) {

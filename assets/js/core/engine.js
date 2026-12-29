@@ -28,6 +28,7 @@
   let lastNavSnapshotKey = "";
   let isNavigatingBack = false;
   let focusMode = false;
+  let verticalLayoutPref = "auto"; // "auto" | "on" | "off"
   const FOCUS_STUDY_VIEWS = {
     estudos: true,
     "plugin:resumos_diarios": true,
@@ -380,8 +381,41 @@
 
   const isAppleOS = typeof navigator !== "undefined" && /(Mac|iPhone|iPad|iPod)/i.test(navigator.platform || navigator.userAgent || "");
 
+  function isPortraitViewport() {
+    return typeof window !== "undefined" && window.innerHeight > 0 && window.innerWidth > 0 && window.innerHeight > window.innerWidth * 1.05;
+  }
+
+  function isVerticalLayout() {
+    return !!(document.body && document.body.classList && document.body.classList.contains("is-vertical-layout"));
+  }
+
+  function applyVerticalLayout(pref) {
+    if (pref === "auto" || pref === "on" || pref === "off") {
+      verticalLayoutPref = pref;
+    }
+    const active = verticalLayoutPref === "on" ? true : (verticalLayoutPref === "off" ? false : isPortraitViewport());
+    if (document.body && document.body.classList) {
+      document.body.classList.toggle("is-vertical-layout", active);
+    }
+    const btn = document.getElementById("vertical-layout-toggle");
+    if (btn) {
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.textContent = verticalLayoutPref === "on" ? "▯ Vertical ✓" : "▯ Vertical";
+    }
+    return active;
+  }
+
+  function setVerticalLayout(mode) {
+    const safeMode = mode === "on" || mode === "off" ? mode : "auto";
+    global.StudyState.setPreference("verticalLayout", safeMode);
+    const active = applyVerticalLayout(safeMode);
+    renderSidebar();
+    return active;
+  }
+
   function isMobileViewport() {
-    return typeof window !== "undefined" && window.innerWidth > 0 && window.innerWidth <= 960;
+    return typeof window !== "undefined" && ((window.innerWidth > 0 && window.innerWidth <= 960) || isVerticalLayout());
   }
 
   function normalizeText(str) {
@@ -2451,6 +2485,8 @@
     sidebarCollapsed = !!global.StudyState.getPreference("sidebarCollapsed", isMobileViewport());
     roadmapGrouping = global.StudyState.getPreference("roadmapGrouping", "blocks");
     focusMode = !!global.StudyState.getPreference("focusMode", false);
+    verticalLayoutPref = global.StudyState.getPreference("verticalLayout", "auto");
+    applyVerticalLayout(verticalLayoutPref);
 
     (global.StudyState.getCustomExtensions() || []).forEach((b) => {
       global.StudyRoadmap.applyExtensionBundle(b);
@@ -2468,6 +2504,12 @@
       currentView = getDefaultLandingView();
     }
     applyFocusMode(focusMode, { autoRoute: true });
+
+    on(document.getElementById("vertical-layout-toggle"), "click", () => {
+      const nextMode = isVerticalLayout() ? "off" : "on";
+      const active = setVerticalLayout(nextMode);
+      announceStatus(active ? "Layout para tela vertical ativado." : "Layout horizontal padrão ativado.");
+    });
 
     const focusCb = document.getElementById("focus-mode-cb");
     on(focusCb, "change", () => {
@@ -2562,11 +2604,16 @@
       window.addEventListener("resize", () => {
         if (resizeTimer) clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
+          applyVerticalLayout();
           if (!isMobileViewport() && mobileDrawerOpen) {
             mobileDrawerOpen = false;
           }
           renderSidebar();
         }, 140);
+      });
+      window.addEventListener("orientationchange", () => {
+        applyVerticalLayout();
+        renderSidebar();
       });
     }
 
@@ -2657,6 +2704,14 @@
       const isCtrlK = (e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === "k";
       const activeEl = document.activeElement;
       const tag = activeEl ? activeEl.tagName : "";
+      const isAltV = e.altKey && !e.ctrlKey && !e.metaKey && String(e.key).toLowerCase() === "v";
+      if (isAltV && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+        e.preventDefault();
+        const nextV = isVerticalLayout() ? "off" : "on";
+        const activeV = setVerticalLayout(nextV);
+        announceStatus(activeV ? "Layout para tela vertical ativado." : "Layout horizontal padrão ativado.");
+        return;
+      }
       const isAltF = e.altKey && !e.ctrlKey && !e.metaKey && String(e.key).toLowerCase() === "f";
       if (isAltF && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
         e.preventDefault();
@@ -2843,5 +2898,7 @@
     announceStatus,
     renderSidebar,
     setFocusMode: applyFocusMode,
+    setVerticalLayout,
+    isVerticalLayout,
   };
 })(window);

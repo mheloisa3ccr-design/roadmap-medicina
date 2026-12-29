@@ -13,6 +13,7 @@
     sidebarCollapsed: null,
     roadmapGrouping: "blocks",
     focusMode: false,
+    verticalLayout: "auto",
     completedTopics: {},      // topicId -> true
     completedWeeks: {},       // "area::week" -> true
     completedDailyTasks: {},  // dailyTaskId -> true
@@ -124,6 +125,7 @@
     out.sidebarCollapsed = typeof p.sidebarCollapsed === "boolean" ? p.sidebarCollapsed : null;
     out.roadmapGrouping = p.roadmapGrouping === "week_matrix" ? "week_matrix" : "blocks";
     out.focusMode = p.focusMode === true;
+    out.verticalLayout = (p.verticalLayout === "on" || p.verticalLayout === "off") ? p.verticalLayout : "auto";
     out.completedTopics = sanitizeBoolMap(p.completedTopics);
     out.completedWeeks = sanitizeBoolMap(p.completedWeeks);
     out.completedDailyTasks = sanitizeBoolMap(p.completedDailyTasks);
@@ -191,7 +193,7 @@
     },
 
     setPreference(key, value) {
-      if (key !== "sidebarCollapsed" && key !== "roadmapGrouping" && key !== "focusMode") return;
+      if (key !== "sidebarCollapsed" && key !== "roadmapGrouping" && key !== "focusMode" && key !== "verticalLayout") return;
       state[key] = value;
       saveState();
     },

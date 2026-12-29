@@ -1163,6 +1163,30 @@ function createDomHarness() {
     if (/\bundefined\b/.test(resHtml) || /\bNaN\b/.test(resHtml)) {
       errors.push("v53 Resumos render contains undefined or NaN");
     }
+
+    // v54 check: Vertical Screen Layout (portrait mode toggle, state persistence, pinned/folded visual panel)
+    if (!htmlSrc.includes('id="vertical-layout-toggle"') || !/<button[^>]*type="button"[^>]*id="vertical-layout-toggle"/.test(htmlSrc)) {
+      errors.push("v54 index.html missing #vertical-layout-toggle button with type=button");
+    }
+    if (typeof E.setVerticalLayout !== "function" || typeof E.isVerticalLayout !== "function") {
+      errors.push("v54 StudyEngine missing setVerticalLayout / isVerticalLayout");
+    } else {
+      E.setVerticalLayout("on");
+      if (!ctx.document.body.classList.contains("is-vertical-layout") || !E.isVerticalLayout()) {
+        errors.push("v54 setVerticalLayout('on') did not add body.is-vertical-layout");
+      }
+      if (S.getPreference("verticalLayout") !== "on") {
+        errors.push("v54 StudyState did not persist verticalLayout='on'");
+      }
+      E.setVerticalLayout("off");
+      if (ctx.document.body.classList.contains("is-vertical-layout") || E.isVerticalLayout()) {
+        errors.push("v54 setVerticalLayout('off') did not remove body.is-vertical-layout");
+      }
+      E.setVerticalLayout("auto");
+    }
+    for (const vTok of ['data-read-lm="vertical"', 'data-resumo-vis-pin="1"', 'data-resumo-vis-fold="1"']) {
+      if (!resHtml.includes(vTok)) errors.push(`v54 Resumos render missing vertical token: ${vTok}`);
+    }
   }
 
   checks.data = {
@@ -1191,6 +1215,7 @@ function createDomHarness() {
     globalChartsCoverageV51: true,
     vacancyDatabase2027AndPortalsV52: true,
     v53VisualStudyAnd3Themes: true,
+    v54VerticalScreenLayout: true,
   };
 })();
 
