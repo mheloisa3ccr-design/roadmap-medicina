@@ -131,6 +131,25 @@ function walkFiles(dir, extFilter, out) {
   if (!/\.qfc-stage\b/.test(cssTxt)) {
     errors.push("Missing .qfc-stage styling in app.css");
   }
+  const cssVarDefs = new Set([...cssTxt.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1]));
+  const cssVarUses = [...cssTxt.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)/g)].map((m) => m[1]);
+  const undefCssVars = Array.from(new Set(cssVarUses.filter((u) => !cssVarDefs.has(u))));
+  if (undefCssVars.length > 0) {
+    errors.push(`Undefined CSS variables in app.css: ${undefCssVars.join(", ")}`);
+  }
+  const deadFunctions = [];
+  for (const jf of jsFiles) {
+    if (!jf.includes(`${path.sep}assets${path.sep}js${path.sep}`)) continue;
+    const srcTxt = fs.readFileSync(jf, "utf8");
+    const declaredFns = [...srcTxt.matchAll(/function\s+([a-zA-Z0-9_]+)\s*\(/g)].map((m) => m[1]);
+    for (const fnName of declaredFns) {
+      const refs = (srcTxt.match(new RegExp("\\b" + fnName + "\\b", "g")) || []).length;
+      if (refs === 1) deadFunctions.push(`${path.basename(jf)}:${fnName}`);
+    }
+  }
+  if (deadFunctions.length > 0) {
+    errors.push(`Dead unused functions detected: ${deadFunctions.join(", ")}`);
+  }
 
   // manifest.js vs sw.js check
   const manifestCtx = { window: {} };
@@ -155,6 +174,8 @@ function walkFiles(dir, extFilter, out) {
     typoHits,
     cssBracesBalanced: openBraces === closeBraces,
     media960Count: m960,
+    undefCssVarsCount: undefCssVars.length,
+    deadFunctionsCount: deadFunctions.length,
     manifestCount: manifestList.length,
     missingInSwCount: missingInSw.length,
   };

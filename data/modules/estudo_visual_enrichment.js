@@ -177,20 +177,20 @@
     return b.length - a.length;
   });
 
+  var ACRONYM_ENTRIES = ACRONYM_KEYS.map(function (abbr) {
+    var pat = "(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9])" + escapeRe(abbr) + "(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ0-9])";
+    return { abbr: abbr, full: ACRONYM_DICT[abbr], re: new RegExp(pat) };
+  });
+
   function extractAcronyms(text, limit) {
     var src = String(text || "");
     if (!src) return [];
     var cap = limit || 12;
     var found = [];
-    var seen = {};
-    for (var i = 0; i < ACRONYM_KEYS.length; i++) {
-      var abbr = ACRONYM_KEYS[i];
-      if (seen[abbr]) continue;
-      var pat = "(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9])" + escapeRe(abbr) + "(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ0-9])";
-      var re = new RegExp(pat);
-      if (re.test(src)) {
-        seen[abbr] = true;
-        found.push({ abbr: abbr, full: ACRONYM_DICT[abbr] });
+    for (var i = 0; i < ACRONYM_ENTRIES.length; i++) {
+      var entry = ACRONYM_ENTRIES[i];
+      if (entry.re.test(src)) {
+        found.push({ abbr: entry.abbr, full: entry.full });
         if (found.length >= cap) break;
       }
     }

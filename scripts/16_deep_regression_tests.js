@@ -1,0 +1,328 @@
+#!/usr/bin/env node
+/**
+ * 16_deep_regression_tests.js — Suíte profunda de testes unitários e de regressão (v58)
+ *
+ * Verifica:
+ *   1) Sistema de exatamente 3 temas (dark, ocean, light) e fallback seguro para inválidos
+ *   2) Layout para Tela Vertical (on/off/auto), body.is-vertical-layout e persistência
+ *   3) Performance de extractAcronyms (< 100 ms em todos os 72 tópicos) + modos auto/always/hidden
+ *   4) Toggle da barra de configuração de leitura (hrb)
+ *   5) Residência BR v57 (hoi/hop com seleção múltipla, recolher tópicos csec, SVG c/v 860px sem recorte)
+ *   6) Modal Maximizar (remove IDs duplicados e prioridade da tecla Escape sem desativar Modo Foco)
+ *   7) Zero variáveis CSS indefinidas e zero funções mortas em assets/js/
+ */
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const assert = require("assert");
+
+const ROOT = path.resolve(__dirname, "..");
+
+function createHarness() {
+  const store = {};
+  const elCache = {};
+  const docListeners = {};
+
+  function makeEl(tag, id) {
+    const cls = new Set();
+    const attrs = id ? { id } : {};
+    const children = [];
+    const listeners = {};
+    const el = {
+      tagName: String(tag || "DIV").toUpperCase(),
+      id: id || "",
+      hidden: false,
+      checked: false,
+      disabled: false,
+      value: "",
+      textContent: "",
+      _innerHTML: "",
+      style: {},
+      dataset: {},
+      _attrs: attrs,
+      _classes: cls,
+      _children: children,
+      classList: {
+        add(...n) { n.forEach((x) => cls.add(x)); },
+        remove(...n) { n.forEach((x) => cls.delete(x)); },
+        toggle(n, force) {
+          const on = force === undefined ? !cls.has(n) : !!force;
+          if (on) cls.add(n); else cls.delete(n);
+          return on;
+        },
+        contains(n) { return cls.has(n); },
+      },
+      get innerHTML() { return this._innerHTML; },
+      set innerHTML(v) { this._innerHTML = String(v == null ? "" : v); children.length = 0; },
+      getAttribute(k) { return k in attrs ? attrs[k] : null; },
+      setAttribute(k, v) { attrs[k] = String(v); if (k === "id") this.id = String(v); },
+      removeAttribute(k) { delete attrs[k]; if (k === "id") this.id = ""; },
+      appendChild(child) { children.push(child); return child; },
+      remove() {},
+      focus() {},
+      closest() { return null; },
+      scrollIntoView() {},
+      addEventListener(type, fn) {
+        if (!listeners[type]) listeners[type] = [];
+        listeners[type].push(fn);
+      },
+      removeEventListener() {},
+      cloneNode() {
+        const c = makeEl(this.tagName, this.id);
+        c._innerHTML = this._innerHTML;
+        Object.keys(attrs).forEach((k) => { c._attrs[k] = attrs[k]; });
+        cls.forEach((k) => c._classes.add(k));
+        return c;
+      },
+      querySelectorAll() { return []; },
+      querySelector() { return null; },
+    };
+    return el;
+  }
+
+  function getEl(id) {
+    if (!elCache[id]) elCache[id] = makeEl("DIV", id);
+    return elCache[id];
+  }
+
+  const rootDoc = makeEl("HTML", "");
+  const bodyEl = makeEl("BODY", "");
+  const ctx = {
+    console,
+    setTimeout,
+    clearTimeout,
+    setInterval: () => 1,
+    clearInterval() {},
+    scrollTo() {},
+    print() {},
+    navigator: { userAgent: "DeepTest/1.0", onLine: true },
+    location: { protocol: "https:", hostname: "mheloisa3ccr-design.github.io" },
+    innerWidth: 1280,
+    innerHeight: 800,
+    pageYOffset: 0,
+    scrollY: 0,
+    localStorage: {
+      getItem: (k) => (k in store ? store[k] : null),
+      setItem: (k, v) => { store[k] = String(v); },
+      removeItem: (k) => { delete store[k]; },
+    },
+    document: {
+      documentElement: rootDoc,
+      head: makeEl("HEAD", ""),
+      body: bodyEl,
+      activeElement: null,
+      getElementById: getEl,
+      querySelector() { return null; },
+      querySelectorAll() { return []; },
+      createElement: (tag) => makeEl(tag, ""),
+      addEventListener(type, fn) {
+        if (!docListeners[type]) docListeners[type] = [];
+        docListeners[type].push(fn);
+      },
+      removeEventListener() {},
+      _fire(type, ev) {
+        (docListeners[type] || []).forEach((fn) => fn(ev || { preventDefault() {}, stopPropagation() {} }));
+      },
+    },
+    window: {},
+  };
+  ctx.window = ctx;
+  ctx.global = ctx;
+  ctx.globalThis = ctx;
+
+  for (const rel of [
+    "assets/js/core/registry.js",
+    "assets/js/core/state.js",
+    "assets/js/core/formatters.js",
+    "assets/js/core/quiz_engine.js",
+    "assets/js/core/engine.js",
+    "data/manifest.js",
+  ]) {
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, rel), "utf8"), ctx, { filename: rel });
+  }
+  for (const rel of ctx.window.ROADMAP_MANIFEST || []) {
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, rel), "utf8"), ctx, { filename: rel });
+  }
+  ctx.window.StudyEngine.boot();
+  return { ctx, store, elCache, getEl, makeEl };
+}
+
+const results = [];
+function runSuite(name, fn) {
+  const t0 = Date.now();
+  fn();
+  results.push({ suite: name, ok: true, ms: Date.now() - t0 });
+}
+
+const { ctx, store, getEl, makeEl } = createHarness();
+const R = ctx.window.StudyRoadmap;
+const S = ctx.window.StudyState;
+const E = ctx.window.StudyEngine;
+const VE = ctx.window.StudyVisualEnrichment;
+
+// Suite 1: 3-Theme System (NO sepia, NO high-contrast)
+runSuite("themes_3_exact_and_fallback", () => {
+  S.setTheme("dark");
+  assert.strictEqual(ctx.document.documentElement.getAttribute("data-theme"), "dark");
+  assert.strictEqual(getEl("meta-theme-color").getAttribute("content"), "#131819");
+
+  S.setTheme("ocean");
+  assert.strictEqual(ctx.document.documentElement.getAttribute("data-theme"), "ocean");
+  assert.strictEqual(getEl("meta-theme-color").getAttribute("content"), "#0e141b");
+
+  S.setTheme("light");
+  assert.strictEqual(ctx.document.documentElement.getAttribute("data-theme"), "light");
+  assert.strictEqual(getEl("meta-theme-color").getAttribute("content"), "#f3f5f3");
+
+  for (const bad of ["sepia", "high-contrast", "neon", ""]) {
+    S.setTheme(bad);
+    assert.strictEqual(ctx.document.documentElement.getAttribute("data-theme"), "dark", `Invalid theme ${bad} must fall back to dark`);
+  }
+});
+
+// Suite 2: Vertical Screen Layout
+runSuite("vertical_screen_layout_modes", () => {
+  E.setVerticalLayout("on");
+  assert.strictEqual(E.isVerticalLayout(), true);
+  assert.strictEqual(ctx.document.body.classList.contains("is-vertical-layout"), true);
+  assert.strictEqual(S.getPreference("verticalLayout"), "on");
+
+  E.setVerticalLayout("off");
+  assert.strictEqual(E.isVerticalLayout(), false);
+  assert.strictEqual(ctx.document.body.classList.contains("is-vertical-layout"), false);
+  assert.strictEqual(S.getPreference("verticalLayout"), "off");
+
+  ctx.innerWidth = 720;
+  ctx.innerHeight = 1280;
+  E.setVerticalLayout("auto");
+  assert.strictEqual(E.isVerticalLayout(), true, "Portrait viewport should auto-activate vertical layout");
+
+  ctx.innerWidth = 1280;
+  ctx.innerHeight = 800;
+  E.setVerticalLayout("auto");
+  assert.strictEqual(E.isVerticalLayout(), false, "Landscape viewport should stay horizontal in auto mode");
+});
+
+// Suite 3: Acronym Performance & Auto/Always/Hidden Modes
+runSuite("acronyms_perf_and_visibility_modes", () => {
+  const weeks = R.getAllWeeks();
+  let totalTopics = 0;
+  const t0 = Date.now();
+  for (const w of weeks) {
+    for (const tp of w.topics || []) {
+      totalTopics++;
+      const res = VE.extractAcronyms((tp.title || "") + " " + (tp.summary || "") + " " + (tp.bullets || []).join(" "), 12);
+      assert.ok(Array.isArray(res) && res.length <= 12);
+    }
+  }
+  const elapsed = Date.now() - t0;
+  assert.ok(totalTopics >= 70, `Expected >= 70 topics, got ${totalTopics}`);
+  assert.ok(elapsed < 100, `extractAcronyms across ${totalTopics} topics took ${elapsed}ms (expected < 100ms)`);
+
+  const resPlugin = R.getTabPlugins().find((p) => p.id === "resumos_diarios");
+  store["clinmed_resumos_ui_v1"] = JSON.stringify({ w: 1, d: "d1", f: "cardiologia", dp: "completo", ac: "hidden" });
+  const tHidden = makeEl("DIV");
+  resPlugin.render(tHidden, R);
+  const openCountHidden = (tHidden.innerHTML.match(/<div class="acronym-grid">/g) || []).length;
+  assert.strictEqual(openCountHidden, 0, "ac=hidden must collapse all acronym grids");
+
+  store["clinmed_resumos_ui_v1"] = JSON.stringify({ w: 1, d: "d1", f: "cardiologia", dp: "completo", ac: "always" });
+  const tAlways = makeEl("DIV");
+  resPlugin.render(tAlways, R);
+  const closedCountAlways = (tAlways.innerHTML.match(/<div class="acronym-grid" hidden>/g) || []).length;
+  assert.strictEqual(closedCountAlways, 0, "ac=always must open all acronym grids");
+});
+
+// Suite 4: Reading Configuration Bar Toggle (hrb)
+runSuite("reading_config_bar_toggle", () => {
+  const resPlugin = R.getTabPlugins().find((p) => p.id === "resumos_diarios");
+  store["clinmed_resumos_ui_v1"] = JSON.stringify({ w: 1, d: "d1", f: "all", dp: "completo", hrb: false });
+  const tShow = makeEl("DIV");
+  resPlugin.render(tShow, R);
+  assert.ok(!/<div class="resumo-reading-bar" id="resumo-reading-bar"[^>]*\bhidden\b/.test(tShow.innerHTML));
+
+  store["clinmed_resumos_ui_v1"] = JSON.stringify({ w: 1, d: "d1", f: "all", dp: "completo", hrb: true });
+  const tHide = makeEl("DIV");
+  resPlugin.render(tHide, R);
+  assert.ok(/<div class="resumo-reading-bar" id="resumo-reading-bar"[^>]*\bhidden\b/.test(tHide.innerHTML));
+  assert.ok(tHide.innerHTML.includes("Mostrar config."));
+  delete store["clinmed_resumos_ui_v1"];
+});
+
+// Suite 5: Residência BR v57 (hide unselected, multi-pin, collapse, SVG 860px)
+runSuite("residencia_br_v57_controls_and_svg", () => {
+  const obsPlugin = R.getTabPlugins().find((p) => p.id === "observatorio_residencia");
+  store["clinmed_res_obs_ui_v1"] = JSON.stringify({
+    tab: "mapa",
+    fuf: "SP",
+    hoi: true,
+    hop: true,
+    sinsts: ["usp_sp", "unicamp_sp"],
+    csec: { "obs-dos-s1": true },
+  });
+  const t = makeEl("DIV");
+  obsPlugin.render(t, R);
+  const h = t.innerHTML;
+  assert.ok(h.includes("Mostrar todas ("), "hoi=true must display Mostrar todas");
+  assert.ok(h.includes("Mostrar todos ("), "hop=true must display Mostrar todos");
+  assert.ok(h.includes('id="obs-dos-s1"') && /res-dossier-section is-collapsed" id="obs-dos-s1"/.test(h), "obs-dos-s1 must render collapsed");
+  assert.ok(h.includes('viewBox="0 0 860 '), "res-spec-cv-svg must use widened 860px viewBox to prevent right clipping");
+  assert.ok(!/\bundefined\b/.test(h) && !/\bNaN\b/.test(h), "No undefined/NaN in dossier HTML");
+  delete store["clinmed_res_obs_ui_v1"];
+});
+
+// Suite 6: Maximize Modal & Escape Priority (does not kill Focus Mode)
+runSuite("maximize_modal_and_escape_priority", () => {
+  getEl("img-lightbox").hidden = true;
+  getEl("quick-nav-modal").hidden = true;
+  getEl("tools-menu").hidden = true;
+  getEl("theme-menu").hidden = true;
+  E.setFocusMode(true, { autoRoute: false });
+  assert.strictEqual(ctx.document.body.classList.contains("is-focus-mode"), true);
+
+  const sample = makeEl("DIV", "sample-card");
+  sample.innerHTML = '<div id="dup-id">Conteúdo</div>';
+  E.openMaximizeModal("Título Teste", sample);
+  assert.strictEqual(getEl("content-max-modal").hidden, false);
+  assert.strictEqual(getEl("content-max-title").textContent, "Título Teste");
+
+  ctx.document._fire("keydown", { key: "Escape", preventDefault() {}, stopPropagation() {} });
+  assert.strictEqual(getEl("content-max-modal").hidden, true, "Escape must close Maximize Modal");
+  assert.strictEqual(ctx.document.body.classList.contains("is-focus-mode"), true, "First Escape must preserve Focus Mode");
+
+  ctx.document._fire("keydown", { key: "Escape", preventDefault() {}, stopPropagation() {} });
+  assert.strictEqual(ctx.document.body.classList.contains("is-focus-mode"), false, "Second Escape must disable Focus Mode");
+});
+
+// Suite 7: Zero undefined CSS vars & zero dead functions in assets/js/
+runSuite("css_vars_and_dead_code_clean", () => {
+  const css = fs.readFileSync(path.join(ROOT, "assets/css/app.css"), "utf8");
+  const defs = new Set([...css.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1]));
+  const uses = [...css.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)/g)].map((m) => m[1]);
+  const undef = uses.filter((u) => !defs.has(u));
+  assert.deepStrictEqual(undef, [], `Undefined CSS variables found: ${Array.from(new Set(undef)).join(", ")}`);
+
+  const jsDir = path.join(ROOT, "assets/js");
+  const jsFiles = [];
+  (function walk(d) {
+    for (const f of fs.readdirSync(d)) {
+      const p = path.join(d, f);
+      if (fs.statSync(p).isDirectory()) walk(p);
+      else if (f.endsWith(".js")) jsFiles.push(p);
+    }
+  })(jsDir);
+  const dead = [];
+  for (const f of jsFiles) {
+    const src = fs.readFileSync(f, "utf8");
+    const fns = [...src.matchAll(/function\s+([a-zA-Z0-9_]+)\s*\(/g)].map((m) => m[1]);
+    for (const fn of fns) {
+      const count = (src.match(new RegExp("\\b" + fn + "\\b", "g")) || []).length;
+      if (count === 1) dead.push(`${path.basename(f)}:${fn}`);
+    }
+  }
+  assert.deepStrictEqual(dead, [], `Dead unused functions found: ${dead.join(", ")}`);
+});
+
+console.log(JSON.stringify({ passed: true, suitesCount: results.length, suites: results }, null, 2));

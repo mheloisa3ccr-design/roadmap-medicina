@@ -1044,7 +1044,7 @@
       if (parsed[mi].cv && parsed[mi].cv.val > maxVal) maxVal = parsed[mi].cv.val;
     }
     var scaleMax = Math.ceil(maxVal * 1.12);
-    var W = 740, rowH = 29, padL = 235, padR = 165, padT = 10;
+    var W = 860, rowH = 29, padL = 225, padR = 250, padT = 10;
     var H = padT + parsed.length * rowH + 12;
     var barArea = W - padL - padR;
 
@@ -1052,9 +1052,11 @@
       var y = padT + idx * rowH;
       var nm = it.area.length > 26 ? it.area.slice(0, 25) + "…" : it.area;
       var lbl = "[" + it.shortMod + "] " + nm;
+      var vagasClean = String(it.vagas || "N/D").replace(/\s*\([^)]*\)/g, "").trim();
       if (it.cv) {
         var bw = Math.max(8, (it.cv.val / scaleMax) * barArea);
-        var valTxt = it.cv.val.toFixed(1).replace(".", ",") + " c/v (" + it.cv.year + ") · " + it.vagas;
+        var valTxt = it.cv.val.toFixed(1).replace(".", ",") + " c/v (" + it.cv.year + ") · " + vagasClean;
+        if (valTxt.length > 34) valTxt = valTxt.slice(0, 33) + "…";
         return (
           '<text fill="var(--text-soft)" font-size="11.5" font-weight="600" x="' + (padL - 8) + '" y="' + (y + 18) + '" text-anchor="end">' + esc(lbl) + "</text>" +
           '<rect fill="var(--surface)" x="' + padL + '" y="' + (y + 6) + '" width="' + barArea + '" height="16" rx="5"></rect>' +
@@ -1062,11 +1064,12 @@
           '<text fill="var(--text)" font-size="11.5" font-weight="700" x="' + (padL + barArea + 8) + '" y="' + (y + 18) + '" text-anchor="start">' + esc(valTxt) + "</text>"
         );
       }
+      var vagasLbl = vagasClean.length > 34 ? vagasClean.slice(0, 33) + "…" : vagasClean;
       return (
         '<text fill="var(--text-soft)" font-size="11.5" font-weight="600" x="' + (padL - 8) + '" y="' + (y + 18) + '" text-anchor="end">' + esc(lbl) + "</text>" +
         '<rect fill="none" stroke="var(--border-strong)" stroke-dasharray="4 3" x="' + padL + '" y="' + (y + 6) + '" width="' + Math.round(barArea * 0.42) + '" height="16" rx="5"></rect>' +
         '<text fill="var(--muted)" font-size="11" x="' + (padL + 8) + '" y="' + (y + 18) + '" text-anchor="start">N/D oficial</text>' +
-        '<text fill="var(--muted)" font-size="11.5" x="' + (padL + barArea + 8) + '" y="' + (y + 18) + '" text-anchor="start">' + esc(it.vagas) + "</text>"
+        '<text fill="var(--muted)" font-size="11.5" x="' + (padL + barArea + 8) + '" y="' + (y + 18) + '" text-anchor="start">' + esc(vagasLbl) + "</text>"
       );
     }).join("");
 

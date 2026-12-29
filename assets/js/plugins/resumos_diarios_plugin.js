@@ -49,7 +49,6 @@
   var readingFontSize = "md";   // sm | md | lg
   var readingSpacing = "amplo"; // normal | amplo
   var readingFontFamily = "sans"; // sans | serif
-  var expandAllLayers = false;
   var satExpandAll = false;
   var visualPanelVisible = true;
   var visualPinnedTop = false;
@@ -77,7 +76,6 @@
       if (parsed && (parsed.fs === "sm" || parsed.fs === "md" || parsed.fs === "lg")) readingFontSize = parsed.fs;
       if (parsed && (parsed.sp === "normal" || parsed.sp === "amplo")) readingSpacing = parsed.sp;
       if (parsed && (parsed.ff === "sans" || parsed.ff === "serif")) readingFontFamily = parsed.ff;
-      if (parsed && typeof parsed.el === "boolean") expandAllLayers = parsed.el;
       if (parsed && typeof parsed.vp === "boolean") visualPanelVisible = parsed.vp;
       if (parsed && typeof parsed.vpin === "boolean") visualPinnedTop = parsed.vpin;
       if (parsed && typeof parsed.vfold === "boolean") visualFolded = parsed.vfold;
@@ -99,7 +97,6 @@
         fs: readingFontSize,
         sp: readingSpacing,
         ff: readingFontFamily,
-        el: expandAllLayers,
         vp: visualPanelVisible,
         vpin: visualPinnedTop,
         vfold: visualFolded,
@@ -348,21 +345,6 @@
     );
   }
 
-  function renderInlineFigureHtml(fig) {
-    if (!fig || !fig.src) return "";
-    return (
-      '<figure class="resumo-inline-figure" tabindex="0" role="button" aria-label="' + esc((fig.title || "Figura Integrada") + " — clique ou pressione Enter para ampliar") + '" data-inline-fig-src="' + esc(fig.src) + '" data-inline-fig-title="' + esc(fig.title || "Figura Integrada") + '" data-inline-fig-caption="' + esc(fig.caption || "") + '" data-inline-fig-license="' + esc(fig.license || "Open Access") + '" title="Clique para ampliar">' +
-      '  <div class="resumo-inline-fig-head">Figura Integrada · Clique para ampliar</div>' +
-      '  <div class="resumo-inline-fig-frame"><img src="' + esc(fig.src) + '" alt="' + esc(fig.title || "Figura") + '" loading="lazy" decoding="async" /></div>' +
-      "  <figcaption>" +
-      "    <strong>" + esc(fig.title || "Figura Clínica") + "</strong>" +
-      (fig.caption ? "<span>" + esc(fig.caption) + "</span>" : "") +
-      (fig.license ? "<small>" + esc(fig.license) + "</small>" : "") +
-      "  </figcaption>" +
-      "</figure>"
-    );
-  }
-
   function renderExtractedExcerptsDrawerHtml(excerpts) {
     if (!Array.isArray(excerpts) || !excerpts.length) return "";
     var capped = excerpts.slice(0, 4);
@@ -382,119 +364,6 @@
       "    </div>" +
       "  </div>" +
       "</details>"
-    );
-  }
-
-  function renderDidacticGuideHtml(guide, fallbackImgs, seenFigSrcs) {
-    if (!guide) return "";
-    var figs = Array.isArray(guide.figures) && guide.figures.length
-      ? guide.figures
-      : (Array.isArray(fallbackImgs) && fallbackImgs.length ? [fallbackImgs[0]] : []);
-    var figAfterConcept = [];
-    var figAfterPhys = [];
-    var figAfterReason = [];
-    for (var fi = 0; fi < figs.length; fi++) {
-      var fg = figs[fi];
-      if (!fg || !fg.src) continue;
-      if (seenFigSrcs) {
-        if (seenFigSrcs[fg.src]) continue;
-        seenFigSrcs[fg.src] = true;
-      }
-      if (fg.placement === "after_concept") figAfterConcept.push(fg);
-      else if (fg.placement === "after_reasoning") figAfterReason.push(fg);
-      else figAfterPhys.push(fg);
-    }
-
-    var stepsHtml = Array.isArray(guide.clinicalReasoning) && guide.clinicalReasoning.length
-      ? '<div class="didactic-sec">' +
-        '  <h5 class="didactic-sec-title">Como Diagnosticar e Tratar na Prática</h5>' +
-        '  <div class="didactic-timeline">' +
-        guide.clinicalReasoning.map(function (st, idx) {
-          var m = /^Passo\s+(\d+)\s*(?:[—–-]\s*([^:]+)|\(([^)]+)\)):\s*([\s\S]+)$/.exec(st);
-          var num = m ? m[1] : String(idx + 1);
-          var title = m ? (m[2] || m[3] || "").trim() : ("Etapa " + (idx + 1));
-          var body = m ? m[4].trim() : st;
-          return (
-            '<div class="didactic-step-item">' +
-            '  <span class="didactic-step-num">' + esc(num) + "</span>" +
-            '  <div class="didactic-step-content">' +
-            '    <strong class="didactic-step-title">' + esc(title) + "</strong>" +
-            formatParagraphsHtml(body) +
-            "  </div>" +
-            "</div>"
-          );
-        }).join("") +
-        "  </div>" +
-        "</div>"
-      : "";
-
-    var layerOpenAttr = expandAllLayers ? " open" : "";
-
-    var semiologyDrawer = guide.semiology
-      ? '<details class="didactic-layer-drawer"' + layerOpenAttr + ">" +
-        '  <summary class="didactic-layer-summary"><span class="didactic-layer-kicker">Camada 4</span><span>Na Beira do Leito (Semiologia &amp; Exames)</span><span class="resumo-acc-chevron" aria-hidden="true">▾</span></summary>' +
-        '  <div class="didactic-layer-body"><div class="didactic-sec">' + formatParagraphsHtml(guide.semiology) + "</div></div>" +
-        "</details>"
-      : "";
-
-    var caseDrawer = guide.clinicalExample
-      ? '<details class="didactic-layer-drawer"' + layerOpenAttr + ">" +
-        '  <summary class="didactic-layer-summary"><span class="didactic-layer-kicker is-practice">Prática Ativa</span><span>Mini-Caso Clínico Guiado (Prática Ativa)</span><span class="resumo-acc-chevron" aria-hidden="true">▾</span></summary>' +
-        '  <div class="didactic-layer-body">' + renderClinicalCaseHtml(guide.clinicalExample) + "</div>" +
-        "</details>"
-      : "";
-
-    var glossaryDrawer = Array.isArray(guide.glossary) && guide.glossary.length
-      ? '<details class="didactic-drawer">' +
-        '  <summary>Glossário Rápido (' + guide.glossary.length + " termos)</summary>" +
-        '  <div class="didactic-drawer-body">' +
-        '    <div class="didactic-glossary">' +
-        guide.glossary.map(function (g) {
-          return (
-            '<div class="didactic-glossary-item">' +
-            "  <strong>" + esc(g.term) + ":</strong> " +
-            "  <span>" + formatDidacticHtml(g.def) + "</span>" +
-            "</div>"
-          );
-        }).join("") +
-        "    </div>" +
-        "  </div>" +
-        "</details>"
-      : "";
-
-    var conceptSection = guide.concept
-      ? '<div class="didactic-sec"><h5 class="didactic-sec-title">Entendendo do Zero</h5>' + formatParagraphsHtml(guide.concept) + "</div>"
-      : "";
-    var physContent = (guide.physiology
-      ? '<div class="didactic-sec"><h5 class="didactic-sec-title">Fisiopatologia Passo a Passo</h5>' + formatParagraphsHtml(guide.physiology) + "</div>"
-      : "") + figAfterPhys.map(renderInlineFigureHtml).join("");
-    var physLayer = physContent
-      ? '<details class="didactic-layer-drawer"' + layerOpenAttr + ">" +
-        '  <summary class="didactic-layer-summary"><span class="didactic-layer-kicker">Camada 2</span><span>Fisiopatologia Passo a Passo</span><span class="resumo-acc-chevron" aria-hidden="true">▾</span></summary>' +
-        '  <div class="didactic-layer-body">' + physContent + "</div>" +
-        "</details>"
-      : "";
-    var reasonContent = stepsHtml + figAfterReason.map(renderInlineFigureHtml).join("");
-    var reasonLayer = reasonContent
-      ? '<details class="didactic-layer-drawer"' + layerOpenAttr + ">" +
-        '  <summary class="didactic-layer-summary"><span class="didactic-layer-kicker">Camada 3</span><span>Raciocínio Clínico Passo a Passo</span><span class="resumo-acc-chevron" aria-hidden="true">▾</span></summary>' +
-        '  <div class="didactic-layer-body">' + reasonContent + "</div>" +
-        "</details>"
-      : "";
-
-    return (
-      '<div class="didactic-guide">' +
-      conceptSection +
-      figAfterConcept.map(renderInlineFigureHtml).join("") +
-      physLayer +
-      reasonLayer +
-      semiologyDrawer +
-      caseDrawer +
-      glossaryDrawer +
-      (guide.sources
-        ? '<div class="didactic-sources"><strong>Referências bibliográficas base:</strong> ' + esc(guide.sources) + "</div>"
-        : "") +
-      "</div>"
     );
   }
 
@@ -883,13 +752,6 @@
         }
       }
 
-      var tableSection = matchedTable
-        ? '<div class="resumo-inline-tables">' +
-          '  <div class="resumo-inline-tables-head">Quadro Comparativo do Resumo</div>' +
-          renderTableHtml(matchedTable) +
-          "</div>"
-        : "";
-
       var dayFcCount = typeof api.getFlashcards === "function"
         ? api.getFlashcards(area.id, selectedWeek, selectedDay).length
         : 0;
@@ -1203,15 +1065,6 @@
         }
       });
     }
-    var layerBtns = container.querySelectorAll("[data-read-layers]");
-    for (i = 0; i < layerBtns.length; i++) {
-      layerBtns[i].addEventListener("click", function () {
-        expandAllLayers = !expandAllLayers;
-        saveUiState();
-        render(container, api);
-      });
-    }
-
     // v53: Siglas, Largura, Modo de Layout, Recolher/Expandir e Painel Visual Fixo
     var acBtns = container.querySelectorAll("[data-read-ac]");
     for (i = 0; i < acBtns.length; i++) {
