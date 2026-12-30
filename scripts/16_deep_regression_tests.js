@@ -479,4 +479,37 @@ runSuite("v62_official_links_radar_and_unified_map", () => {
   else store.clinmed_res_obs_ui_v1 = prevObs;
 });
 
+// Suite 12: v63 Deep extracted official/cursinho/Wayback content & annual SVG charts (no raw annual table)
+runSuite("v63_deep_extracted_content_and_annual_charts", () => {
+  const obs = R.getResidencyObservatory();
+  const procs = obs.processes || [];
+  const exMod = obs.extractedOfficialContent;
+  assert.ok(exMod && exMod.byProcessId, "extractedOfficialContent must be registered");
+  for (const p of procs) {
+    const item = exMod.byProcessId[p.id];
+    assert.ok(item, `Missing extractedOfficialContent for ${p.id}`);
+    assert.ok(item.cursinhoSynthesis && Array.isArray(item.cursinhoSynthesis.areaWeights) && item.cursinhoSynthesis.areaWeights.length === 5, `areaWeights missing for ${p.id}`);
+    assert.ok(item.officialDocs && item.waybackCdx, `officialDocs or waybackCdx missing for ${p.id}`);
+  }
+  const sesPe = exMod.byProcessId.ses_pe;
+  const sesPeDocsCount = sesPe.officialDocs.editais.length + sesPe.officialDocs.vagasConcorrencia.length + sesPe.officialDocs.provasResultados.length;
+  assert.ok(sesPeDocsCount > 0, `Expected real extracted UPENET 2027 documents for ses_pe, got ${sesPeDocsCount}`);
+  assert.ok(sesPe.waybackCdx.totalFound > 0, `Expected real Wayback CDX captures for ses_pe, got ${sesPe.waybackCdx.totalFound}`);
+
+  const hObs = createHarness();
+  hObs.store.clinmed_res_obs_ui_v1 = JSON.stringify({ tab: "mapa", fuf: "PE", fproc: "ses_pe" });
+  const obsP = hObs.ctx.window.StudyRoadmap.getTabPlugins().find((p) => p && p.id === "observatorio_residencia");
+  const el = hObs.makeEl("DIV", "");
+  obsP.render(el, hObs.ctx.window.StudyRoadmap);
+  const html = el.innerHTML || "";
+  assert.strictEqual(html.includes("Ver tabela anual detalhada"), false, "Raw annual table must be replaced by SVG charts");
+  assert.ok(html.includes("res-vagas-inscritos-svg"), "Vagas x Inscritos SVG chart must render");
+  assert.ok(html.includes("res-occ-timeline-svg"), "Occupancy timeline SVG chart must render");
+  assert.ok(html.includes("res-cursinho-area-svg"), "Cursinho area weights SVG chart must render");
+  assert.ok(html.includes("res-wb-year-svg"), "Wayback yearly CDX SVG chart must render");
+  assert.ok(html.includes("data-radar-subtab="), "In-page extracted subtabs must render");
+  const badBlanks = (html.match(/<a\b[^>]*target="_blank"[^>]*>/gi) || []).filter((t) => !/rel="[^"]*noopener/i.test(t));
+  assert.deepStrictEqual(badBlanks, [], `Found target="_blank" without noopener: ${badBlanks.join(", ")}`);
+});
+
 console.log(JSON.stringify({ passed: true, suitesCount: results.length, suites: results }, null, 2));

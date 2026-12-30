@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "generatedDate": "2026-12-30",
+    "totalProcesses": 78,
+    "portalsCrawledLive": 66,
+    "totalOfficialDocsExtracted": 536,
+    "totalPdfSnippetsParsed": 6,
+    "totalWaybackItemsFound": 229,
+    "processesWithWaybackCdx": 14,
+    "directMedwayPagesExtracted": 28
+  },
+  "cursinhoHubs": {
+    "medwayGuia": {
+      "url": "https://www.medway.com.br/",
+      "ok": true,
+      "title": "Medway - Residência Médica com Organização e Aprofundamento Certo",
+      "headings": [
+        "Economize até R$ 6.846 no seu Extensivo e ainda escolha um presente !",
+        "A Medway é recordista em aprovações nas principais residências médicas",
+        "+3.000",
+        "Conheça alguns dos nossos aprovados",
+        "Eles seguiram a nossa metodologia e conquistaram a aprovação em instituições de todo o Brasil."
+      ],
+      "tables": []
+    },
+    "medwayRadar": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais",
+      "ok": true,
+      "title": "Concursos e editais - Medway Radar",
+      "headings": [
+        "Encontre editais de residência médica",
+        "Calendário de provas",
+        "Instituições mais vistas",
+        "Meus interesses",
+        "Cobertura de prova"
+      ],
+      "tables": []
+    },
+    "estrategiaMed": {
+      "url": "https://med.estrategia.com/portal/residencia-medica/",
+      "ok": true,
+      "title": "Residência Médica - Estratégia MED",
+      "headings": [
+        "Residência Médica",
+        "Plantão da Aprovação na Residência Médica 2027",
+        "Enamed: quais seletivos aceitam a nota para Residência Médica?",
+        "Como é a residência médica em Dermatologia na Universidade Federal de Santa Catarina",
+        "Enare 2026: confira as maiores e menores notas de corte para acesso direto da seleção"
+      ],
+      "tables": []
+    },
+    "medcof": {
+      "url": "https://www.medcofhub.com.br/",
+      "ok": true,
+      "title": "Recurso de Prova de Residência Médica | MedCofHub",
+      "headings": [
+        "Defenda sua nota com recursos embasados por especialistas",
+        "Últimas notícias do Blog"
+      ],
+      "tables": []
+    },
+    "setimoAno": {
+      "url": "https://setimoano.com.br/",
+      "ok": false,
+      "title": "",
+      "headings": []
+    }
+  }
+}

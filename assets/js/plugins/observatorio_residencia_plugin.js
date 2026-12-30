@@ -47,6 +47,7 @@
   var selectedMapSpecialty = "";
   var selectedMapModality = "all"; // all | acesso_direto | pre_requisito
   var selectedMapStatus = "all";   // all | edital_aberto | em_andamento | via_enare | previsto_2027
+  var activeRadarSubTab = "oficial"; // oficial | cursinhos | wayback
   var v27RegionFilter = "all";
   var v27UfFilter = "all";
   var v27NatureFilter = "all";
@@ -364,18 +365,221 @@
     return "is-previsto";
   }
 
-  function renderProcessRadarAndGuideHtml(obs, focusedProc, tl) {
+  function parseFirstIntPt(str) {
+    var m = String(str || "").match(/(\d{1,3}(?:\.\d{3})+|\d+)/);
+    if (!m) return 0;
+    var n = Number(m[1].replace(/\./g, ""));
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+
+  function parseFirstPctPt(str) {
+    var m = String(str || "").match(/(\d{1,3}(?:[.,]\d+)?)\s*%/);
+    if (!m) return 0;
+    var n = Number(m[1].replace(",", "."));
+    return isFinite(n) && n >= 0 ? Math.min(100, n) : 0;
+  }
+
+  function resolveExtractedData(obs, proc) {
+    var mod = obs && obs.extractedOfficialContent;
+    var byId = (mod && mod.byProcessId) || {};
+    var pid = proc && proc.id ? proc.id : "";
+    if (pid && byId[pid]) return byId[pid];
+    return {
+      processId: pid,
+      officialPortalTitle: "",
+      crawledUrlsCount: 0,
+      officialHeadings: [],
+      officialTables: [],
+      officialDocs: { editais: [], vagasConcorrencia: [], provasResultados: [] },
+      pdfExtracts: [],
+      cursinhoSynthesis: { areaWeights: [], quickSpecs: [], highlights: [], tables: [] },
+      waybackCdx: { totalFound: 0, byYear: {}, archivedHighlights: [] }
+    };
+  }
+
+  function renderExtractedTableVisualHtml(rows, caption) {
+    if (!Array.isArray(rows) || rows.length < 2) return "";
+    var head = rows[0];
+    var body = rows.slice(1);
+    var headHtml = head.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("");
+    var bodyHtml = body.map(function (r) {
+      return "<tr>" + r.map(function (c) { return '<td class="small-txt">' + esc(c) + "</td>"; }).join("") + "</tr>";
+    }).join("");
+    return (
+      '<div class="res-extracted-tbl-card">' +
+      (caption ? '<div class="res-extracted-tbl-cap">' + esc(caption) + "</div>" : "") +
+      '  <div class="table-wrap"><table class="data-table"><thead><tr>' + headHtml + "</tr></thead><tbody>" + bodyHtml + "</tbody></table></div>" +
+      "</div>"
+    );
+  }
+
+  function renderProcessVagasInscritosChartSvg(tl) {
+    var items = (Array.isArray(tl) ? tl : []).map(function (t) {
+      return {
+        ano: String(t.ano || "").replace(/\s*\(.*\)/, ""),
+        vagas: parseFirstIntPt(t.vagas),
+        inscritos: parseFirstIntPt(t.inscritos),
+        vagasTxt: String(t.vagas || "-"),
+        inscTxt: String(t.inscritos || "-")
+      };
+    });
+    var hasAny = items.some(function (it) { return it.vagas > 0 || it.inscritos > 0; });
+    if (!hasAny) {
+      return '<div class="res-chart-card"><div class="res-chart-card-head"><strong>Vagas × Inscritos (2020–2026+)</strong></div><p class="small-txt muted">Sem série numérica isolada divulgada para este edital.</p></div>';
+    }
+    var maxV = 1, maxI = 1, i;
+    for (i = 0; i < items.length; i++) {
+      if (items[i].vagas > maxV) maxV = items[i].vagas;
+      if (items[i].inscritos > maxI) maxI = items[i].inscritos;
+    }
+    var W = 520, H = 225, padL = 36, padR = 16, padT = 32, padB = 40;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var step = plotW / Math.max(1, items.length);
+    var barW = Math.min(20, Math.max(10, step * 0.28));
+    var bars = items.map(function (it, idx) {
+      var cx = padL + idx * step + step / 2;
+      var vh = it.vagas > 0 ? Math.max(4, (it.vagas / maxV) * plotH) : 0;
+      var ih = it.inscritos > 0 ? Math.max(4, (it.inscritos / maxI) * plotH) : 0;
+      var vy = padT + plotH - vh;
+      var iy = padT + plotH - ih;
+      var vLbl = it.vagas > 0 ? String(it.vagas) : "N/D";
+      var iLbl = it.inscritos >= 1000 ? (it.inscritos / 1000).toFixed(1).replace(".", ",") + "k" : (it.inscritos > 0 ? String(it.inscritos) : "N/D");
+      return (
+        '<rect x="' + (cx - barW - 2).toFixed(1) + '" y="' + vy.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + vh.toFixed(1) + '" rx="3" fill="var(--sphere-estadual)" opacity="0.9"><title>' + esc(it.ano + " · Vagas: " + it.vagasTxt) + "</title></rect>" +
+        '<text x="' + (cx - barW / 2 - 2).toFixed(1) + '" y="' + (vy - 4).toFixed(1) + '" text-anchor="middle" font-size="9" fill="var(--text-soft)">' + esc(vLbl) + "</text>" +
+        '<rect x="' + (cx + 2).toFixed(1) + '" y="' + iy.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + ih.toFixed(1) + '" rx="3" fill="var(--primary)" opacity="0.88"><title>' + esc(it.ano + " · Inscritos: " + it.inscTxt) + "</title></rect>" +
+        '<text x="' + (cx + barW / 2 + 2).toFixed(1) + '" y="' + (iy - 4).toFixed(1) + '" text-anchor="middle" font-size="9" fill="var(--text-soft)">' + esc(iLbl) + "</text>" +
+        '<text x="' + cx.toFixed(1) + '" y="' + (H - 18).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">' + esc(it.ano.slice(0, 7)) + "</text>"
+      );
+    }).join("");
+
+    return (
+      '<div class="res-chart-card">' +
+      '  <div class="res-chart-card-head"><strong>Vagas × Inscritos (escala proporcional)</strong><span class="small-txt muted">■ Verde: Vagas · ■ Teal: Inscritos</span></div>' +
+      '  <svg class="res-vagas-inscritos-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico anual de vagas e inscritos">' +
+      '    <line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - padR) + '" y2="' + (padT + plotH) + '" stroke="var(--border-strong)" stroke-width="1" />' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderProcessOccupancyTimelineChartSvg(tl) {
+    var items = (Array.isArray(tl) ? tl : []).map(function (t) {
+      return {
+        ano: String(t.ano || "").slice(0, 9),
+        pct: parseFirstPctPt(t.ocupacao),
+        raw: String(t.ocupacao || "N/D")
+      };
+    });
+    if (!items.length) return "";
+    var W = 520, rowH = 28, padL = 78, padR = 132, padT = 18;
+    var H = padT + items.length * rowH + 14;
+    var barMaxW = W - padL - padR;
+    var rowsSvg = items.map(function (it, idx) {
+      var y = padT + idx * rowH;
+      var bw = it.pct > 0 ? Math.max(4, (it.pct / 100) * barMaxW) : 0;
+      var fill = it.pct >= 85 ? "var(--ok)" : (it.pct >= 65 ? "var(--primary)" : "var(--warn)");
+      var shortRaw = it.raw.length > 22 ? it.raw.slice(0, 21) + "…" : it.raw;
+      return (
+        '<text x="' + (padL - 8) + '" y="' + (y + 15) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--text)">' + esc(it.ano) + "</text>" +
+        '<rect x="' + padL + '" y="' + (y + 4) + '" width="' + barMaxW + '" height="16" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="0.6" />' +
+        '<rect x="' + padL + '" y="' + (y + 4) + '" width="' + bw.toFixed(1) + '" height="16" rx="4" fill="' + fill + '" opacity="0.9"><title>' + esc(it.ano + " · Ocupação: " + it.raw) + "</title></rect>" +
+        '<text x="' + (padL + barMaxW + 8) + '" y="' + (y + 15) + '" font-size="10" fill="var(--text-soft)">' + esc(shortRaw) + "</text>"
+      );
+    }).join("");
+    return (
+      '<div class="res-chart-card">' +
+      '  <div class="res-chart-card-head"><strong>Taxa de Ocupação das Vagas por Ano (%)</strong><span class="small-txt muted">2020–2026+</span></div>' +
+      '  <svg class="res-occ-timeline-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico de ocupação das vagas por ano">' +
+      rowsSvg +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderCursinhoAreaWeightsSvg(weights) {
+    var list = Array.isArray(weights) && weights.length ? weights : [];
+    if (!list.length) return "";
+    var maxPct = 40;
+    for (var i = 0; i < list.length; i++) {
+      if ((list[i].pct || 0) > maxPct) maxPct = list[i].pct;
+    }
+    var W = 540, rowH = 30, padL = 175, padR = 54, padT = 14;
+    var H = padT + list.length * rowH + 12;
+    var barMaxW = W - padL - padR;
+    var colors = ["var(--area-cardiologia)", "var(--area-nefrologia)", "var(--area-pneumologia)", "var(--area-endocrinologia)", "var(--sphere-municipal)"];
+    var rows = list.map(function (it, idx) {
+      var y = padT + idx * rowH;
+      var bw = Math.max(6, ((it.pct || 0) / maxPct) * barMaxW);
+      return (
+        '<text x="' + (padL - 8) + '" y="' + (y + 16) + '" text-anchor="end" font-size="11" font-weight="600" fill="var(--text)">' + esc(it.area) + "</text>" +
+        '<rect x="' + padL + '" y="' + (y + 4) + '" width="' + barMaxW + '" height="18" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="0.6" />' +
+        '<rect x="' + padL + '" y="' + (y + 4) + '" width="' + bw.toFixed(1) + '" height="18" rx="4" fill="' + colors[idx % colors.length] + '" opacity="0.88" />' +
+        '<text x="' + (padL + barMaxW + 8) + '" y="' + (y + 17) + '" font-size="11" font-weight="700" fill="var(--text)">' + esc(String(it.pct) + "%") + "</text>"
+      );
+    }).join("");
+    return (
+      '<div class="res-chart-card">' +
+      '  <div class="res-chart-card-head"><strong>Distribuição Estimada por Grande Área (Síntese de Cursinhos)</strong><span class="small-txt muted">Acesso Direto · Perfil da prova</span></div>' +
+      '  <svg class="res-cursinho-area-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Distribuição de questões por grande área">' +
+      rows +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderWaybackYearlyChartSvg(byYear) {
+    var years = ["2020", "2021", "2022", "2023", "2024", "2025", "2026"];
+    var data = years.map(function (yr) {
+      var arr = byYear && Array.isArray(byYear[yr]) ? byYear[yr] : [];
+      return { yr: yr, count: arr.length };
+    });
+    var maxC = 1;
+    for (var i = 0; i < data.length; i++) {
+      if (data[i].count > maxC) maxC = data[i].count;
+    }
+    var W = 540, H = 165, padL = 24, padR = 24, padT = 26, padB = 30;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var step = plotW / years.length;
+    var barW = Math.min(36, step * 0.56);
+    var bars = data.map(function (it, idx) {
+      var cx = padL + idx * step + step / 2;
+      var bh = it.count > 0 ? Math.max(6, (it.count / maxC) * plotH) : 2;
+      var by = padT + plotH - bh;
+      var col = it.count > 0 ? "var(--warn)" : "var(--border-strong)";
+      return (
+        '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4" fill="' + col + '" opacity="' + (it.count > 0 ? "0.9" : "0.45") + '" />' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (by - 5).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">' + esc(String(it.count)) + "</text>" +
+        '<text x="' + cx.toFixed(1) + '" y="' + (H - 10).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-soft)">' + esc(it.yr) + "</text>"
+      );
+    }).join("");
+    return (
+      '<div class="res-chart-card">' +
+      '  <div class="res-chart-card-head"><strong>Documentos &amp; Páginas Arquivadas no Wayback Machine CDX (2020–2026)</strong><span class="small-txt muted">Capturas únicas</span></div>' +
+      '  <svg class="res-wb-year-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Capturas Wayback por ano">' +
+      '    <line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - padR) + '" y2="' + (padT + plotH) + '" stroke="var(--border-strong)" stroke-width="1" />' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderProcessRadarAndGuideHtml(obs, focusedProc, _tl) {
     if (!focusedProc) return "";
     var rd = resolveOfficialRadarData(obs, focusedProc);
+    var ex = resolveExtractedData(obs, focusedProc);
     var cur = rd.cursinhos || {};
     var vBadgeCls = rd.verificationStatus === "verificado_online"
       ? "badge-ok"
       : (rd.verificationStatus === "protegido_waf" ? "badge-warn" : "");
     var vBadgeTxt = rd.verificationStatus === "verificado_online"
-      ? ("✓ Link Oficial Online (HTTP " + esc(rd.httpStatus || 200) + ")")
+      ? ("✓ Portal Online Extraído (HTTP " + esc(rd.httpStatus || 200) + ")")
       : (rd.verificationStatus === "protegido_waf"
-        ? "🛡 Portal Oficial (WAF/Anti-bot · backup Wayback ativo)"
-        : "🕰 Portal Instável — Use Backup Wayback");
+        ? "🛡 WAF/Anti-bot · Dados via Cursinhos & Wayback"
+        : "🕰 Portal Instável · Dados via Wayback Machine");
 
     var modsHtml = (Array.isArray(rd.modalidades) ? rd.modalidades : []).map(function (m) {
       return '<span class="badge">' + esc(m) + "</span>";
@@ -392,26 +596,134 @@
       );
     }).join("");
 
-    var wbSnapBtn = rd.waybackSnapshotUrl
-      ? '<a class="res-link-pill is-wayback" href="' + esc(rd.waybackSnapshotUrl) + '" target="_blank" rel="noopener noreferrer">🕰 Última Captura (' + esc(rd.waybackTimestamp || "Wayback") + ")</a>"
+    // Aba 1: Conteúdo Oficial & Documentos Extraídos diretamente do portal (e 1-hop + pypdf)
+    var docs = ex.officialDocs || { editais: [], vagasConcorrencia: [], provasResultados: [] };
+    var renderDocCol = function (title, arr, emptyMsg) {
+      var items = Array.isArray(arr) ? arr : [];
+      var listHtml = items.length
+        ? items.map(function (d) {
+            return (
+              '<div class="res-doc-item">' +
+              '  <div class="res-doc-item-top">' +
+              '    <span class="badge">' + esc(d.type || "DOC") + "</span>" +
+              (d.date ? '<span class="small-txt muted">' + esc(d.date) + "</span>" : "") +
+              "  </div>" +
+              '  <div class="res-doc-item-title">' + esc(d.title) + "</div>" +
+              '  <a class="res-doc-src-link" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">Abrir fonte original ↗</a>' +
+              "</div>"
+            );
+          }).join("")
+        : '<p class="small-txt muted" style="margin:6px 0">' + esc(emptyMsg) + "</p>";
+      return (
+        '<div class="res-doc-col">' +
+        '  <div class="res-doc-col-head"><strong>' + esc(title) + '</strong><span class="badge">' + items.length + "</span></div>" +
+        listHtml +
+        "</div>"
+      );
+    };
+
+    var pdfHtml = (Array.isArray(ex.pdfExtracts) && ex.pdfExtracts.length)
+      ? ex.pdfExtracts.map(function (pf) {
+          return (
+            '<div class="res-pdf-snippet-box">' +
+            '  <div class="small-txt"><strong>📄 Trecho extraído de PDF oficial:</strong> ' + esc(pf.title) + "</div>" +
+            '  <p class="small-txt muted" style="margin:4px 0 0;line-height:1.6">' + esc(pf.snippet) + "</p>" +
+            "</div>"
+          );
+        }).join("")
       : "";
 
-    var wbYearsMap = rd.waybackYears || {};
-    var wbHistRows = (Array.isArray(tl) ? tl : []).map(function (t) {
-      var yrStr = String(t.ano || "").slice(0, 4);
-      var wbUrl = wbYearsMap[yrStr] || rd.waybackTimelineUrl;
-      return (
-        "<tr>" +
-        "  <td><strong>" + esc(t.ano) + "</strong></td>" +
-        '  <td class="small-txt">' + esc(t.banca || "-") + "</td>" +
-        '  <td class="small-txt">' + esc(t.vagas || "-") + "</td>" +
-        '  <td class="small-txt"><strong>' + esc(t.concorrencia || "-") + "</strong></td>" +
-        '  <td class="small-txt muted">' + esc(t.destaqueEdital || "-") + "</td>" +
-        '  <td><a class="btn btn-ghost btn-sm" href="' + esc(wbUrl) + '" target="_blank" rel="noopener noreferrer">🕰 Arquivo ' + esc(yrStr || "Web") + "</a></td>" +
-        "</tr>"
-      );
+    var offHeadingsHtml = (Array.isArray(ex.officialHeadings) && ex.officialHeadings.length)
+      ? '<div class="res-extracted-headings"><strong class="small-txt">Destaques lidos na página oficial:</strong> ' +
+        ex.officialHeadings.map(function (hd) { return '<span class="badge">' + esc(hd) + "</span>"; }).join(" ") +
+        "</div>"
+      : "";
+
+    var offTablesHtml = (Array.isArray(ex.officialTables) ? ex.officialTables : []).map(function (tb, idx) {
+      return renderExtractedTableVisualHtml(tb, "Tabela extraída do portal oficial #" + (idx + 1));
     }).join("");
 
+    var panelOficialHtml =
+      (ex.officialPortalTitle ? '<div class="small-txt muted" style="margin-bottom:8px"><strong>Portal analisado:</strong> ' + esc(ex.officialPortalTitle) + " · " + esc(String(ex.crawledUrlsCount || 0)) + " página(s) varrida(s)</div>" : "") +
+      offHeadingsHtml +
+      pdfHtml +
+      offTablesHtml +
+      '<div class="res-doc-columns">' +
+      renderDocCol("Editais, Anexos & Comunicados", docs.editais, "Nenhum edital listado diretamente no HTML atual (consulte a aba Wayback 2020–2026).") +
+      renderDocCol("Vagas, Inscritos & Concorrência", docs.vagasConcorrencia, "Sem tabela pública direta de vagas/concorrência na raiz atual.") +
+      renderDocCol("Provas, Gabaritos & Resultados", docs.provasResultados, "Provas/gabaritos ainda não publicados ou em subportal autenticado.") +
+      "</div>" +
+      '<div class="res-links-group-row" style="margin-top:10px">' +
+      '  <a class="res-link-pill is-official" href="' + esc(rd.officialPortal) + '" target="_blank" rel="noopener noreferrer">🏛 Fonte Oficial ↗</a>' +
+      '  <a class="res-link-pill" href="' + esc(rd.vagasUrl) + '" target="_blank" rel="noopener noreferrer">📋 Vagas / Concorrência ↗</a>' +
+      '  <a class="res-link-pill" href="' + esc(rd.editalUrl) + '" target="_blank" rel="noopener noreferrer">📄 Editais &amp; Provas ↗</a>' +
+      "</div>";
+
+    // Aba 2: Análise & Gráficos de Cursinhos (Medway, Estratégia MED, MedCof, Sétimo Ano)
+    var curSynth = ex.cursinhoSynthesis || {};
+    var specsGridHtml = (Array.isArray(curSynth.quickSpecs) ? curSynth.quickSpecs : []).map(function (sp) {
+      return '<div class="mini-card"><div class="small-txt muted">' + esc(sp.label) + '</div><strong style="font-size:0.88rem">' + esc(sp.value) + "</strong></div>";
+    }).join("");
+    var curHighlightsHtml = (Array.isArray(curSynth.highlights) && curSynth.highlights.length)
+      ? '<ul class="res-cursinho-hl-list">' + curSynth.highlights.map(function (h) { return '<li class="small-txt">' + esc(h) + "</li>"; }).join("") + "</ul>"
+      : "";
+    var curTablesHtml = (Array.isArray(curSynth.tables) ? curSynth.tables : []).map(function (tb, idx) {
+      return renderExtractedTableVisualHtml(tb, "Tabela extraída de guia de cursinho #" + (idx + 1));
+    }).join("");
+
+    var panelCursinhosHtml =
+      renderCursinhoAreaWeightsSvg(curSynth.areaWeights) +
+      '<div class="res-cursinho-specs-grid">' + specsGridHtml + "</div>" +
+      curHighlightsHtml +
+      curTablesHtml +
+      '<div class="res-links-group-row" style="margin-top:10px">' +
+      '  <a class="res-link-pill is-cursinho" href="' + esc(cur.medwayGuia || "https://www.medway.com.br/") + '" target="_blank" rel="noopener noreferrer">📘 Medway · Guia ↗</a>' +
+      '  <a class="res-link-pill is-cursinho" href="' + esc(cur.medwayRadar || "https://www.medway.com.br/radar-concursos-e-editais/") + '" target="_blank" rel="noopener noreferrer">📡 Medway · Radar ↗</a>' +
+      '  <a class="res-link-pill is-cursinho" href="' + esc(cur.estrategiaMed || "https://med.estrategia.com/portal/residencia-medica/") + '" target="_blank" rel="noopener noreferrer">🎯 Estratégia MED ↗</a>' +
+      '  <a class="res-link-pill is-cursinho" href="' + esc(cur.medcof || "https://www.medcofhub.com.br/") + '" target="_blank" rel="noopener noreferrer">🩺 MedCofHub ↗</a>' +
+      '  <a class="res-link-pill is-cursinho" href="' + esc(cur.setimoAno || "https://setimoano.com.br/") + '" target="_blank" rel="noopener noreferrer">📅 Sétimo Ano ↗</a>' +
+      "</div>";
+
+    // Aba 3: Acervo Histórico Wayback Machine CDX (2020–2026) extraído para dentro da página
+    var wbCdx = ex.waybackCdx || { totalFound: 0, byYear: {}, archivedHighlights: [] };
+    var wbByYear = wbCdx.byYear || {};
+    var wbHlHtml = (Array.isArray(wbCdx.archivedHighlights) && wbCdx.archivedHighlights.length)
+      ? '<div class="res-pdf-snippet-box" style="margin-bottom:10px"><strong class="small-txt">🕰 Conteúdo lido de páginas antigas arquivadas:</strong>' +
+        '<ul class="res-cursinho-hl-list" style="margin:6px 0 0">' + wbCdx.archivedHighlights.map(function (h) { return '<li class="small-txt">' + esc(h) + "</li>"; }).join("") + "</ul></div>"
+      : "";
+    var wbYearKeys = Object.keys(wbByYear).sort(function (a, b) { return Number(b) - Number(a); });
+    var wbYearCardsHtml = wbYearKeys.length
+      ? '<div class="res-wb-year-grid">' +
+        wbYearKeys.map(function (yr) {
+          var arr = wbByYear[yr] || [];
+          return (
+            '<div class="res-wb-year-card">' +
+            '  <div class="res-doc-col-head"><strong>' + esc(yr) + '</strong><span class="badge badge-warn">' + arr.length + " arq.</span></div>" +
+            arr.map(function (it) {
+              return (
+                '<div class="res-doc-item">' +
+                '  <div class="res-doc-item-top"><span class="badge">' + esc(it.type) + '</span><span class="small-txt muted">' + esc(it.date) + "</span></div>" +
+                '  <div class="res-doc-item-title">' + esc(it.title) + "</div>" +
+                '  <a class="res-doc-src-link" href="' + esc(it.archiveUrl) + '" target="_blank" rel="noopener noreferrer">Abrir captura ↗</a>' +
+                "</div>"
+              );
+            }).join("") +
+            "</div>"
+          );
+        }).join("") +
+        "</div>"
+      : '<p class="small-txt muted">Nenhuma captura CDX pública encontrada automaticamente para este domínio específico (use a linha do tempo geral abaixo).</p>';
+
+    var panelWaybackHtml =
+      renderWaybackYearlyChartSvg(wbByYear) +
+      wbHlHtml +
+      wbYearCardsHtml +
+      '<div class="res-links-group-row" style="margin-top:10px">' +
+      (rd.waybackSnapshotUrl ? '<a class="res-link-pill is-wayback" href="' + esc(rd.waybackSnapshotUrl) + '" target="_blank" rel="noopener noreferrer">🕰 Última Captura (' + esc(rd.waybackTimestamp || "Wayback") + ") ↗</a>" : "") +
+      '  <a class="res-link-pill is-wayback" href="' + esc(rd.waybackTimelineUrl) + '" target="_blank" rel="noopener noreferrer">🗂 Linha do Tempo Completa ↗</a>' +
+      "</div>";
+
+    var totalDocsFound = (docs.editais || []).length + (docs.vagasConcorrencia || []).length + (docs.provasResultados || []).length;
     var gr = rd.guiaResumo || {};
     var guiaHtml =
       '<div class="res-dossier-section' + (collapsedObsSections["obs-dos-guia"] ? " is-collapsed" : "") + '" id="obs-dos-guia">' +
@@ -428,52 +740,23 @@
 
     var radarHtml =
       '<div class="res-dossier-section res-radar-card' + (collapsedObsSections["obs-dos-radar"] ? " is-collapsed" : "") + '" id="obs-dos-radar">' +
-      renderObsTopicHead("obs-dos-radar", "0A. Radar de Editais, Links Oficiais, Cursinhos &amp; Wayback Machine", "div") +
+      renderObsTopicHead("obs-dos-radar", "0A. Radar de Editais · Conteúdo Extraído (Oficial, Cursinhos &amp; Wayback)", "div") +
       '  <div class="res-dossier-body">' +
       '    <div class="res-radar-status-row">' +
       '      <span class="res-radar-status-pill ' + radarStatusClass(rd.radarStatus) + '">' + esc(rd.radarStatusLabel) + "</span>" +
       '      <span class="badge ' + vBadgeCls + '">' + esc(vBadgeTxt) + "</span>" +
       modsHtml +
-      '      <span class="small-txt muted">Verificado em ' + esc(rd.lastChecked || "2026-12-30") + "</span>" +
+      '      <span class="small-txt muted">Extraído em ' + esc(rd.lastChecked || "2026-12-30") + "</span>" +
       "    </div>" +
       '    <div class="res-radar-stepper" aria-label="Ciclo do edital">' + stepsHtml + "</div>" +
-      '    <div class="res-links-hub">' +
-      '      <div class="res-links-group">' +
-      '        <div class="res-links-group-lbl">Fontes Oficiais &amp; Vagas</div>' +
-      '        <div class="res-links-group-row">' +
-      '          <a class="res-link-pill is-official" href="' + esc(rd.officialPortal) + '" target="_blank" rel="noopener noreferrer">🏛 Portal Oficial / COREME ↗</a>' +
-      '          <a class="res-link-pill is-official" href="' + esc(rd.vagasUrl) + '" target="_blank" rel="noopener noreferrer">📋 Mapa de Vagas / Concorrência ↗</a>' +
-      '          <a class="res-link-pill" href="' + esc(rd.editalUrl) + '" target="_blank" rel="noopener noreferrer">📄 Editais &amp; Provas ↗</a>' +
-      "        </div>" +
-      "      </div>" +
-      '      <div class="res-links-group">' +
-      '        <div class="res-links-group-lbl">Guias, Tabelas &amp; Radar de Cursinhos</div>' +
-      '        <div class="res-links-group-row">' +
-      '          <a class="res-link-pill is-cursinho" href="' + esc(cur.medwayGuia || "https://www.medway.com.br/conteudo/editais-de-residencia-medica/") + '" target="_blank" rel="noopener noreferrer">📘 Medway · Guia' + (cur.medwayGuiaIsDirect ? " Direto" : " Editais") + " ↗</a>" +
-      '          <a class="res-link-pill is-cursinho" href="' + esc(cur.medwayRadar || "https://www.medway.com.br/radar-concursos-e-editais/") + '" target="_blank" rel="noopener noreferrer">📡 Medway · Radar' + (cur.medwayRadarIsDirect ? " Direto" : "") + " ↗</a>" +
-      '          <a class="res-link-pill is-cursinho" href="' + esc(cur.estrategiaMed || "https://med.estrategia.com/portal/calendario-de-residencia-medica/") + '" target="_blank" rel="noopener noreferrer">🎯 Estratégia MED ↗</a>' +
-      '          <a class="res-link-pill is-cursinho" href="' + esc(cur.medcof || "https://www.medcofhub.com.br/") + '" target="_blank" rel="noopener noreferrer">🩺 MedCofHub ↗</a>' +
-      '          <a class="res-link-pill is-cursinho" href="' + esc(cur.setimoAno || "https://setimoano.com.br/") + '" target="_blank" rel="noopener noreferrer">📅 Sétimo Ano ↗</a>' +
-      "        </div>" +
-      "      </div>" +
-      '      <div class="res-links-group">' +
-      '        <div class="res-links-group-lbl">Acervo Histórico (Wayback Machine)</div>' +
-      '        <div class="res-links-group-row">' +
-      wbSnapBtn +
-      '          <a class="res-link-pill is-wayback" href="' + esc(rd.waybackTimelineUrl) + '" target="_blank" rel="noopener noreferrer">🗂 Linha do Tempo Wayback (2020–2026) ↗</a>' +
-      "        </div>" +
-      "      </div>" +
+      '    <div class="res-extracted-tabs" role="tablist" aria-label="Conteúdo analisado do processo">' +
+      '      <button type="button" role="tab" aria-selected="' + (activeRadarSubTab === "oficial" ? "true" : "false") + '" class="res-extracted-tab ' + (activeRadarSubTab === "oficial" ? "is-active" : "") + '" data-radar-subtab="oficial">🏛 Oficial &amp; Editais (' + totalDocsFound + ")</button>" +
+      '      <button type="button" role="tab" aria-selected="' + (activeRadarSubTab === "cursinhos" ? "true" : "false") + '" class="res-extracted-tab ' + (activeRadarSubTab === "cursinhos" ? "is-active" : "") + '" data-radar-subtab="cursinhos">📚 Análise de Cursinhos</button>' +
+      '      <button type="button" role="tab" aria-selected="' + (activeRadarSubTab === "wayback" ? "true" : "false") + '" class="res-extracted-tab ' + (activeRadarSubTab === "wayback" ? "is-active" : "") + '" data-radar-subtab="wayback">🕰 Acervo Wayback 2020–2026 (' + (wbCdx.totalFound || 0) + ")</button>" +
       "    </div>" +
-      (wbHistRows
-        ? '    <details class="didactic-drawer" style="margin-top:12px">' +
-          "      <summary>Editais Passados &amp; Capturas Wayback por Ano (2020–2026)</summary>" +
-          '      <div class="didactic-drawer-body">' +
-          '        <div class="table-wrap">' +
-          '          <table class="data-table"><thead><tr><th>Ano</th><th>Banca</th><th>Vagas</th><th>Concorrência</th><th>Marco / Tabela</th><th>Backup</th></tr></thead><tbody>' + wbHistRows + "</tbody></table>" +
-          "        </div>" +
-          "      </div>" +
-          "    </details>"
-        : "") +
+      '    <div class="res-extracted-panel" data-radar-panel="oficial"' + (activeRadarSubTab === "oficial" ? "" : " hidden") + ">" + panelOficialHtml + "</div>" +
+      '    <div class="res-extracted-panel" data-radar-panel="cursinhos"' + (activeRadarSubTab === "cursinhos" ? "" : " hidden") + ">" + panelCursinhosHtml + "</div>" +
+      '    <div class="res-extracted-panel" data-radar-panel="wayback"' + (activeRadarSubTab === "wayback" ? "" : " hidden") + ">" + panelWaybackHtml + "</div>" +
       "  </div>" +
       "</div>";
 
@@ -2430,20 +2713,6 @@
     var tl = focusedProc && Array.isArray(focusedProc.timeline2020_2026) ? focusedProc.timeline2020_2026 : [];
     var evoChartHtml = renderProcessEvolutionChartSvg(tl, focusedSphere, focusedProc ? (focusedProc.shortName || focusedProc.name) : "Edital");
 
-    var procRowsHtml = tl.map(function (t) {
-      return (
-        "<tr>" +
-        "  <td><strong>" + esc(t.ano) + "</strong></td>" +
-        '  <td class="small-txt">' + esc(t.banca) + "</td>" +
-        '  <td class="small-txt">' + esc(t.vagas) + "</td>" +
-        '  <td class="small-txt">' + esc(t.inscritos) + "</td>" +
-        '  <td class="small-txt"><strong>' + esc(t.concorrencia) + "</strong></td>" +
-        '  <td class="small-txt">' + esc(t.ocupacao) + "</td>" +
-        '  <td class="small-txt muted">' + esc(t.destaqueEdital) + "</td>" +
-        "</tr>"
-      );
-    }).join("");
-
     // 7 Tabelas Estruturadas do Dossiê Institucional & Processo Seletivo
     var prof = dossier.profile || {};
     var hasQualityAlert = String(prof.serviceQualityNews || "").indexOf("ALERTA") !== -1 ||
@@ -2815,20 +3084,30 @@
                 '        <div class="kpi-card"><div class="kpi-val">' + esc(latestTl.ocupacao || "-") + '</div><div class="kpi-lbl">Ocupação</div></div>' +
                 "      </div>"
               : "";
+            var yearMilestonesHtml = tl.length
+              ? '      <div class="res-year-milestone-grid" style="margin-top:12px">' +
+                tl.map(function (t) {
+                  return (
+                    '<div class="res-year-milestone-card">' +
+                    '  <div class="res-year-milestone-top"><strong>' + esc(t.ano) + '</strong><span class="badge">' + esc(t.concorrencia || "-") + "</span></div>" +
+                    '  <div class="small-txt"><strong>Banca:</strong> ' + esc(t.banca || "-") + "</div>" +
+                    '  <div class="small-txt muted">' + esc(t.destaqueEdital || "-") + "</div>" +
+                    "</div>"
+                  );
+                }).join("") +
+                "      </div>"
+              : "";
             return (
               '    <div class="res-dossier-section' + (collapsedObsSections["obs-dos-s2"] ? " is-collapsed" : "") + '" id="obs-dos-s2">' +
-              renderObsTopicHead("obs-dos-s2", "2. Candidato/Vaga Geral (2020–2026+) &amp; Evolução do Processo", "div") +
+              renderObsTopicHead("obs-dos-s2", "2. Candidato/Vaga Geral (2020–2026+) &amp; Evolução Visual Anual", "div") +
               '      <div class="res-dossier-body">' +
               evoChartHtml +
+              '        <div class="res-chart-grid-2" style="margin-top:12px">' +
+              renderProcessVagasInscritosChartSvg(tl) +
+              renderProcessOccupancyTimelineChartSvg(tl) +
+              "        </div>" +
+              yearMilestonesHtml +
               latestKpiHtml +
-              '        <details class="didactic-drawer" style="margin-top:10px">' +
-              "          <summary>Ver tabela anual detalhada (2020–2026)</summary>" +
-              '          <div class="didactic-drawer-body">' +
-              '            <div class="table-wrap">' +
-              '              <table class="data-table"><thead><tr><th>Ano</th><th>Banca</th><th>Vagas</th><th>Inscritos / Inscrições</th><th>Concorrência</th><th>Ocupação</th><th>Destaque</th></tr></thead><tbody>' + procRowsHtml + "</tbody></table>" +
-              "            </div>" +
-              "          </div>" +
-              "        </details>" +
               '        <div class="res-dossier-note"><strong>Observação de Vigência &amp; Migração ENARE/ENAMED:</strong> ' + esc((dossier.specBlock && dossier.specBlock.migrationNote) || (activeInst && activeInst.enareStatus) || "-") + "</div>" +
               "      </div>" +
               "    </div>"
@@ -4180,6 +4459,24 @@
       });
     }
 
+    var radarTabBtns = container.querySelectorAll("[data-radar-subtab]");
+    for (i = 0; i < radarTabBtns.length; i++) {
+      radarTabBtns[i].addEventListener("click", function () {
+        var nextKey = this.getAttribute("data-radar-subtab") || "oficial";
+        activeRadarSubTab = nextKey;
+        var allTabs = container.querySelectorAll("[data-radar-subtab]");
+        for (var tj = 0; tj < allTabs.length; tj++) {
+          var isAct = allTabs[tj] === this;
+          allTabs[tj].classList.toggle("is-active", isAct);
+          allTabs[tj].setAttribute("aria-selected", isAct ? "true" : "false");
+        }
+        var allPanels = container.querySelectorAll("[data-radar-panel]");
+        for (var pj = 0; pj < allPanels.length; pj++) {
+          allPanels[pj].hidden = allPanels[pj].getAttribute("data-radar-panel") !== nextKey;
+        }
+      });
+    }
+
     var trendBtns = container.querySelectorAll("[data-trend-filter]");
     for (i = 0; i < trendBtns.length; i++) {
       trendBtns[i].addEventListener("click", function () {
@@ -4365,7 +4662,7 @@
         var scope = this.getAttribute("data-obs-sec-scope");
         var ids = scope === "sp"
           ? ["obs-sp-s1", "obs-sp-s2", "obs-sp-s3", "obs-sp-s4", "obs-sp-s5", "obs-sp-s6"]
-          : ["obs-dos-s1", "obs-dos-s2", "obs-dos-s3", "obs-dos-s4", "obs-dos-s5", "obs-dos-s6", "obs-dos-s7"];
+          : ["obs-dos-radar", "obs-dos-guia", "obs-dos-s1", "obs-dos-s2", "obs-dos-s3", "obs-dos-s4", "obs-dos-s5", "obs-dos-s6", "obs-dos-s7"];
         for (var j = 0; j < ids.length; j++) {
           if (act === "collapse") collapsedObsSections[ids[j]] = true;
           else delete collapsedObsSections[ids[j]];
