@@ -14,6 +14,7 @@
     roadmapGrouping: "blocks",
     focusMode: false,
     verticalLayout: "auto",
+    studyWidth: "padrao",
     completedTopics: {},      // topicId -> true
     completedWeeks: {},       // "area::week" -> true
     completedDailyTasks: {},  // dailyTaskId -> true
@@ -126,6 +127,7 @@
     out.roadmapGrouping = p.roadmapGrouping === "week_matrix" ? "week_matrix" : "blocks";
     out.focusMode = p.focusMode === true;
     out.verticalLayout = (p.verticalLayout === "on" || p.verticalLayout === "off") ? p.verticalLayout : "auto";
+    out.studyWidth = (p.studyWidth === "amplo" || p.studyWidth === "tela_cheia") ? p.studyWidth : "padrao";
     out.completedTopics = sanitizeBoolMap(p.completedTopics);
     out.completedWeeks = sanitizeBoolMap(p.completedWeeks);
     out.completedDailyTasks = sanitizeBoolMap(p.completedDailyTasks);
@@ -193,7 +195,7 @@
     },
 
     setPreference(key, value) {
-      if (key !== "sidebarCollapsed" && key !== "roadmapGrouping" && key !== "focusMode" && key !== "verticalLayout") return;
+      if (key !== "sidebarCollapsed" && key !== "roadmapGrouping" && key !== "focusMode" && key !== "verticalLayout" && key !== "studyWidth") return;
       state[key] = value;
       saveState();
     },

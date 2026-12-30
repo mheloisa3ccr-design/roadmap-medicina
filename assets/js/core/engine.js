@@ -29,6 +29,7 @@
   let isNavigatingBack = false;
   let focusMode = false;
   let verticalLayoutPref = "auto"; // "auto" | "on" | "off"
+  let studyWidthPref = "padrao"; // "padrao" | "amplo" | "tela_cheia"
   const FOCUS_STUDY_VIEWS = {
     estudos: true,
     "plugin:resumos_diarios": true,
@@ -455,6 +456,106 @@
     const active = applyVerticalLayout(safeMode);
     renderSidebar();
     return active;
+  }
+
+  function normalizeStudyWidth(val) {
+    return val === "amplo" || val === "tela_cheia" ? val : "padrao";
+  }
+
+  function getStudyWidth() {
+    return studyWidthPref;
+  }
+
+  function syncResumosWidthUi(mode) {
+    const mapped = mode === "tela_cheia" ? "full" : (mode === "amplo" ? "amplo" : "confortavel");
+    try {
+      if (global.localStorage) {
+        const raw = global.localStorage.getItem("clinmed_resumos_ui_v1");
+        const prev = raw ? JSON.parse(raw) : {};
+        prev.wd = mapped;
+        global.localStorage.setItem("clinmed_resumos_ui_v1", JSON.stringify(prev));
+      }
+    } catch (_e) {}
+    if (typeof document === "undefined") return;
+    const pages = document.querySelectorAll(".resumo-page");
+    for (let i = 0; i < pages.length; i++) {
+      const pg = pages[i];
+      if (!pg || !pg.classList) continue;
+      pg.classList.remove("is-wd-compacto", "is-wd-confortavel", "is-wd-amplo", "is-wd-full");
+      pg.classList.add("is-wd-" + mapped);
+    }
+    const readBtns = document.querySelectorAll("[data-read-wd]");
+    for (let i = 0; i < readBtns.length; i++) {
+      const b = readBtns[i];
+      const act = b.getAttribute("data-read-wd") === mapped;
+      if (b.classList) b.classList.toggle("is-active", act);
+      b.setAttribute("aria-pressed", act ? "true" : "false");
+    }
+    const cycLbl = mode === "tela_cheia" ? "↔ Tela Cheia" : (mode === "amplo" ? "↔ Amplo" : "↔ Padrão");
+    const cycBtns = document.querySelectorAll("[data-resumo-width-cycle]");
+    for (let i = 0; i < cycBtns.length; i++) {
+      cycBtns[i].textContent = cycLbl;
+    }
+  }
+
+  function applyStudyWidth(pref, opts) {
+    studyWidthPref = normalizeStudyWidth(pref);
+    const options = opts && typeof opts === "object" ? opts : {};
+    if (typeof document !== "undefined") {
+      if (document.body && document.body.classList) {
+        document.body.classList.toggle("is-study-w-amplo", studyWidthPref === "amplo");
+        document.body.classList.toggle("is-study-w-full", studyWidthPref === "tela_cheia");
+      }
+      const ctrlBtns = document.querySelectorAll("[data-study-width]");
+      for (let i = 0; i < ctrlBtns.length; i++) {
+        const b = ctrlBtns[i];
+        const act = b.getAttribute("data-study-width") === studyWidthPref;
+        if (b.classList) b.classList.toggle("is-active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      }
+    }
+    if (options.syncResumo) {
+      syncResumosWidthUi(studyWidthPref);
+    }
+    return studyWidthPref;
+  }
+
+  function setStudyWidth(mode, opts) {
+    const safeMode = normalizeStudyWidth(mode);
+    global.StudyState.setPreference("studyWidth", safeMode);
+    return applyStudyWidth(safeMode, opts);
+  }
+
+  function renderStudyWidthControlHtml() {
+    const opts = [
+      { id: "padrao", label: "Padrão", title: "Largura de leitura padrão" },
+      { id: "amplo", label: "Amplo", title: "Expandir largura do texto no desktop" },
+      { id: "tela_cheia", label: "Tela Cheia", title: "Usar quase toda a largura da tela no desktop" },
+    ];
+    return (
+      `<div class="study-width-ctrl" role="group" aria-label="Largura do conteúdo na versão web">` +
+      `<span class="study-width-lbl">Largura:</span>` +
+      opts
+        .map(
+          (o) =>
+            `<button type="button" class="study-width-btn ${studyWidthPref === o.id ? "is-active" : ""}" data-study-width="${o.id}" aria-pressed="${studyWidthPref === o.id ? "true" : "false"}" title="${o.title}">${o.label}</button>`
+        )
+        .join("") +
+      `</div>`
+    );
+  }
+
+  function bindStudyWidthControls(rootEl) {
+    const scope = rootEl || mainEl();
+    if (!scope || typeof scope.querySelectorAll !== "function") return;
+    const labels = { padrao: "Padrão", amplo: "Amplo", tela_cheia: "Tela Cheia" };
+    scope.querySelectorAll("[data-study-width]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = normalizeStudyWidth(btn.getAttribute("data-study-width"));
+        setStudyWidth(val, { syncResumo: true });
+        announceStatus("Largura de leitura alterada para " + (labels[val] || val) + ".");
+      });
+    });
   }
 
   function isMobileViewport() {
@@ -1553,6 +1654,7 @@
               <button type="button" class="btn ${weekDone ? "btn-ok" : "btn-ghost"} btn-sm" id="wk-toggle-done">
                 ${weekDone ? "✓ Semana Concluída" : "Marcar como Concluída"}
               </button>
+              ${renderStudyWidthControlHtml()}
             </div>
           </div>
 
@@ -1645,6 +1747,7 @@
       });
     });
 
+    bindStudyWidthControls(mainEl());
     bindWeekBodyListeners(week);
   }
 
@@ -2471,6 +2574,7 @@
               )
               .join("")}
           </div>
+          ${renderStudyWidthControlHtml()}
         </div>
         <div id="estudos-hub-body" class="estudos-hub-body"></div>
       </div>
@@ -2489,6 +2593,7 @@
       else renderRoadmapHome();
     }
 
+    bindStudyWidthControls(mainEl());
     mainEl().querySelectorAll("[data-estudos-subtab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextSub = btn.dataset.estudosSubtab || "resumos";
@@ -2546,6 +2651,8 @@
     focusMode = !!global.StudyState.getPreference("focusMode", false);
     verticalLayoutPref = global.StudyState.getPreference("verticalLayout", "auto");
     applyVerticalLayout(verticalLayoutPref);
+    studyWidthPref = normalizeStudyWidth(global.StudyState.getPreference("studyWidth", "padrao"));
+    applyStudyWidth(studyWidthPref);
     applyAppleMacSafariHints();
 
     (global.StudyState.getCustomExtensions() || []).forEach((b) => {
@@ -2966,6 +3073,10 @@
     setFocusMode: applyFocusMode,
     setVerticalLayout,
     isVerticalLayout,
+    setStudyWidth,
+    getStudyWidth,
+    renderStudyWidthControlHtml,
+    bindStudyWidthControls,
     isSafariMac,
   };
 })(window);

@@ -512,4 +512,74 @@ runSuite("v63_deep_extracted_content_and_annual_charts", () => {
   assert.deepStrictEqual(badBlanks, [], `Found target="_blank" without noopener: ${badBlanks.join(", ")}`);
 });
 
+// Suite 13: v64 Global web desktop study width expansion (padrao | amplo | tela_cheia)
+runSuite("v64_web_study_width_expansion", () => {
+  const h = createHarness();
+  const st = h.ctx.window.StudyState;
+  const eng = h.ctx.window.StudyEngine;
+  const sync = h.ctx.window.StudyCloudSync;
+  const road = h.ctx.window.StudyRoadmap;
+
+  assert.strictEqual(typeof eng.setStudyWidth, "function", "StudyEngine.setStudyWidth must be exported");
+  assert.strictEqual(typeof eng.getStudyWidth, "function", "StudyEngine.getStudyWidth must be exported");
+
+  st.setPreference("studyWidth", "padrao");
+  assert.strictEqual(st.getPreference("studyWidth"), "padrao", "studyWidth padrao must persist");
+  st.setPreference("studyWidth", "amplo");
+  assert.strictEqual(st.getPreference("studyWidth"), "amplo", "studyWidth amplo must persist");
+  st.setPreference("studyWidth", "tela_cheia");
+  assert.strictEqual(st.getPreference("studyWidth"), "tela_cheia", "studyWidth tela_cheia must persist");
+
+  // Strict idempotency with StudyCloudSync.mergeStates
+  const snap = JSON.parse(JSON.stringify(st.get()));
+  const merged = sync.mergeStates(snap, snap, true);
+  assert.strictEqual(merged.studyWidth, "tela_cheia", "mergeStates must preserve studyWidth");
+  assert.strictEqual(JSON.stringify(merged), JSON.stringify(snap), "mergeStates must remain strictly idempotent with studyWidth");
+
+  // Body classes toggled correctly
+  eng.setStudyWidth("amplo", { syncResumo: true });
+  assert.strictEqual(h.ctx.document.body.classList.contains("is-study-w-amplo"), true, "amplo must add is-study-w-amplo");
+  assert.strictEqual(h.ctx.document.body.classList.contains("is-study-w-full"), false, "amplo must remove is-study-w-full");
+
+  eng.setStudyWidth("tela_cheia", { syncResumo: true });
+  assert.strictEqual(h.ctx.document.body.classList.contains("is-study-w-full"), true, "tela_cheia must add is-study-w-full");
+  assert.strictEqual(h.ctx.document.body.classList.contains("is-study-w-amplo"), false, "tela_cheia must remove is-study-w-amplo");
+
+  // Controls render in Estudos (all 4 subtabs), Week view, and Estudo Rápido
+  const main = h.ctx.document.getElementById("app-main");
+  const hubBody = h.makeEl("DIV", "estudos-hub-body");
+  main.querySelector = (sel) => (sel === "#estudos-hub-body" ? hubBody : null);
+  ["resumos", "flashcards", "quizzes", "simulados"].forEach((tab) => {
+    eng.openEstudos(tab);
+    assert.ok((main.innerHTML || "").includes('data-study-width="tela_cheia"'), `Estudos(${tab}) must render study width control`);
+  });
+
+  eng.openWeek("cardiologia", 1);
+  assert.ok((main.innerHTML || "").includes('data-study-width="amplo"'), "Week view must render study width control");
+
+  const trPlugin = road.getTabPlugins().find((p) => p && p.id === "treino_rapido");
+  assert.ok(trPlugin, "treino_rapido plugin must exist");
+  const trEl = h.makeEl("DIV", "");
+  trPlugin.render(trEl, road);
+  assert.ok((trEl.innerHTML || "").includes('data-study-width="tela_cheia"'), "Estudo Rápido must render study width control");
+
+  // Resumos renders Tela Cheia button + quick cycle button + is-wd-full class
+  const resPlugin = road.getTabPlugins().find((p) => p && p.id === "resumos_diarios");
+  assert.ok(resPlugin, "resumos_diarios plugin must exist");
+  const resEl = h.makeEl("DIV", "");
+  resPlugin.render(resEl, road);
+  const resHtml = resEl.innerHTML || "";
+  assert.ok(resHtml.includes('data-read-wd="full"'), "Resumos reading bar must include Tela Cheia width option");
+  assert.ok(resHtml.includes("data-resumo-width-cycle="), "Resumos header must include quick width cycle button");
+  assert.ok(resHtml.includes("is-wd-full"), "Resumos page must apply is-wd-full when studyWidth is tela_cheia");
+
+  // CSS invariants and expansion selectors
+  const css = fs.readFileSync(path.join(ROOT, "assets/css/app.css"), "utf8");
+  const media960Count = (css.match(/@media\s*\(\s*max-width\s*:\s*960px\s*\)/g) || []).length;
+  assert.strictEqual(media960Count, 1, `media960Count must stay 1, got ${media960Count}`);
+  assert.ok(css.includes(".resumo-key-box") && css.includes("body.is-study-w-full:not(.is-vertical-layout) .resumo-key-box"), "CSS must expand .resumo-key-box in full width mode");
+  assert.ok(css.includes("body.is-study-w-full:not(.is-vertical-layout) .didactic-sec"), "CSS must expand .didactic-sec in full width mode");
+  assert.ok(css.includes(".resumo-page.is-layout-reader.is-wd-full .resumo-topic-card-body"), "CSS must override Reader Mode 68ch cap in full width mode");
+});
+
 console.log(JSON.stringify({ passed: true, suitesCount: results.length, suites: results }, null, 2));

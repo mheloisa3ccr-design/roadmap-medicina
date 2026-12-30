@@ -901,6 +901,7 @@
         '        <span class="badge">' + quickCardsAll.length + " flashcards exclusivos</span>" +
         '        <span class="badge badge-ok">' + unseenCount + " inéditas</span>" +
         '        <span class="badge ' + (wrongCount > 0 ? "badge-err" : "") + '">' + wrongCount + " erradas</span>" +
+        (global.StudyEngine && typeof global.StudyEngine.renderStudyWidthControlHtml === "function" ? global.StudyEngine.renderStudyWidthControlHtml() : "") +
         "      </div>" +
         "    </div>" +
         '    <div class="tr-subtabs" role="tablist" aria-label="Modo do Estudo Rápido">' +
@@ -926,6 +927,10 @@
           backLabel: "Voltar ao Estudo Rápido",
           onExit: draw
         });
+      }
+
+      if (global.StudyEngine && typeof global.StudyEngine.bindStudyWidthControls === "function") {
+        global.StudyEngine.bindStudyWidthControls(container);
       }
 
       container.querySelectorAll("[data-tr-tab]").forEach(function (btn) {

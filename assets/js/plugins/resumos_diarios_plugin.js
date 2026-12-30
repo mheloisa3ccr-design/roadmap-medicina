@@ -55,7 +55,7 @@
   var visualFolded = false;
   var hideReadingBar = false;
   var acronymMode = "auto";      // auto | always | hidden
-  var readingWidth = "confortavel"; // compacto | confortavel | amplo
+  var readingWidth = "confortavel"; // compacto | confortavel | amplo | full
   var layoutMode = "auto";       // auto | vertical | split | stacked | reader
   var topicTabState = {};        // topicId -> base | procon | mec | conduta
   var areaVisTabState = {};      // areaId -> chart | map | compare | figs
@@ -81,7 +81,7 @@
       if (parsed && typeof parsed.vfold === "boolean") visualFolded = parsed.vfold;
       if (parsed && typeof parsed.hrb === "boolean") hideReadingBar = parsed.hrb;
       if (parsed && (parsed.ac === "auto" || parsed.ac === "always" || parsed.ac === "hidden")) acronymMode = parsed.ac;
-      if (parsed && (parsed.wd === "compacto" || parsed.wd === "confortavel" || parsed.wd === "amplo")) readingWidth = parsed.wd;
+      if (parsed && (parsed.wd === "compacto" || parsed.wd === "confortavel" || parsed.wd === "amplo" || parsed.wd === "full")) readingWidth = parsed.wd;
       if (parsed && (parsed.lm === "auto" || parsed.lm === "vertical" || parsed.lm === "split" || parsed.lm === "stacked" || parsed.lm === "reader")) layoutMode = parsed.lm;
     } catch (e) {}
   }
@@ -1098,11 +1098,28 @@
     for (i = 0; i < wdBtns.length; i++) {
       wdBtns[i].addEventListener("click", function () {
         var val = this.getAttribute("data-read-wd");
-        if (val === "compacto" || val === "confortavel" || val === "amplo") {
+        if (val === "compacto" || val === "confortavel" || val === "amplo" || val === "full") {
           readingWidth = val;
           saveUiState();
+          if (global.StudyEngine && typeof global.StudyEngine.setStudyWidth === "function") {
+            var swMode = val === "full" ? "tela_cheia" : (val === "amplo" ? "amplo" : "padrao");
+            global.StudyEngine.setStudyWidth(swMode, { syncResumo: false });
+          }
           render(container, api);
         }
+      });
+    }
+    var wdCycleBtns = container.querySelectorAll("[data-resumo-width-cycle]");
+    for (i = 0; i < wdCycleBtns.length; i++) {
+      wdCycleBtns[i].addEventListener("click", function () {
+        var nextWd = readingWidth === "amplo" ? "full" : (readingWidth === "full" ? "confortavel" : "amplo");
+        readingWidth = nextWd;
+        saveUiState();
+        if (global.StudyEngine && typeof global.StudyEngine.setStudyWidth === "function") {
+          var nextSw = nextWd === "full" ? "tela_cheia" : (nextWd === "amplo" ? "amplo" : "padrao");
+          global.StudyEngine.setStudyWidth(nextSw, { syncResumo: false });
+        }
+        render(container, api);
       });
     }
     var lmBtns = container.querySelectorAll("[data-read-lm]");
@@ -1480,6 +1497,11 @@
 
   function render(container, api) {
     loadSavedUiState();
+    if (global.StudyEngine && typeof global.StudyEngine.getStudyWidth === "function") {
+      var globalSw = global.StudyEngine.getStudyWidth();
+      if (globalSw === "tela_cheia" && readingWidth !== "full") readingWidth = "full";
+      else if (globalSw === "amplo" && readingWidth === "confortavel") readingWidth = "amplo";
+    }
     var orderedAreas = getOrderedAreas(api);
 
     var weekSegHtml = [1, 2, 3, 4].map(function (w) {
@@ -1522,9 +1544,10 @@
       "  </div>" +
       '  <div class="read-ctrl-group">' +
       '    <span class="small-txt muted">Largura:</span>' +
-      '    <button type="button" class="read-ctrl-btn ' + (readingWidth === "compacto" ? "is-active" : "") + '" data-read-wd="compacto">Compacto</button>' +
-      '    <button type="button" class="read-ctrl-btn ' + (readingWidth === "confortavel" ? "is-active" : "") + '" data-read-wd="confortavel">Confortável</button>' +
-      '    <button type="button" class="read-ctrl-btn ' + (readingWidth === "amplo" ? "is-active" : "") + '" data-read-wd="amplo">Amplo</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingWidth === "compacto" ? "is-active" : "") + '" data-read-wd="compacto" aria-pressed="' + (readingWidth === "compacto" ? "true" : "false") + '">Compacto</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingWidth === "confortavel" ? "is-active" : "") + '" data-read-wd="confortavel" aria-pressed="' + (readingWidth === "confortavel" ? "true" : "false") + '">Confortável</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingWidth === "amplo" ? "is-active" : "") + '" data-read-wd="amplo" aria-pressed="' + (readingWidth === "amplo" ? "true" : "false") + '">Amplo</button>' +
+      '    <button type="button" class="read-ctrl-btn ' + (readingWidth === "full" ? "is-active" : "") + '" data-read-wd="full" aria-pressed="' + (readingWidth === "full" ? "true" : "false") + '">Tela Cheia</button>' +
       "  </div>" +
       '  <div class="read-ctrl-group">' +
       '    <span class="small-txt muted">Siglas:</span>' +
@@ -1569,6 +1592,7 @@
       '      <div class="resumo-head-tools">' +
       '        <div class="seg-control">' + weekSegHtml + "</div>" +
       depthSegHtml +
+      '        <button type="button" class="btn btn-sm btn-ghost resumo-web-width-btn' + (readingWidth === "amplo" || readingWidth === "full" ? " is-active" : "") + '" data-resumo-width-cycle="1" title="Alternar largura do texto na versão web (Padrão → Amplo → Tela Cheia)">' + (readingWidth === "full" ? "↔ Tela Cheia" : (readingWidth === "amplo" ? "↔ Amplo" : "↔ Padrão")) + "</button>" +
       '        <button type="button" class="btn btn-sm btn-ghost' + (layoutMode === "reader" ? " is-active" : "") + '" data-resumo-reader-toggle="1" aria-pressed="' + (layoutMode === "reader" ? "true" : "false") + '" title="Modo Leitor estilo Safari no MacBook (coluna única editorial com todas as 4 camadas expandidas)">📖 Leitor</button>' +
       '        <button type="button" class="btn btn-sm btn-ghost' + (hideReadingBar ? "" : " is-active") + '" data-resumo-toggle-rbar="1" aria-expanded="' + (hideReadingBar ? "false" : "true") + '" aria-controls="resumo-reading-bar" title="Mostrar ou ocultar opções de Texto, Largura, Siglas e Visão">' + (hideReadingBar ? "⚙ Mostrar config." : "⚙ Ocultar config.") + "</button>" +
       '        <button type="button" class="btn btn-sm btn-ghost" data-resumo-print="1" title="Imprimir ou Salvar em PDF">PDF</button>' +

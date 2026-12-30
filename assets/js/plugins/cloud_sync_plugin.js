@@ -320,6 +320,9 @@
     var safeVertical = (ls.verticalLayout === "on" || ls.verticalLayout === "off")
       ? ls.verticalLayout
       : ((rs.verticalLayout === "on" || rs.verticalLayout === "off") ? rs.verticalLayout : "auto");
+    var safeStudyWidth = (ls.studyWidth === "amplo" || ls.studyWidth === "tela_cheia" || ls.studyWidth === "padrao")
+      ? ls.studyWidth
+      : ((rs.studyWidth === "amplo" || rs.studyWidth === "tela_cheia") ? rs.studyWidth : "padrao");
 
     return {
       theme: safeTheme,
@@ -327,6 +330,7 @@
       roadmapGrouping: safeGrouping,
       focusMode: safeFocus,
       verticalLayout: safeVertical,
+      studyWidth: safeStudyWidth,
       completedTopics: mergeBooleanMap(ls.completedTopics, rs.completedTopics),
       completedWeeks: mergeBooleanMap(ls.completedWeeks, rs.completedWeeks),
       completedDailyTasks: mergeBooleanMap(ls.completedDailyTasks, rs.completedDailyTasks),

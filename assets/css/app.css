@@ -6801,6 +6801,175 @@ body.is-safari-mac.is-focus-mode .study-vis-svg-wrap svg {
   }
 }
 
+/* ==================== v64: LARGURA EXPANSÍVEL NA WEB (ESTUDOS) ==================== */
+.study-width-ctrl,
+.resumo-web-width-btn {
+  display: none;
+}
+
+@media (min-width: 961px) {
+  body:not(.is-vertical-layout) .study-width-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 6px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  body:not(.is-vertical-layout) .resumo-web-width-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .study-width-lbl {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 0 3px;
+    white-space: nowrap;
+  }
+  .study-width-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+  .study-width-btn:hover {
+    color: var(--text);
+    background: var(--surface);
+  }
+  .study-width-btn.is-active {
+    background: var(--primary-soft);
+    border-color: var(--primary-border);
+    color: var(--primary);
+  }
+
+  /* Respeitar largura Compacta quando selecionada explicitamente */
+  body:not(.is-vertical-layout) .resumo-page.is-wd-compacto .resumo-topic-card-body {
+    max-width: 58ch;
+  }
+
+  /* ---- Modo Amplo (Web Desktop) ---- */
+  body.is-study-w-amplo:not(.is-vertical-layout) .main-content {
+    max-width: 1380px;
+  }
+  body.is-study-w-amplo.is-focus-mode:not(.is-vertical-layout):not(.is-safari-mac) .main-content {
+    max-width: 1200px;
+  }
+  body.is-study-w-amplo:not(.is-vertical-layout) .week-shell,
+  body.is-study-w-amplo:not(.is-vertical-layout) .quiz-shell,
+  body.is-study-w-amplo:not(.is-vertical-layout) .flashcard-stage,
+  body.is-study-w-amplo:not(.is-vertical-layout) .qfc-stage,
+  body.is-study-w-amplo:not(.is-vertical-layout) .fc-container {
+    max-width: 1180px;
+  }
+  body:not(.is-vertical-layout) .resumo-page.is-layout-reader.is-wd-amplo .resumo-grid,
+  body:not(.is-vertical-layout) .resumo-page.is-layout-reader.is-wd-amplo .resumo-sat-stack,
+  body.is-study-w-amplo:not(.is-vertical-layout) .resumo-page.is-layout-reader .resumo-grid,
+  body.is-study-w-amplo:not(.is-vertical-layout) .resumo-page.is-layout-reader .resumo-sat-stack {
+    max-width: 1160px;
+  }
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo .resumo-topic-card-body,
+  body:not(.is-vertical-layout) .resumo-page.is-layout-reader.is-wd-amplo .resumo-topic-card-body,
+  body.is-study-w-amplo:not(.is-vertical-layout) .resumo-topic-card-body,
+  body.is-study-w-amplo:not(.is-vertical-layout) .resumo-page.is-layout-reader .resumo-topic-card-body,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo .resumo-key-box,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo .didactic-lead,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo .didactic-guide,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo .didactic-sec,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo .didactic-inline-list,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo .didactic-steps,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo .didactic-drawer,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo .didactic-drawer-body,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo .didactic-layer-drawer,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo .topic-bullets,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo p.topic-summary,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo .resumo-topic-acc-body > .callout,
+  body.is-study-w-amplo:not(.is-vertical-layout) .resumo-key-box,
+  body.is-study-w-amplo:not(.is-vertical-layout) .didactic-lead,
+  body.is-study-w-amplo:not(.is-vertical-layout) .didactic-guide,
+  body.is-study-w-amplo:not(.is-vertical-layout) .didactic-sec,
+  body.is-study-w-amplo:not(.is-vertical-layout) .didactic-inline-list,
+  body.is-study-w-amplo:not(.is-vertical-layout) .didactic-steps,
+  body.is-study-w-amplo:not(.is-vertical-layout) .didactic-drawer,
+  body.is-study-w-amplo:not(.is-vertical-layout) .didactic-drawer-body,
+  body.is-study-w-amplo:not(.is-vertical-layout) .didactic-layer-drawer,
+  body.is-study-w-amplo:not(.is-vertical-layout) .topic-bullets,
+  body.is-study-w-amplo:not(.is-vertical-layout) p.topic-summary,
+  body.is-study-w-amplo:not(.is-vertical-layout) .resumo-topic-acc-body > .callout {
+    max-width: 100ch;
+  }
+  body:not(.is-vertical-layout) .resumo-page.is-wd-amplo .resumo-inline-figure,
+  body.is-study-w-amplo:not(.is-vertical-layout) .resumo-inline-figure {
+    max-width: 960px;
+  }
+
+  /* ---- Modo Tela Cheia (Web Desktop) ---- */
+  body.is-study-w-full:not(.is-vertical-layout) .main-content {
+    max-width: min(1760px, 100%);
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  body.is-study-w-full.is-focus-mode:not(.is-vertical-layout):not(.is-safari-mac) .main-content {
+    max-width: min(1680px, 100%);
+  }
+  body.is-study-w-full:not(.is-vertical-layout) .week-shell,
+  body.is-study-w-full:not(.is-vertical-layout) .quiz-shell,
+  body.is-study-w-full:not(.is-vertical-layout) .flashcard-stage,
+  body.is-study-w-full:not(.is-vertical-layout) .qfc-stage,
+  body.is-study-w-full:not(.is-vertical-layout) .fc-container {
+    max-width: none;
+  }
+  body:not(.is-vertical-layout) .resumo-page.is-layout-reader.is-wd-full .resumo-grid,
+  body:not(.is-vertical-layout) .resumo-page.is-layout-reader.is-wd-full .resumo-sat-stack,
+  body.is-study-w-full:not(.is-vertical-layout) .resumo-page.is-layout-reader .resumo-grid,
+  body.is-study-w-full:not(.is-vertical-layout) .resumo-page.is-layout-reader .resumo-sat-stack {
+    max-width: none;
+  }
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full .resumo-topic-card-body,
+  body:not(.is-vertical-layout) .resumo-page.is-layout-reader.is-wd-full .resumo-topic-card-body,
+  body.is-study-w-full:not(.is-vertical-layout) .resumo-topic-card-body,
+  body.is-study-w-full:not(.is-vertical-layout) .resumo-page.is-layout-reader .resumo-topic-card-body,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full .resumo-key-box,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full .didactic-lead,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full .didactic-guide,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full .didactic-sec,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full .didactic-inline-list,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full .didactic-steps,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full .didactic-drawer,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full .didactic-drawer-body,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full .didactic-layer-drawer,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full .topic-bullets,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full p.topic-summary,
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full .resumo-topic-acc-body > .callout,
+  body.is-study-w-full:not(.is-vertical-layout) .resumo-key-box,
+  body.is-study-w-full:not(.is-vertical-layout) .didactic-lead,
+  body.is-study-w-full:not(.is-vertical-layout) .didactic-guide,
+  body.is-study-w-full:not(.is-vertical-layout) .didactic-sec,
+  body.is-study-w-full:not(.is-vertical-layout) .didactic-inline-list,
+  body.is-study-w-full:not(.is-vertical-layout) .didactic-steps,
+  body.is-study-w-full:not(.is-vertical-layout) .didactic-drawer,
+  body.is-study-w-full:not(.is-vertical-layout) .didactic-drawer-body,
+  body.is-study-w-full:not(.is-vertical-layout) .didactic-layer-drawer,
+  body.is-study-w-full:not(.is-vertical-layout) .topic-bullets,
+  body.is-study-w-full:not(.is-vertical-layout) p.topic-summary,
+  body.is-study-w-full:not(.is-vertical-layout) .resumo-topic-acc-body > .callout {
+    max-width: none;
+  }
+  body:not(.is-vertical-layout) .resumo-page.is-wd-full .resumo-inline-figure,
+  body.is-study-w-full:not(.is-vertical-layout) .resumo-inline-figure {
+    max-width: 1120px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
