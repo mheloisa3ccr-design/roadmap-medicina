@@ -23,6 +23,7 @@ window.ROADMAP_MANIFEST = [
   "data/modules/varredura_estados_editais_anulacoes_2020_2026.js",
   "data/modules/editais_residencia_live_updates.js",
   "data/modules/banco_vagas_editais_2027.js",
+  "data/modules/links_oficiais_radar_editais.js",
   "data/modules/quizzes_bloco1_cardio_pneumo.js",
   "data/modules/quizzes_bloco2_endo_nefro.js",
   "data/modules/quizzes_expansao_2020_2026.js",

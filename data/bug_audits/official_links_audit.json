@@ -1,0 +1,788 @@
+{
+  "meta": {
+    "generatedDate": "2026-12-30",
+    "totalProcesses": 78,
+    "verifiedOnlineCount": 64,
+    "wafProtectedCount": 5,
+    "waybackFallbackCount": 9,
+    "waybackSnapshotsFound": 71,
+    "enareUnifiedMapUrl": "https://enare2026.conhecimento.fgv.br/vagas/",
+    "cursinhoHubs": {
+      "medwayGuia": "https://www.medway.com.br/",
+      "medwayRadar": "https://www.medway.com.br/radar-concursos-e-editais/",
+      "estrategiaMed": "https://med.estrategia.com/portal/residencia-medica/",
+      "medcof": "https://www.medcofhub.com.br/",
+      "setimoAno": "https://setimoano.com.br/"
+    }
+  },
+  "probes": {
+    "https://ensino.hospitalsiriolibanes.org.br/": {
+      "url": "https://ensino.hospitalsiriolibanes.org.br/",
+      "status": 0,
+      "error": "<urlopen error [Errno 11001] getaddrinfo failed>",
+      "finalUrl": "https://ensino.hospitalsiriolibanes.org.br/",
+      "ok": false
+    },
+    "https://iep.hospitalmoinhos.org.br/": {
+      "url": "https://iep.hospitalmoinhos.org.br/",
+      "status": 0,
+      "error": "<urlopen error [Errno 11001] getaddrinfo failed>",
+      "finalUrl": "https://iep.hospitalmoinhos.org.br/",
+      "ok": false
+    },
+    "https://enare2026.conhecimento.fgv.br/vagas/": {
+      "url": "https://enare2026.conhecimento.fgv.br/vagas/",
+      "status": 200,
+      "finalUrl": "https://enare2026.conhecimento.fgv.br/vagas/",
+      "ok": true
+    },
+    "https://enare2026.conhecimento.fgv.br/": {
+      "url": "https://enare2026.conhecimento.fgv.br/",
+      "status": 200,
+      "finalUrl": "https://enare2026.conhecimento.fgv.br/",
+      "ok": true
+    },
+    "https://ensino.einstein.br/": {
+      "url": "https://ensino.einstein.br/",
+      "status": 200,
+      "finalUrl": "https://ensino.einstein.br/",
+      "ok": true
+    },
+    "https://hu.uepg.br/editais-dac/": {
+      "url": "https://hu.uepg.br/editais-dac/",
+      "status": 200,
+      "finalUrl": "https://hu.uepg.br/editais-dac/",
+      "ok": true
+    },
+    "https://amb.org.br/": {
+      "url": "https://amb.org.br/",
+      "status": 200,
+      "finalUrl": "https://amb.org.br/",
+      "ok": true
+    },
+    "https://fmj.br/": {
+      "url": "https://fmj.br/",
+      "status": 200,
+      "finalUrl": "https://fmj.br/",
+      "ok": true
+    },
+    "https://imepac.edu.br/": {
+      "url": "https://imepac.edu.br/",
+      "status": 200,
+      "finalUrl": "https://imepac.edu.br/",
+      "ok": true
+    },
+    "https://med.estrategia.com/portal/residencia-medica/": {
+      "url": "https://med.estrategia.com/portal/residencia-medica/",
+      "status": 200,
+      "finalUrl": "https://med.estrategia.com/portal/residencia-medica/",
+      "ok": true
+    },
+    "https://fcmsantacasasp.edu.br/residencia-medica/": {
+      "url": "https://fcmsantacasasp.edu.br/residencia-medica/",
+      "status": 200,
+      "finalUrl": "https://fcmsantacasasp.edu.br/residencia-medica-no-brasil-e-tema-de-aula-master/",
+      "ok": true
+    },
+    "https://hospitaldeamor.com.br/": {
+      "url": "https://hospitaldeamor.com.br/",
+      "status": 200,
+      "finalUrl": "https://hospitaldeamor.com.br/",
+      "ok": true
+    },
+    "https://paraiba.pb.gov.br/diretas/saude": {
+      "url": "https://paraiba.pb.gov.br/diretas/saude",
+      "status": 200,
+      "finalUrl": "https://paraiba.pb.gov.br/diretas/saude",
+      "ok": true
+    },
+    "https://redemariogatti.campinas.sp.gov.br/": {
+      "url": "https://redemariogatti.campinas.sp.gov.br/",
+      "status": 0,
+      "error": "<urlopen error [Errno 11001] getaddrinfo failed>",
+      "finalUrl": "https://redemariogatti.campinas.sp.gov.br/",
+      "ok": false
+    },
+    "https://med.estrategia.com/portal/calendario-de-residencia-medica/": {
+      "url": "https://med.estrategia.com/portal/calendario-de-residencia-medica/",
+      "status": 404,
+      "finalUrl": "https://med.estrategia.com/portal/calendario-de-residencia-medica/",
+      "ok": false
+    },
+    "https://pequenoprincipe.org.br/": {
+      "url": "https://pequenoprincipe.org.br/",
+      "status": 200,
+      "finalUrl": "https://pequenoprincipe.org.br/",
+      "ok": true
+    },
+    "https://emescam.br/": {
+      "url": "https://emescam.br/",
+      "status": 200,
+      "finalUrl": "https://emescam.br/",
+      "ok": true
+    },
+    "https://ligacontraocancer.com.br/": {
+      "url": "https://ligacontraocancer.com.br/",
+      "status": 200,
+      "finalUrl": "https://ligacontraocancer.com.br/",
+      "ok": true
+    },
+    "https://santacasademaceio.com.br/": {
+      "url": "https://santacasademaceio.com.br/",
+      "status": 403,
+      "finalUrl": "https://santacasademaceio.com.br/",
+      "ok": false
+    },
+    "https://saocamilo-sp.br/": {
+      "url": "https://saocamilo-sp.br/",
+      "status": 200,
+      "finalUrl": "https://saocamilo-sp.br/",
+      "ok": true
+    },
+    "https://santamarcelina.org/": {
+      "url": "https://santamarcelina.org/",
+      "status": 200,
+      "finalUrl": "https://santamarcelina.org/",
+      "ok": true
+    },
+    "https://ucamp.org.br/web/residencia-medica": {
+      "url": "https://ucamp.org.br/web/residencia-medica",
+      "status": 200,
+      "finalUrl": "https://ucamp.org.br/web/residencia-medica",
+      "ok": true
+    },
+    "https://sistemas.institutoverbena.ufg.br/2027/coreme-ses/": {
+      "url": "https://sistemas.institutoverbena.ufg.br/2027/coreme-ses/",
+      "status": 200,
+      "finalUrl": "https://sistemas.institutoverbena.ufg.br/2027/coreme-ses/",
+      "ok": true
+    },
+    "https://portal.palmas.to.gov.br/core/noticias/saude-abre-selecao-com-20-vagas-para-residencia-medica-em-medicina-de-familia-e-comunidade/": {
+      "url": "https://portal.palmas.to.gov.br/core/noticias/saude-abre-selecao-com-20-vagas-para-residencia-medica-em-medicina-de-familia-e-comunidade/",
+      "status": 200,
+      "finalUrl": "https://portal.palmas.to.gov.br/core/noticias/saude-abre-selecao-com-20-vagas-para-residencia-medica-em-medicina-de-familia-e-comunidade/",
+      "ok": true
+    },
+    "https://www.accamargo.org.br/": {
+      "url": "https://www.accamargo.org.br/",
+      "status": 403,
+      "finalUrl": "https://www.accamargo.org.br/",
+      "ok": false
+    },
+    "https://portal.palmas.to.gov.br/": {
+      "url": "https://portal.palmas.to.gov.br/",
+      "status": 200,
+      "finalUrl": "https://portal.palmas.to.gov.br/",
+      "ok": true
+    },
+    "https://www.amrigs.org.br/prova/": {
+      "url": "https://www.amrigs.org.br/prova/",
+      "status": 200,
+      "finalUrl": "https://www.amrigs.org.br/prova/",
+      "ok": true
+    },
+    "https://setimoano.com.br/": {
+      "url": "https://setimoano.com.br/",
+      "status": 404,
+      "finalUrl": "https://setimoano.com.br/",
+      "ok": false
+    },
+    "https://santacasabh.org.br/": {
+      "url": "https://santacasabh.org.br/",
+      "status": 200,
+      "finalUrl": "https://santacasabh.org.br/",
+      "ok": true
+    },
+    "https://www.bp.org.br/": {
+      "url": "https://www.bp.org.br/",
+      "status": 200,
+      "finalUrl": "https://www.bp.org.br/",
+      "ok": true
+    },
+    "https://prefeitura.pbh.gov.br/hospital-metropolitano-odilon-behrens": {
+      "url": "https://prefeitura.pbh.gov.br/hospital-metropolitano-odilon-behrens",
+      "status": 200,
+      "finalUrl": "https://prefeitura.pbh.gov.br/hospital-metropolitano-odilon-behrens",
+      "ok": true
+    },
+    "https://www.aremg.org.br/processos-atuais": {
+      "url": "https://www.aremg.org.br/processos-atuais",
+      "status": 200,
+      "finalUrl": "https://www.aremg.org.br/processos-atuais",
+      "ok": true
+    },
+    "https://www.bahiana.edu.br/": {
+      "url": "https://www.bahiana.edu.br/",
+      "status": 200,
+      "finalUrl": "https://www.bahiana.edu.br/",
+      "ok": true
+    },
+    "https://coreme.unifesp.br/": {
+      "url": "https://coreme.unifesp.br/",
+      "status": 200,
+      "finalUrl": "https://site.unifesp.br/coreme/",
+      "ok": true
+    },
+    "https://www.fcm.unicamp.br/ensino-extensao/residencia-medica": {
+      "url": "https://www.fcm.unicamp.br/ensino-extensao/residencia-medica",
+      "status": 404,
+      "finalUrl": "https://www.fcm.unicamp.br/ensino-extensao/residencia-medica",
+      "ok": false
+    },
+    "https://www.doe.sp.gov.br/": {
+      "url": "https://www.doe.sp.gov.br/",
+      "status": 200,
+      "finalUrl": "https://www.doe.sp.gov.br/",
+      "ok": true
+    },
+    "https://www.feas.curitiba.pr.gov.br/": {
+      "url": "https://www.feas.curitiba.pr.gov.br/",
+      "status": 404,
+      "finalUrl": "https://www.feas.curitiba.pr.gov.br/",
+      "ok": false
+    },
+    "https://www.fm.usp.br/coreme/residencia/processo-seletivo": {
+      "url": "https://www.fm.usp.br/coreme/residencia/processo-seletivo",
+      "status": 200,
+      "finalUrl": "https://www.fm.usp.br/coreme/residencia/processo-seletivo",
+      "ok": true
+    },
+    "https://www.cepuerj.uerj.br/": {
+      "url": "https://www.cepuerj.uerj.br/",
+      "status": 200,
+      "finalUrl": "https://www.cepuerj.uerj.br/",
+      "ok": true
+    },
+    "https://www.afya.com.br/": {
+      "url": "https://www.afya.com.br/",
+      "status": 200,
+      "finalUrl": "https://institucional.afya.com.br/",
+      "ok": true
+    },
+    "https://www.esfcex.eb.mil.br/": {
+      "url": "https://www.esfcex.eb.mil.br/",
+      "status": 200,
+      "finalUrl": "https://esfcex.eb.mil.br/",
+      "ok": true
+    },
+    "https://www.famerp.br/": {
+      "url": "https://www.famerp.br/",
+      "status": 200,
+      "finalUrl": "https://www.famerp.br/",
+      "ok": true
+    },
+    "https://www.famema.br/": {
+      "url": "https://www.famema.br/",
+      "status": 200,
+      "finalUrl": "https://www.famema.br/",
+      "ok": true
+    },
+    "https://www.esp.ce.gov.br/": {
+      "url": "https://www.esp.ce.gov.br/",
+      "status": 200,
+      "finalUrl": "https://www.ce.gov.br/esp/",
+      "ok": true
+    },
+    "https://www.fuvest.br/residencia-medica/": {
+      "url": "https://www.fuvest.br/residencia-medica/",
+      "status": 200,
+      "finalUrl": "https://www.fuvest.br/residencia-medica/",
+      "ok": true
+    },
+    "https://www.fmb.unesp.br/": {
+      "url": "https://www.fmb.unesp.br/",
+      "status": 200,
+      "finalUrl": "https://www.fmb.unesp.br/",
+      "ok": true
+    },
+    "https://www.famene.com.br/": {
+      "url": "https://www.famene.com.br/",
+      "status": 200,
+      "finalUrl": "https://www.famene.com.br/",
+      "ok": true
+    },
+    "https://www.fmabc.br/": {
+      "url": "https://www.fmabc.br/",
+      "status": 200,
+      "finalUrl": "https://www.fmabc.br/",
+      "ok": true
+    },
+    "https://www.grupomedcof.com.br/blog/": {
+      "url": "https://www.grupomedcof.com.br/blog/",
+      "status": 200,
+      "finalUrl": "https://www.grupomedcof.com.br/blog/",
+      "ok": true
+    },
+    "https://residencia.ufrj.br/": {
+      "url": "https://residencia.ufrj.br/",
+      "status": 0,
+      "error": "<urlopen error timed out>",
+      "finalUrl": "https://residencia.ufrj.br/",
+      "ok": false
+    },
+    "https://www.hcor.com.br/": {
+      "url": "https://www.hcor.com.br/",
+      "status": 200,
+      "finalUrl": "https://www.hcor.com.br/",
+      "ok": true
+    },
+    "https://www.hospitaloswaldocruz.org.br/": {
+      "url": "https://www.hospitaloswaldocruz.org.br/",
+      "status": 403,
+      "finalUrl": "https://www.hospitaloswaldocruz.org.br/",
+      "ok": false
+    },
+    "https://www.idor.org/": {
+      "url": "https://www.idor.org/",
+      "status": 0,
+      "error": "<urlopen error [WinError 10054] Foi forçado o cancelamento de uma conexão existente pelo h",
+      "finalUrl": "https://www.idor.org/",
+      "ok": false
+    },
+    "https://www.hcrp.usp.br/sitecoreme/": {
+      "url": "https://www.hcrp.usp.br/sitecoreme/",
+      "status": 404,
+      "finalUrl": "https://www.hcrp.usp.br/sitecoreme/",
+      "ok": false
+    },
+    "https://www.gov.br/mec/pt-br/acesso-a-informacao/institucional/estrutura-organizacional/orgaos-singulares/secretaria-de-educacao-superior/residencia-medica": {
+      "url": "https://www.gov.br/mec/pt-br/acesso-a-informacao/institucional/estrutura-organizacional/orgaos-singulares/secretaria-de-educacao-superior/residencia-medica",
+      "status": 404,
+      "finalUrl": "https://www.gov.br/mec/pt-br/acesso-a-informacao/institucional/estrutura-organizacional/orgaos-singulares/secretaria-de-educacao-superior/residencia-medica",
+      "ok": false
+    },
+    "https://www.hcpa.edu.br/": {
+      "url": "https://www.hcpa.edu.br/",
+      "status": 200,
+      "finalUrl": "https://www.hcpa.edu.br/",
+      "ok": true
+    },
+    "https://www.marinha.mil.br/sspm/": {
+      "url": "https://www.marinha.mil.br/sspm/",
+      "status": 403,
+      "finalUrl": "https://www.marinha.mil.br/sspm/",
+      "ok": false
+    },
+    "https://www.iamspe.sp.gov.br/": {
+      "url": "https://www.iamspe.sp.gov.br/",
+      "status": 200,
+      "finalUrl": "https://www.iamspe.sp.gov.br/iamspe",
+      "ok": true
+    },
+    "https://www.joaopessoa.pb.gov.br/": {
+      "url": "https://www.joaopessoa.pb.gov.br/",
+      "status": 200,
+      "finalUrl": "https://www.joaopessoa.pb.gov.br/",
+      "ok": true
+    },
+    "https://www.joinville.sc.gov.br/": {
+      "url": "https://www.joinville.sc.gov.br/",
+      "status": 200,
+      "finalUrl": "https://www.joinville.sc.gov.br/",
+      "ok": true
+    },
+    "https://www.medway.com.br/": {
+      "url": "https://www.medway.com.br/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/",
+      "ok": true
+    },
+    "https://www.irmadulce.org.br/": {
+      "url": "https://www.irmadulce.org.br/",
+      "status": 200,
+      "finalUrl": "https://www.irmadulce.org.br/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudo/editais-de-residencia-medica/": {
+      "url": "https://www.medway.com.br/conteudo/editais-de-residencia-medica/",
+      "status": 404,
+      "finalUrl": "https://www.medway.com.br/conteudo/editais-de-residencia-medica/",
+      "ok": false
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-albert-einstein/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-albert-einstein/",
+      "status": 404,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-albert-einstein/",
+      "ok": false
+    },
+    "https://www.medcofhub.com.br/": {
+      "url": "https://www.medcofhub.com.br/",
+      "status": 200,
+      "finalUrl": "https://www.medcofhub.com.br/",
+      "ok": true
+    },
+    "https://www.hlaureano.org.br/": {
+      "url": "https://www.hlaureano.org.br/",
+      "status": 200,
+      "finalUrl": "https://hlaureano.org.br/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-sirio-libanes/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-sirio-libanes/",
+      "status": 404,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-sirio-libanes/",
+      "ok": false
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-santa-casa-sp/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-santa-casa-sp/",
+      "status": 404,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-santa-casa-sp/",
+      "ok": false
+    },
+    "https://www.imip.org.br/": {
+      "url": "https://www.imip.org.br/",
+      "status": 200,
+      "finalUrl": "https://imip.org.br/",
+      "ok": true
+    },
+    "https://www.idomed.com.br/": {
+      "url": "https://www.idomed.com.br/",
+      "status": 200,
+      "finalUrl": "https://www.idomed.com.br/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-enare/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-enare/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-enare/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-amrigs/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-amrigs/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-amrigs/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-famerp/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-famerp/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-famerp/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-sus-sp/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-sus-sp/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-sus-sp/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-psu-mg/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-psu-mg/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-psu-mg/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-iamspe/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-iamspe/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-iamspe/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-unesp/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-unesp/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-unesp/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-uerj/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-uerj/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-uerj/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-sus-ba/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-sus-ba/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-sus-ba/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-famema/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-famema/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-famema/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-usp-rp/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-usp-rp/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-usp-rp/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-usp-sp/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-usp-sp/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-usp-sp/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-unicamp/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-unicamp/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-unicamp/",
+      "ok": true
+    },
+    "https://www.medway.com.br/conteudos/residencia-medica-unifesp/": {
+      "url": "https://www.medway.com.br/conteudos/residencia-medica-unifesp/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/conteudos/residencia-medica-unifesp/",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/einstein": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/einstein",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/einstein",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/enare": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/enare",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/enare",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/sirio-libanes": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/sirio-libanes",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/sirio-libanes",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/unesp": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/unesp",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/unesp",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/famema": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/famema",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/famema",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/unicamp": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/unicamp",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/unicamp",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/psu-mg": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/psu-mg",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/psu-mg",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/santa-casa-sp": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/santa-casa-sp",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/santa-casa-sp",
+      "ok": true
+    },
+    "https://www.pucpr.br/": {
+      "url": "https://www.pucpr.br/",
+      "status": 200,
+      "finalUrl": "https://www.pucpr.br/",
+      "ok": true
+    },
+    "https://www.pmf.sc.gov.br/entidades/saude/": {
+      "url": "https://www.pmf.sc.gov.br/entidades/saude/",
+      "status": 200,
+      "finalUrl": "https://www.pmf.sc.gov.br/entidades/saude/",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/usp-sp": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/usp-sp",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/usp-sp",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/iamspe": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/iamspe",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/iamspe",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/famerp": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/famerp",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/famerp",
+      "ok": true
+    },
+    "https://www.santacasa.org.br/": {
+      "url": "https://www.santacasa.org.br/",
+      "status": 200,
+      "finalUrl": "https://www.santacasa.org.br/",
+      "ok": true
+    },
+    "https://www.puc-campinas.edu.br/": {
+      "url": "https://www.puc-campinas.edu.br/",
+      "status": 200,
+      "finalUrl": "https://www.puc-campinas.edu.br/",
+      "ok": true
+    },
+    "https://www.saude.df.gov.br/": {
+      "url": "https://www.saude.df.gov.br/",
+      "status": 200,
+      "finalUrl": "https://www.saude.df.gov.br/",
+      "ok": true
+    },
+    "https://www.residenciamedica.com.br/": {
+      "url": "https://www.residenciamedica.com.br/",
+      "status": 200,
+      "finalUrl": "https://www.residenciamedica.com.br/",
+      "ok": true
+    },
+    "https://www.pucrs.br/": {
+      "url": "https://www.pucrs.br/",
+      "status": 200,
+      "finalUrl": "https://portal.pucrs.br/",
+      "ok": true
+    },
+    "https://www.saude.rj.gov.br/": {
+      "url": "https://www.saude.rj.gov.br/",
+      "status": 200,
+      "finalUrl": "https://www.saude.rj.gov.br/",
+      "ok": true
+    },
+    "https://www.santacasacg.org.br/": {
+      "url": "https://www.santacasacg.org.br/",
+      "status": 200,
+      "finalUrl": "https://santacasacg.org.br/",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/unifesp": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/unifesp",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/unifesp",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/sus-sp": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/sus-sp",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/sus-sp",
+      "ok": true
+    },
+    "https://www.medway.com.br/radar-concursos-e-editais/instituicao/usp-rp": {
+      "url": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/usp-rp",
+      "status": 200,
+      "finalUrl": "https://www.medway.com.br/radar-concursos-e-editais/instituicao/usp-rp",
+      "ok": true
+    },
+    "https://www.uniceub.br/": {
+      "url": "https://www.uniceub.br/",
+      "status": 200,
+      "finalUrl": "https://www.uniceub.br/",
+      "ok": true
+    },
+    "https://www.strixeducacao.com.br/": {
+      "url": "https://www.strixeducacao.com.br/",
+      "status": 200,
+      "finalUrl": "https://strixeducacao.com.br/",
+      "ok": true
+    },
+    "https://www.unesc.net/": {
+      "url": "https://www.unesc.net/",
+      "status": 200,
+      "finalUrl": "https://www.unesc.net/",
+      "ok": true
+    },
+    "https://www.uninassau.edu.br/": {
+      "url": "https://www.uninassau.edu.br/",
+      "status": 403,
+      "finalUrl": "https://www.uninassau.edu.br/",
+      "ok": false
+    },
+    "https://www.unifip.edu.br/": {
+      "url": "https://www.unifip.edu.br/",
+      "status": 200,
+      "finalUrl": "https://www.unifip.edu.br/",
+      "ok": true
+    },
+    "https://www.saude.ba.gov.br/": {
+      "url": "https://www.saude.ba.gov.br/",
+      "status": 200,
+      "finalUrl": "https://www.ba.gov.br/saude/",
+      "ok": true
+    },
+    "https://www.prefeitura.sp.gov.br/cidade/secretarias/saude/": {
+      "url": "https://www.prefeitura.sp.gov.br/cidade/secretarias/saude/",
+      "status": 200,
+      "finalUrl": "https://prefeitura.sp.gov.br:443/saude/",
+      "ok": true
+    },
+    "https://www.unifacisa.edu.br/": {
+      "url": "https://www.unifacisa.edu.br/",
+      "status": 200,
+      "finalUrl": "https://unifacisa.edu.br/",
+      "ok": true
+    },
+    "https://www.upenet.com.br/concursos/2027/27_RED_MED/": {
+      "url": "https://www.upenet.com.br/concursos/2027/27_RED_MED/",
+      "status": 200,
+      "finalUrl": "https://www.upenet.com.br/concursos/2027/27_RED_MED/",
+      "ok": true
+    },
+    "https://www.vunesp.com.br/": {
+      "url": "https://www.vunesp.com.br/",
+      "status": 403,
+      "finalUrl": "https://www.vunesp.com.br/",
+      "ok": false
+    },
+    "https://www.slmandic.edu.br/": {
+      "url": "https://www.slmandic.edu.br/",
+      "status": 200,
+      "finalUrl": "https://slmandic.edu.br:443/",
+      "ok": true
+    },
+    "https://www.vunesp.com.br/SESA2601": {
+      "url": "https://www.vunesp.com.br/SESA2601",
+      "status": 403,
+      "finalUrl": "https://www.vunesp.com.br/SESA2601",
+      "ok": false
+    },
+    "https://www.unit.br/": {
+      "url": "https://www.unit.br/",
+      "status": 200,
+      "finalUrl": "https://www.unit.br/",
+      "ok": true
+    },
+    "https://www.unisa.br/": {
+      "url": "https://www.unisa.br/",
+      "status": 200,
+      "finalUrl": "https://www.unisa.br/",
+      "ok": true
+    },
+    "https://www.unirg.edu.br/": {
+      "url": "https://www.unirg.edu.br/",
+      "status": 200,
+      "finalUrl": "https://www.unirg.edu.br/",
+      "ok": true
+    },
+    "https://www.unimes.br/": {
+      "url": "https://www.unimes.br/",
+      "status": 200,
+      "finalUrl": "https://portal.unimes.br/",
+      "ok": true
+    },
+    "https://www.unifaj.edu.br/": {
+      "url": "https://www.unifaj.edu.br/",
+      "status": 200,
+      "finalUrl": "https://www.unifaj.edu.br/",
+      "ok": true
+    },
+    "https://www.upf.br/": {
+      "url": "https://www.upf.br/",
+      "status": 200,
+      "finalUrl": "https://www.upf.br/",
+      "ok": true
+    },
+    "https://www.rio.rj.gov.br/web/sms": {
+      "url": "https://www.rio.rj.gov.br/web/sms",
+      "status": 302,
+      "finalUrl": "https://www.rio.rj.gov.br/web/sms",
+      "ok": false
+    }
+  },
+  "waybackHits": 71
+}

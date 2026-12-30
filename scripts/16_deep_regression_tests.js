@@ -435,4 +435,48 @@ runSuite("v61_safari_mac_focus_mode_isolation", () => {
   assert.ok(css.includes("body.is-focus-mode .main-content {\n  max-width: 820px;") || css.includes("body.is-focus-mode .main-content {\r\n  max-width: 820px;"), "Windows generic body.is-focus-mode .main-content must remain untouched at 820px");
 });
 
+// Suite 11: v62 Official links + cursinhos + Wayback Machine + Unified Map + Radar/Guia Hub
+runSuite("v62_official_links_radar_and_unified_map", () => {
+  const obs = R.getResidencyObservatory();
+  const procs = obs.processes || [];
+  assert.strictEqual(procs.length, 78, "Expected 78 residency processes");
+  const mod = obs.officialLinksAndRadar;
+  assert.ok(mod && mod.byProcessId, "officialLinksAndRadar module must be registered");
+  const byId = mod.byProcessId;
+
+  for (const p of procs) {
+    const rd = byId[p.id];
+    assert.ok(rd, `Missing officialLinksAndRadar entry for ${p.id}`);
+    assert.ok(/^https:\/\//.test(rd.officialPortal), `officialPortal must be https for ${p.id}`);
+    assert.ok(rd.waybackTimelineUrl.includes("web.archive.org"), `waybackTimelineUrl must point to Wayback for ${p.id}`);
+    assert.ok(rd.cursinhos && rd.cursinhos.medwayGuia && rd.cursinhos.medwayRadar && rd.cursinhos.estrategiaMed && rd.cursinhos.medcof && rd.cursinhos.setimoAno, `Missing cursinho hub for ${p.id}`);
+    assert.ok(Array.isArray(rd.radarCronograma) && rd.radarCronograma.length >= 4, `radarCronograma invalid for ${p.id}`);
+    assert.ok(rd.guiaResumo && rd.guiaResumo.comoFunciona && rd.guiaResumo.estrategiaProva, `guiaResumo invalid for ${p.id}`);
+  }
+  assert.strictEqual(byId.enare_enamed.vagasUrl, "https://enare2026.conhecimento.fgv.br/vagas/", "ENARE vagasUrl must match official FGV map");
+
+  const prevObs = store.clinmed_res_obs_ui_v1;
+  store.clinmed_res_obs_ui_v1 = JSON.stringify({ tab: "mapa", fuf: "SP", fproc: "usp_sp" });
+  const obsPlugin = R.getTabPlugins().find((p) => p && p.id === "observatorio_residencia");
+  assert.ok(obsPlugin, "observatorio_residencia plugin must exist");
+  const hObs = createHarness();
+  hObs.store.clinmed_res_obs_ui_v1 = store.clinmed_res_obs_ui_v1;
+  const obsP = hObs.ctx.window.StudyRoadmap.getTabPlugins().find((p) => p && p.id === "observatorio_residencia");
+  const el = hObs.makeEl("DIV", "");
+  obsP.render(el, hObs.ctx.window.StudyRoadmap);
+  const html = el.innerHTML || "";
+  assert.ok(html.includes('id="obs-dos-radar"'), "Radar block obs-dos-radar must render");
+  assert.ok(html.includes('id="obs-dos-guia"'), "Guia block obs-dos-guia must render");
+  assert.ok(html.includes("web.archive.org"), "Wayback links must render");
+  assert.ok(html.includes("medway.com.br"), "Medway links must render");
+  assert.ok(html.includes("estrategia.com"), "Estratégia MED link must render");
+  assert.ok(html.includes("medcof"), "MedCof link must render");
+  assert.ok(html.includes("setimoano"), "Sétimo Ano link must render");
+  assert.ok(html.includes("enare2026.conhecimento.fgv.br/vagas/"), "Unified ENARE FGV vacancy map link must render");
+  const badBlanks = (html.match(/<a\b[^>]*target="_blank"[^>]*>/gi) || []).filter((t) => !/rel="[^"]*noopener/i.test(t));
+  assert.deepStrictEqual(badBlanks, [], `Found target="_blank" without noopener: ${badBlanks.join(", ")}`);
+  if (prevObs === undefined) delete store.clinmed_res_obs_ui_v1;
+  else store.clinmed_res_obs_ui_v1 = prevObs;
+});
+
 console.log(JSON.stringify({ passed: true, suitesCount: results.length, suites: results }, null, 2));

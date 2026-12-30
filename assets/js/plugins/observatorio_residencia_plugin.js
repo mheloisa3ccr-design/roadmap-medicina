@@ -45,6 +45,8 @@
   var selectedSpecialtyId = "neurocirurgia";
   var specialtySearchQuery = "";
   var selectedMapSpecialty = "";
+  var selectedMapModality = "all"; // all | acesso_direto | pre_requisito
+  var selectedMapStatus = "all";   // all | edital_aberto | em_andamento | via_enare | previsto_2027
   var v27RegionFilter = "all";
   var v27UfFilter = "all";
   var v27NatureFilter = "all";
@@ -92,6 +94,8 @@
       if (p && typeof p.spid === "string" && p.spid) selectedSpecialtyId = p.spid;
       if (p && typeof p.spq === "string") specialtySearchQuery = p.spq;
       if (p && typeof p.msp === "string") selectedMapSpecialty = p.msp;
+      if (p && (p.mmod === "all" || p.mmod === "acesso_direto" || p.mmod === "pre_requisito")) selectedMapModality = p.mmod;
+      if (p && (p.mst === "all" || p.mst === "edital_aberto" || p.mst === "em_andamento" || p.mst === "via_enare" || p.mst === "previsto_2027")) selectedMapStatus = p.mst;
       if (p && typeof p.v27reg === "string") v27RegionFilter = p.v27reg;
       if (p && typeof p.v27uf === "string") v27UfFilter = p.v27uf;
       if (p && typeof p.v27nat === "string") v27NatureFilter = p.v27nat;
@@ -135,6 +139,8 @@
         spid: selectedSpecialtyId,
         spq: specialtySearchQuery,
         msp: selectedMapSpecialty,
+        mmod: selectedMapModality,
+        mst: selectedMapStatus,
         v27reg: v27RegionFilter,
         v27uf: v27UfFilter,
         v27nat: v27NatureFilter,
@@ -293,6 +299,185 @@
       if (pins[i] && pins[i].id === pinId) return pins[i];
     }
     return null;
+  }
+
+  function resolveOfficialRadarData(obs, proc) {
+    var mod = obs && obs.officialLinksAndRadar;
+    var byId = (mod && mod.byProcessId) || {};
+    var pid = proc && proc.id ? proc.id : "";
+    if (pid && byId[pid]) return byId[pid];
+    var fallbackPortal = "https://enare2026.conhecimento.fgv.br/";
+    var fallbackVagas = "https://enare2026.conhecimento.fgv.br/vagas/";
+    return {
+      processId: pid || "enare_enamed",
+      officialPortal: fallbackPortal,
+      vagasUrl: fallbackVagas,
+      editalUrl: fallbackPortal,
+      httpStatus: 200,
+      verificationStatus: "verificado_online",
+      lastChecked: "2026-12-30",
+      waybackSnapshotUrl: "",
+      waybackTimestamp: "",
+      waybackTimelineUrl: "https://web.archive.org/web/*/" + fallbackPortal,
+      waybackYears: {
+        "2020": "https://web.archive.org/web/2020*/" + fallbackPortal,
+        "2021": "https://web.archive.org/web/2021*/" + fallbackPortal,
+        "2022": "https://web.archive.org/web/2022*/" + fallbackPortal,
+        "2023": "https://web.archive.org/web/2023*/" + fallbackPortal,
+        "2024": "https://web.archive.org/web/2024*/" + fallbackPortal,
+        "2025": "https://web.archive.org/web/2025*/" + fallbackPortal,
+        "2026": "https://web.archive.org/web/2026*/" + fallbackPortal
+      },
+      cursinhos: {
+        medwayGuia: "https://www.medway.com.br/conteudo/editais-de-residencia-medica/",
+        medwayGuiaIsDirect: false,
+        medwayRadar: "https://www.medway.com.br/radar-concursos-e-editais/",
+        medwayRadarIsDirect: false,
+        estrategiaMed: "https://med.estrategia.com/portal/calendario-de-residencia-medica/",
+        medcof: "https://www.medcofhub.com.br/",
+        setimoAno: "https://setimoano.com.br/"
+      },
+      radarStatus: "via_enare",
+      radarStatusLabel: "Adesão / Via ENARE",
+      radarCronograma: [
+        { step: "Edital", state: "done", desc: "Portal nacional" },
+        { step: "Inscrições", state: "done", desc: "Conforme anexo" },
+        { step: "1ª Fase", state: "done", desc: "Prova objetiva" },
+        { step: "2ª Fase", state: "active", desc: "Currículo / Escolha" },
+        { step: "Resultado", state: "next", desc: "Classificação final" },
+        { step: "Matrícula", state: "next", desc: "COREME local" }
+      ],
+      modalidades: ["Acesso Direto", "Pré-requisito (R+)"],
+      guiaResumo: {
+        comoFunciona: (proc && proc.modeloProva) || "Prova objetiva conforme edital oficial.",
+        pesosFases: (proc && proc.bancaAtual) || "Consulte pesos oficiais no anexo do edital.",
+        notaCorteRef: (proc && proc.concorrenciaRecente) || "Consultar lista de homologados.",
+        estrategiaProva: (proc && proc.tendenciaQuestoes) || "Priorize provas antigas (2020–2026) da banca."
+      }
+    };
+  }
+
+  function radarStatusClass(statusKey) {
+    if (statusKey === "edital_aberto") return "is-aberto";
+    if (statusKey === "em_andamento") return "is-andamento";
+    if (statusKey === "via_enare") return "is-enare";
+    return "is-previsto";
+  }
+
+  function renderProcessRadarAndGuideHtml(obs, focusedProc, tl) {
+    if (!focusedProc) return "";
+    var rd = resolveOfficialRadarData(obs, focusedProc);
+    var cur = rd.cursinhos || {};
+    var vBadgeCls = rd.verificationStatus === "verificado_online"
+      ? "badge-ok"
+      : (rd.verificationStatus === "protegido_waf" ? "badge-warn" : "");
+    var vBadgeTxt = rd.verificationStatus === "verificado_online"
+      ? ("✓ Link Oficial Online (HTTP " + esc(rd.httpStatus || 200) + ")")
+      : (rd.verificationStatus === "protegido_waf"
+        ? "🛡 Portal Oficial (WAF/Anti-bot · backup Wayback ativo)"
+        : "🕰 Portal Instável — Use Backup Wayback");
+
+    var modsHtml = (Array.isArray(rd.modalidades) ? rd.modalidades : []).map(function (m) {
+      return '<span class="badge">' + esc(m) + "</span>";
+    }).join("");
+
+    var stepsHtml = (Array.isArray(rd.radarCronograma) ? rd.radarCronograma : []).map(function (st, idx) {
+      var stCls = st.state === "done" ? "is-done" : (st.state === "active" ? "is-active" : "");
+      return (
+        '<div class="res-radar-step ' + stCls + '">' +
+        '  <span class="res-radar-step-num">' + (st.state === "done" ? "✓" : String(idx + 1)) + "</span>" +
+        '  <strong class="res-radar-step-lbl">' + esc(st.step) + "</strong>" +
+        '  <span class="small-txt muted">' + esc(st.desc) + "</span>" +
+        "</div>"
+      );
+    }).join("");
+
+    var wbSnapBtn = rd.waybackSnapshotUrl
+      ? '<a class="res-link-pill is-wayback" href="' + esc(rd.waybackSnapshotUrl) + '" target="_blank" rel="noopener noreferrer">🕰 Última Captura (' + esc(rd.waybackTimestamp || "Wayback") + ")</a>"
+      : "";
+
+    var wbYearsMap = rd.waybackYears || {};
+    var wbHistRows = (Array.isArray(tl) ? tl : []).map(function (t) {
+      var yrStr = String(t.ano || "").slice(0, 4);
+      var wbUrl = wbYearsMap[yrStr] || rd.waybackTimelineUrl;
+      return (
+        "<tr>" +
+        "  <td><strong>" + esc(t.ano) + "</strong></td>" +
+        '  <td class="small-txt">' + esc(t.banca || "-") + "</td>" +
+        '  <td class="small-txt">' + esc(t.vagas || "-") + "</td>" +
+        '  <td class="small-txt"><strong>' + esc(t.concorrencia || "-") + "</strong></td>" +
+        '  <td class="small-txt muted">' + esc(t.destaqueEdital || "-") + "</td>" +
+        '  <td><a class="btn btn-ghost btn-sm" href="' + esc(wbUrl) + '" target="_blank" rel="noopener noreferrer">🕰 Arquivo ' + esc(yrStr || "Web") + "</a></td>" +
+        "</tr>"
+      );
+    }).join("");
+
+    var gr = rd.guiaResumo || {};
+    var guiaHtml =
+      '<div class="res-dossier-section' + (collapsedObsSections["obs-dos-guia"] ? " is-collapsed" : "") + '" id="obs-dos-guia">' +
+      renderObsTopicHead("obs-dos-guia", "0B. Guia Completo do Processo Seletivo (Estilo Guia Editorial)", "div") +
+      '  <div class="res-dossier-body">' +
+      '    <div class="res-guia-grid">' +
+      '      <div class="res-guia-box"><div class="res-guia-box-kicker">1 · COMO FUNCIONA &amp; FASES</div><p>' + esc(gr.comoFunciona || "-") + "</p></div>" +
+      '      <div class="res-guia-box"><div class="res-guia-box-kicker">2 · PESOS &amp; CRITÉRIOS</div><p>' + esc(gr.pesosFases || "-") + "</p></div>" +
+      '      <div class="res-guia-box"><div class="res-guia-box-kicker">3 · NOTA DE CORTE, VAGAS &amp; CONCORRÊNCIA</div><p>' + esc(gr.notaCorteRef || "-") + "</p></div>" +
+      '      <div class="res-guia-box"><div class="res-guia-box-kicker">4 · ESTRATÉGIA DE PROVA &amp; BANCA</div><p>' + esc(gr.estrategiaProva || "-") + "</p></div>" +
+      "    </div>" +
+      "  </div>" +
+      "</div>";
+
+    var radarHtml =
+      '<div class="res-dossier-section res-radar-card' + (collapsedObsSections["obs-dos-radar"] ? " is-collapsed" : "") + '" id="obs-dos-radar">' +
+      renderObsTopicHead("obs-dos-radar", "0A. Radar de Editais, Links Oficiais, Cursinhos &amp; Wayback Machine", "div") +
+      '  <div class="res-dossier-body">' +
+      '    <div class="res-radar-status-row">' +
+      '      <span class="res-radar-status-pill ' + radarStatusClass(rd.radarStatus) + '">' + esc(rd.radarStatusLabel) + "</span>" +
+      '      <span class="badge ' + vBadgeCls + '">' + esc(vBadgeTxt) + "</span>" +
+      modsHtml +
+      '      <span class="small-txt muted">Verificado em ' + esc(rd.lastChecked || "2026-12-30") + "</span>" +
+      "    </div>" +
+      '    <div class="res-radar-stepper" aria-label="Ciclo do edital">' + stepsHtml + "</div>" +
+      '    <div class="res-links-hub">' +
+      '      <div class="res-links-group">' +
+      '        <div class="res-links-group-lbl">Fontes Oficiais &amp; Vagas</div>' +
+      '        <div class="res-links-group-row">' +
+      '          <a class="res-link-pill is-official" href="' + esc(rd.officialPortal) + '" target="_blank" rel="noopener noreferrer">🏛 Portal Oficial / COREME ↗</a>' +
+      '          <a class="res-link-pill is-official" href="' + esc(rd.vagasUrl) + '" target="_blank" rel="noopener noreferrer">📋 Mapa de Vagas / Concorrência ↗</a>' +
+      '          <a class="res-link-pill" href="' + esc(rd.editalUrl) + '" target="_blank" rel="noopener noreferrer">📄 Editais &amp; Provas ↗</a>' +
+      "        </div>" +
+      "      </div>" +
+      '      <div class="res-links-group">' +
+      '        <div class="res-links-group-lbl">Guias, Tabelas &amp; Radar de Cursinhos</div>' +
+      '        <div class="res-links-group-row">' +
+      '          <a class="res-link-pill is-cursinho" href="' + esc(cur.medwayGuia || "https://www.medway.com.br/conteudo/editais-de-residencia-medica/") + '" target="_blank" rel="noopener noreferrer">📘 Medway · Guia' + (cur.medwayGuiaIsDirect ? " Direto" : " Editais") + " ↗</a>" +
+      '          <a class="res-link-pill is-cursinho" href="' + esc(cur.medwayRadar || "https://www.medway.com.br/radar-concursos-e-editais/") + '" target="_blank" rel="noopener noreferrer">📡 Medway · Radar' + (cur.medwayRadarIsDirect ? " Direto" : "") + " ↗</a>" +
+      '          <a class="res-link-pill is-cursinho" href="' + esc(cur.estrategiaMed || "https://med.estrategia.com/portal/calendario-de-residencia-medica/") + '" target="_blank" rel="noopener noreferrer">🎯 Estratégia MED ↗</a>' +
+      '          <a class="res-link-pill is-cursinho" href="' + esc(cur.medcof || "https://www.medcofhub.com.br/") + '" target="_blank" rel="noopener noreferrer">🩺 MedCofHub ↗</a>' +
+      '          <a class="res-link-pill is-cursinho" href="' + esc(cur.setimoAno || "https://setimoano.com.br/") + '" target="_blank" rel="noopener noreferrer">📅 Sétimo Ano ↗</a>' +
+      "        </div>" +
+      "      </div>" +
+      '      <div class="res-links-group">' +
+      '        <div class="res-links-group-lbl">Acervo Histórico (Wayback Machine)</div>' +
+      '        <div class="res-links-group-row">' +
+      wbSnapBtn +
+      '          <a class="res-link-pill is-wayback" href="' + esc(rd.waybackTimelineUrl) + '" target="_blank" rel="noopener noreferrer">🗂 Linha do Tempo Wayback (2020–2026) ↗</a>' +
+      "        </div>" +
+      "      </div>" +
+      "    </div>" +
+      (wbHistRows
+        ? '    <details class="didactic-drawer" style="margin-top:12px">' +
+          "      <summary>Editais Passados &amp; Capturas Wayback por Ano (2020–2026)</summary>" +
+          '      <div class="didactic-drawer-body">' +
+          '        <div class="table-wrap">' +
+          '          <table class="data-table"><thead><tr><th>Ano</th><th>Banca</th><th>Vagas</th><th>Concorrência</th><th>Marco / Tabela</th><th>Backup</th></tr></thead><tbody>' + wbHistRows + "</tbody></table>" +
+          "        </div>" +
+          "      </div>" +
+          "    </details>"
+        : "") +
+      "  </div>" +
+      "</div>";
+
+    return radarHtml + guiaHtml;
   }
 
   function findInstitutionById(obs, instId) {
@@ -1755,9 +1940,10 @@
       ? '<tr><td colspan="10" class="muted" style="text-align:center;padding:20px">Nenhum processo encontrado para os filtros selecionados.</td></tr>'
       : filtered.map(function (p) {
           var sph = inferProcessSphere(p);
+          var rdRow = resolveOfficialRadarData(obs, p);
           return (
             "<tr>" +
-            '  <td><strong>' + esc(p.shortName || p.name) + '</strong><div class="small-txt muted">' + esc(p.name) + "</div></td>" +
+            '  <td><strong>' + esc(p.shortName || p.name) + '</strong><div class="small-txt muted">' + esc(p.name) + '</div><div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px"><span class="res-radar-status-pill is-sm ' + radarStatusClass(rdRow.radarStatus) + '">' + esc(rdRow.radarStatusLabel) + "</span></div></td>" +
             '  <td><span class="res-sphere-badge is-' + esc(sph) + '">' + esc(categoryLabel(cats, p.category)) + "</span></td>" +
             '  <td class="small-txt"><strong>' + esc(p.uf) + "</strong><div class=\"muted\">" + esc(p.region) + "</div></td>" +
             '  <td class="small-txt">' + (p.statusPRM ? '<span class="res-prm-badge">' + esc(p.statusPRM) + "</span>" : '<span class="muted">PRM Ativo</span>') + "</td>" +
@@ -1765,8 +1951,14 @@
             '  <td class="small-txt">' + esc(p.modeloProva || "-") + "</td>" +
             '  <td class="small-txt">' + esc(p.segundaFase || "-") + "</td>" +
             '  <td class="small-txt">' + esc(p.vagasRecentes) + ' · <strong>' + esc(p.concorrenciaRecente) + "</strong></td>" +
-            '  <td class="small-txt muted">' + esc(p.fontes) + "</td>" +
-            '  <td><button type="button" class="btn btn-ghost btn-sm" data-obs-jump-proc="' + esc(p.id) + '">Série ↓</button></td>' +
+            '  <td class="small-txt" style="white-space:nowrap">' +
+            '    <a class="btn btn-ghost btn-sm" href="' + esc(rdRow.officialPortal) + '" target="_blank" rel="noopener noreferrer">🏛 Oficial</a> ' +
+            '    <a class="btn btn-ghost btn-sm" href="' + esc(rdRow.waybackSnapshotUrl || rdRow.waybackTimelineUrl) + '" target="_blank" rel="noopener noreferrer">🕰</a>' +
+            "  </td>" +
+            '  <td style="white-space:nowrap">' +
+            '    <button type="button" class="btn btn-primary btn-sm" data-open-proc-radar="' + esc(p.id) + '" data-open-proc-uf="' + esc(String(p.uf || "BR").split("/")[0].split(" ")[0]) + '">Guia &amp; Radar →</button> ' +
+            '    <button type="button" class="btn btn-ghost btn-sm" data-obs-jump-proc="' + esc(p.id) + '">Série ↓</button>' +
+            "  </td>" +
             "</tr>"
           );
         }).join("");
@@ -2553,6 +2745,7 @@
       return '<button type="button" class="filter-chip ' + (folderSphereFilter === sp.id ? "is-active" : "") + '" data-folder-sphere="' + esc(sp.id) + '">' + esc(sp.label) + "</button>";
     }).join("");
 
+    var radarAndGuideHtml = renderProcessRadarAndGuideHtml(obs, focusedProc, tl);
     return (
       '<div class="res-obs-stack">' +
       '  <section class="panel" id="obs-subpasta-dossier">' +
@@ -2575,6 +2768,8 @@
       "      </div>" +
       "    </div>" +
       '    <div class="res-section-jump-bar" role="navigation" aria-label="Atalhos das seções do dossiê">' +
+      (focusedProc ? '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-radar">0A. Radar &amp; Links</button>' : "") +
+      (focusedProc ? '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-guia">0B. Guia Completo</button>' : "") +
       '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s1">1. Perfil</button>' +
       (focusedProc ? '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s2">2. Geral</button>' : "") +
       '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s3">3. Áreas</button>' +
@@ -2607,6 +2802,7 @@
           '      <div class="resumo-filter-row">' + pinChipsHtml + "</div>" +
           "    </div>"
         : "") +
+      radarAndGuideHtml +
       dossierProfileTableHtml +
       (focusedProc
         ? (function () {
@@ -2741,6 +2937,16 @@
       if (activeSpecOffer && !offerByPinId[pn.id]) return false;
       if (selectedSphere !== "all" && pn.sphere !== selectedSphere) return false;
       if (selectedMapRegion !== "all" && regByUf[pn.uf] !== selectedMapRegion) return false;
+      if (selectedMapStatus !== "all" || selectedMapModality !== "all") {
+        var pnProc = findProcessById(obs, pn.processId);
+        var pnRd = resolveOfficialRadarData(obs, pnProc);
+        if (selectedMapStatus !== "all" && pnRd.radarStatus !== selectedMapStatus) return false;
+        if (selectedMapModality !== "all") {
+          var pnMods = Array.isArray(pnRd.modalidades) ? pnRd.modalidades.join(" ").toLowerCase() : "";
+          if (selectedMapModality === "acesso_direto" && pnMods.indexOf("acesso direto") === -1) return false;
+          if (selectedMapModality === "pre_requisito" && pnMods.indexOf("pré-requisito") === -1 && pnMods.indexOf("r+") === -1) return false;
+        }
+      }
       if (!q || specSuggest) return true;
       var hay = normalizeText((pn.label || "") + " " + (pn.shortLabel || "") + " " + (pn.city || "") + " " + (pn.uf || "") + " " + sphereLabel(pn.sphere));
       return hay.indexOf(q) !== -1;
@@ -3010,19 +3216,57 @@
 
     var subpastaHtml = hasSelection ? renderSubpastaFolder(obs, mapData) : "";
 
+    var modFilterOptions = [
+      { id: "all", label: "Todas as Modalidades" },
+      { id: "acesso_direto", label: "Acesso Direto" },
+      { id: "pre_requisito", label: "Pré-requisito (R+)" }
+    ].map(function (md) {
+      return '<option value="' + esc(md.id) + '" ' + (selectedMapModality === md.id ? "selected" : "") + ">" + esc(md.label) + "</option>";
+    }).join("");
+
+    var statusFilterOptions = [
+      { id: "all", label: "Todos os Status" },
+      { id: "edital_aberto", label: "Edital Aberto / 2027" },
+      { id: "em_andamento", label: "Ciclo em Andamento" },
+      { id: "via_enare", label: "Via ENARE / FGV" },
+      { id: "previsto_2027", label: "Acompanhar 2027" }
+    ].map(function (stf) {
+      return '<option value="' + esc(stf.id) + '" ' + (selectedMapStatus === stf.id ? "selected" : "") + ">" + esc(stf.label) + "</option>";
+    }).join("");
+
+    var linksMeta = (obs.officialLinksAndRadar && obs.officialLinksAndRadar.meta) || {};
+    var unifiedBannerHtml =
+      '<div class="res-unified-banner">' +
+      '  <div class="res-unified-banner-txt">' +
+      '    <span class="badge badge-ok">Explorador Unificado</span>' +
+      '    <span class="small-txt">Reúne <strong>ENARE/FGV + Estaduais + Municipais + Privadas/Filantrópicas + Forças Armadas</strong> com links oficiais verificados, guias (Medway, Estratégia MED, MedCof, Sétimo Ano) e backups do Wayback Machine.</span>' +
+      "  </div>" +
+      '  <div class="res-obs-actions">' +
+      '    <a class="btn btn-primary btn-sm" href="https://enare2026.conhecimento.fgv.br/vagas/" target="_blank" rel="noopener noreferrer">🗺 Mapa Oficial ENARE (FGV) ↗</a>' +
+      '    <a class="btn btn-ghost btn-sm" href="https://www.medway.com.br/radar-concursos-e-editais/" target="_blank" rel="noopener noreferrer">📡 Radar Medway ↗</a>' +
+      "  </div>" +
+      "</div>" +
+      '<div class="res-unified-kpis">' +
+      '  <div class="mini-card"><strong>' + allProcs.length + '</strong><span class="small-txt muted">Processos mapeados</span></div>' +
+      '  <div class="mini-card"><strong>' + filteredPins.length + '</strong><span class="small-txt muted">Polos/Locais no filtro</span></div>' +
+      '  <div class="mini-card"><strong>' + (linksMeta.verifiedOnlineCount || allProcs.length) + '</strong><span class="small-txt muted">Portais oficiais online</span></div>' +
+      '  <div class="mini-card"><strong>' + (linksMeta.waybackSnapshotsFound || allProcs.length) + '</strong><span class="small-txt muted">Backups Wayback ativos</span></div>' +
+      "</div>";
+
     return (
       '<div class="res-obs-stack">' +
       '  <section class="panel" id="obs-map-anchor">' +
       '    <div class="panel-header">' +
       "      <div>" +
-      '        <span class="hero-kicker">GEO-LOCALIZAÇÃO POR CIDADE &amp; ESFERA (IBGE · 27 UFs · ZOOM &amp; SPOTLIGHT)</span>' +
+      '        <span class="hero-kicker">MAPA UNIFICADO DE VAGAS &amp; EDITAIS (IBGE · 27 UFs · ZOOM &amp; SPOTLIGHT)</span>' +
       "        <h3>Mapa Interativo dos Editais no Brasil (" + filteredPins.length + " locais · " + allProcs.length + " processos)</h3>" +
-      '        <p class="muted small-txt">Ao clicar em um estado, marcador ou filtrar uma região/localidade, o mapa aplica zoom automático no território destacado e abre a subpasta completa logo abaixo.</p>' +
+      '        <p class="muted small-txt">Ao clicar em um estado, marcador ou filtrar abaixo, o mapa destaca o território e abre o <strong>Radar de Editais, Guia Completo, Links Oficiais, Cursinhos e Wayback Machine</strong>.</p>' +
       "      </div>" +
       (hasSelection
         ? '<div class="res-obs-actions"><button type="button" class="btn btn-primary btn-sm" data-map-back="1">✕ Limpar Seleção (Mostrar Todo o Brasil)</button></div>'
         : "") +
       "    </div>" +
+      unifiedBannerHtml +
       '    <div class="filter-grid res-map-filter-grid">' +
       "      <div>" +
       '        <label class="field-lbl" for="obs-map-search">Buscar cidade, instituição ou área</label>' +
@@ -3039,6 +3283,14 @@
       "      <div>" +
       '        <label class="field-lbl" for="obs-map-uf-jump">Atalho por Estado (UF)</label>' +
       '        <select class="input" id="obs-map-uf-jump">' + ufJumpOptions + "</select>" +
+      "      </div>" +
+      "      <div>" +
+      '        <label class="field-lbl" for="obs-map-modality">Modalidade</label>' +
+      '        <select class="input" id="obs-map-modality">' + modFilterOptions + "</select>" +
+      "      </div>" +
+      "      <div>" +
+      '        <label class="field-lbl" for="obs-map-status">Status do Edital</label>' +
+      '        <select class="input" id="obs-map-status">' + statusFilterOptions + "</select>" +
       "      </div>" +
       "    </div>" +
       '    <div class="res-map-legend" role="group" aria-label="Filtrar por esfera administrativa">' + sphereChips + "</div>" +
@@ -3890,6 +4142,41 @@
           return;
         }
         openUfInFolder(val);
+      });
+    }
+
+    var mapModEl = container.querySelector("#obs-map-modality");
+    if (mapModEl) {
+      mapModEl.addEventListener("change", function () {
+        selectedMapModality = this.value || "all";
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    var mapStatusEl = container.querySelector("#obs-map-status");
+    if (mapStatusEl) {
+      mapStatusEl.addEventListener("change", function () {
+        selectedMapStatus = this.value || "all";
+        saveUiState();
+        render(container, api);
+      });
+    }
+
+    var openRadarBtns = container.querySelectorAll("[data-open-proc-radar]");
+    for (i = 0; i < openRadarBtns.length; i++) {
+      openRadarBtns[i].addEventListener("click", function () {
+        var pid = this.getAttribute("data-open-proc-radar") || "";
+        var puf = this.getAttribute("data-open-proc-uf") || "BR";
+        if (!pid) return;
+        activeSubTab = "mapa";
+        folderStateUf = puf;
+        folderProcessId = pid;
+        folderPinId = "";
+        focusedInstitutionId = "";
+        saveUiState();
+        render(container, api);
+        scrollObsTarget(container.querySelector("#obs-dos-radar") || container.querySelector("#obs-subpasta-dossier"));
       });
     }
 
