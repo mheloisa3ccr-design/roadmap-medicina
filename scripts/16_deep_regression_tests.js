@@ -582,4 +582,61 @@ runSuite("v64_web_study_width_expansion", () => {
   assert.ok(css.includes(".resumo-page.is-layout-reader.is-wd-full .resumo-topic-card-body"), "CSS must override Reader Mode 68ch cap in full width mode");
 });
 
+// Suite 14: v65 Multi-phase (2nd & 3rd phase) topified criteria & 6-year evolution (2020–2026)
+runSuite("v65_multiphase_criteria_and_6yr_evolution", () => {
+  const obs = R.getResidencyObservatory();
+  const procs = obs.processes || [];
+  const mp = obs.multiPhaseCriteria2020_2026;
+  assert.ok(mp && mp.byProcessId, "multiPhaseCriteria2020_2026 must be registered");
+  assert.strictEqual(procs.length, 78, "Expected 78 residency processes");
+
+  for (const p of procs) {
+    const entry = mp.byProcessId[p.id];
+    assert.ok(entry, `Missing multiPhaseCriteria entry for ${p.id}`);
+    assert.ok(Array.isArray(entry.evolution6Years) && entry.evolution6Years.length === 7, `evolution6Years must have 7 years (2020-2026) for ${p.id}`);
+    if (entry.phasesCount >= 2) {
+      assert.ok(entry.phase2 && Array.isArray(entry.phase2.criteria) && entry.phase2.criteria.length >= 3, `phase2 criteria missing for ${p.id}`);
+    }
+    if (entry.phasesCount === 3) {
+      assert.ok(entry.phase3 && Array.isArray(entry.phase3.criteria) && entry.phase3.criteria.length >= 3, `phase3 criteria missing for ${p.id}`);
+    }
+  }
+
+  // Dedicated 3-phase and major 2-phase spot checks
+  ["unifesp", "usp_rp", "albert_einstein", "sirio_libanes", "unicamp", "forcas_armadas", "sociedades_amb_cnrm"].forEach((id) => {
+    assert.strictEqual(mp.byProcessId[id].phasesCount, 3, `${id} must be flagged as 3 phases`);
+  });
+  ["usp_sp", "psu_mg", "enare_enamed", "ses_pe", "hcpa_ufrgs"].forEach((id) => {
+    assert.strictEqual(mp.byProcessId[id].phasesCount, 2, `${id} must be flagged as 2 phases`);
+  });
+
+  // Render fases subtab
+  const hFases = createHarness();
+  hFases.store.clinmed_res_obs_ui_v1 = JSON.stringify({ tab: "fases", ffilt: "3f", fpid: "unifesp" });
+  const obsP = hFases.ctx.window.StudyRoadmap.getTabPlugins().find((p) => p && p.id === "observatorio_residencia");
+  const elF = hFases.makeEl("DIV", "");
+  obsP.render(elF, hFases.ctx.window.StudyRoadmap);
+  const fHtml = elF.innerHTML || "";
+  assert.ok(fHtml.includes("res-phase-evo-svg"), "Fases tab must render SVG phase evolution chart");
+  assert.ok(fHtml.includes("res-criterion-card"), "Fases tab must render topified criterion cards");
+  assert.ok(fHtml.includes("Resolução CNRM nº 17/2022"), "Fases tab must include CNRM 17/2022 summary");
+  const badBlanks1 = (fHtml.match(/<a\b[^>]*target="_blank"[^>]*>/gi) || []).filter((t) => !/rel="[^"]*noopener/i.test(t));
+  assert.deepStrictEqual(badBlanks1, [], `Found target="_blank" without noopener in fases tab`);
+
+  // Render dossier section 0C inside Mapa tab for UNIFESP
+  const hDos = createHarness();
+  hDos.store.clinmed_res_obs_ui_v1 = JSON.stringify({ tab: "mapa", fuf: "SP", fproc: "unifesp" });
+  const obsP2 = hDos.ctx.window.StudyRoadmap.getTabPlugins().find((p) => p && p.id === "observatorio_residencia");
+  const elD = hDos.makeEl("DIV", "");
+  obsP2.render(elD, hDos.ctx.window.StudyRoadmap);
+  const dHtml = elD.innerHTML || "";
+  assert.ok(dHtml.includes('id="obs-dos-fases"'), "Dossier must render section 0C obs-dos-fases");
+  assert.ok(dHtml.includes("res-phase-evo-svg"), "Dossier must render SVG phase evolution chart");
+  assert.ok(dHtml.includes("res-criterion-card"), "Dossier must render topified criterion cards");
+
+  const css = fs.readFileSync(path.join(ROOT, "assets/css/app.css"), "utf8");
+  const media960Count = (css.match(/@media\s*\(\s*max-width\s*:\s*960px\s*\)/g) || []).length;
+  assert.strictEqual(media960Count, 1, `media960Count must stay 1, got ${media960Count}`);
+});
+
 console.log(JSON.stringify({ passed: true, suitesCount: results.length, suites: results }, null, 2));

@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-30T22:29:26.836Z",
+  "timestamp": "2026-12-30T23:01:53.950Z",
   "passed": true,
   "errorsCount": 0,
   "warningsCount": 0,
   "checks": {
     "static": {
-      "jsFilesChecked": 62,
-      "syntaxCount": 62,
+      "jsFilesChecked": 63,
+      "syntaxCount": 63,
       "btnMissingType": 0,
       "blankNoNoopener": 0,
       "es2017Violations": 0,
@@ -16,7 +16,7 @@
       "media960Count": 1,
       "undefCssVarsCount": 0,
       "deadFunctionsCount": 0,
-      "manifestCount": 51,
+      "manifestCount": 52,
       "missingInSwCount": 0
     },
     "data": {

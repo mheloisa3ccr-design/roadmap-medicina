@@ -48,6 +48,9 @@
   var selectedMapModality = "all"; // all | acesso_direto | pre_requisito
   var selectedMapStatus = "all";   // all | edital_aberto | em_andamento | via_enare | previsto_2027
   var activeRadarSubTab = "oficial"; // oficial | cursinhos | wayback
+  var fasesFilter = "multi"; // multi | 3f | 2f | 1f
+  var fasesSearch = "";
+  var selectedFasesProcId = "unifesp";
   var v27RegionFilter = "all";
   var v27UfFilter = "all";
   var v27NatureFilter = "all";
@@ -66,7 +69,7 @@
       var raw = global.localStorage.getItem(PREF_KEY);
       if (!raw) return;
       var p = JSON.parse(raw);
-      if (p && (p.tab === "panorama" || p.tab === "mapa" || p.tab === "estados" || p.tab === "processos" || p.tab === "bancas" || p.tab === "especialidades" || p.tab === "vagas2027" || p.tab === "relatorio")) {
+      if (p && (p.tab === "panorama" || p.tab === "mapa" || p.tab === "estados" || p.tab === "processos" || p.tab === "bancas" || p.tab === "especialidades" || p.tab === "vagas2027" || p.tab === "fases" || p.tab === "relatorio")) {
         activeSubTab = p.tab;
       }
       if (p && typeof p.cat === "string") selectedCategory = p.cat;
@@ -97,6 +100,9 @@
       if (p && typeof p.msp === "string") selectedMapSpecialty = p.msp;
       if (p && (p.mmod === "all" || p.mmod === "acesso_direto" || p.mmod === "pre_requisito")) selectedMapModality = p.mmod;
       if (p && (p.mst === "all" || p.mst === "edital_aberto" || p.mst === "em_andamento" || p.mst === "via_enare" || p.mst === "previsto_2027")) selectedMapStatus = p.mst;
+      if (p && (p.ffilt === "multi" || p.ffilt === "3f" || p.ffilt === "2f" || p.ffilt === "1f")) fasesFilter = p.ffilt;
+      if (p && typeof p.fq === "string") fasesSearch = p.fq;
+      if (p && typeof p.fpid === "string" && p.fpid) selectedFasesProcId = p.fpid;
       if (p && typeof p.v27reg === "string") v27RegionFilter = p.v27reg;
       if (p && typeof p.v27uf === "string") v27UfFilter = p.v27uf;
       if (p && typeof p.v27nat === "string") v27NatureFilter = p.v27nat;
@@ -142,6 +148,9 @@
         msp: selectedMapSpecialty,
         mmod: selectedMapModality,
         mst: selectedMapStatus,
+        ffilt: fasesFilter,
+        fq: fasesSearch,
+        fpid: selectedFasesProcId,
         v27reg: v27RegionFilter,
         v27uf: v27UfFilter,
         v27nat: v27NatureFilter,
@@ -3015,6 +3024,7 @@
     }).join("");
 
     var radarAndGuideHtml = renderProcessRadarAndGuideHtml(obs, focusedProc, tl);
+    var multiPhaseDossierHtml = focusedProc ? renderMultiPhaseDetailBlock(obs, focusedProc, "obs-dos-fases", true) : "";
     return (
       '<div class="res-obs-stack">' +
       '  <section class="panel" id="obs-subpasta-dossier">' +
@@ -3039,6 +3049,7 @@
       '    <div class="res-section-jump-bar" role="navigation" aria-label="Atalhos das seções do dossiê">' +
       (focusedProc ? '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-radar">0A. Radar &amp; Links</button>' : "") +
       (focusedProc ? '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-guia">0B. Guia Completo</button>' : "") +
+      (focusedProc ? '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-fases">0C. 2ª &amp; 3ª Fases</button>' : "") +
       '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s1">1. Perfil</button>' +
       (focusedProc ? '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s2">2. Geral</button>' : "") +
       '      <button type="button" class="chip-btn" data-obs-jump="obs-dos-s3">3. Áreas</button>' +
@@ -3072,6 +3083,7 @@
           "    </div>"
         : "") +
       radarAndGuideHtml +
+      multiPhaseDossierHtml +
       dossierProfileTableHtml +
       (focusedProc
         ? (function () {
@@ -4662,7 +4674,7 @@
         var scope = this.getAttribute("data-obs-sec-scope");
         var ids = scope === "sp"
           ? ["obs-sp-s1", "obs-sp-s2", "obs-sp-s3", "obs-sp-s4", "obs-sp-s5", "obs-sp-s6"]
-          : ["obs-dos-radar", "obs-dos-guia", "obs-dos-s1", "obs-dos-s2", "obs-dos-s3", "obs-dos-s4", "obs-dos-s5", "obs-dos-s6", "obs-dos-s7"];
+          : ["obs-dos-radar", "obs-dos-guia", "obs-dos-fases", "obs-dos-s1", "obs-dos-s2", "obs-dos-s3", "obs-dos-s4", "obs-dos-s5", "obs-dos-s6", "obs-dos-s7"];
         for (var j = 0; j < ids.length; j++) {
           if (act === "collapse") collapsedObsSections[ids[j]] = true;
           else delete collapsedObsSections[ids[j]];
@@ -4924,6 +4936,51 @@
     }
     if (calcHom) calcHom.addEventListener("input", updateCvCalc);
     if (calcVag) calcVag.addEventListener("input", updateCvCalc);
+
+    // v65: Eventos da sub-aba 2ª & 3ª Fases
+    var fasesFilterBtns = container.querySelectorAll("[data-fases-filter]");
+    for (i = 0; i < fasesFilterBtns.length; i++) {
+      fasesFilterBtns[i].addEventListener("click", function () {
+        fasesFilter = this.getAttribute("data-fases-filter") || "multi";
+        saveUiState();
+        render(container, api);
+      });
+    }
+    bindCaretSearch("#obs-fases-search", function (val) { fasesSearch = val; });
+    var fasesProcBtns = container.querySelectorAll("[data-fases-proc]");
+    for (i = 0; i < fasesProcBtns.length; i++) {
+      fasesProcBtns[i].addEventListener("click", function () {
+        var pid = this.getAttribute("data-fases-proc") || "";
+        if (pid) selectedFasesProcId = pid;
+        saveUiState();
+        render(container, api);
+        scrollObsTarget(container.querySelector("#obs-fases-detail"));
+      });
+    }
+    var fasesOpenMapBtns = container.querySelectorAll("[data-fases-open-map]");
+    for (i = 0; i < fasesOpenMapBtns.length; i++) {
+      fasesOpenMapBtns[i].addEventListener("click", function () {
+        var pid = this.getAttribute("data-fases-open-map") || "";
+        var puf = this.getAttribute("data-fases-uf") || "SP";
+        if (!pid) return;
+        activeSubTab = "mapa";
+        folderProcessId = pid;
+        folderStateUf = puf.split("/")[0] || "SP";
+        focusedInstitutionId = "";
+        folderPinId = "";
+        var pins = Array.isArray(mapDataRef && mapDataRef.pins) ? mapDataRef.pins : [];
+        for (var pi = 0; pi < pins.length; pi++) {
+          if (pins[pi] && pins[pi].processId === pid) {
+            folderStateUf = pins[pi].uf;
+            folderPinId = pins[pi].id;
+            break;
+          }
+        }
+        saveUiState();
+        render(container, api);
+        scrollObsTarget(container.querySelector("#obs-dos-fases"));
+      });
+    }
   }
 
   function filterV27Records(records) {
@@ -5838,6 +5895,271 @@
       "</div>";
   }
 
+  function renderPhaseWeightsEvolutionSvg(evoArr, procName) {
+    if (!Array.isArray(evoArr) || !evoArr.length) return "";
+    var W = 720, rowH = 29, padL = 62, padR = 128, padT = 10;
+    var H = padT + evoArr.length * rowH + 10;
+    var barArea = W - padL - padR;
+    var bars = evoArr.map(function (yr, idx) {
+      var y = padT + idx * rowH;
+      var f1 = Math.max(0, Number(yr.f1 || 0));
+      var f2 = Math.max(0, Number(yr.f2 || 0));
+      var f3 = Math.max(0, Number(yr.f3 || 0));
+      var sum = f1 + f2 + f3;
+      if (sum <= 0) sum = 100;
+      var w1 = (f1 / sum) * barArea;
+      var w2 = (f2 / sum) * barArea;
+      var w3 = (f3 / sum) * barArea;
+      var x2 = padL + w1;
+      var x3 = x2 + w2;
+      var tagTxt = String(yr.changeTag || "-");
+      if (tagTxt.length > 18) tagTxt = tagTxt.slice(0, 17) + "…";
+      var segs = "";
+      if (w1 > 0) {
+        segs += '<rect class="res-phase-seg-f1" x="' + padL + '" y="' + (y + 5) + '" width="' + w1.toFixed(1) + '" height="18" rx="3"><title>' + esc(yr.year + " · 1ª Fase: " + f1 + "%") + "</title></rect>";
+        if (w1 >= 44) segs += '<text class="res-phase-seg-txt" x="' + (padL + w1 / 2).toFixed(1) + '" y="' + (y + 18) + '" text-anchor="middle">' + esc(f1 + "%") + "</text>";
+      }
+      if (w2 > 0) {
+        segs += '<rect class="res-phase-seg-f2" x="' + x2.toFixed(1) + '" y="' + (y + 5) + '" width="' + w2.toFixed(1) + '" height="18" rx="3"><title>' + esc(yr.year + " · 2ª Fase: " + f2 + "%") + "</title></rect>";
+        if (w2 >= 36) segs += '<text class="res-phase-seg-txt" x="' + (x2 + w2 / 2).toFixed(1) + '" y="' + (y + 18) + '" text-anchor="middle">' + esc(f2 + "%") + "</text>";
+      }
+      if (w3 > 0) {
+        segs += '<rect class="res-phase-seg-f3" x="' + x3.toFixed(1) + '" y="' + (y + 5) + '" width="' + w3.toFixed(1) + '" height="18" rx="3"><title>' + esc(yr.year + " · 3ª Fase: " + f3 + "%") + "</title></rect>";
+        if (w3 >= 34) segs += '<text class="res-phase-seg-txt" x="' + (x3 + w3 / 2).toFixed(1) + '" y="' + (y + 18) + '" text-anchor="middle">' + esc(f3 + "%") + "</text>";
+      }
+      return (
+        '<text class="res-svg-row-lbl" x="' + (padL - 8) + '" y="' + (y + 18) + '" text-anchor="end">' + esc(yr.year) + "</text>" +
+        '<rect class="res-svg-track-bg" x="' + padL + '" y="' + (y + 5) + '" width="' + barArea + '" height="18" rx="3"></rect>' +
+        segs +
+        '<text class="res-svg-val-lbl" x="' + (padL + barArea + 8) + '" y="' + (y + 18) + '" text-anchor="start">' + esc(tagTxt) + "</text>"
+      );
+    }).join("");
+    return (
+      '<div class="res-nat-chart-wrap" style="margin:12px 0">' +
+      "  <div><strong>Evolução da Composição de Pesos entre Fases (2020–2026) — " + esc(procName || "Edital") + "</strong></div>" +
+      '  <div class="res-chart-legend">' +
+      '    <span><i class="res-legend-swatch" style="background:var(--primary)"></i>1ª Fase (Teórica / Objetiva)</span>' +
+      '    <span><i class="res-legend-swatch" style="background:var(--warn)"></i>2ª Fase (Prática / OSCE / Currículo / Saúde)</span>' +
+      '    <span><i class="res-legend-swatch" style="background:var(--ok)"></i>3ª Fase (Currículo / TAF / Títulos)</span>' +
+      "  </div>" +
+      '  <svg class="res-phase-evo-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Evolução dos pesos entre fases de 2020 a 2026">' +
+      bars +
+      "  </svg>" +
+      "</div>"
+    );
+  }
+
+  function renderPhaseCriteriaCardsHtml(phaseObj) {
+    if (!phaseObj || !Array.isArray(phaseObj.criteria) || !phaseObj.criteria.length) return "";
+    var cards = phaseObj.criteria.map(function (cr, idx) {
+      return (
+        '<div class="res-criterion-card">' +
+        '  <div class="res-criterion-head">' +
+        '    <strong>' + (idx + 1) + ". " + esc(cr.topic || "Critério") + "</strong>" +
+        '    <span class="res-phase-badge">' + esc(cr.weightRef || "Conforme edital") + "</span>" +
+        "  </div>" +
+        '  <p class="small-txt res-criterion-body"><strong>Como pontua:</strong> ' + esc(cr.howScored || "-") + "</p>" +
+        '  <div class="res-criterion-pitfall small-txt"><strong>⚠ Pegadinha / o que zera:</strong> ' + esc(cr.pitfall || "-") + "</div>" +
+        "</div>"
+      );
+    }).join("");
+    return (
+      '<div class="res-phase-block">' +
+      '  <div class="res-phase-block-head">' +
+      "    <div>" +
+      '      <h4>' + esc(phaseObj.title || "Etapa") + "</h4>" +
+      '      <p class="small-txt muted" style="margin:2px 0 0">' + esc(phaseObj.format || "") + "</p>" +
+      "    </div>" +
+      '    <span class="badge">' + esc(phaseObj.weightLabel || "-") + "</span>" +
+      "  </div>" +
+      '  <div class="res-phase-criteria-grid">' + cards + "</div>" +
+      "</div>"
+    );
+  }
+
+  function renderMultiPhaseDetailBlock(obs, proc, sectionId, isDossier) {
+    var mp = obs && obs.multiPhaseCriteria2020_2026;
+    if (!mp || !mp.byProcessId || !proc) return "";
+    var info = mp.byProcessId[proc.id];
+    if (!info) return "";
+    var isCollapsed = isDossier && !!collapsedObsSections[sectionId];
+    var headTitle = "0C. 2ª &amp; 3ª Fases: Critérios Topificados &amp; Evolução (2020–2026)";
+    var w = info.weightsCurrent || { f1: 100, f2: 0, f3: 0 };
+    var wStr = info.phasesCount === 3
+      ? (w.f1 + "% / " + w.f2 + "% / " + w.f3 + "%")
+      : (info.phasesCount === 2 ? (w.f1 + "% / " + w.f2 + "%") : (w.f1 + "% (Única)"));
+    var badgeCls = info.phasesCount === 3 ? "is-f3" : (info.phasesCount === 2 ? "is-f2" : "is-f1");
+    var evo = Array.isArray(info.evolution6Years) ? info.evolution6Years : [];
+    var timelineHtml = evo.map(function (yr) {
+      return (
+        '<div class="res-phase-yr-card">' +
+        '  <div class="res-phase-yr-top"><strong>' + esc(yr.year) + '</strong><span class="res-phase-tag">' + esc(yr.changeTag || "-") + "</span></div>" +
+        '  <p class="small-txt muted" style="margin:4px 0 0">' + esc(yr.highlight || "-") + "</p>" +
+        "</div>"
+      );
+    }).join("");
+
+    var bodyInner =
+      '<div class="kpi-strip res-dossier-kpi-strip" style="margin-bottom:12px">' +
+      '  <div class="kpi-card"><div class="kpi-val"><span class="res-phase-count-pill ' + esc(badgeCls) + '">' + esc(info.phasesCount === 1 ? "Fase Única" : (info.phasesCount + " Fases")) + '</span></div><div class="kpi-lbl">Estrutura do Certame</div></div>' +
+      '  <div class="kpi-card"><div class="kpi-val">' + esc(wStr) + '</div><div class="kpi-lbl">Pesos Atuais (F1 / F2 / F3)</div></div>' +
+      '  <div class="kpi-card"><div class="kpi-val small-txt">' + esc(info.cnrmFrame || "Res. CNRM 17/2022") + '</div><div class="kpi-lbl">Enquadramento Normativo</div></div>' +
+      '  <div class="kpi-card"><div class="kpi-val small-txt">' + esc(info.sources || "-") + '</div><div class="kpi-lbl">Fontes Oficiais</div></div>' +
+      "</div>" +
+      '<div class="res-dossier-note" style="margin-bottom:12px"><strong>Regra de Convocação &amp; Transição:</strong> ' + esc(info.cutoffRule || "-") + "</div>";
+
+    if (info.phasesCount === 1) {
+      bodyInner += '<div class="res-dossier-card"><p class="res-dossier-p"><strong>Sem 2ª ou 3ª fase separada:</strong> ' + esc(info.singlePhaseNote || "-") + "</p></div>";
+    } else {
+      if (info.phase2) bodyInner += renderPhaseCriteriaCardsHtml(info.phase2);
+      if (info.phase3) bodyInner += renderPhaseCriteriaCardsHtml(info.phase3);
+    }
+
+    bodyInner +=
+      renderPhaseWeightsEvolutionSvg(evo, proc.shortName || proc.name) +
+      '<div class="res-phase-timeline-grid">' + timelineHtml + "</div>";
+
+    if (isDossier) {
+      return (
+        '<div class="res-dossier-section' + (isCollapsed ? " is-collapsed" : "") + '" id="' + esc(sectionId) + '">' +
+        renderObsTopicHead(sectionId, headTitle, "div") +
+        '  <div class="res-dossier-body">' + bodyInner + "</div>" +
+        "</div>"
+      );
+    }
+    return (
+      '<section class="panel" id="' + esc(sectionId) + '">' +
+      '  <div class="panel-header">' +
+      "    <div>" +
+      '      <span class="hero-kicker">CRITÉRIOS TOPIFICADOS &amp; EVOLUÇÃO 2020–2026</span>' +
+      '      <h3 style="margin:4px 0">' + esc(proc.shortName || proc.name) + " — " + esc(info.phasesLabel) + "</h3>" +
+      "    </div>" +
+      '    <button type="button" class="btn btn-primary btn-sm" data-fases-open-map="' + esc(proc.id) + '" data-fases-uf="' + esc(proc.uf || "SP") + '">Abrir Dossiê no Mapa →</button>' +
+      "  </div>" +
+      bodyInner +
+      "</section>"
+    );
+  }
+
+  function renderFasesTab(obs) {
+    var mp = obs && obs.multiPhaseCriteria2020_2026;
+    if (!mp || !mp.byProcessId) {
+      return '<div class="panel empty-state"><h3>Base de critérios de 2ª e 3ª fases não carregada.</h3><p class="muted">Verifique se fases_criterios_evolucao_2020_2026.js está registrado em data/manifest.js.</p></div>';
+    }
+    var procs = Array.isArray(obs.processes) ? obs.processes : [];
+    var byId = mp.byProcessId;
+    var c3 = 0, c2 = 0, c1 = 0;
+    var i;
+    for (i = 0; i < procs.length; i++) {
+      var it = byId[procs[i].id];
+      if (!it) continue;
+      if (it.phasesCount === 3) c3++;
+      else if (it.phasesCount === 2) c2++;
+      else c1++;
+    }
+
+    var nq = normalizeText(fasesSearch).trim();
+    var filtered = procs.filter(function (p) {
+      var info = byId[p.id];
+      if (!info) return false;
+      if (fasesFilter === "multi" && info.phasesCount < 2) return false;
+      if (fasesFilter === "3f" && info.phasesCount !== 3) return false;
+      if (fasesFilter === "2f" && info.phasesCount !== 2) return false;
+      if (fasesFilter === "1f" && info.phasesCount !== 1) return false;
+      if (!nq) return true;
+      return normalizeText([p.name, p.shortName, p.uf, p.bancaAtual, info.phasesLabel].join(" ")).indexOf(nq) !== -1;
+    });
+
+    var activeProc = findProcessById(obs, selectedFasesProcId);
+    if (!activeProc || !filtered.some(function (fp) { return fp.id === activeProc.id; })) {
+      activeProc = filtered[0] || findProcessById(obs, "unifesp") || procs[0];
+    }
+
+    var filterDefs = [
+      { id: "multi", label: "Todos Multi-fase (" + (c3 + c2) + ")" },
+      { id: "3f", label: "3 Fases (" + c3 + ")" },
+      { id: "2f", label: "2 Fases (" + c2 + ")" },
+      { id: "1f", label: "Fase Única (" + c1 + ")" }
+    ];
+    var filterBtnsHtml = filterDefs.map(function (fd) {
+      return '<button type="button" class="filter-chip ' + (fasesFilter === fd.id ? "is-active" : "") + '" data-fases-filter="' + esc(fd.id) + '">' + esc(fd.label) + "</button>";
+    }).join("");
+
+    var sf = global.StudyFormatters;
+    var distChartHtml = (sf && typeof sf.buildStackedBarChartSvg === "function")
+      ? sf.buildStackedBarChartSvg({
+          title: "Distribuição dos 78 Processos por Estrutura de Fases (2020–2026)",
+          svgClass: "res-fases-dist-svg",
+          ariaLabel: "Proporção de processos com 3 fases, 2 fases e fase única",
+          segments: [
+            { label: "3 Fases (Prática/OSCE ou TAF/AMB)", value: c3, color: "var(--ok)" },
+            { label: "2 Fases (Currículo / Prática)", value: c2, color: "var(--primary)" },
+            { label: "Fase Única (100% Objetiva)", value: c1, color: "var(--warn)" }
+          ],
+          height: 22
+        })
+      : "";
+
+    var cnrmFormats = Array.isArray(mp.cnrmNormative && mp.cnrmNormative.formats) ? mp.cnrmNormative.formats : [];
+    var cnrmCardsHtml = cnrmFormats.map(function (fm) {
+      return (
+        '<div class="res-dossier-card">' +
+        '  <div class="res-criterion-head"><strong>' + esc(fm.label) + '</strong><span class="res-phase-badge">' + esc(fm.weights) + "</span></div>" +
+        '  <p class="small-txt muted" style="margin:6px 0 0">' + esc(fm.desc) + "</p>" +
+        "</div>"
+      );
+    }).join("");
+
+    var macroArr = Array.isArray(mp.macroEvolution2020_2026) ? mp.macroEvolution2020_2026 : [];
+    var macroCardsHtml = macroArr.map(function (mc) {
+      return (
+        '<div class="res-phase-yr-card">' +
+        '  <div class="res-phase-yr-top"><strong>' + esc(mc.period) + '</strong><span class="res-phase-tag">' + esc(mc.tag) + "</span></div>" +
+        '  <p class="small-txt muted" style="margin:4px 0 0">' + esc(mc.summary) + "</p>" +
+        "</div>"
+      );
+    }).join("");
+
+    var dirBtnsHtml = filtered.map(function (p) {
+      var info = byId[p.id];
+      var isAct = activeProc && p.id === activeProc.id;
+      var cls = info.phasesCount === 3 ? "is-f3" : (info.phasesCount === 2 ? "is-f2" : "is-f1");
+      return (
+        '<button type="button" class="res-fases-proc-btn ' + (isAct ? "is-active" : "") + '" data-fases-proc="' + esc(p.id) + '">' +
+        '  <span class="res-fases-proc-name">' + esc(p.shortName || p.name) + ' <small class="muted">(' + esc(p.uf) + ")</small></span>" +
+        '  <span class="res-phase-count-pill ' + esc(cls) + '">' + esc(info.phasesCount + "F") + "</span>" +
+        "</button>"
+      );
+    }).join("");
+
+    return (
+      '<div class="res-obs-stack">' +
+      '  <section class="panel">' +
+      '    <span class="hero-kicker">RESOLUÇÃO CNRM Nº 17/2022 · 2020–2026</span>' +
+      '    <h2>' + esc(mp.meta && mp.meta.title || "Critérios de 2ª e 3ª Fases") + "</h2>" +
+      '    <p class="muted">' + esc(mp.meta && mp.meta.subtitle || "") + "</p>" +
+      distChartHtml +
+      '    <h4 style="margin:14px 0 8px">' + esc(mp.cnrmNormative && mp.cnrmNormative.title || "Formatos Oficiais CNRM 17/2022") + "</h4>" +
+      '    <div class="res-phase-criteria-grid">' + cnrmCardsHtml + "</div>" +
+      '    <h4 style="margin:16px 0 8px">Os 5 Macro-Movimentos dos Últimos 6 Anos (2020–2026)</h4>' +
+      '    <div class="res-phase-timeline-grid">' + macroCardsHtml + "</div>" +
+      "  </section>" +
+      '  <section class="panel">' +
+      '    <div class="panel-header">' +
+      "      <div>" +
+      "        <h3>Selecione o Processo Seletivo (" + filtered.length + " exibidos)</h3>" +
+      '        <p class="small-txt muted">Clique em qualquer instituição para ver os critérios topificados e a evolução anual 2020–2026.</p>' +
+      "      </div>" +
+      '      <div class="resumo-filter-row">' + filterBtnsHtml + "</div>" +
+      "    </div>" +
+      '    <input type="search" id="obs-fases-search" class="res-input" style="margin-bottom:12px" placeholder="Buscar processo (ex.: UNIFESP, USP-RP, Einstein, PSU-MG, Forças Armadas, SES-PE...)" value="' + esc(fasesSearch) + '" />' +
+      '    <div class="res-fases-directory-grid">' + dirBtnsHtml + "</div>" +
+      "  </section>" +
+      renderMultiPhaseDetailBlock(obs, activeProc, "obs-fases-detail", false) +
+      "</div>"
+    );
+  }
+
   function render(container, api) {
     loadUiState();
     var obs = api && typeof api.getResidencyObservatory === "function" ? api.getResidencyObservatory() : null;
@@ -5855,6 +6177,7 @@
     var subTabsHtml = [
       { id: "panorama", label: "Panorama & Tabelas (2020–2026)" },
       { id: "vagas2027", label: "Banco de Vagas & Editais 2027" },
+      { id: "fases", label: "2ª & 3ª Fases (Critérios 2020–2026)" },
       { id: "mapa", label: "Mapa Interativo BR" },
       { id: "estados", label: "Mapa " + (statesCount || 27) + " UFs (Estados + DF)" },
       { id: "processos", label: "Processos & Editais (" + procsCount + ")" },
@@ -5867,6 +6190,7 @@
 
     var bodyHtml = "";
     if (activeSubTab === "vagas2027") bodyHtml = renderVagas2027Tab(obs);
+    else if (activeSubTab === "fases") bodyHtml = renderFasesTab(obs);
     else if (activeSubTab === "mapa") bodyHtml = renderMapaTab(obs);
     else if (activeSubTab === "estados") bodyHtml = renderEstadosTab(obs);
     else if (activeSubTab === "processos") bodyHtml = renderProcessosTab(obs);

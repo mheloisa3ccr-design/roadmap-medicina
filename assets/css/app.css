@@ -6970,6 +6970,181 @@ body.is-safari-mac.is-focus-mode .study-vis-svg-wrap svg {
   }
 }
 
+/* ==================== v65: CRITÉRIOS DE 2ª & 3ª FASES & EVOLUÇÃO 6 ANOS ==================== */
+.res-phase-block {
+  margin-bottom: 16px;
+}
+.res-phase-block-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.res-phase-block-head h4 {
+  margin: 0;
+  color: var(--text);
+}
+.res-phase-criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.res-criterion-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+}
+.res-criterion-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.res-criterion-body {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.res-criterion-pitfall {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--warn-soft);
+  border: 1px solid rgba(217, 181, 120, 0.35);
+  color: var(--text);
+  line-height: 1.5;
+}
+.res-phase-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  font-size: 0.71rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.res-phase-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.res-phase-count-pill.is-f3 {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border: 1px solid rgba(126, 196, 155, 0.45);
+}
+.res-phase-count-pill.is-f2 {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+}
+.res-phase-count-pill.is-f1 {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid rgba(217, 181, 120, 0.45);
+}
+.res-phase-evo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.res-phase-seg-f1 { fill: var(--primary); opacity: 0.88; }
+.res-phase-seg-f2 { fill: var(--warn); opacity: 0.9; }
+.res-phase-seg-f3 { fill: var(--ok); opacity: 0.9; }
+.res-phase-seg-txt {
+  fill: var(--primary-fg);
+  font-size: 10px;
+  font-weight: 800;
+  pointer-events: none;
+}
+.res-phase-timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.res-phase-yr-card {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.res-phase-yr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.res-phase-tag {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--primary);
+}
+.res-fases-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 7px;
+  max-height: 310px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.res-fases-proc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.res-fases-proc-btn:hover {
+  border-color: var(--primary);
+  background: var(--surface-hover);
+}
+.res-fases-proc-btn.is-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.res-fases-proc-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .res-phase-criteria-grid,
+  .res-phase-timeline-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
